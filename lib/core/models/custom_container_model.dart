@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+
+class CustomContainerModel {
+  final Widget? child;
+  final double? width;
+  final double? height;
+  final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? margin;
+  final Color? color;
+  final BoxDecoration? decoration;
+  final AlignmentGeometry? alignment;
+  final BoxConstraints? constraints;
+  final Clip clipBehavior;
+
+  const CustomContainerModel({
+    this.child,
+    this.width,
+    this.height,
+    this.padding,
+    this.margin,
+    this.color,
+    this.decoration,
+    this.alignment,
+    this.constraints,
+    this.clipBehavior = Clip.none,
+  });
+}
