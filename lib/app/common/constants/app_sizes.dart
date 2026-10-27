@@ -37,4 +37,6 @@ abstract final class AppSizes {
   static const double navBarShadowOpacity = 0.12;
   static const double navBarSelectedBackgroundOpacity = 0.12;
   static const double navBarInactiveOpacity = 0.55;
+
+  static const double appBarNotificaitonIconSize = 24;
 }

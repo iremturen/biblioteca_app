@@ -3,6 +3,7 @@ abstract final class AppStrings {
 
   static const appTitle = 'Biblioteca';
   static const homeTitle = 'Ana Sayfa';
+  static const notifications = 'Bildirimler';
   static const navHome = 'Ana Sayfa';
   static const navExplore = 'Keşfet';
   static const navLibrary = 'Kitaplığım';
