@@ -65,7 +65,10 @@ class CustomBottomNavBar extends StatelessWidget {
     final item = model.items[index];
     final selected = index == model.currentIndex;
     final activeColor = model.activeColor ?? colorScheme.primary;
-    final color = selected
+    final highlighted = item.isHighlighted;
+    final color = highlighted
+        ? colorScheme.onPrimary
+        : selected
         ? activeColor
         : (model.inactiveColor ??
               colorScheme.onSurface.withValues(
@@ -79,12 +82,16 @@ class CustomBottomNavBar extends StatelessWidget {
         child: Center(
           child: AnimatedContainer(
             duration: animationDuration,
+            width: double.infinity,
+            margin: EdgeInsets.symmetric(horizontal: AppSpacing.tiny.value),
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.small.value,
               vertical: AppSpacing.small.value,
             ),
             decoration: BoxDecoration(
-              color: selected
+              color: highlighted
+                  ? activeColor
+                  : selected
                   ? activeColor.withValues(
                       alpha: AppSizes.navBarSelectedBackgroundOpacity,
                     )

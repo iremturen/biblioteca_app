@@ -27,6 +27,7 @@ class MainPage extends StatelessWidget {
       icon: Icons.menu_book_outlined,
       activeIcon: Icons.menu_book_rounded,
       label: AppStrings.navLibrary,
+      isHighlighted: true,
     ),
     CustomBottomNavItemModel(
       icon: Icons.favorite_border_rounded,
