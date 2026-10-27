@@ -1,4 +1,10 @@
+import 'package:biblioteca/core/constants/app_border_radius.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
+import 'package:biblioteca/core/constants/app_loading_size.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/models/custom_button_model.dart';
+import 'package:biblioteca/core/models/custom_loading_model.dart';
+import 'package:biblioteca/core/widgets/custom_loading.dart';
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
@@ -18,16 +24,19 @@ class CustomButton extends StatelessWidget {
           foregroundColor: model.foregroundColor,
           padding: model.padding,
           shape: RoundedRectangleBorder(
-            borderRadius: model.borderRadius ?? BorderRadius.circular(12),
+            borderRadius:
+                model.borderRadius ??
+                BorderRadius.circular(AppBorderRadius.large.value),
           ),
           side: model.side,
           textStyle: model.textStyle,
         ),
         child: model.isLoading
-            ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
+            ? CustomLoading(
+                model: CustomLoadingModel(
+                  size: AppLoadingSize.small.value,
+                  strokeWidth: AppBorderWidth.thick.value,
+                ),
               )
             : Row(
                 mainAxisSize: MainAxisSize.min,
@@ -35,7 +44,7 @@ class CustomButton extends StatelessWidget {
                 children: [
                   if (model.icon != null) ...[
                     Icon(model.icon),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppSpacing.small.value),
                   ],
                   Flexible(
                     child: Text(model.text, overflow: TextOverflow.ellipsis),

@@ -49,11 +49,8 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => PasswordVisibilityCubit()),
-        BlocProvider(create: (_) => SignUpCubit()),
-      ],
+    return BlocProvider(
+      create: (_) => PasswordVisibilityCubit(),
       child: BlocListener<SignUpCubit, SignUpState>(
         listenWhen: (_, current) => current.status == SignUpStatus.failure,
         listener: (context, state) {

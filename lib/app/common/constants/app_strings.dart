@@ -19,7 +19,7 @@ abstract final class AppStrings {
   static const signUp = 'Kayıt Ol';
   static const signIn = 'Giriş Yap';
 
-  static const signInTitle = 'Tekrar hoş geldin';
+  static const signInTitle = 'Hoş Geldin';
   static const signInSubtitle = 'Hesabına giriş yap ve okumaya devam et.';
   static const signUpTitle = 'Hesap oluştur';
   static const signUpSubtitle = 'Raflarını oluşturmak için hemen kaydol.';

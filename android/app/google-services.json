@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "773455230466",
+    "project_id": "biblioteca-70e54",
+    "storage_bucket": "biblioteca-70e54.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:773455230466:android:c762282ad5f6c4133e591b",
+        "android_client_info": {
+          "package_name": "com.irem.biblioteca"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARd0xDuZuZOK4lbyzu3TPVpiQjVJZnmWI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

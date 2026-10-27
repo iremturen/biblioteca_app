@@ -5,6 +5,8 @@ import '../../core/services/preferences_service.dart';
 import '../di/injection_container.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/auth/presentation/pages/welcome_page.dart';
+import '../features/auth/presentation/cubit/sign_in_cubit.dart';
+import '../features/auth/presentation/cubit/sign_up_cubit.dart';
 import '../features/auth/presentation/pages/sign_in_page.dart';
 import '../features/auth/presentation/pages/sign_up_page.dart';
 import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -52,14 +54,20 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.signIn,
-        builder: (context, state) => SignInPage(
-          onSignUp: () => context.pushReplacement(AppRoutes.signUp),
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<SignInCubit>(),
+          child: SignInPage(
+            onSignUp: () => context.pushReplacement(AppRoutes.signUp),
+          ),
         ),
       ),
       GoRoute(
         path: AppRoutes.signUp,
-        builder: (context, state) => SignUpPage(
-          onSignIn: () => context.pushReplacement(AppRoutes.signIn),
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<SignUpCubit>(),
+          child: SignUpPage(
+            onSignIn: () => context.pushReplacement(AppRoutes.signIn),
+          ),
         ),
       ),
     ],

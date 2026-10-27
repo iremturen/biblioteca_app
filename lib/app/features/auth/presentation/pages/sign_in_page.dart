@@ -54,11 +54,8 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => PasswordVisibilityCubit()),
-        BlocProvider(create: (_) => SignInCubit()),
-      ],
+    return BlocProvider(
+      create: (_) => PasswordVisibilityCubit(),
       child: BlocListener<SignInCubit, SignInState>(
         listenWhen: (_, current) => current.status == SignInStatus.failure,
         listener: (context, state) {
