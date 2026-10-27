@@ -3,7 +3,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/services/preferences_service.dart';
 import '../di/injection_container.dart';
-import '../features/home/presentation/pages/home_page.dart';
+import '../features/auth/domain/repositories/auth_repository.dart';
+import '../features/auth/presentation/cubit/email_verification_cubit.dart';
+import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
+import '../features/auth/presentation/pages/email_verification_page.dart';
+import '../features/auth/presentation/pages/forgot_password_page.dart';
+import '../features/main/presentation/cubit/main_navigation_cubit.dart';
+import '../features/main/presentation/pages/main_page.dart';
 import '../features/auth/presentation/pages/welcome_page.dart';
 import '../features/auth/presentation/cubit/sign_in_cubit.dart';
 import '../features/auth/presentation/cubit/sign_up_cubit.dart';
@@ -21,12 +27,23 @@ abstract final class AppRouter {
     redirect: (context, state) {
       final onboardingCompleted =
           getIt<PreferencesService>().onboardingCompleted;
-      final isOnboarding = state.matchedLocation == AppRoutes.onboarding;
-      final isHome = state.matchedLocation == AppRoutes.home;
+      final user = getIt<AuthRepository>().currentUser;
+      final isAuthenticated = user != null && user.emailVerified;
+      final location = state.matchedLocation;
+      final isOnboarding = location == AppRoutes.onboarding;
+      final isHome = location == AppRoutes.home;
+      const guestOnlyRoutes = {
+        AppRoutes.onboarding,
+        AppRoutes.welcome,
+        AppRoutes.signIn,
+        AppRoutes.signUp,
+      };
 
       if (!onboardingCompleted && !isOnboarding) return AppRoutes.onboarding;
-      // Auth gelene kadar Home yerine welcome gösterilir.
-      if (onboardingCompleted && (isOnboarding || isHome)) {
+      if (isAuthenticated && guestOnlyRoutes.contains(location)) {
+        return AppRoutes.home;
+      }
+      if (!isAuthenticated && onboardingCompleted && (isOnboarding || isHome)) {
         return AppRoutes.welcome;
       }
       return null;
@@ -34,7 +51,10 @@ abstract final class AppRouter {
     routes: [
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const HomePage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<MainNavigationCubit>(),
+          child: const MainPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
@@ -58,6 +78,9 @@ abstract final class AppRouter {
           create: (_) => getIt<SignInCubit>(),
           child: SignInPage(
             onSignUp: () => context.pushReplacement(AppRoutes.signUp),
+            onForgotPassword: () => context.push(AppRoutes.forgotPassword),
+            onSignedIn: () => context.go(AppRoutes.home),
+            onEmailNotVerified: () => context.go(AppRoutes.emailVerification),
           ),
         ),
       ),
@@ -67,6 +90,28 @@ abstract final class AppRouter {
           create: (_) => getIt<SignUpCubit>(),
           child: SignUpPage(
             onSignIn: () => context.pushReplacement(AppRoutes.signIn),
+            onSignedUp: () => context.go(AppRoutes.emailVerification),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.emailVerification,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<EmailVerificationCubit>(),
+          child: EmailVerificationPage(
+            email: getIt<AuthRepository>().currentUser?.email ?? '',
+            onVerified: () => context.go(AppRoutes.home),
+            onBackToSignIn: () => context.go(AppRoutes.signIn),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<ForgotPasswordCubit>(),
+          child: ForgotPasswordPage(
+            onResetLinkSent: () => context.pop(),
+            onBackToSignIn: () => context.pop(),
           ),
         ),
       ),

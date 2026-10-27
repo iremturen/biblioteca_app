@@ -6,4 +6,6 @@ abstract final class AppRoutes {
   static const welcome = '/welcome';
   static const signIn = '/sign-in';
   static const signUp = '/sign-up';
+  static const emailVerification = '/email-verification';
+  static const forgotPassword = '/forgot-password';
 }

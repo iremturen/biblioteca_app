@@ -22,8 +22,19 @@ abstract final class AppSizes {
   static const double welcomeLogoSize = 180;
   static const double authFormMaxWidth = 420;
   static const double authSubmitSpacing = 24;
+  static const double emailVerificationIconSize = 96;
   static const double welcomeButtonRadius = 12;
   static const double welcomeContentMaxWidth = 420;
   static const double welcomeTermsFontSize = 13;
   static const double welcomeBorderWidth = 1.5;
+
+  static const double navBarHeight = 68;
+  static const double navBarHorizontalMargin = 16;
+  static const double navBarBottomMargin = 12;
+  static const double navBarIconSize = 24;
+  static const double navBarShadowBlur = 16;
+  static const double navBarShadowOffsetY = 4;
+  static const double navBarShadowOpacity = 0.12;
+  static const double navBarSelectedBackgroundOpacity = 0.12;
+  static const double navBarInactiveOpacity = 0.55;
 }

@@ -16,9 +16,14 @@ import '../cubit/sign_up_cubit.dart';
 import '../widgets/auth_widgets.dart';
 
 class SignUpPage extends StatefulWidget {
-  const SignUpPage({super.key, required this.onSignIn});
+  const SignUpPage({
+    super.key,
+    required this.onSignIn,
+    required this.onSignedUp,
+  });
 
   final VoidCallback onSignIn;
+  final VoidCallback onSignedUp;
 
   @override
   State<SignUpPage> createState() => _SignUpPageState();
@@ -52,13 +57,17 @@ class _SignUpPageState extends State<SignUpPage> {
     return BlocProvider(
       create: (_) => PasswordVisibilityCubit(),
       child: BlocListener<SignUpCubit, SignUpState>(
-        listenWhen: (_, current) => current.status == SignUpStatus.failure,
+        listenWhen: (_, current) =>
+            current.status == SignUpStatus.success ||
+            current.status == SignUpStatus.failure,
         listener: (context, state) {
-          final message = state.errorMessage;
-          if (message == null) return;
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(message)));
+          if (state.status == SignUpStatus.success) {
+            widget.onSignedUp();
+            return;
+          }
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(state.errorMessage ?? '')));
         },
         child: Scaffold(
           appBar: AppBar(),

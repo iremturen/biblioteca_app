@@ -3,6 +3,11 @@ abstract final class AppStrings {
 
   static const appTitle = 'Biblioteca';
   static const homeTitle = 'Ana Sayfa';
+  static const navHome = 'Ana Sayfa';
+  static const navExplore = 'Keşfet';
+  static const navLibrary = 'Kitaplığım';
+  static const navFavorites = 'Beğeniler';
+  static const navProfile = 'Profil';
 
   static const onboardingTitleBrand = 'Biblioteca';
   static const onboardingTitleSuffix = "'ya hoş geldin";
@@ -32,6 +37,32 @@ abstract final class AppStrings {
   static const forgotPassword = 'Şifremi unuttum';
   static const dontHaveAccount = 'Hesabın yok mu?';
   static const alreadyHaveAccount = 'Zaten hesabın var mı?';
+
+  static const verifyEmailTitle = 'E-postanı doğrula';
+  static const verifyEmailInstructions =
+      'Hesabını etkinleştirmek için aşağıdaki adrese gönderdiğimiz bağlantıya tıkla.';
+  static const sendVerificationEmail = 'Doğrulama e-postasını tekrar gönder';
+  static const checkVerification = 'Doğruladım';
+  static const verificationEmailSent = 'Doğrulama e-postası gönderildi.';
+  static const emailNotVerified = 'E-posta henüz doğrulanmadı.';
+  static const backToSignIn = 'Giriş sayfasına dön';
+
+  static const forgotPasswordTitle = 'Şifreni mi unuttun?';
+  static const forgotPasswordSubtitle =
+      'E-posta adresini gir, sana şifre sıfırlama bağlantısı gönderelim.';
+  static const sendResetLink = 'Sıfırlama bağlantısı gönder';
+  static const resetLinkSent =
+      'Şifre sıfırlama bağlantısı e-postana gönderildi.';
+
+  static const authErrorInvalidEmail = 'Geçersiz e-posta adresi.';
+  static const authErrorUserDisabled = 'Bu hesap devre dışı bırakılmış.';
+  static const authErrorInvalidCredential = 'E-posta veya şifre hatalı.';
+  static const authErrorEmailInUse = 'Bu e-posta ile zaten bir hesap var.';
+  static const authErrorWeakPassword = 'Şifre çok zayıf.';
+  static const authErrorTooManyRequests =
+      'Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.';
+  static const authErrorNetwork = 'İnternet bağlantını kontrol et.';
+  static const authErrorUnknown = 'Bir hata oluştu. Lütfen tekrar dene.';
 
   static const emailRequired = 'E-posta gerekli.';
   static const emailInvalid = 'Geçerli bir e-posta gir.';

@@ -20,10 +20,18 @@ import '../cubit/sign_in_cubit.dart';
 import '../widgets/auth_widgets.dart';
 
 class SignInPage extends StatefulWidget {
-  const SignInPage({super.key, required this.onSignUp, this.onForgotPassword});
+  const SignInPage({
+    super.key,
+    required this.onSignUp,
+    required this.onForgotPassword,
+    required this.onSignedIn,
+    required this.onEmailNotVerified,
+  });
 
   final VoidCallback onSignUp;
-  final VoidCallback? onForgotPassword;
+  final VoidCallback onForgotPassword;
+  final VoidCallback onSignedIn;
+  final VoidCallback onEmailNotVerified;
 
   @override
   State<SignInPage> createState() => _SignInPageState();
@@ -57,13 +65,25 @@ class _SignInPageState extends State<SignInPage> {
     return BlocProvider(
       create: (_) => PasswordVisibilityCubit(),
       child: BlocListener<SignInCubit, SignInState>(
-        listenWhen: (_, current) => current.status == SignInStatus.failure,
+        listenWhen: (_, current) =>
+            current.status != SignInStatus.initial &&
+            current.status != SignInStatus.loading,
         listener: (context, state) {
-          final message = state.errorMessage;
-          if (message == null) return;
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(message)));
+          switch (state.status) {
+            case SignInStatus.success:
+              widget.onSignedIn();
+            case SignInStatus.emailNotVerified:
+              widget.onEmailNotVerified();
+            case SignInStatus.failure:
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(content: Text(state.errorMessage ?? '')),
+                );
+            case SignInStatus.initial:
+            case SignInStatus.loading:
+              break;
+          }
         },
         child: Scaffold(
           appBar: AppBar(),

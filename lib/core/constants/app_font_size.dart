@@ -1,4 +1,5 @@
 enum AppFontSize {
+  tiny(11),
   small(12),
   medium(16),
   large(20),

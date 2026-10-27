@@ -25,6 +25,28 @@ class FirebaseAuthDataSource {
     );
   }
 
+  Future<void> sendEmailVerification() {
+    return _requireUser().sendEmailVerification();
+  }
+
+  Future<bool> reloadAndCheckEmailVerified() async {
+    final user = _requireUser();
+    await user.reload();
+    return _firebaseAuth.currentUser?.emailVerified ?? false;
+  }
+
+  Future<void> sendPasswordResetEmail(String email) {
+    return _firebaseAuth.sendPasswordResetEmail(email: email);
+  }
+
+  User _requireUser() {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+    return user;
+  }
+
   Future<void> signOut() {
     return _firebaseAuth.signOut();
   }

@@ -11,6 +11,12 @@ abstract class AuthRepository {
     required String password,
   });
 
+  Future<void> sendEmailVerification();
+
+  Future<bool> checkEmailVerified();
+
+  Future<void> sendPasswordResetEmail(String email);
+
   Future<void> signOut();
 
   User? get currentUser;

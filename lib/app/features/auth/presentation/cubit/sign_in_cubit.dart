@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/errors/auth_error_mapper.dart';
+import '../../domain/repositories/auth_repository.dart';
 
-enum SignInStatus { initial, loading, success, failure }
+enum SignInStatus { initial, loading, success, emailNotVerified, failure }
 
 class SignInState {
   const SignInState({this.status = SignInStatus.initial, this.errorMessage});
@@ -12,12 +14,36 @@ class SignInState {
 }
 
 class SignInCubit extends Cubit<SignInState> {
-  SignInCubit() : super(const SignInState());
+  SignInCubit(this._authRepository) : super(const SignInState());
+
+  final AuthRepository _authRepository;
 
   Future<void> submit({required String email, required String password}) async {
     if (state.isLoading) return;
+
     emit(const SignInState(status: SignInStatus.loading));
-    // Firebase auth repository sonraki adımda buraya bağlanacak.
-    emit(const SignInState(status: SignInStatus.success));
+
+    try {
+      final credential = await _authRepository.signIn(
+        email: email,
+        password: password,
+      );
+      final verified = credential.user?.emailVerified ?? false;
+
+      emit(
+        SignInState(
+          status: verified
+              ? SignInStatus.success
+              : SignInStatus.emailNotVerified,
+        ),
+      );
+    } catch (error) {
+      emit(
+        SignInState(
+          status: SignInStatus.failure,
+          errorMessage: AuthErrorMapper.message(error),
+        ),
+      );
+    }
   }
 }
