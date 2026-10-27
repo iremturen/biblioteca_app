@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class CustomTextModel {
   final String text;
+  final List<InlineSpan>? spans;
   final TextStyle? style;
   final Color? color;
   final double? fontSize;
@@ -13,6 +14,7 @@ class CustomTextModel {
 
   const CustomTextModel({
     this.text = '',
+    this.spans,
     this.style,
     this.color,
     this.fontSize,

@@ -1,3 +1,5 @@
+import 'package:biblioteca/app/common/constants/app_sizes.dart';
+import 'package:biblioteca/core/constants/app_font_size.dart';
 import 'package:flutter/material.dart';
 
 import '../common/constants/app_colors.dart';
@@ -6,31 +8,44 @@ import '../../core/constants/app_font_family.dart';
 abstract final class AppTheme {
   AppTheme._();
 
+  static const TextStyle _heading = TextStyle(
+    fontFamily: AppFontFamily.heading,
+  );
+
+  static const TextTheme _textTheme = TextTheme(
+    displayLarge: _heading,
+    displayMedium: _heading,
+    displaySmall: _heading,
+    headlineLarge: _heading,
+    headlineMedium: _heading,
+    headlineSmall: _heading,
+    titleLarge: _heading,
+  );
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-
-      scaffoldBackgroundColor: AppColors.background,
+      fontFamily: AppFontFamily.body,
+      textTheme: _textTheme,
 
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         onPrimary: AppColors.white,
         secondary: AppColors.terracotta,
         onSecondary: AppColors.white,
-        surface: AppColors.white,
+        surface: AppColors.background,
         onSurface: AppColors.charcoal,
       ),
 
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.charcoal,
-        elevation: 0,
         centerTitle: false,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
           fontFamily: AppFontFamily.heading,
-          fontSize: 22,
+          fontSize: AppFontSize.medium.value,
           fontWeight: FontWeight.w600,
           color: AppColors.charcoal,
         ),
@@ -41,10 +56,8 @@ abstract final class AppTheme {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(
-            color: AppColors.borderGray,
-          ),
+          borderRadius: BorderRadius.circular(AppSizes.borderRadius),
+          side: const BorderSide(color: AppColors.borderGray),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -53,7 +66,7 @@ abstract final class AppTheme {
         backgroundColor: AppColors.white,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.borderRadius),
         ),
       ),
     );

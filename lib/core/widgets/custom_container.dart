@@ -1,13 +1,10 @@
-import 'package:biblioteca_app/core/models/custom_container_model.dart';
+import 'package:biblioteca/core/models/custom_container_model.dart';
 import 'package:flutter/material.dart';
 
 class CustomContainer extends StatelessWidget {
   final CustomContainerModel model;
 
-  const CustomContainer({
-    super.key,
-    this.model = const CustomContainerModel(),
-  });
+  const CustomContainer({super.key, this.model = const CustomContainerModel()});
 
   @override
   Widget build(BuildContext context) {

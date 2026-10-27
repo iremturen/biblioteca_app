@@ -1,0 +1,9 @@
+abstract final class AppRoutes {
+  AppRoutes._();
+
+  static const home = '/';
+  static const onboarding = '/onboarding';
+  static const welcome = '/welcome';
+  static const signIn = '/sign-in';
+  static const signUp = '/sign-up';
+}

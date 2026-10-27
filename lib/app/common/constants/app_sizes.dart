@@ -1,0 +1,29 @@
+abstract final class AppSizes {
+  AppSizes._();
+
+  static const double pagePadding = 24;
+  static const double buttonHeight = 52;
+  static const double borderRadius = 24;
+
+  static const double spacingSmall = 12;
+  static const double spacingMedium = 24;
+  static const double spacingLarge = 32;
+
+  static const double onboardingAnimationHeightFactor = 0.6;
+  static const double onboardingAnimationMinHeight = 160;
+  static const double onboardingAnimationMaxHeight = 460;
+  // Animasyon karesinin alt kısmı şeffaf; görünen oranı yazıyı yukarı çeker.
+  static const double onboardingAnimationVisibleFactor = 0.85;
+  static const double onboardingSubtitleLineHeight = 1.5;
+
+  static const double welcomeHeroHeightFactor = 0.5;
+  static const double welcomeHeroRadius = 48;
+  static const double welcomeBrandFontSize = 48;
+  static const double welcomeLogoSize = 180;
+  static const double authFormMaxWidth = 420;
+  static const double authSubmitSpacing = 24;
+  static const double welcomeButtonRadius = 12;
+  static const double welcomeContentMaxWidth = 420;
+  static const double welcomeTermsFontSize = 13;
+  static const double welcomeBorderWidth = 1.5;
+}

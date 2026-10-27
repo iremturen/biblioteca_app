@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 abstract final class AppColors {
   AppColors._();
-  
+
   static const Color background = Color(0xFFFCFBF7);
   static const Color white = Color(0xFFFFFFFF);
 

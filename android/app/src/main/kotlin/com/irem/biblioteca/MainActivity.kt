@@ -1,4 +1,4 @@
-package com.irem.biblioteca_app
+package com.irem.biblioteca
 
 import io.flutter.embedding.android.FlutterActivity
 

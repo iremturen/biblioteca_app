@@ -1,13 +1,10 @@
-import 'package:biblioteca_app/core/models/custom_image_model.dart';
+import 'package:biblioteca/core/models/custom_image_model.dart';
 import 'package:flutter/material.dart';
 
 class CustomImage extends StatelessWidget {
   final CustomImageModel model;
 
-  const CustomImage({
-    super.key,
-    this.model = const CustomImageModel(),
-  });
+  const CustomImage({super.key, this.model = const CustomImageModel()});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +21,7 @@ class CustomImage extends StatelessWidget {
               if (progress == null) return child;
 
               return model.placeholder ??
-                  const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  const Center(child: CircularProgressIndicator());
             },
             errorBuilder: (context, error, stackTrace) {
               return _buildErrorWidget();
@@ -49,9 +44,7 @@ class CustomImage extends StatelessWidget {
         SizedBox(
           width: model.width,
           height: model.height,
-          child: const Center(
-            child: Icon(Icons.broken_image_outlined),
-          ),
+          child: const Center(child: Icon(Icons.broken_image_outlined)),
         );
   }
 }

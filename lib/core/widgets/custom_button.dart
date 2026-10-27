@@ -1,13 +1,10 @@
-import 'package:biblioteca_app/core/models/custom_button_model.dart';
+import 'package:biblioteca/core/models/custom_button_model.dart';
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   final CustomButtonModel model;
 
-  const CustomButton({
-    super.key,
-    this.model = const CustomButtonModel(),
-  });
+  const CustomButton({super.key, this.model = const CustomButtonModel()});
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +38,7 @@ class CustomButton extends StatelessWidget {
                     const SizedBox(width: 8),
                   ],
                   Flexible(
-                    child: Text(
-                      model.text,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    child: Text(model.text, overflow: TextOverflow.ellipsis),
                   ),
                 ],
               ),

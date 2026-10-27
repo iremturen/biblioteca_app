@@ -1,15 +1,11 @@
-import 'package:biblioteca_app/core/constants/app_border_radius.dart';
-import 'package:biblioteca_app/core/models/custom_text_field_model.dart';
+import 'package:biblioteca/core/constants/app_border_radius.dart';
+import 'package:biblioteca/core/models/custom_text_field_model.dart';
 import 'package:flutter/material.dart';
-
 
 class CustomTextField extends StatelessWidget {
   final CustomTextFieldModel model;
 
-  const CustomTextField({
-    super.key,
-    required this.model,
-  });
+  const CustomTextField({super.key, required this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +19,8 @@ class CustomTextField extends StatelessWidget {
       filled: model.fillColor != null,
       fillColor: model.fillColor,
       border: OutlineInputBorder(
-        borderRadius: model.borderRadius ??
+        borderRadius:
+            model.borderRadius ??
             BorderRadius.circular(AppBorderRadius.large.value),
       ),
     );

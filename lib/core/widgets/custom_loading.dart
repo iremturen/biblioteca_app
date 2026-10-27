@@ -1,5 +1,5 @@
-import 'package:biblioteca_app/core/constants/app_border_width.dart';
-import 'package:biblioteca_app/core/models/custom_loading_model.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
+import 'package:biblioteca/core/models/custom_loading_model.dart';
 import 'package:flutter/material.dart';
 
 class CustomLoading extends StatelessWidget {

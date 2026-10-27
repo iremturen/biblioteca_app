@@ -1,4 +1,4 @@
-name: biblioteca_app
+name: biblioteca
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -46,6 +46,8 @@ dependencies:
   hive_ce_flutter: ^2.5.0
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
+  shared_preferences: ^2.5.6
+  lottie: ^3.6.1
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +65,13 @@ dev_dependencies:
   json_serializable: ^6.15.2
   bloc_test: ^10.0.0
   mocktail: ^1.0.5
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/biblioteca-app-logo.png
+  remove_alpha_ios: true
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -74,6 +83,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/animations/
+    - assets/images/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -91,6 +104,15 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
+  fonts:
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora.ttf
+        - asset: assets/fonts/Lora-Italic.ttf
+          style: italic
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope.ttf
   # fonts:
   #   - family: Schyler
   #     fonts:
