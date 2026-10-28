@@ -17,6 +17,7 @@ abstract final class AuthErrorMapper {
       'email-already-in-use' => AppStrings.authErrorEmailInUse,
       'weak-password' => AppStrings.authErrorWeakPassword,
       'too-many-requests' => AppStrings.authErrorTooManyRequests,
+      'requires-recent-login' => AppStrings.authErrorRequiresRecentLogin,
       'network-request-failed' => AppStrings.authErrorNetwork,
       _ => AppStrings.authErrorUnknown,
     };

@@ -8,4 +8,5 @@ abstract final class AppRoutes {
   static const signUp = '/sign-up';
   static const emailVerification = '/email-verification';
   static const forgotPassword = '/forgot-password';
+  static const settings = '/settings';
 }

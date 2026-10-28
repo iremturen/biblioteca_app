@@ -5,44 +5,31 @@ import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_strings.dart';
 import '../../../home/presentation/pages/home_page.dart';
+import '../../../profile/presentation/pages/profile_page.dart';
+import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
 
 class MainPage extends StatelessWidget {
-  const MainPage({super.key});
+  final String? email;
+  final String? photoUrl;
+  final bool emailVerified;
+  final DateTime? memberSince;
+  final VoidCallback onSettings;
 
-  static const _items = [
-    CustomBottomNavItemModel(
-      icon: Icons.home_outlined,
-      activeIcon: Icons.home_rounded,
-      label: AppStrings.navHome,
-    ),
-    CustomBottomNavItemModel(
-      icon: Icons.explore_outlined,
-      activeIcon: Icons.explore_rounded,
-      label: AppStrings.navExplore,
-    ),
-    CustomBottomNavItemModel(
-      icon: Icons.menu_book_outlined,
-      activeIcon: Icons.menu_book_rounded,
-      label: AppStrings.navLibrary,
-      isHighlighted: true,
-    ),
-    CustomBottomNavItemModel(
-      icon: Icons.favorite_border_rounded,
-      activeIcon: Icons.favorite_rounded,
-      label: AppStrings.navFavorites,
-    ),
-    CustomBottomNavItemModel(
-      icon: Icons.person_outline_rounded,
-      activeIcon: Icons.person_rounded,
-      label: AppStrings.navProfile,
-    ),
-  ];
+  const MainPage({
+    super.key,
+    required this.onSettings,
+    this.email,
+    this.photoUrl,
+    this.emailVerified = false,
+    this.memberSince,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final items = MainNavItems.items;
+
     return BlocBuilder<MainNavigationCubit, int>(
       builder: (context, currentIndex) {
         return Scaffold(
@@ -51,15 +38,22 @@ class MainPage extends StatelessWidget {
             index: currentIndex,
             children: [
               const HomePage(),
-              for (final item in _items.skip(1))
+              for (final item in items.sublist(1, items.length - 1))
                 Center(
                   child: CustomText(model: CustomTextModel(text: item.label)),
                 ),
+              ProfilePage(
+                email: email,
+                photoUrl: photoUrl,
+                emailVerified: emailVerified,
+                memberSince: memberSince,
+                onSettings: onSettings,
+              ),
             ],
           ),
           bottomNavigationBar: CustomBottomNavBar(
             model: CustomBottomNavBarModel(
-              items: _items,
+              items: items,
               currentIndex: currentIndex,
               onTap: context.read<MainNavigationCubit>().selectTab,
             ),

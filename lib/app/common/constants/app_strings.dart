@@ -10,6 +10,23 @@ abstract final class AppStrings {
   static const navFavorites = 'Beğeniler';
   static const navProfile = 'Profil';
 
+  static const profileTitle = 'Profil';
+  static const profileEmailVerified = 'E-posta doğrulandı';
+  static const profileEmailNotVerified = 'E-posta doğrulanmadı';
+  static const profileMemberSince = 'Üyelik tarihi';
+
+  static const settingsTitle = 'Ayarlar';
+  static const settingsHelpCenter = 'Yardım Merkezi';
+  static const settingsTerms = 'Kullanım Koşulları';
+  static const settingsContact = 'İletişim';
+  static const settingsSignOut = 'Çıkış Yap';
+  static const settingsDeleteAccount = 'Hesabı Sil';
+  static const settingsDeleteAccountTitle = 'Hesabı silmek istiyor musun?';
+  static const settingsDeleteAccountMessage =
+      'Hesabın kalıcı olarak silinecek. Bu işlem geri alınamaz.';
+  static const settingsDeleteAccountConfirm = 'Sil';
+  static const settingsCancel = 'Vazgeç';
+
   static const onboardingTitleBrand = 'Biblioteca';
   static const onboardingTitleSuffix = "'ya hoş geldin";
   static const onboardingSubtitle =
@@ -63,6 +80,8 @@ abstract final class AppStrings {
   static const authErrorTooManyRequests =
       'Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.';
   static const authErrorNetwork = 'İnternet bağlantını kontrol et.';
+  static const authErrorRequiresRecentLogin =
+      'Güvenlik için çıkış yapıp tekrar giriş yaptıktan sonra dene.';
   static const authErrorUnknown = 'Bir hata oluştu. Lütfen tekrar dene.';
 
   static const emailRequired = 'E-posta gerekli.';

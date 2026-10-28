@@ -1,4 +1,5 @@
 import 'package:biblioteca/core/models/custom_image_model.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class CustomImage extends StatelessWidget {
@@ -44,7 +45,7 @@ class CustomImage extends StatelessWidget {
         SizedBox(
           width: model.width,
           height: model.height,
-          child: const Center(child: Icon(Icons.broken_image_outlined)),
+          child: const Center(child: Icon(CupertinoIcons.photo)),
         );
   }
 }

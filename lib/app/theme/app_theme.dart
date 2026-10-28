@@ -28,6 +28,7 @@ abstract final class AppTheme {
       brightness: Brightness.light,
       fontFamily: AppFontFamily.body,
       textTheme: _textTheme,
+      scaffoldBackgroundColor: AppColors.background,
 
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,

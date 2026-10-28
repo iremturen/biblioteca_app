@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -106,7 +107,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                   fillColor: AppColors.white,
                                   prefixIcon: const CustomIcon(
                                     model: CustomIconModel(
-                                      icon: Icons.mail_outline,
+                                      icon: CupertinoIcons.mail,
                                     ),
                                   ),
                                   validator: AppValidators.validateEmail,

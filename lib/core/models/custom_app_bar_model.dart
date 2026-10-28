@@ -11,6 +11,8 @@ class CustomAppBarModel {
   final Color? backgroundColor;
   final Color? titleColor;
   final TextStyle? titleStyle;
+  final double? titleFontSize;
+  final bool showDivider;
 
   const CustomAppBarModel({
     this.title,
@@ -23,5 +25,7 @@ class CustomAppBarModel {
     this.backgroundColor,
     this.titleColor,
     this.titleStyle,
+    this.titleFontSize,
+    this.showDivider = false,
   });
 }

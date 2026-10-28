@@ -1,3 +1,4 @@
+import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
@@ -21,8 +22,6 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return SafeArea(
       top: false,
       child: CustomContainer(
@@ -35,7 +34,7 @@ class CustomBottomNavBar extends StatelessWidget {
             AppSizes.navBarBottomMargin,
           ),
           decoration: BoxDecoration(
-            color: model.backgroundColor ?? colorScheme.surfaceContainerLowest,
+            color: model.backgroundColor ?? AppColors.background,
             borderRadius: BorderRadius.circular(
               AppBorderRadius.extraLarge.value,
             ),

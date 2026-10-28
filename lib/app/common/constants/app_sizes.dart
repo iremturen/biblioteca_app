@@ -39,11 +39,15 @@ abstract final class AppSizes {
   static const double navBarInactiveOpacity = 0.55;
 
   static const double appBarNotificaitonIconSize = 28;
+  static const double appBarDividerHeight = 0.5;
+
+  static const double profileAvatarSize = 96;
+  static const double profileAvatarIconSize = 48;
+  static const double profileBottomPadding = 100;
 
   static const double profileCardIconSize = 22;
   static const double profileCardIconBoxSize = 40;
   static const double profileCardChevronSize = 20;
-  static const double profileCardBorderOpacity = 0.12;
   static const double profileCardIconBackgroundOpacity = 0.12;
   static const double profileCardMutedOpacity = 0.6;
 }

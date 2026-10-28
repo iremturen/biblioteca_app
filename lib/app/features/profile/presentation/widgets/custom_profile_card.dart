@@ -1,3 +1,4 @@
+import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
@@ -10,6 +11,7 @@ import 'package:biblioteca/core/models/custom_text_model.dart';
 import 'package:biblioteca/core/widgets/custom_container.dart';
 import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_text.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class CustomProfileCard extends StatelessWidget {
@@ -41,27 +43,17 @@ class CustomProfileCard extends StatelessWidget {
           model: CustomContainerModel(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color:
-                  model.backgroundColor ?? colorScheme.surfaceContainerLowest,
+              color: model.backgroundColor ?? AppColors.background,
               borderRadius: BorderRadius.circular(
                 AppBorderRadius.extraLarge.value,
               ),
-              border: Border.all(
-                color: colorScheme.outline.withValues(
-                  alpha: AppSizes.profileCardBorderOpacity,
-                ),
-              ),
+              border: Border.all(color: AppColors.borderGray),
             ),
             child: Column(
               children: [
                 for (var i = 0; i < model.items.length; i++) ...[
                   if (i > 0)
-                    Divider(
-                      height: 1,
-                      color: colorScheme.outline.withValues(
-                        alpha: AppSizes.profileCardBorderOpacity,
-                      ),
-                    ),
+                    const Divider(height: 1, color: AppColors.borderGray),
                   _buildItem(context, model.items[i]),
                 ],
               ],
@@ -74,7 +66,7 @@ class CustomProfileCard extends StatelessWidget {
 
   Widget _buildItem(BuildContext context, CustomProfileCardItemModel item) {
     final colorScheme = Theme.of(context).colorScheme;
-    final iconColor = item.iconColor ?? colorScheme.primary;
+    final iconColor = item.iconColor ?? AppColors.terracotta;
 
     return InkWell(
       onTap: item.onTap,
@@ -123,7 +115,7 @@ class CustomProfileCard extends StatelessWidget {
             if (item.showChevron)
               CustomIcon(
                 model: CustomIconModel(
-                  icon: Icons.chevron_right_rounded,
+                  icon: CupertinoIcons.chevron_right,
                   size: AppSizes.profileCardChevronSize,
                   color: colorScheme.onSurface.withValues(
                     alpha: AppSizes.profileCardMutedOpacity,

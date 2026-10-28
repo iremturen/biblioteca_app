@@ -1,4 +1,5 @@
 import 'package:biblioteca/core/models/custom_icon_model.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class CustomIcon extends StatelessWidget {
@@ -9,7 +10,7 @@ class CustomIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = Icon(
-      model.icon ?? Icons.help_outline,
+      model.icon ?? CupertinoIcons.question_circle,
       size: model.size,
       color: model.color,
     );
