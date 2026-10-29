@@ -43,6 +43,9 @@ abstract final class AppSizes {
 
   static const double profileAvatarSize = 96;
   static const double profileAvatarIconSize = 48;
+  static const double profileAvatarBadgeSize = 32;
+  static const double profileAvatarBadgeIconSize = 16;
+  static const double profileAvatarBadgeBorderWidth = 2;
   static const double profileBottomPadding = 100;
 
   static const double profileCardIconSize = 22;

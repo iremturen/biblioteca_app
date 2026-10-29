@@ -1,0 +1,24 @@
+import 'dart:typed_data';
+
+import '../../../../../core/errors/result.dart';
+import '../models/user_profile.dart';
+
+abstract class ProfileRepository {
+  Future<Result<UserProfile>> loadProfile();
+
+  Future<Result<UserProfile>> createProfile({
+    required String firstName,
+    required String lastName,
+    required String username,
+  });
+
+  Future<Result<UserProfile>> updateProfile({
+    required String firstName,
+    required String lastName,
+    required String username,
+  });
+
+  Future<Result<UserProfile>> updatePhoto(Uint8List bytes);
+
+  Future<Result<Unit>> deleteAccountData();
+}

@@ -11,20 +11,9 @@ import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
 
 class MainPage extends StatelessWidget {
-  final String? email;
-  final String? photoUrl;
-  final bool emailVerified;
-  final DateTime? memberSince;
   final VoidCallback onSettings;
 
-  const MainPage({
-    super.key,
-    required this.onSettings,
-    this.email,
-    this.photoUrl,
-    this.emailVerified = false,
-    this.memberSince,
-  });
+  const MainPage({super.key, required this.onSettings});
 
   @override
   Widget build(BuildContext context) {
@@ -42,13 +31,7 @@ class MainPage extends StatelessWidget {
                 Center(
                   child: CustomText(model: CustomTextModel(text: item.label)),
                 ),
-              ProfilePage(
-                email: email,
-                photoUrl: photoUrl,
-                emailVerified: emailVerified,
-                memberSince: memberSince,
-                onSettings: onSettings,
-              ),
+              ProfilePage(onSettings: onSettings),
             ],
           ),
           bottomNavigationBar: CustomBottomNavBar(

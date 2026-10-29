@@ -10,6 +10,7 @@ import '../features/auth/presentation/pages/email_verification_page.dart';
 import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
+import '../features/profile/presentation/cubit/profile_cubit.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/auth/presentation/pages/welcome_page.dart';
@@ -54,14 +55,12 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) {
-          final user = getIt<AuthRepository>().currentUser;
-          return BlocProvider(
-            create: (_) => getIt<MainNavigationCubit>(),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
+              BlocProvider(create: (_) => getIt<ProfileCubit>()),
+            ],
             child: MainPage(
-              email: user?.email,
-              photoUrl: user?.photoURL,
-              emailVerified: user?.emailVerified ?? false,
-              memberSince: user?.metadata.creationTime,
               onSettings: () => context.push(AppRoutes.settings),
             ),
           );
