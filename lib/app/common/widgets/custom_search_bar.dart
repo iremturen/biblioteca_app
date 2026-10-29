@@ -4,6 +4,7 @@ import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../core/constants/app_border_radius.dart';
 import '../../../core/constants/app_border_width.dart';
+import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_icon_model.dart';
 import '../../../core/models/custom_text_field_model.dart';
 import '../../../core/widgets/custom_icon.dart';
@@ -12,13 +13,8 @@ import '../constants/app_colors.dart';
 import '../constants/app_strings.dart';
 
 class CustomSearchBar extends StatefulWidget {
-  const CustomSearchBar({
-    super.key,
-    required this.controller,
-    required this.onChanged,
-  });
+  const CustomSearchBar({super.key, required this.onChanged});
 
-  final TextEditingController controller;
   final ValueChanged<String> onChanged;
 
   @override
@@ -26,100 +22,107 @@ class CustomSearchBar extends StatefulWidget {
 }
 
 class _CustomSearchBarState extends State<CustomSearchBar> {
-  final _focusNode = FocusNode();
+  static const _focusShadowOpacity = 0.12;
+  static const _glassRefractionIndex = 1.015;
+  static const _focusAnimationDuration = Duration(milliseconds: 180);
+  static const _focusShadowBlurRadius = 8.0;
+  static const _glassBlur = 14.0;
+  static const _glassShadowBlur = 10.0;
+  static const _glassShadowOpacity = 0.12;
 
-  @override
-  void initState() {
-    super.initState();
-    _focusNode.addListener(_handleFocusChange);
-  }
+  final _focusNode = FocusNode();
+  final _controller = TextEditingController();
 
   @override
   void dispose() {
-    _focusNode
-      ..removeListener(_handleFocusChange)
-      ..dispose();
+    _focusNode.dispose();
+    _controller.dispose();
     super.dispose();
   }
-
-  void _handleFocusChange() => setState(() {});
 
   @override
   Widget build(BuildContext context) {
     final radius = AppBorderRadius.extraLarge.value;
-    final isFocused = _focusNode.hasFocus;
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
-          color: isFocused ? AppColors.primary : AppColors.borderGray,
-          width: isFocused
-              ? AppBorderWidth.thick.value
-              : AppBorderWidth.normal.value,
-        ),
-        boxShadow: isFocused
-            ? [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.12),
-                  blurRadius: 8,
-                ),
-              ]
-            : const [],
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(AppBorderWidth.normal.value),
-        child: ValueListenableBuilder<TextEditingValue>(
-          valueListenable: widget.controller,
-          builder: (context, value, _) => LiquidGlassLens(
-            style: LiquidGlassStyle(
-              shape: LiquidGlassShape.continuousRoundedRectangle(
-                cornerRadius: radius - AppBorderWidth.normal.value,
-              ),
-              color: const Color(0xE6FCFBF7),
-              blur: 14,
-              refractionIndex: 1.015,
-              shadow: const LiquidGlassShadow(
-                blur: 10,
-                opacity: 0.12,
-                insideGlass: false,
-              ),
-            ),
-            child: CustomTextField(
-              model: CustomTextFieldModel(
-                controller: widget.controller,
-                focusNode: _focusNode,
-                keyboardType: TextInputType.text,
-                textInputAction: TextInputAction.search,
-                onChanged: widget.onChanged,
-                decoration: InputDecoration(
-                  hintText: AppStrings.exploreSearchHint,
-                  hintStyle: const TextStyle(color: AppColors.warmGray),
-                  prefixIcon: const CustomIcon(
-                    model: CustomIconModel(
-                      icon: CupertinoIcons.search,
-                      color: AppColors.warmGray,
+    return ListenableBuilder(
+      listenable: _focusNode,
+      builder: (context, _) => AnimatedContainer(
+        duration: _focusAnimationDuration,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(
+            color: _focusNode.hasFocus
+                ? AppColors.primary
+                : AppColors.borderGray,
+            width: _focusNode.hasFocus
+                ? AppBorderWidth.thick.value
+                : AppBorderWidth.normal.value,
+          ),
+          boxShadow: _focusNode.hasFocus
+              ? [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(
+                      alpha: _focusShadowOpacity,
                     ),
+                    blurRadius: _focusShadowBlurRadius,
                   ),
-                  suffixIcon: value.text.isEmpty
-                      ? null
-                      : CustomIcon(
-                          model: CustomIconModel(
-                            icon: CupertinoIcons.clear_circled_solid,
-                            color: AppColors.warmGray,
-                            tooltip: AppStrings.exploreSearchClear,
-                            onPressed: () {
-                              widget.controller.clear();
-                              widget.onChanged('');
-                            },
+                ]
+              : const [],
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(AppBorderWidth.normal.value),
+          child: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _controller,
+            builder: (context, value, _) => LiquidGlassLens(
+              style: LiquidGlassStyle(
+                shape: LiquidGlassShape.continuousRoundedRectangle(
+                  cornerRadius: radius - AppBorderWidth.normal.value,
+                ),
+                color: const Color(0xE6FCFBF7),
+                blur: _glassBlur,
+                refractionIndex: _glassRefractionIndex,
+                shadow: const LiquidGlassShadow(
+                  blur: _glassShadowBlur,
+                  opacity: _glassShadowOpacity,
+                  insideGlass: false,
+                ),
+              ),
+              child: CustomTextField(
+                model: CustomTextFieldModel(
+                  controller: _controller,
+                  focusNode: _focusNode,
+                  keyboardType: TextInputType.text,
+                  textInputAction: TextInputAction.search,
+                  onChanged: widget.onChanged,
+                  decoration: InputDecoration(
+                    hintText: AppStrings.exploreSearchHint,
+                    hintStyle: const TextStyle(color: AppColors.warmGray),
+                    prefixIcon: const CustomIcon(
+                      model: CustomIconModel(
+                        icon: CupertinoIcons.search,
+                        color: AppColors.warmGray,
+                      ),
+                    ),
+                    suffixIcon: value.text.isEmpty
+                        ? null
+                        : CustomIcon(
+                            model: CustomIconModel(
+                              icon: CupertinoIcons.clear_circled_solid,
+                              color: AppColors.warmGray,
+                              tooltip: AppStrings.exploreSearchClear,
+                              onPressed: () {
+                                _controller.clear();
+                                widget.onChanged('');
+                              },
+                            ),
                           ),
-                        ),
-                  filled: false,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
+                    filled: false,
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: AppSpacing.medium.value,
+                    ),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  ),
                 ),
               ),
             ),

@@ -6,9 +6,9 @@ import '../../domain/repositories/explore_repository.dart';
 import '../datasources/explore_data_source.dart';
 
 class ExploreRepositoryImpl implements ExploreRepository {
-  ExploreRepositoryImpl(this._dataSource);
-
   final ExploreDataSource _dataSource;
+
+  ExploreRepositoryImpl(this._dataSource);
 
   @override
   Future<Result<List<BookSummary>>> loadTrendingBooks() async {

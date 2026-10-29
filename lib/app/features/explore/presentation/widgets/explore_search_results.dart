@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_size.dart';
@@ -17,6 +18,7 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/status_message.dart';
 import '../../domain/models/book_summary.dart';
 import '../cubit/explore_cubit.dart';
 
@@ -24,13 +26,11 @@ class ExploreSearchResults extends StatelessWidget {
   const ExploreSearchResults({
     super.key,
     required this.state,
-    required this.scrollController,
     required this.onRetry,
     required this.onRetryNextPage,
   });
 
   final ExploreState state;
-  final ScrollController scrollController;
   final VoidCallback onRetry;
   final VoidCallback onRetryNextPage;
 
@@ -53,33 +53,43 @@ class ExploreSearchResults extends StatelessWidget {
 
   Widget _results(BuildContext context) {
     final hasFooter = state.isLoadingMore || state.loadMoreError;
-    return ListView.builder(
-      controller: scrollController,
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.medium.value,
-        0,
-        AppSpacing.medium.value,
-        AppSizes.navBarContentClearance +
-            MediaQuery.viewPaddingOf(context).bottom,
-      ),
-      itemCount: state.searchBooks.length + (hasFooter ? 1 : 0),
-      itemBuilder: (context, index) {
-        if (index >= state.searchBooks.length) {
-          if (state.isLoadingMore) return _loading(context, compact: true);
-          return Center(
-            child: TextButton(
-              onPressed: onRetryNextPage,
-              child: CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.profileRetry,
-                  fontSize: AppFontSize.small.value,
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification is ScrollUpdateNotification &&
+            notification.metrics.axis == Axis.vertical &&
+            notification.metrics.extentAfter <
+                AppSizes.exploreSearchPaginationThreshold) {
+          context.read<ExploreCubit>().loadNextSearchPage();
+        }
+        return false;
+      },
+      child: ListView.builder(
+        padding: EdgeInsets.only(
+          left: AppSpacing.medium.value,
+          right: AppSpacing.medium.value,
+          bottom:
+              AppSizes.navBarContentClearance +
+              MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        itemCount: state.searchBooks.length + (hasFooter ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index >= state.searchBooks.length) {
+            if (state.isLoadingMore) return _loading(context, compact: true);
+            return Center(
+              child: TextButton(
+                onPressed: onRetryNextPage,
+                child: CustomText(
+                  model: CustomTextModel(
+                    text: AppStrings.profileRetry,
+                    fontSize: AppFontSize.small.value,
+                  ),
                 ),
               ),
-            ),
-          );
-        }
-        return _SearchBookRow(book: state.searchBooks[index]);
-      },
+            );
+          }
+          return _SearchBookRow(book: state.searchBooks[index]);
+        },
+      ),
     );
   }
 
@@ -98,35 +108,10 @@ class ExploreSearchResults extends StatelessWidget {
   }
 
   Widget _message(String message, {VoidCallback? onRetry}) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(AppSpacing.large.value),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CustomText(
-              model: CustomTextModel(
-                text: message,
-                fontSize: AppFontSize.medium.value,
-                textAlign: TextAlign.center,
-                color: AppColors.warmGray,
-              ),
-            ),
-            if (onRetry != null) ...[
-              SizedBox(height: AppSpacing.small.value),
-              TextButton(
-                onPressed: onRetry,
-                child: CustomText(
-                  model: CustomTextModel(
-                    text: AppStrings.profileRetry,
-                    fontSize: AppFontSize.small.value,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
+    return StatusMessage(
+      message: message,
+      onRetry: onRetry,
+      messageColor: AppColors.warmGray,
     );
   }
 }
@@ -145,6 +130,7 @@ class _SearchBookRow extends StatelessWidget {
         vertical: AppSizes.exploreSearchRowVerticalPadding,
       ),
       child: Row(
+        spacing: AppSpacing.medium.value,
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(AppBorderRadius.small.value),
@@ -161,21 +147,18 @@ class _SearchBookRow extends StatelessWidget {
                     ),
             ),
           ),
-          SizedBox(width: AppSpacing.medium.value),
           Expanded(
             child: Column(
+              spacing: AppSpacing.medium.value,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: CustomText(
-                    model: CustomTextModel(
-                      text: book.title,
-                      maxLines: AppSizes.exploreSearchBookTitleMaxLines,
-                      overflow: TextOverflow.ellipsis,
-                      fontSize: AppFontSize.medium.value,
-                      fontWeight: AppFontWeight.bold.value,
-                    ),
+                CustomText(
+                  model: CustomTextModel(
+                    text: book.title,
+                    maxLines: AppSizes.exploreSearchBookTitleMaxLines,
+                    overflow: TextOverflow.ellipsis,
+                    fontSize: AppFontSize.medium.value,
+                    fontWeight: AppFontWeight.bold.value,
                   ),
                 ),
                 CustomText(

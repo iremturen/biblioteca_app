@@ -5,6 +5,7 @@ abstract final class AppSizes {
   static const double buttonHeight = 52;
   static const double borderRadius = 24;
 
+  static const double spacingExtraSmall = 2;
   static const double spacingSmall = 12;
   static const double spacingMedium = 24;
   static const double spacingLarge = 32;
@@ -75,7 +76,6 @@ abstract final class AppSizes {
   static const double exploreSearchRowHorizontalPadding = 8;
   static const double exploreSearchRowVerticalPadding = 4;
   static const int exploreCategoryGridColumns = 2;
-  static const int exploreCategoryColorCount = 4;
   static const int exploreBookTitleMaxLines = 1;
   static const int exploreCategoryTitleMaxLines = 2;
   static const int exploreCategoryBookTitleMaxLines = 2;

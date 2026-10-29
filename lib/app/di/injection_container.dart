@@ -6,6 +6,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/services/preferences_service.dart';
+import '../../core/services/json_cache_store.dart';
 import '../features/auth/data/datasources/firebase_auth_data_source.dart';
 import '../features/auth/data/repositories/auth_repository_impl.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
@@ -14,6 +15,8 @@ import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../features/auth/presentation/cubit/sign_in_cubit.dart';
 import '../features/auth/presentation/cubit/sign_up_cubit.dart';
 import '../features/explore/data/datasources/explore_data_source.dart';
+import '../features/explore/data/datasources/local/explore_local_data_source.dart';
+import '../features/explore/data/datasources/remote/explore_remote_data_source.dart';
 import '../features/explore/data/repositories/explore_repository_impl.dart';
 import '../features/explore/domain/repositories/explore_repository.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
@@ -38,6 +41,9 @@ Future<void> setupDependencies() async {
 
   getIt.registerSingleton<SharedPreferences>(sharedPreferences);
   getIt.registerSingleton<Box<String>>(apiCacheBox);
+  getIt.registerLazySingleton<JsonCacheStore>(
+    () => JsonCacheStore(getIt<Box<String>>()),
+  );
 
   getIt.registerSingleton<PreferencesService>(
     PreferencesService(getIt<SharedPreferences>()),
@@ -87,7 +93,16 @@ Future<void> setupDependencies() async {
     return dio;
   });
   getIt.registerLazySingleton<ExploreDataSource>(
-    () => ExploreDataSource(getIt<Dio>(), getIt<Box<String>>()),
+    () => ExploreDataSource(
+      getIt<ExploreRemoteDataSource>(),
+      getIt<ExploreLocalDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<ExploreRemoteDataSource>(
+    () => ExploreRemoteDataSource(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<ExploreLocalDataSource>(
+    () => ExploreLocalDataSource(getIt<JsonCacheStore>()),
   );
   getIt.registerLazySingleton<ExploreRepository>(
     () => ExploreRepositoryImpl(getIt<ExploreDataSource>()),

@@ -1,0 +1,34 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../domain/constants/explore_search_config.dart';
+import '../../domain/models/book_summary.dart';
+
+part 'explore_state.freezed.dart';
+
+enum ExploreStatus { initial, loading, success, empty, failure }
+
+enum ExploreSearchStatus { idle, waiting, loading, success, empty, failure }
+
+enum ExploreCategoryBooksStatus { initial, loading, success, empty, failure }
+
+@freezed
+abstract class ExploreState with _$ExploreState {
+  const factory ExploreState({
+    @Default(ExploreStatus.initial) ExploreStatus status,
+    String? errorMessage,
+    @Default([]) List<BookSummary> trendingBooks,
+    @Default('') String searchQuery,
+    @Default(ExploreSearchStatus.idle) ExploreSearchStatus searchStatus,
+    String? searchErrorMessage,
+    @Default([]) List<BookSummary> searchBooks,
+    @Default(ExploreSearchConfig.initialPage) int searchPage,
+    @Default(ExploreSearchConfig.emptyTotalCount) int totalSearchResults,
+    @Default(false) bool isLoadingMore,
+    @Default(false) bool hasReachedSearchEnd,
+    @Default(false) bool loadMoreError,
+    @Default(ExploreCategoryBooksStatus.initial)
+    ExploreCategoryBooksStatus categoryBooksStatus,
+    @Default([]) List<BookSummary> categoryBooks,
+    String? categoryBooksErrorMessage,
+  }) = _ExploreState;
+}

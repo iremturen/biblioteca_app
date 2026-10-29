@@ -44,7 +44,7 @@ class CustomBottomNavBar extends StatelessWidget {
         blur: 3,
       ),
       style: LiquidGlassTabBar.defaultStyle.copyWith(
-        color: Color(0xE6FCFBF7),
+        color: const Color(0xE6FCFBF7),
         blur: 14,
         refractionIndex: 1.015,
         shadow: const LiquidGlassShadow(
