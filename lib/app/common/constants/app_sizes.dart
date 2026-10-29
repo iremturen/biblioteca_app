@@ -53,4 +53,9 @@ abstract final class AppSizes {
   static const double profileCardChevronSize = 20;
   static const double profileCardIconBackgroundOpacity = 0.12;
   static const double profileCardMutedOpacity = 0.6;
+
+  static const double categoryCardHeight = 140;
+  static const double categoryCardIconBoxSize = 44;
+  static const double categoryCardIconSize = 22;
+  static const double categoryCardIconBackgroundOpacity = 0.16;
 }
