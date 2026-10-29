@@ -4,7 +4,7 @@ import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
-import 'package:biblioteca/core/constants/app_font_size.dart';
+import 'package:biblioteca/app/common/widgets/status_message.dart';
 import 'package:biblioteca/core/constants/app_loading_size.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/models/custom_app_bar_model.dart';
@@ -14,13 +14,11 @@ import 'package:biblioteca/core/models/custom_icon_model.dart';
 import 'package:biblioteca/core/models/custom_profile_card_model.dart';
 import 'package:biblioteca/core/models/custom_loading_model.dart';
 import 'package:biblioteca/core/models/custom_text_field_model.dart';
-import 'package:biblioteca/core/models/custom_text_model.dart';
 import 'package:biblioteca/core/utils/app_validators.dart';
 import 'package:biblioteca/core/widgets/custom_button.dart';
 import 'package:biblioteca/core/widgets/custom_container.dart';
 import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_loading.dart';
-import 'package:biblioteca/core/widgets/custom_text.dart';
 import 'package:biblioteca/core/widgets/custom_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -209,7 +207,18 @@ class _ProfilePageState extends State<ProfilePage> {
               );
             }
             if (state.status == ProfileStatus.failure && state.email.isEmpty) {
-              return _buildLoadError(state.errorMessage);
+              return StatusMessage(
+                message: state.errorMessage ?? AppStrings.authErrorUnknown,
+                action: CustomButton(
+                  model: CustomButtonModel(
+                    text: AppStrings.profileRetry,
+                    onPressed: () => context.read<ProfileCubit>().load(),
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: AppColors.white,
+                    height: AppSizes.buttonHeight,
+                  ),
+                ),
+              );
             }
 
             return SingleChildScrollView(
@@ -323,39 +332,6 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             );
           },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLoadError(String? message) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.all(AppSpacing.large.value),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.medium.value,
-          children: [
-            CustomText(
-              model: CustomTextModel(
-                text: message ?? AppStrings.authErrorUnknown,
-                fontSize: AppFontSize.medium.value,
-                color: colorScheme.onSurface,
-                textAlign: TextAlign.center,
-              ),
-            ),
-            CustomButton(
-              model: CustomButtonModel(
-                text: AppStrings.profileRetry,
-                onPressed: () => context.read<ProfileCubit>().load(),
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.white,
-                height: AppSizes.buttonHeight,
-              ),
-            ),
-          ],
         ),
       ),
     );

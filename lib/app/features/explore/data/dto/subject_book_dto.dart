@@ -1,4 +1,5 @@
 import '../../domain/models/book_summary.dart';
+import '../utils/open_library_cover_url.dart';
 
 class SubjectBookDto {
   const SubjectBookDto({
@@ -37,7 +38,7 @@ class SubjectBookDto {
       workId: id,
       title: title,
       authorNames: authorNames,
-      coverId: coverId,
+      coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
     );
   }
 

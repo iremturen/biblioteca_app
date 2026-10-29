@@ -1,3 +1,4 @@
+import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
 import 'trending_book_dto.dart';
 
@@ -11,7 +12,9 @@ class BookSearchPageDto {
     final rawBooks = json['docs'];
     final rawTotal = json['numFound'] ?? json['num_found'];
     return BookSearchPageDto(
-      totalCount: rawTotal is num ? rawTotal.toInt() : 0,
+      totalCount: rawTotal is num
+          ? rawTotal.toInt()
+          : ExploreSearchConfig.emptyTotalCount,
       books: rawBooks is List
           ? rawBooks
                 .whereType<Map<String, dynamic>>()

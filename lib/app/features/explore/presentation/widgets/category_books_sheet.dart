@@ -1,14 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_border_width.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/errors/failure_message.dart';
-import '../../../../../core/errors/result.dart';
 import '../../../../../core/models/custom_container_model.dart';
 import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
@@ -20,34 +18,19 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/status_message.dart';
 import '../../domain/models/book_summary.dart';
+import '../cubit/explore_cubit.dart';
 
-class CategoryBooksSheet extends StatefulWidget {
+class CategoryBooksSheet extends StatelessWidget {
   const CategoryBooksSheet({
     super.key,
     required this.title,
-    required this.loadBooks,
+    required this.subjectKeys,
   });
 
   final String title;
-  final Future<Result<List<BookSummary>>> Function() loadBooks;
-
-  @override
-  State<CategoryBooksSheet> createState() => _CategoryBooksSheetState();
-}
-
-class _CategoryBooksSheetState extends State<CategoryBooksSheet> {
-  late Future<Result<List<BookSummary>>> _booksFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    _booksFuture = widget.loadBooks();
-  }
-
-  void _retry() {
-    setState(() => _booksFuture = widget.loadBooks());
-  }
+  final List<String> subjectKeys;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +46,7 @@ class _CategoryBooksSheetState extends State<CategoryBooksSheet> {
                 Expanded(
                   child: CustomText(
                     model: CustomTextModel(
-                      text: widget.title,
+                      text: title,
                       fontSize: AppFontSize.large.value,
                       fontWeight: AppFontWeight.bold.value,
                       color: theme.colorScheme.onSurface,
@@ -83,46 +66,37 @@ class _CategoryBooksSheetState extends State<CategoryBooksSheet> {
             ),
           ),
           Expanded(
-            child: FutureBuilder<Result<List<BookSummary>>>(
-              future: _booksFuture,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState != ConnectionState.done) {
-                  return Center(
-                    child: CustomLoading(
-                      model: CustomLoadingModel(
-                        size: AppLoadingSize.medium.value,
-                        color: AppColors.primary,
-                      ),
+            child: BlocBuilder<ExploreCubit, ExploreState>(
+              builder: (context, state) => switch (state.categoryBooksStatus) {
+                ExploreCategoryBooksStatus.initial ||
+                ExploreCategoryBooksStatus.loading => Center(
+                  child: CustomLoading(
+                    model: CustomLoadingModel(
+                      size: AppLoadingSize.medium.value,
+                      color: AppColors.primary,
                     ),
-                  );
-                }
-                final result = snapshot.data;
-                if (result == null) return _buildFailure(null);
-                return switch (result) {
-                  Error(failure: final failure) => _buildFailure(
-                    FailureMessage.of(failure),
                   ),
-                  Success(value: final books) =>
-                    books.isEmpty
-                        ? Center(
-                            child: CustomText(
-                              model: CustomTextModel(
-                                text: AppStrings.exploreCategoryBooksEmpty,
-                                fontSize: AppFontSize.medium.value,
-                              ),
-                            ),
-                          )
-                        : ListView.separated(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSpacing.medium.value,
-                            ),
-                            itemCount: books.length,
-                            separatorBuilder: (_, _) =>
-                                Divider(height: AppBorderWidth.normal.value),
-                            itemBuilder: (context, index) =>
-                                _CategoryBookRow(book: books[index]),
-                          ),
-                };
+                ),
+                ExploreCategoryBooksStatus.success => ListView.separated(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.medium.value,
+                  ),
+                  itemCount: state.categoryBooks.length,
+                  separatorBuilder: (_, _) => const Divider(),
+                  itemBuilder: (context, index) =>
+                      _CategoryBookRow(book: state.categoryBooks[index]),
+                ),
+                ExploreCategoryBooksStatus.empty => const StatusMessage(
+                  message: AppStrings.exploreCategoryBooksEmpty,
+                ),
+                ExploreCategoryBooksStatus.failure => StatusMessage(
+                  message:
+                      state.categoryBooksErrorMessage ??
+                      AppStrings.exploreCategoryBooksFailed,
+                  onRetry: () => context.read<ExploreCubit>().loadCategoryBooks(
+                    subjectKeys,
+                  ),
+                ),
               },
             ),
           ),
@@ -130,33 +104,6 @@ class _CategoryBooksSheetState extends State<CategoryBooksSheet> {
       ),
     );
   }
-
-  Widget _buildFailure(String? message) => Center(
-    child: Padding(
-      padding: EdgeInsets.all(AppSpacing.large.value),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CustomText(
-            model: CustomTextModel(
-              text: message ?? AppStrings.exploreCategoryBooksFailed,
-              fontSize: AppFontSize.medium.value,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          TextButton(
-            onPressed: _retry,
-            child: CustomText(
-              model: CustomTextModel(
-                text: AppStrings.profileRetry,
-                fontSize: AppFontSize.small.value,
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }
 
 class _CategoryBookRow extends StatelessWidget {

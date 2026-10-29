@@ -8,97 +8,30 @@ import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
 import '../../domain/models/book_summary.dart';
 import '../../domain/repositories/explore_repository.dart';
+import 'explore_state.dart';
 
-enum ExploreStatus { initial, loading, success, empty, failure }
-
-enum ExploreSearchStatus { idle, waiting, loading, success, empty, failure }
-
-class ExploreState {
-  const ExploreState({
-    this.status = ExploreStatus.initial,
-    this.errorMessage,
-    this.trendingBooks = const [],
-    this.searchQuery = '',
-    this.searchStatus = ExploreSearchStatus.idle,
-    this.searchErrorMessage,
-    this.searchBooks = const [],
-    this.searchPage = 0,
-    this.totalSearchResults = 0,
-    this.isLoadingMore = false,
-    this.hasReachedSearchEnd = false,
-    this.loadMoreError = false,
-  });
-
-  final ExploreStatus status;
-  final String? errorMessage;
-  final List<BookSummary> trendingBooks;
-  final String searchQuery;
-  final ExploreSearchStatus searchStatus;
-  final String? searchErrorMessage;
-  final List<BookSummary> searchBooks;
-  final int searchPage;
-  final int totalSearchResults;
-  final bool isLoadingMore;
-  final bool hasReachedSearchEnd;
-  final bool loadMoreError;
-
-  ExploreState copyWith({
-    ExploreStatus? status,
-    String? errorMessage,
-    bool clearErrorMessage = false,
-    List<BookSummary>? trendingBooks,
-    String? searchQuery,
-    ExploreSearchStatus? searchStatus,
-    String? searchErrorMessage,
-    bool clearSearchErrorMessage = false,
-    List<BookSummary>? searchBooks,
-    int? searchPage,
-    int? totalSearchResults,
-    bool? isLoadingMore,
-    bool? hasReachedSearchEnd,
-    bool? loadMoreError,
-  }) {
-    return ExploreState(
-      status: status ?? this.status,
-      errorMessage: clearErrorMessage
-          ? null
-          : errorMessage ?? this.errorMessage,
-      trendingBooks: trendingBooks ?? this.trendingBooks,
-      searchQuery: searchQuery ?? this.searchQuery,
-      searchStatus: searchStatus ?? this.searchStatus,
-      searchErrorMessage: clearSearchErrorMessage
-          ? null
-          : searchErrorMessage ?? this.searchErrorMessage,
-      searchBooks: searchBooks ?? this.searchBooks,
-      searchPage: searchPage ?? this.searchPage,
-      totalSearchResults: totalSearchResults ?? this.totalSearchResults,
-      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      hasReachedSearchEnd: hasReachedSearchEnd ?? this.hasReachedSearchEnd,
-      loadMoreError: loadMoreError ?? this.loadMoreError,
-    );
-  }
-}
+export 'explore_state.dart';
 
 class ExploreCubit extends Cubit<ExploreState> {
   ExploreCubit(this._repository) : super(const ExploreState());
 
   final ExploreRepository _repository;
   Timer? _searchDebounce;
-  int _searchGeneration = 0;
+  int _searchGeneration = ExploreSearchConfig.initialGeneration;
+  int _categoryBooksGeneration = ExploreSearchConfig.initialGeneration;
 
   Future<void> load() async {
-    if (state.status == ExploreStatus.loading) return;
-    emit(
-      state.copyWith(status: ExploreStatus.loading, clearErrorMessage: true),
-    );
+    if (isClosed || state.status == ExploreStatus.loading) return;
+    emit(state.copyWith(status: ExploreStatus.loading, errorMessage: null));
     final result = await _repository.loadTrendingBooks();
+    if (isClosed) return;
     switch (result) {
       case Success(value: final books):
         emit(
           state.copyWith(
             status: books.isEmpty ? ExploreStatus.empty : ExploreStatus.success,
             trendingBooks: books,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):
@@ -130,12 +63,12 @@ class ExploreCubit extends Cubit<ExploreState> {
           searchQuery: query,
           searchStatus: ExploreSearchStatus.idle,
           searchBooks: const [],
-          searchPage: 0,
-          totalSearchResults: 0,
+          searchPage: ExploreSearchConfig.initialPage,
+          totalSearchResults: ExploreSearchConfig.emptyTotalCount,
           isLoadingMore: false,
           hasReachedSearchEnd: false,
           loadMoreError: false,
-          clearSearchErrorMessage: true,
+          searchErrorMessage: null,
         ),
       );
       return;
@@ -147,12 +80,12 @@ class ExploreCubit extends Cubit<ExploreState> {
         searchQuery: query,
         searchStatus: ExploreSearchStatus.waiting,
         searchBooks: const [],
-        searchPage: 0,
-        totalSearchResults: 0,
+        searchPage: ExploreSearchConfig.initialPage,
+        totalSearchResults: ExploreSearchConfig.emptyTotalCount,
         isLoadingMore: false,
         hasReachedSearchEnd: false,
         loadMoreError: false,
-        clearSearchErrorMessage: true,
+        searchErrorMessage: null,
       ),
     );
     _searchDebounce = Timer(ExploreSearchConfig.debounceDuration, () {
@@ -175,19 +108,22 @@ class ExploreCubit extends Cubit<ExploreState> {
       state.copyWith(
         searchStatus: ExploreSearchStatus.loading,
         searchBooks: const [],
-        searchPage: 0,
-        totalSearchResults: 0,
+        searchPage: ExploreSearchConfig.initialPage,
+        totalSearchResults: ExploreSearchConfig.emptyTotalCount,
         hasReachedSearchEnd: false,
         loadMoreError: false,
-        clearSearchErrorMessage: true,
+        searchErrorMessage: null,
       ),
     );
 
-    final result = await _repository.searchBooks(query, 1);
+    final result = await _repository.searchBooks(
+      query,
+      ExploreSearchConfig.firstPage,
+    );
     if (isClosed || generation != _searchGeneration) return;
     switch (result) {
       case Success(value: final page):
-        _emitSearchPage(page, 1, append: false);
+        _emitSearchPage(page, ExploreSearchConfig.firstPage, append: false);
       case Error(failure: final failure):
         emit(
           state.copyWith(
@@ -206,7 +142,7 @@ class ExploreCubit extends Cubit<ExploreState> {
     }
 
     final query = state.searchQuery;
-    final pageNumber = state.searchPage + 1;
+    final pageNumber = state.searchPage + ExploreSearchConfig.firstPage;
     final generation = _searchGeneration;
     emit(state.copyWith(isLoadingMore: true, loadMoreError: false));
 
@@ -220,9 +156,39 @@ class ExploreCubit extends Cubit<ExploreState> {
     }
   }
 
-  Future<Result<List<BookSummary>>> loadCategoryBooks(
-    List<String> subjectKeys,
-  ) => _repository.loadCategoryBooks(subjectKeys);
+  Future<void> loadCategoryBooks(List<String> subjectKeys) async {
+    final generation = ++_categoryBooksGeneration;
+    emit(
+      state.copyWith(
+        categoryBooksStatus: ExploreCategoryBooksStatus.loading,
+        categoryBooks: const [],
+        categoryBooksErrorMessage: null,
+      ),
+    );
+
+    final result = await _repository.loadCategoryBooks(subjectKeys);
+    if (isClosed || generation != _categoryBooksGeneration) return;
+
+    switch (result) {
+      case Success(value: final books):
+        emit(
+          state.copyWith(
+            categoryBooksStatus: books.isEmpty
+                ? ExploreCategoryBooksStatus.empty
+                : ExploreCategoryBooksStatus.success,
+            categoryBooks: books,
+            categoryBooksErrorMessage: null,
+          ),
+        );
+      case Error(failure: final failure):
+        emit(
+          state.copyWith(
+            categoryBooksStatus: ExploreCategoryBooksStatus.failure,
+            categoryBooksErrorMessage: FailureMessage.of(failure),
+          ),
+        );
+    }
+  }
 
   void _emitSearchPage(
     BookSearchPage page,
@@ -244,7 +210,7 @@ class ExploreCubit extends Cubit<ExploreState> {
         hasReachedSearchEnd:
             page.books.isEmpty || books.length >= page.totalCount,
         loadMoreError: false,
-        clearSearchErrorMessage: true,
+        searchErrorMessage: null,
       ),
     );
   }
@@ -261,12 +227,12 @@ class ExploreCubit extends Cubit<ExploreState> {
     searchQuery: '',
     searchStatus: ExploreSearchStatus.idle,
     searchBooks: const [],
-    searchPage: 0,
-    totalSearchResults: 0,
+    searchPage: ExploreSearchConfig.initialPage,
+    totalSearchResults: ExploreSearchConfig.emptyTotalCount,
     isLoadingMore: false,
     hasReachedSearchEnd: false,
     loadMoreError: false,
-    clearSearchErrorMessage: true,
+    searchErrorMessage: null,
   );
 
   @override

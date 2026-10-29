@@ -1,5 +1,6 @@
 import '../../../../common/constants/app_strings.dart';
 import '../../domain/models/book_summary.dart';
+import '../utils/open_library_cover_url.dart';
 
 class TrendingBookDto {
   const TrendingBookDto({
@@ -38,7 +39,7 @@ class TrendingBookDto {
       workId: id,
       title: title,
       authorNames: authorNames,
-      coverId: coverId,
+      coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
       firstPublishYear: firstPublishYear,
     );
   }
