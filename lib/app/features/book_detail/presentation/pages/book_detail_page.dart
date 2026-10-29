@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_loading_size.dart';
@@ -10,16 +11,19 @@ import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../explore/domain/models/book_summary.dart';
+import '../../../author_detail/domain/models/author_reference.dart';
 import '../cubit/book_detail_cubit.dart';
 import '../cubit/book_detail_state.dart';
 import '../widgets/book_detail_header.dart';
 import '../widgets/book_detail_section.dart';
 import '../widgets/book_detail_subjects.dart';
+import '../widgets/more_books_by_author_button.dart';
 
 class BookDetailPage extends StatelessWidget {
   const BookDetailPage({super.key, required this.workId, this.summary});
@@ -56,6 +60,7 @@ class BookDetailPage extends StatelessWidget {
           return _BookDetailContent(
             state: state,
             onRetry: () => _load(context),
+            onAuthorSelected: (author) => _openAuthorDetail(context, author),
           );
         },
       ),
@@ -65,13 +70,26 @@ class BookDetailPage extends StatelessWidget {
   void _load(BuildContext context) {
     context.read<BookDetailCubit>().load(workId, summary: summary);
   }
+
+  void _openAuthorDetail(BuildContext context, AuthorReference author) {
+    context.pushNamed<void>(
+      AppRoutes.authorDetailName,
+      pathParameters: {'authorId': author.authorId},
+      extra: author,
+    );
+  }
 }
 
 class _BookDetailContent extends StatelessWidget {
-  const _BookDetailContent({required this.state, required this.onRetry});
+  const _BookDetailContent({
+    required this.state,
+    required this.onRetry,
+    required this.onAuthorSelected,
+  });
 
   final BookDetailState state;
   final VoidCallback onRetry;
+  final ValueChanged<AuthorReference> onAuthorSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +101,17 @@ class _BookDetailContent extends StatelessWidget {
     final subjects = detail?.subjects ?? const <String>[];
     final firstPublishDate =
         detail?.firstPublishDate ?? summary?.firstPublishYear?.toString();
-    final authors = summary?.authorNames ?? const <String>[];
+    final authorNames = summary?.authorNames ?? const <String>[];
+    final authorKeys = detail?.authorKeys.isNotEmpty == true
+        ? detail!.authorKeys
+        : summary?.authorKeys ?? const <String>[];
+    final authors = [
+      for (var index = 0; index < authorNames.length; index++)
+        AuthorReference(
+          authorId: index < authorKeys.length ? authorKeys[index] : '',
+          name: authorNames[index],
+        ),
+    ];
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -97,6 +125,7 @@ class _BookDetailContent extends StatelessWidget {
         BookDetailHeader(
           title: title,
           authors: authors,
+          onAuthorSelected: onAuthorSelected,
           coverUrl: detail?.coverUrl ?? summary?.coverUrl,
           firstPublishDate: firstPublishDate,
         ),
@@ -133,6 +162,11 @@ class _BookDetailContent extends StatelessWidget {
           ),
           SizedBox(height: AppSpacing.large.value),
           BookDetailSubjects(subjects: subjects),
+          SizedBox(height: AppSpacing.medium.value),
+          MoreBooksByAuthorButton(
+            authors: authors,
+            onAuthorSelected: onAuthorSelected,
+          ),
         ],
       ],
     );

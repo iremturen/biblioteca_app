@@ -27,6 +27,13 @@ import '../features/book_detail/data/datasources/remote/book_detail_remote_data_
 import '../features/book_detail/data/repositories/book_detail_repository_impl.dart';
 import '../features/book_detail/domain/repositories/book_detail_repository.dart';
 import '../features/book_detail/presentation/cubit/book_detail_cubit.dart';
+import '../features/author_detail/data/datasources/author_detail_data_source.dart';
+import '../features/author_detail/data/datasources/local/author_detail_local_data_source.dart';
+import '../features/author_detail/data/datasources/remote/author_detail_remote_data_source.dart';
+import '../features/author_detail/data/repositories/author_detail_repository_impl.dart';
+import '../features/author_detail/domain/models/author_reference.dart';
+import '../features/author_detail/domain/repositories/author_detail_repository.dart';
+import '../features/author_detail/presentation/cubit/author_detail_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -135,6 +142,27 @@ Future<void> setupDependencies() async {
   );
   getIt.registerFactory<BookDetailCubit>(
     () => BookDetailCubit(getIt<BookDetailRepository>()),
+  );
+
+  // Author detail
+  getIt.registerLazySingleton<AuthorDetailRemoteDataSource>(
+    () => AuthorDetailRemoteDataSource(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<AuthorDetailLocalDataSource>(
+    () => AuthorDetailLocalDataSource(getIt<JsonCacheStore>()),
+  );
+  getIt.registerLazySingleton<AuthorDetailDataSource>(
+    () => AuthorDetailDataSource(
+      getIt<AuthorDetailRemoteDataSource>(),
+      getIt<AuthorDetailLocalDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<AuthorDetailRepository>(
+    () => AuthorDetailRepositoryImpl(getIt<AuthorDetailDataSource>()),
+  );
+  getIt.registerFactoryParam<AuthorDetailCubit, AuthorReference, void>(
+    (reference, _) =>
+        AuthorDetailCubit(getIt<AuthorDetailRepository>(), reference),
   );
 
   // Profile

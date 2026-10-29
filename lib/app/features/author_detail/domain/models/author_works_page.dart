@@ -1,0 +1,13 @@
+import '../../../explore/domain/models/book_summary.dart';
+
+class AuthorWorksPage {
+  const AuthorWorksPage({
+    required this.books,
+    required this.nextOffset,
+    required this.hasMore,
+  });
+
+  final List<BookSummary> books;
+  final int nextOffset;
+  final bool hasMore;
+}

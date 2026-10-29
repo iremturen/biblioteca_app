@@ -14,6 +14,7 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../author_detail/domain/models/author_reference.dart';
 import 'book_metadata_chip.dart';
 
 class BookDetailHeader extends StatelessWidget {
@@ -21,12 +22,14 @@ class BookDetailHeader extends StatelessWidget {
     super.key,
     required this.title,
     required this.authors,
+    required this.onAuthorSelected,
     required this.coverUrl,
     required this.firstPublishDate,
   });
 
   final String title;
-  final List<String> authors;
+  final List<AuthorReference> authors;
+  final ValueChanged<AuthorReference> onAuthorSelected;
   final String? coverUrl;
   final String? firstPublishDate;
 
@@ -91,13 +94,18 @@ class BookDetailHeader extends StatelessWidget {
                     runSpacing: AppSpacing.small.value,
                     children: [
                       for (final author in authors)
-                        CustomText(
-                          model: CustomTextModel(
-                            text: author,
-                            fontSize: AppFontSize.medium.value,
-                            color: AppColors.warmGray,
-                          ),
-                        ),
+                        author.authorId.isEmpty
+                            ? CustomText(
+                                model: CustomTextModel(
+                                  text: author.name,
+                                  fontSize: AppFontSize.medium.value,
+                                  color: AppColors.warmGray,
+                                ),
+                              )
+                            : _AuthorChip(
+                                author: author,
+                                onPressed: () => onAuthorSelected(author),
+                              ),
                     ],
                   ),
                 if (firstPublishDate != null)
@@ -114,6 +122,21 @@ class BookDetailHeader extends StatelessWidget {
       ],
     );
   }
+}
+
+class _AuthorChip extends StatelessWidget {
+  const _AuthorChip({required this.author, required this.onPressed});
+
+  final AuthorReference author;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => BookMetadataChip(
+    label: author.name,
+    backgroundColor: AppColors.mustardGold.withValues(alpha: 0.16),
+    textColor: AppColors.mustardGold,
+    onTap: onPressed,
+  );
 }
 
 class _CoverPlaceholder extends StatelessWidget {
