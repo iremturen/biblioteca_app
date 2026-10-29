@@ -217,7 +217,8 @@ class _ProfilePageState extends State<ProfilePage> {
                 AppSpacing.medium.value,
                 AppSpacing.medium.value,
                 AppSpacing.medium.value,
-                AppSizes.profileBottomPadding,
+                AppSizes.navBarContentClearance +
+                    MediaQuery.viewPaddingOf(context).bottom,
               ),
               child: Form(
                 key: _formKey,
@@ -468,7 +469,7 @@ class _AvatarCameraBadge extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.terracotta,
+          color: AppColors.warmBrown,
           border: Border.all(
             color: AppColors.background,
             width: AppSizes.profileAvatarBadgeBorderWidth,

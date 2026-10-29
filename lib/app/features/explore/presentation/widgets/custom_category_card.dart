@@ -13,22 +13,22 @@ import 'package:biblioteca/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
 class CustomCategoryCard extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final Color backgroundColor;
-  final Color foregroundColor;
-  final Color? borderColor;
-  final VoidCallback? onTap;
-
   const CustomCategoryCard({
     super.key,
     required this.title,
     required this.icon,
     required this.backgroundColor,
-    required this.foregroundColor,
+    required this.textColor,
     this.borderColor,
     this.onTap,
   });
+
+  final String title;
+  final IconData icon;
+  final Color backgroundColor;
+  final Color textColor;
+  final Color? borderColor;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -50,39 +50,34 @@ class CustomCategoryCard extends StatelessWidget {
             borderRadius: radius,
             child: Padding(
               padding: EdgeInsets.all(AppSpacing.medium.value),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  CustomContainer(
-                    model: CustomContainerModel(
-                      width: AppSizes.categoryCardIconBoxSize,
-                      height: AppSizes.categoryCardIconBoxSize,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: foregroundColor.withValues(
-                          alpha: AppSizes.categoryCardIconBackgroundOpacity,
-                        ),
-                        shape: BoxShape.circle,
-                      ),
-                      child: CustomIcon(
-                        model: CustomIconModel(
-                          icon: icon,
-                          size: AppSizes.categoryCardIconSize,
-                          color: foregroundColor,
+                  Align(
+                    alignment: Alignment.bottomRight,
+                    child: CustomIcon(
+                      model: CustomIconModel(
+                        icon: icon,
+                        size: AppSizes.categoryCardIllustrationSize,
+                        color: textColor.withValues(
+                          alpha: AppSizes.categoryCardIllustrationOpacity,
                         ),
                       ),
                     ),
                   ),
-                  const Spacer(),
-                  CustomText(
-                    model: CustomTextModel(
-                      text: title,
-                      style: const TextStyle(fontFamily: AppFontFamily.heading),
-                      fontSize: AppFontSize.large.value,
-                      fontWeight: AppFontWeight.bold.value,
-                      color: foregroundColor,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: CustomText(
+                      model: CustomTextModel(
+                        text: title,
+                        style: const TextStyle(
+                          fontFamily: AppFontFamily.heading,
+                        ),
+                        fontSize: AppFontSize.medium.value,
+                        fontWeight: AppFontWeight.bold.value,
+                        color: textColor,
+                        maxLines: AppSizes.exploreCategoryTitleMaxLines,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],

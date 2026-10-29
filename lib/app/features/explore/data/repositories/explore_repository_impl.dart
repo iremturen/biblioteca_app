@@ -1,3 +1,7 @@
+import '../../../../../core/errors/failure.dart';
+import '../../../../../core/errors/result.dart';
+import '../../domain/models/book_summary.dart';
+import '../../domain/models/book_search_page.dart';
 import '../../domain/repositories/explore_repository.dart';
 import '../datasources/explore_data_source.dart';
 
@@ -7,5 +11,37 @@ class ExploreRepositoryImpl implements ExploreRepository {
   final ExploreDataSource _dataSource;
 
   @override
-  Future<void> load() => _dataSource.load();
+  Future<Result<List<BookSummary>>> loadTrendingBooks() async {
+    try {
+      final books = await _dataSource.loadTrendingBooks();
+      return Success(books.map((book) => book.toEntity()).toList());
+    } catch (_) {
+      return const Error(NetworkFailure());
+    }
+  }
+
+  @override
+  Future<Result<List<BookSummary>>> loadCategoryBooks(
+    List<String> subjectKeys,
+  ) async {
+    try {
+      final books = await _dataSource.loadCategoryBooks(subjectKeys);
+      return Success(books.map((book) => book.toEntity()).toList());
+    } catch (_) {
+      return const Error(NetworkFailure());
+    }
+  }
+
+  @override
+  Future<Result<BookSearchPage>> searchBooks(String query, int page) async {
+    try {
+      final searchPage = await _dataSource.searchBooks(query, page);
+      return Success(searchPage.toEntity());
+    } catch (_) {
+      return const Error(NetworkFailure());
+    }
+  }
+
+  @override
+  void cancelSearch() => _dataSource.cancelSearch();
 }

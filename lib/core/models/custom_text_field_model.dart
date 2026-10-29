@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class CustomTextFieldModel {
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final String? initialValue;
   final String? label;
   final String? hint;
@@ -27,6 +28,7 @@ class CustomTextFieldModel {
 
   const CustomTextFieldModel({
     this.controller,
+    this.focusNode,
     this.initialValue,
     this.label,
     this.hint,

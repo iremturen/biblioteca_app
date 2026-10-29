@@ -59,12 +59,10 @@ abstract final class AppRouter {
           return MultiBlocProvider(
             providers: [
               BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
-              BlocProvider(create: (_) => getIt<ExploreCubit>()),
+              BlocProvider(create: (_) => getIt<ExploreCubit>()..load()),
               BlocProvider(create: (_) => getIt<ProfileCubit>()),
             ],
-            child: MainPage(
-              onSettings: () => context.push(AppRoutes.settings),
-            ),
+            child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
           );
         },
       ),

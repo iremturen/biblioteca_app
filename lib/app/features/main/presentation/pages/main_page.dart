@@ -1,3 +1,4 @@
+import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,24 +25,32 @@ class MainPage extends StatelessWidget {
       builder: (context, currentIndex) {
         return Scaffold(
           extendBody: true,
-          body: IndexedStack(
-            index: currentIndex,
+          backgroundColor: AppColors.background,
+          body: Stack(
+            fit: StackFit.expand,
             children: [
-              const HomePage(),
-              const ExplorePage(),
-              for (final item in items.sublist(2, items.length - 1))
-                Center(
-                  child: CustomText(model: CustomTextModel(text: item.label)),
+              IndexedStack(
+                index: currentIndex,
+                children: [
+                  const HomePage(),
+                  const ExplorePage(),
+                  for (final item in items.sublist(2, items.length - 1))
+                    Center(
+                      child: CustomText(
+                        model: CustomTextModel(text: item.label),
+                      ),
+                    ),
+                  ProfilePage(onSettings: onSettings),
+                ],
+              ),
+              CustomBottomNavBar(
+                model: CustomBottomNavBarModel(
+                  items: items,
+                  currentIndex: currentIndex,
+                  onTap: context.read<MainNavigationCubit>().selectTab,
                 ),
-              ProfilePage(onSettings: onSettings),
+              ),
             ],
-          ),
-          bottomNavigationBar: CustomBottomNavBar(
-            model: CustomBottomNavBarModel(
-              items: items,
-              currentIndex: currentIndex,
-              onTap: context.read<MainNavigationCubit>().selectTab,
-            ),
           ),
         );
       },

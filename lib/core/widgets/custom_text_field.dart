@@ -27,6 +27,7 @@ class CustomTextField extends StatelessWidget {
 
     return TextFormField(
       controller: model.controller,
+      focusNode: model.focusNode,
       initialValue: model.controller == null ? model.initialValue : null,
       keyboardType: model.keyboardType,
       textInputAction: model.textInputAction,
