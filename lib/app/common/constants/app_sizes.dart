@@ -61,6 +61,15 @@ abstract final class AppSizes {
   static const double exploreTrendingCardWidth = 136;
   static const double exploreTrendingCoverHeight = 184;
   static const double exploreTrendingSectionHeight = 268;
+  static const double bookDetailCoverWidth = 140;
+  static const double bookDetailCoverHeight = 210;
+  static const int bookDetailVisibleSubjects = 8;
+  static const double authorPhotoSize = 112;
+  static const double authorPhotoIconSize = 48;
+  static const double authorWorkCoverWidth = 56;
+  static const double authorWorkCoverHeight = 80;
+  static const double authorWorksPaginationThreshold = 240;
+  static const double bookDetailSubjectChipSpacing = 4;
   static const double exploreTrendingPlaceholderIconSize = 36;
   static const double exploreCategoryGridSpacing = 14;
   static const double exploreCategoryCardAspectRatio = 1.65;

@@ -28,9 +28,14 @@ import '../cubit/explore_cubit.dart';
 import 'custom_category_card.dart';
 
 class ExploreDiscoveryContent extends StatelessWidget {
-  const ExploreDiscoveryContent({super.key, required this.onCategorySelected});
+  const ExploreDiscoveryContent({
+    super.key,
+    required this.onCategorySelected,
+    required this.onBookSelected,
+  });
 
   final ValueChanged<ExploreCategory> onCategorySelected;
+  final ValueChanged<BookSummary> onBookSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +68,7 @@ class ExploreDiscoveryContent extends StatelessWidget {
             ExploreStatus.loading => const ExploreTrendingLoading(),
             ExploreStatus.success => ExploreTrendingBooks(
               books: state.trendingBooks,
+              onBookSelected: onBookSelected,
             ),
             ExploreStatus.empty => const StatusMessage(
               message: AppStrings.exploreTrendingEmpty,
@@ -131,9 +137,14 @@ class ExploreCategoryGrid extends StatelessWidget {
 }
 
 class ExploreTrendingBooks extends StatelessWidget {
-  const ExploreTrendingBooks({super.key, required this.books});
+  const ExploreTrendingBooks({
+    super.key,
+    required this.books,
+    required this.onBookSelected,
+  });
 
   final List<BookSummary> books;
+  final ValueChanged<BookSummary> onBookSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -145,8 +156,11 @@ class ExploreTrendingBooks extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemCount: books.length,
         separatorBuilder: (_, _) => SizedBox(width: AppSpacing.medium.value),
-        itemBuilder: (context, index) =>
-            ExploreTrendingBookCard(book: books[index], theme: theme),
+        itemBuilder: (context, index) => ExploreTrendingBookCard(
+          book: books[index],
+          theme: theme,
+          onTap: () => onBookSelected(books[index]),
+        ),
       ),
     );
   }
@@ -157,56 +171,62 @@ class ExploreTrendingBookCard extends StatelessWidget {
     super.key,
     required this.book,
     required this.theme,
+    required this.onTap,
   });
 
   final BookSummary book;
   final ThemeData theme;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: AppSizes.exploreTrendingCardWidth,
-      child: Column(
-        spacing: AppSpacing.tiny.value,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
-            child: SizedBox(
-              width: AppSizes.exploreTrendingCardWidth,
-              height: AppSizes.exploreTrendingCoverHeight,
-              child: ExploreTrendingCover(book: book, theme: theme),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
+        child: Column(
+          spacing: AppSpacing.tiny.value,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
+              child: SizedBox(
+                width: AppSizes.exploreTrendingCardWidth,
+                height: AppSizes.exploreTrendingCoverHeight,
+                child: ExploreTrendingCover(book: book, theme: theme),
+              ),
             ),
-          ),
-          CustomText(
-            model: CustomTextModel(
-              text: book.title,
-              maxLines: AppSizes.exploreBookTitleMaxLines,
-              overflow: TextOverflow.ellipsis,
-              fontSize: AppFontSize.small.value,
-              fontWeight: AppFontWeight.bold.value,
-            ),
-          ),
-          CustomText(
-            model: CustomTextModel(
-              text: book.authorNames.isEmpty
-                  ? AppStrings.exploreUnknownAuthor
-                  : book.authorNames.join(', '),
-              maxLines: AppSizes.exploreBookTitleMaxLines,
-              overflow: TextOverflow.ellipsis,
-              fontSize: AppFontSize.tiny.value,
-              color: AppColors.warmGray,
-            ),
-          ),
-          if (book.firstPublishYear != null)
             CustomText(
               model: CustomTextModel(
-                text: '${book.firstPublishYear}',
+                text: book.title,
+                maxLines: AppSizes.exploreBookTitleMaxLines,
+                overflow: TextOverflow.ellipsis,
+                fontSize: AppFontSize.small.value,
+                fontWeight: AppFontWeight.bold.value,
+              ),
+            ),
+            CustomText(
+              model: CustomTextModel(
+                text: book.authorNames.isEmpty
+                    ? AppStrings.exploreUnknownAuthor
+                    : book.authorNames.join(', '),
+                maxLines: AppSizes.exploreBookTitleMaxLines,
+                overflow: TextOverflow.ellipsis,
                 fontSize: AppFontSize.tiny.value,
                 color: AppColors.warmGray,
               ),
             ),
-        ],
+            if (book.firstPublishYear != null)
+              CustomText(
+                model: CustomTextModel(
+                  text: '${book.firstPublishYear}',
+                  fontSize: AppFontSize.tiny.value,
+                  color: AppColors.warmGray,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

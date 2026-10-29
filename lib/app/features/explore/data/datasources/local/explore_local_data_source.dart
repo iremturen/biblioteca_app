@@ -105,6 +105,7 @@ class ExploreLocalDataSource {
     'key': book.key,
     'title': book.title,
     'author_name': book.authorNames,
+    'author_key': book.authorKeys,
     'cover_i': book.coverId,
     'first_publish_year': book.firstPublishYear,
   };
@@ -113,7 +114,15 @@ class ExploreLocalDataSource {
   Map<String, Object?> _subjectToJson(SubjectBookDto book) => {
     'key': book.key,
     'title': book.title,
-    'authors': book.authorNames.map((name) => {'name': name}).toList(),
+    'authors': List.generate(
+      book.authorNames.length,
+      (index) => {
+        'name': book.authorNames[index],
+        if (index < book.authorKeys.length)
+          'key': '/authors/${book.authorKeys[index]}',
+      },
+    ),
+    'author_keys': book.authorKeys,
     'cover_id': book.coverId,
   };
 }

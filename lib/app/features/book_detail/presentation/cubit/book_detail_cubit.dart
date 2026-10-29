@@ -1,0 +1,42 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/errors/failure_message.dart';
+import '../../../../../core/errors/result.dart';
+import '../../../explore/domain/models/book_summary.dart';
+import '../../domain/repositories/book_detail_repository.dart';
+import 'book_detail_state.dart';
+
+class BookDetailCubit extends Cubit<BookDetailState> {
+  BookDetailCubit(this._repository) : super(const BookDetailState());
+
+  final BookDetailRepository _repository;
+
+  Future<void> load(String workId, {BookSummary? summary}) async {
+    emit(
+      BookDetailState(
+        status: BookDetailStatus.loading,
+        summary: summary ?? state.summary,
+      ),
+    );
+    final result = await _repository.loadBookDetail(workId);
+    if (isClosed) return;
+
+    switch (result) {
+      case Success(value: final detail):
+        emit(
+          state.copyWith(
+            status: BookDetailStatus.success,
+            detail: detail,
+            clearErrorMessage: true,
+          ),
+        );
+      case Error(failure: final failure):
+        emit(
+          state.copyWith(
+            status: BookDetailStatus.failure,
+            errorMessage: FailureMessage.of(failure),
+          ),
+        );
+    }
+  }
+}

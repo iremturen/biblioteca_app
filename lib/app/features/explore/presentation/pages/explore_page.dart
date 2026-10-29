@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/constants/app_routes.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
+import '../../domain/models/book_summary.dart';
 import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
@@ -54,11 +57,13 @@ class ExplorePage extends StatelessWidget {
                       onRetryNextPage: context
                           .read<ExploreCubit>()
                           .loadNextSearchPage,
+                      onBookSelected: (book) => _openBookDetail(context, book),
                     );
                   }
                   return ExploreDiscoveryContent(
                     onCategorySelected: (category) =>
                         _openCategory(context, category),
+                    onBookSelected: (book) => _openBookDetail(context, book),
                   );
                 },
               ),
@@ -69,6 +74,14 @@ class ExplorePage extends StatelessWidget {
     );
   }
 
+  void _openBookDetail(BuildContext context, BookSummary book) {
+    context.pushNamed<void>(
+      AppRoutes.bookDetailName,
+      pathParameters: {'workId': book.workId},
+      extra: book,
+    );
+  }
+
   void _openCategory(BuildContext context, ExploreCategory category) {
     final cubit = context.read<ExploreCubit>();
     unawaited(cubit.loadCategoryBooks(category.subjectKeys));
@@ -76,9 +89,13 @@ class ExplorePage extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => CategoryBooksSheet(
+      builder: (sheetContext) => CategoryBooksSheet(
         title: exploreCategoryTitle(category.id),
         subjectKeys: category.subjectKeys,
+        onBookSelected: (book) {
+          Navigator.of(sheetContext).pop();
+          _openBookDetail(context, book);
+        },
       ),
     );
   }

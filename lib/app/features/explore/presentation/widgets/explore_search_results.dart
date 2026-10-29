@@ -28,11 +28,13 @@ class ExploreSearchResults extends StatelessWidget {
     required this.state,
     required this.onRetry,
     required this.onRetryNextPage,
+    required this.onBookSelected,
   });
 
   final ExploreState state;
   final VoidCallback onRetry;
   final VoidCallback onRetryNextPage;
+  final ValueChanged<BookSummary> onBookSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +89,8 @@ class ExploreSearchResults extends StatelessWidget {
               ),
             );
           }
-          return _SearchBookRow(book: state.searchBooks[index]);
+          final book = state.searchBooks[index];
+          return _SearchBookRow(book: book, onTap: () => onBookSelected(book));
         },
       ),
     );
@@ -117,9 +120,10 @@ class ExploreSearchResults extends StatelessWidget {
 }
 
 class _SearchBookRow extends StatelessWidget {
-  const _SearchBookRow({required this.book});
+  const _SearchBookRow({required this.book, required this.onTap});
 
   final BookSummary book;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -129,61 +133,70 @@ class _SearchBookRow extends StatelessWidget {
         horizontal: AppSizes.exploreSearchRowHorizontalPadding,
         vertical: AppSizes.exploreSearchRowVerticalPadding,
       ),
-      child: Row(
-        spacing: AppSpacing.medium.value,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppBorderRadius.small.value),
-            child: SizedBox(
-              width: AppSizes.exploreSearchBookCoverWidth,
-              height: AppSizes.exploreSearchBookCoverHeight,
-              child: book.coverUrl == null
-                  ? _placeholder(theme)
-                  : CachedNetworkImage(
-                      imageUrl: book.coverUrl!,
-                      fit: BoxFit.cover,
-                      placeholder: (_, _) => _loadingCover(theme),
-                      errorWidget: (_, _, _) => _placeholder(theme),
-                    ),
-            ),
-          ),
-          Expanded(
-            child: Column(
-              spacing: AppSpacing.medium.value,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  model: CustomTextModel(
-                    text: book.title,
-                    maxLines: AppSizes.exploreSearchBookTitleMaxLines,
-                    overflow: TextOverflow.ellipsis,
-                    fontSize: AppFontSize.medium.value,
-                    fontWeight: AppFontWeight.bold.value,
-                  ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
+        child: Padding(
+          padding: EdgeInsets.all(AppSpacing.small.value),
+          child: Row(
+            spacing: AppSpacing.medium.value,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(
+                  AppBorderRadius.small.value,
                 ),
-                CustomText(
-                  model: CustomTextModel(
-                    text: book.authorNames.isEmpty
-                        ? AppStrings.exploreUnknownAuthor
-                        : book.authorNames.join(', '),
-                    maxLines: AppSizes.exploreBookTitleMaxLines,
-                    overflow: TextOverflow.ellipsis,
-                    fontSize: AppFontSize.small.value,
-                    color: AppColors.warmGray,
-                  ),
+                child: SizedBox(
+                  width: AppSizes.exploreSearchBookCoverWidth,
+                  height: AppSizes.exploreSearchBookCoverHeight,
+                  child: book.coverUrl == null
+                      ? _placeholder(theme)
+                      : CachedNetworkImage(
+                          imageUrl: book.coverUrl!,
+                          fit: BoxFit.cover,
+                          placeholder: (_, _) => _loadingCover(theme),
+                          errorWidget: (_, _, _) => _placeholder(theme),
+                        ),
                 ),
-                if (book.firstPublishYear != null)
-                  CustomText(
-                    model: CustomTextModel(
-                      text: '${book.firstPublishYear}',
-                      fontSize: AppFontSize.tiny.value,
-                      color: AppColors.warmGray,
+              ),
+              Expanded(
+                child: Column(
+                  spacing: AppSpacing.medium.value,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      model: CustomTextModel(
+                        text: book.title,
+                        maxLines: AppSizes.exploreSearchBookTitleMaxLines,
+                        overflow: TextOverflow.ellipsis,
+                        fontSize: AppFontSize.medium.value,
+                        fontWeight: AppFontWeight.bold.value,
+                      ),
                     ),
-                  ),
-              ],
-            ),
+                    CustomText(
+                      model: CustomTextModel(
+                        text: book.authorNames.isEmpty
+                            ? AppStrings.exploreUnknownAuthor
+                            : book.authorNames.join(', '),
+                        maxLines: AppSizes.exploreBookTitleMaxLines,
+                        overflow: TextOverflow.ellipsis,
+                        fontSize: AppFontSize.small.value,
+                        color: AppColors.warmGray,
+                      ),
+                    ),
+                    if (book.firstPublishYear != null)
+                      CustomText(
+                        model: CustomTextModel(
+                          text: '${book.firstPublishYear}',
+                          fontSize: AppFontSize.tiny.value,
+                          color: AppColors.warmGray,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

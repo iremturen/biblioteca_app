@@ -12,7 +12,7 @@ class ExploreRemoteDataSource {
   static const _subjectPageSize = 12;
   static const _trendingQuery = 'trending_z_score:{0 TO *]';
   static const _trendingFields =
-      'key,title,author_name,cover_i,first_publish_year';
+      'key,title,author_name,author_key,cover_i,first_publish_year';
   static const _searchFields =
       'key,title,author_name,author_key,cover_i,first_publish_year';
 

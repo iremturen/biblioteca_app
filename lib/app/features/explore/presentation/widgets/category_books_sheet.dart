@@ -27,10 +27,12 @@ class CategoryBooksSheet extends StatelessWidget {
     super.key,
     required this.title,
     required this.subjectKeys,
+    required this.onBookSelected,
   });
 
   final String title;
   final List<String> subjectKeys;
+  final ValueChanged<BookSummary> onBookSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -83,8 +85,10 @@ class CategoryBooksSheet extends StatelessWidget {
                   ),
                   itemCount: state.categoryBooks.length,
                   separatorBuilder: (_, _) => const Divider(),
-                  itemBuilder: (context, index) =>
-                      _CategoryBookRow(book: state.categoryBooks[index]),
+                  itemBuilder: (context, index) => _CategoryBookRow(
+                    book: state.categoryBooks[index],
+                    onTap: () => onBookSelected(state.categoryBooks[index]),
+                  ),
                 ),
                 ExploreCategoryBooksStatus.empty => const StatusMessage(
                   message: AppStrings.exploreCategoryBooksEmpty,
@@ -107,14 +111,16 @@ class CategoryBooksSheet extends StatelessWidget {
 }
 
 class _CategoryBookRow extends StatelessWidget {
-  const _CategoryBookRow({required this.book});
+  const _CategoryBookRow({required this.book, required this.onTap});
 
   final BookSummary book;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ListTile(
+      onTap: onTap,
       contentPadding: EdgeInsets.symmetric(vertical: AppSpacing.small.value),
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(AppBorderRadius.small.value),

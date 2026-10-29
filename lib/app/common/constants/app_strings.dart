@@ -34,6 +34,24 @@ abstract final class AppStrings {
   static const exploreSearchFailed = 'Search failed. Please try again.';
   static const exploreSearchClear = 'Clear search';
 
+  static const bookDetailAbout = 'About this book';
+  static const bookDetailSubjects = 'Subjects';
+  static const bookDetailShowAllSubjects = 'View all';
+  static const bookDetailNoDescription = 'No description available.';
+  static const bookDetailNoSubjects = 'No subjects listed.';
+  static const bookDetailPublished = 'First published';
+  static const bookDetailFailed = 'Could not load book details.';
+  static const authorDetailTitle = 'Author';
+  static const authorDetailFailed = 'Could not load author details.';
+  static const authorAbout = 'About';
+  static const authorNoBiography = 'No biography available.';
+  static const authorBorn = 'Born';
+  static const authorDied = 'Died';
+  static const authorWorksTitle = 'Books by this author';
+  static const authorWorksEmpty = 'No works found for this author.';
+  static const authorUnknown = 'Author';
+  static const bookDetailMoreByAuthor = 'More books by';
+
   static const profileTitle = 'Profile';
   static const profileUsername = 'Username';
   static const profileUsernameHint = 'Your username';

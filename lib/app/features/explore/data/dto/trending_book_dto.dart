@@ -7,6 +7,7 @@ class TrendingBookDto {
     required this.key,
     required this.title,
     this.authorNames = const [],
+    this.authorKeys = const [],
     this.coverId,
     this.firstPublishYear,
   });
@@ -14,6 +15,7 @@ class TrendingBookDto {
   final String key;
   final String title;
   final List<String> authorNames;
+  final List<String> authorKeys;
   final int? coverId;
   final int? firstPublishYear;
 
@@ -23,6 +25,11 @@ class TrendingBookDto {
       title: json['title'] as String? ?? AppStrings.exploreUntitledBook,
       authorNames:
           (json['author_name'] as List<dynamic>?)
+              ?.whereType<String>()
+              .toList() ??
+          const [],
+      authorKeys:
+          (json['author_key'] as List<dynamic>?)
               ?.whereType<String>()
               .toList() ??
           const [],
@@ -39,6 +46,7 @@ class TrendingBookDto {
       workId: id,
       title: title,
       authorNames: authorNames,
+      authorKeys: authorKeys,
       coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
       firstPublishYear: firstPublishYear,
     );

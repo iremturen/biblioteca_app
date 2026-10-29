@@ -6,12 +6,14 @@ class SubjectBookDto {
     required this.key,
     required this.title,
     this.authorNames = const [],
+    this.authorKeys = const [],
     this.coverId,
   });
 
   final String key;
   final String title;
   final List<String> authorNames;
+  final List<String> authorKeys;
   final int? coverId;
 
   factory SubjectBookDto.fromJson(Map<String, dynamic> json) {
@@ -26,6 +28,16 @@ class SubjectBookDto {
                 .whereType<String>()
                 .toList()
           : const [],
+      authorKeys: json['author_keys'] is List
+          ? (json['author_keys'] as List<dynamic>).whereType<String>().toList()
+          : authors is List
+          ? authors
+                .whereType<Map<String, dynamic>>()
+                .map((author) => author['key'])
+                .whereType<String>()
+                .map(_authorId)
+                .toList()
+          : const [],
       coverId: _intValue(json['cover_id']),
     );
   }
@@ -38,9 +50,13 @@ class SubjectBookDto {
       workId: id,
       title: title,
       authorNames: authorNames,
+      authorKeys: authorKeys,
       coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
     );
   }
 
   static int? _intValue(Object? value) => value is num ? value.toInt() : null;
+
+  static String _authorId(String key) =>
+      key.startsWith('/authors/') ? key.substring('/authors/'.length) : key;
 }

@@ -9,6 +9,9 @@ import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../features/auth/presentation/pages/email_verification_page.dart';
 import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
+import '../features/book_detail/presentation/cubit/book_detail_cubit.dart';
+import '../features/book_detail/presentation/pages/book_detail_page.dart';
+import '../features/explore/domain/models/book_summary.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';
@@ -63,6 +66,21 @@ abstract final class AppRouter {
               BlocProvider(create: (_) => getIt<ProfileCubit>()),
             ],
             child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoutes.bookDetailName,
+        path: AppRoutes.bookDetail,
+        builder: (context, state) {
+          final workId = state.pathParameters['workId']!;
+          final summary = state.extra is BookSummary
+              ? state.extra! as BookSummary
+              : null;
+          return BlocProvider(
+            create: (_) =>
+                getIt<BookDetailCubit>()..load(workId, summary: summary),
+            child: BookDetailPage(workId: workId, summary: summary),
           );
         },
       ),

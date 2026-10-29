@@ -9,4 +9,6 @@ abstract final class AppRoutes {
   static const emailVerification = '/email-verification';
   static const forgotPassword = '/forgot-password';
   static const settings = '/settings';
+  static const bookDetail = '/books/:workId';
+  static const bookDetailName = 'bookDetail';
 }

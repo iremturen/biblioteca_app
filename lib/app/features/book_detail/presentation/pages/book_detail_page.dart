@@ -1,0 +1,140 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/constants/app_font_size.dart';
+import '../../../../../core/constants/app_loading_size.dart';
+import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/models/custom_app_bar_model.dart';
+import '../../../../../core/models/custom_loading_model.dart';
+import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_loading.dart';
+import '../../../../../core/widgets/custom_text.dart';
+import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_sizes.dart';
+import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_app_bar.dart';
+import '../../../../common/widgets/status_message.dart';
+import '../../../explore/domain/models/book_summary.dart';
+import '../cubit/book_detail_cubit.dart';
+import '../cubit/book_detail_state.dart';
+import '../widgets/book_detail_header.dart';
+import '../widgets/book_detail_section.dart';
+import '../widgets/book_detail_subjects.dart';
+
+class BookDetailPage extends StatelessWidget {
+  const BookDetailPage({super.key, required this.workId, this.summary});
+
+  final String workId;
+  final BookSummary? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const CustomAppBar(
+        model: CustomAppBarModel(showBackButton: true, showDivider: true),
+      ),
+      body: BlocBuilder<BookDetailCubit, BookDetailState>(
+        builder: (context, state) {
+          if (state.summary == null &&
+              state.status == BookDetailStatus.loading) {
+            return Center(
+              child: CustomLoading(
+                model: CustomLoadingModel(
+                  size: AppLoadingSize.large.value,
+                  color: AppColors.primary,
+                ),
+              ),
+            );
+          }
+          if (state.summary == null &&
+              state.status == BookDetailStatus.failure) {
+            return StatusMessage(
+              message: state.errorMessage ?? AppStrings.bookDetailFailed,
+              onRetry: () => _load(context),
+            );
+          }
+          return _BookDetailContent(
+            state: state,
+            onRetry: () => _load(context),
+          );
+        },
+      ),
+    );
+  }
+
+  void _load(BuildContext context) {
+    context.read<BookDetailCubit>().load(workId, summary: summary);
+  }
+}
+
+class _BookDetailContent extends StatelessWidget {
+  const _BookDetailContent({required this.state, required this.onRetry});
+
+  final BookDetailState state;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final summary = state.summary;
+    final detail = state.detail;
+    final title = detail?.title.isNotEmpty == true
+        ? detail!.title
+        : summary?.title ?? AppStrings.exploreUntitledBook;
+    final subjects = detail?.subjects ?? const <String>[];
+    final firstPublishDate =
+        detail?.firstPublishDate ?? summary?.firstPublishYear?.toString();
+    final authors = summary?.authorNames ?? const <String>[];
+
+    return ListView(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.large.value,
+        AppSpacing.large.value,
+        AppSpacing.large.value,
+        AppSizes.navBarContentClearance +
+            MediaQuery.viewPaddingOf(context).bottom,
+      ),
+      children: [
+        BookDetailHeader(
+          title: title,
+          authors: authors,
+          coverUrl: detail?.coverUrl ?? summary?.coverUrl,
+          firstPublishDate: firstPublishDate,
+        ),
+        if (state.status == BookDetailStatus.loading) ...[
+          SizedBox(height: AppSpacing.large.value),
+          Center(
+            child: CustomLoading(
+              model: CustomLoadingModel(
+                size: AppLoadingSize.small.value,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        ],
+        if (state.status == BookDetailStatus.failure) ...[
+          SizedBox(height: AppSpacing.medium.value),
+          StatusMessage(
+            message: state.errorMessage ?? AppStrings.bookDetailFailed,
+            onRetry: onRetry,
+          ),
+        ],
+        if (state.status == BookDetailStatus.success) ...[
+          SizedBox(height: AppSpacing.large.value),
+          BookDetailSection(
+            title: AppStrings.bookDetailAbout,
+            child: CustomText(
+              model: CustomTextModel(
+                text: detail?.description ?? AppStrings.bookDetailNoDescription,
+                fontSize: AppFontSize.medium.value,
+                height: 1.5,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+          ),
+          SizedBox(height: AppSpacing.large.value),
+          BookDetailSubjects(subjects: subjects),
+        ],
+      ],
+    );
+  }
+}

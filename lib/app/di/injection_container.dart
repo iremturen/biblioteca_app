@@ -21,6 +21,12 @@ import '../features/explore/data/repositories/explore_repository_impl.dart';
 import '../features/explore/domain/repositories/explore_repository.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
 import '../features/explore/data/datasources/open_library_rate_limit_interceptor.dart';
+import '../features/book_detail/data/datasources/book_detail_data_source.dart';
+import '../features/book_detail/data/datasources/local/book_detail_local_data_source.dart';
+import '../features/book_detail/data/datasources/remote/book_detail_remote_data_source.dart';
+import '../features/book_detail/data/repositories/book_detail_repository_impl.dart';
+import '../features/book_detail/domain/repositories/book_detail_repository.dart';
+import '../features/book_detail/presentation/cubit/book_detail_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -109,6 +115,26 @@ Future<void> setupDependencies() async {
   );
   getIt.registerFactory<ExploreCubit>(
     () => ExploreCubit(getIt<ExploreRepository>()),
+  );
+
+  // Book detail
+  getIt.registerLazySingleton<BookDetailRemoteDataSource>(
+    () => BookDetailRemoteDataSource(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<BookDetailLocalDataSource>(
+    () => BookDetailLocalDataSource(getIt<JsonCacheStore>()),
+  );
+  getIt.registerLazySingleton<BookDetailDataSource>(
+    () => BookDetailDataSource(
+      getIt<BookDetailRemoteDataSource>(),
+      getIt<BookDetailLocalDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<BookDetailRepository>(
+    () => BookDetailRepositoryImpl(getIt<BookDetailDataSource>()),
+  );
+  getIt.registerFactory<BookDetailCubit>(
+    () => BookDetailCubit(getIt<BookDetailRepository>()),
   );
 
   // Profile

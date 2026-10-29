@@ -38,6 +38,7 @@ class BookSearchPageDto {
             'key': book.key,
             'title': book.title,
             'author_name': book.authorNames,
+            'author_key': book.authorKeys,
             'cover_i': book.coverId,
             'first_publish_year': book.firstPublishYear,
           },
