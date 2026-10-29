@@ -1,5 +1,6 @@
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../core/models/custom_app_bar_model.dart';
@@ -25,7 +26,7 @@ class HomePage extends StatelessWidget {
             CustomIcon(
               model: CustomIconModel(
                 size: AppSizes.appBarNotificaitonIconSize,
-                icon: Icons.notifications_none_rounded,
+                icon: CupertinoIcons.bell,
                 color: theme.colorScheme.surface,
                 tooltip: AppStrings.notifications,
                 onPressed: () {},

@@ -1,1 +1,44 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"biblioteca-70e54","appId":"1:773455230466:android:c762282ad5f6c4133e591b","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"biblioteca-70e54","appId":"1:773455230466:ios:c0cd729b419c6fea3e591b","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"macos":{"default":{"projectId":"biblioteca-70e54","appId":"1:773455230466:ios:9bad1f2b4dcb00023e591b","uploadDebugSymbols":false,"fileOutput":"macos/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"biblioteca-70e54","configurations":{"android":"1:773455230466:android:c762282ad5f6c4133e591b","ios":"1:773455230466:ios:c0cd729b419c6fea3e591b","macos":"1:773455230466:ios:9bad1f2b4dcb00023e591b","web":"1:773455230466:web:c63ac71e6f899d593e591b","windows":"1:773455230466:web:081918e6444330113e591b"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "biblioteca-70e54",
+          "appId": "1:773455230466:android:c762282ad5f6c4133e591b",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "biblioteca-70e54",
+          "appId": "1:773455230466:ios:c0cd729b419c6fea3e591b",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "biblioteca-70e54",
+          "appId": "1:773455230466:ios:9bad1f2b4dcb00023e591b",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "biblioteca-70e54",
+          "configurations": {
+            "android": "1:773455230466:android:c762282ad5f6c4133e591b",
+            "ios": "1:773455230466:ios:c0cd729b419c6fea3e591b",
+            "macos": "1:773455230466:ios:9bad1f2b4dcb00023e591b",
+            "web": "1:773455230466:web:c63ac71e6f899d593e591b",
+            "windows": "1:773455230466:web:081918e6444330113e591b"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

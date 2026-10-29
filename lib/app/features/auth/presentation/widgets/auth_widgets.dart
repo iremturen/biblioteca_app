@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/models/custom_icon_model.dart';
@@ -87,13 +88,11 @@ class AuthPasswordField extends StatelessWidget {
             onSubmitted: onSubmitted,
             fillColor: AppColors.white,
             prefixIcon: const CustomIcon(
-              model: CustomIconModel(icon: Icons.lock_outline),
+              model: CustomIconModel(icon: CupertinoIcons.lock),
             ),
             suffixIcon: CustomIcon(
               model: CustomIconModel(
-                icon: visible
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
+                icon: visible ? CupertinoIcons.eye_slash : CupertinoIcons.eye,
                 onPressed: isConfirm
                     ? cubit.toggleConfirmPasswordVisibility
                     : cubit.togglePasswordVisibility,

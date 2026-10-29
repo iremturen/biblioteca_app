@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -70,7 +71,7 @@ class EmailVerificationPage extends StatelessWidget {
                     children: [
                       const CustomIcon(
                         model: CustomIconModel(
-                          icon: Icons.mark_email_unread_outlined,
+                          icon: CupertinoIcons.envelope_badge,
                           size: AppSizes.emailVerificationIconSize,
                           color: AppColors.primary,
                         ),

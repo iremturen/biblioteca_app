@@ -1,0 +1,240 @@
+import 'dart:typed_data';
+
+import 'package:biblioteca/app/common/constants/app_strings.dart';
+import 'package:biblioteca/app/features/profile/domain/models/user_profile.dart';
+import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
+import 'package:biblioteca/app/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:biblioteca/core/errors/failure.dart';
+import 'package:biblioteca/core/errors/result.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockProfileRepository extends Mock implements ProfileRepository {}
+
+void main() {
+  late MockProfileRepository repository;
+
+  final profile = UserProfile(
+    firstName: 'Irem',
+    lastName: 'Turen',
+    username: 'iremturen',
+    email: 'irem@mail.com',
+    hasDisplayName: true,
+    photoBytes: Uint8List.fromList(const [1, 2, 3]),
+    emailVerified: true,
+    memberSince: DateTime.utc(2026, 1, 2),
+  );
+
+  setUpAll(() {
+    registerFallbackValue(Uint8List(0));
+  });
+
+  setUp(() {
+    repository = MockProfileRepository();
+    when(
+      () => repository.loadProfile(),
+    ).thenAnswer((_) async => Success(profile));
+  });
+
+  blocTest<ProfileCubit, ProfileState>(
+    'profil yüklenince hazır duruma geçer',
+    build: () => ProfileCubit(repository),
+    expect: () => [ProfileState.fromProfile(profile)],
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'profil yüklenemezse hata mesajı verir',
+    setUp: () {
+      when(
+        () => repository.loadProfile(),
+      ).thenAnswer((_) async => const Error(NetworkFailure()));
+    },
+    build: () => ProfileCubit(repository),
+    expect: () => [
+      const ProfileState(
+        status: ProfileStatus.failure,
+        errorMessage: AppStrings.authErrorNetwork,
+      ),
+    ],
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'değişmeyen profili yeniden kaydetmez',
+    build: () => ProfileCubit(repository),
+    act: (cubit) async {
+      await Future<void>.delayed(Duration.zero);
+      await cubit.saveProfile(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        username: profile.username,
+      );
+    },
+    expect: () => [ProfileState.fromProfile(profile)],
+    verify: (_) {
+      verifyNever(
+        () => repository.updateProfile(
+          firstName: any(named: 'firstName'),
+          lastName: any(named: 'lastName'),
+          username: any(named: 'username'),
+        ),
+      );
+    },
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'kullanıcı adı değişince kaydeder',
+    setUp: () {
+      when(
+        () => repository.updateProfile(
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          username: 'yeniad',
+        ),
+      ).thenAnswer((_) async => Success(profile.copyWithUsername('yeniad')));
+    },
+    build: () => ProfileCubit(repository),
+    act: (cubit) async {
+      await Future<void>.delayed(Duration.zero);
+      await cubit.saveProfile(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        username: 'yeniad',
+      );
+    },
+    expect: () => [
+      ProfileState.fromProfile(profile),
+      ProfileState.fromProfile(profile).copyWith(status: ProfileStatus.saving),
+      ProfileState.fromProfile(
+        profile.copyWithUsername('yeniad'),
+        status: ProfileStatus.saved,
+      ),
+    ],
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'alınmış kullanıcı adını hatayla gösterir',
+    setUp: () {
+      when(
+        () => repository.updateProfile(
+          firstName: any(named: 'firstName'),
+          lastName: any(named: 'lastName'),
+          username: any(named: 'username'),
+        ),
+      ).thenAnswer((_) async => const Error(UsernameTakenFailure()));
+    },
+    build: () => ProfileCubit(repository),
+    act: (cubit) async {
+      await Future<void>.delayed(Duration.zero);
+      await cubit.saveProfile(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        username: 'dolu',
+      );
+    },
+    expect: () => [
+      ProfileState.fromProfile(profile),
+      ProfileState.fromProfile(profile).copyWith(status: ProfileStatus.saving),
+      ProfileState.fromProfile(profile).copyWith(
+        status: ProfileStatus.failure,
+        errorMessage: AppStrings.usernameTaken,
+      ),
+    ],
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'fotoğraf kaydedilince profili günceller',
+    setUp: () {
+      when(() => repository.updatePhoto(any())).thenAnswer(
+        (_) async => Success(
+          UserProfile(
+            firstName: profile.firstName,
+            lastName: profile.lastName,
+            username: profile.username,
+            email: profile.email,
+            hasDisplayName: profile.hasDisplayName,
+            photoBytes: Uint8List.fromList(const [9]),
+            emailVerified: profile.emailVerified,
+            memberSince: profile.memberSince,
+          ),
+        ),
+      );
+    },
+    build: () => ProfileCubit(repository),
+    act: (cubit) async {
+      await Future<void>.delayed(Duration.zero);
+      await cubit.uploadPhoto(Uint8List.fromList(const [9]));
+    },
+    expect: () => [
+      ProfileState.fromProfile(profile),
+      ProfileState.fromProfile(
+        profile,
+      ).copyWith(status: ProfileStatus.uploadingPhoto),
+      ProfileState.fromProfile(
+        UserProfile(
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          username: profile.username,
+          email: profile.email,
+          hasDisplayName: profile.hasDisplayName,
+          photoBytes: Uint8List.fromList(const [9]),
+          emailVerified: profile.emailVerified,
+          memberSince: profile.memberSince,
+        ),
+        status: ProfileStatus.saved,
+      ),
+    ],
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'çok büyük fotoğrafı reddeder',
+    setUp: () {
+      when(
+        () => repository.updatePhoto(any()),
+      ).thenAnswer((_) async => const Error(PhotoTooLargeFailure()));
+    },
+    build: () => ProfileCubit(repository),
+    act: (cubit) async {
+      await Future<void>.delayed(Duration.zero);
+      final saved = await cubit.uploadPhoto(Uint8List.fromList(const [9]));
+      expect(saved, isFalse);
+    },
+    expect: () => [
+      ProfileState.fromProfile(profile),
+      ProfileState.fromProfile(
+        profile,
+      ).copyWith(status: ProfileStatus.uploadingPhoto),
+      ProfileState.fromProfile(profile).copyWith(
+        status: ProfileStatus.failure,
+        errorMessage: AppStrings.profilePhotoTooLarge,
+      ),
+    ],
+  );
+
+  test('boş fotoğraf kaydı denemez', () async {
+    final cubit = ProfileCubit(repository);
+    await Future<void>.delayed(Duration.zero);
+
+    final saved = await cubit.uploadPhoto(Uint8List(0));
+
+    expect(saved, isFalse);
+    expect(cubit.state, ProfileState.fromProfile(profile));
+    verifyNever(() => repository.updatePhoto(any()));
+    await cubit.close();
+  });
+}
+
+extension on UserProfile {
+  UserProfile copyWithUsername(String username) {
+    return UserProfile(
+      firstName: firstName,
+      lastName: lastName,
+      username: username,
+      email: email,
+      hasDisplayName: hasDisplayName,
+      photoBytes: photoBytes,
+      emailVerified: emailVerified,
+      memberSince: memberSince,
+    );
+  }
+}

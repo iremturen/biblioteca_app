@@ -1,3 +1,4 @@
+import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
@@ -21,8 +22,6 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return SafeArea(
       top: false,
       child: CustomContainer(
@@ -35,7 +34,7 @@ class CustomBottomNavBar extends StatelessWidget {
             AppSizes.navBarBottomMargin,
           ),
           decoration: BoxDecoration(
-            color: model.backgroundColor ?? colorScheme.surfaceContainerLowest,
+            color: model.backgroundColor ?? AppColors.background,
             borderRadius: BorderRadius.circular(
               AppBorderRadius.extraLarge.value,
             ),
@@ -65,7 +64,10 @@ class CustomBottomNavBar extends StatelessWidget {
     final item = model.items[index];
     final selected = index == model.currentIndex;
     final activeColor = model.activeColor ?? colorScheme.primary;
-    final color = selected
+    final highlighted = item.isHighlighted;
+    final color = highlighted
+        ? colorScheme.onPrimary
+        : selected
         ? activeColor
         : (model.inactiveColor ??
               colorScheme.onSurface.withValues(
@@ -79,12 +81,16 @@ class CustomBottomNavBar extends StatelessWidget {
         child: Center(
           child: AnimatedContainer(
             duration: animationDuration,
+            width: double.infinity,
+            margin: EdgeInsets.symmetric(horizontal: AppSpacing.tiny.value),
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.small.value,
               vertical: AppSpacing.small.value,
             ),
             decoration: BoxDecoration(
-              color: selected
+              color: highlighted
+                  ? activeColor
+                  : selected
                   ? activeColor.withValues(
                       alpha: AppSizes.navBarSelectedBackgroundOpacity,
                     )

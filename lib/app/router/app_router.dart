@@ -10,6 +10,9 @@ import '../features/auth/presentation/pages/email_verification_page.dart';
 import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
+import '../features/profile/presentation/cubit/profile_cubit.dart';
+import '../features/settings/presentation/cubit/settings_cubit.dart';
+import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/auth/presentation/pages/welcome_page.dart';
 import '../features/auth/presentation/cubit/sign_in_cubit.dart';
 import '../features/auth/presentation/cubit/sign_up_cubit.dart';
@@ -51,9 +54,23 @@ abstract final class AppRouter {
     routes: [
       GoRoute(
         path: AppRoutes.home,
+        builder: (context, state) {
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
+              BlocProvider(create: (_) => getIt<ProfileCubit>()),
+            ],
+            child: MainPage(
+              onSettings: () => context.push(AppRoutes.settings),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<MainNavigationCubit>(),
-          child: const MainPage(),
+          create: (_) => getIt<SettingsCubit>(),
+          child: SettingsPage(onSignedOut: () => context.go(AppRoutes.welcome)),
         ),
       ),
       GoRoute(

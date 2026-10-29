@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,12 +32,18 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
   final _formKey = GlobalKey<FormState>();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
   @override
   void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
@@ -47,6 +54,9 @@ class _SignUpPageState extends State<SignUpPage> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     context.read<SignUpCubit>().submit(
+      firstName: _firstNameController.text.trim(),
+      lastName: _lastNameController.text.trim(),
+      username: _usernameController.text.trim(),
       email: _emailController.text.trim(),
       password: _passwordController.text,
     );
@@ -98,6 +108,51 @@ class _SignUpPageState extends State<SignUpPage> {
                               ),
                               CustomTextField(
                                 model: CustomTextFieldModel(
+                                  controller: _firstNameController,
+                                  label: AppStrings.firstName,
+                                  hint: AppStrings.firstNameHint,
+                                  textInputAction: TextInputAction.next,
+                                  fillColor: AppColors.white,
+                                  prefixIcon: const CustomIcon(
+                                    model: CustomIconModel(
+                                      icon: CupertinoIcons.person,
+                                    ),
+                                  ),
+                                  validator: AppValidators.validateFirstName,
+                                ),
+                              ),
+                              CustomTextField(
+                                model: CustomTextFieldModel(
+                                  controller: _lastNameController,
+                                  label: AppStrings.lastName,
+                                  hint: AppStrings.lastNameHint,
+                                  textInputAction: TextInputAction.next,
+                                  fillColor: AppColors.white,
+                                  prefixIcon: const CustomIcon(
+                                    model: CustomIconModel(
+                                      icon: CupertinoIcons.person,
+                                    ),
+                                  ),
+                                  validator: AppValidators.validateLastName,
+                                ),
+                              ),
+                              CustomTextField(
+                                model: CustomTextFieldModel(
+                                  controller: _usernameController,
+                                  label: AppStrings.profileUsername,
+                                  hint: AppStrings.profileUsernameHint,
+                                  textInputAction: TextInputAction.next,
+                                  fillColor: AppColors.white,
+                                  prefixIcon: const CustomIcon(
+                                    model: CustomIconModel(
+                                      icon: CupertinoIcons.at,
+                                    ),
+                                  ),
+                                  validator: AppValidators.validateUsername,
+                                ),
+                              ),
+                              CustomTextField(
+                                model: CustomTextFieldModel(
                                   controller: _emailController,
                                   label: AppStrings.email,
                                   hint: AppStrings.emailHint,
@@ -106,7 +161,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                   fillColor: AppColors.white,
                                   prefixIcon: const CustomIcon(
                                     model: CustomIconModel(
-                                      icon: Icons.mail_outline,
+                                      icon: CupertinoIcons.mail,
                                     ),
                                   ),
                                   validator: AppValidators.validateEmail,

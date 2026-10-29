@@ -4,6 +4,9 @@ abstract final class AppValidators {
   AppValidators._();
 
   static const int minPasswordLength = 6;
+  static const int minUsernameLength = 3;
+  static const int maxUsernameLength = 30;
+  static const int maxNameLength = 40;
 
   static final RegExp _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
@@ -24,6 +27,31 @@ abstract final class AppValidators {
 
   static String? validateSignInPassword(String? value) {
     if (value == null || value.isEmpty) return AppStrings.passwordRequired;
+    return null;
+  }
+
+  static String? validateFirstName(String? value) =>
+      _validatePersonName(value, requiredMessage: AppStrings.firstNameRequired);
+
+  static String? validateLastName(String? value) =>
+      _validatePersonName(value, requiredMessage: AppStrings.lastNameRequired);
+
+  static String? _validatePersonName(
+    String? value, {
+    required String requiredMessage,
+  }) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) return requiredMessage;
+    if (trimmed.length > maxNameLength) return AppStrings.nameTooLong;
+    return null;
+  }
+
+  static String? validateUsername(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) return AppStrings.usernameRequired;
+    if (trimmed.contains('/')) return AppStrings.usernameInvalid;
+    if (trimmed.length < minUsernameLength) return AppStrings.usernameTooShort;
+    if (trimmed.length > maxUsernameLength) return AppStrings.usernameTooLong;
     return null;
   }
 

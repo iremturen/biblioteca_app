@@ -51,5 +51,9 @@ class FirebaseAuthDataSource {
     return _firebaseAuth.signOut();
   }
 
+  Future<void> deleteCurrentUser() {
+    return _requireUser().delete();
+  }
+
   User? get currentUser => _firebaseAuth.currentUser;
 }

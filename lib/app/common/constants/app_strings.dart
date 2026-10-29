@@ -10,6 +10,36 @@ abstract final class AppStrings {
   static const navFavorites = 'Beğeniler';
   static const navProfile = 'Profil';
 
+  static const profileTitle = 'Profil';
+  static const profileUsername = 'Kullanıcı adı';
+  static const profileUsernameHint = 'Kullanıcı adın';
+  static const profileEmailLocked = 'E-posta adresi değiştirilemez.';
+  static const profileSave = 'Kaydet';
+  static const profileUpdated = 'Profilin güncellendi.';
+  static const profileChangePhoto = 'Profil fotoğrafını değiştir';
+  static const profilePhotoGallery = 'Galeriden seç';
+  static const profilePhotoCamera = 'Fotoğraf çek';
+  static const profilePhotoPickFailed = 'Fotoğraf seçilemedi.';
+  static const profilePhotoUploadFailed =
+      'Fotoğraf yüklenemedi. Lütfen tekrar dene.';
+  static const profilePhotoTooLarge =
+      'Fotoğraf çok büyük. Daha küçük bir fotoğraf seç.';
+  static const profileEmailVerified = 'E-posta doğrulandı';
+  static const profileEmailNotVerified = 'E-posta doğrulanmadı';
+  static const profileMemberSince = 'Üyelik tarihi';
+
+  static const settingsTitle = 'Ayarlar';
+  static const settingsHelpCenter = 'Yardım Merkezi';
+  static const settingsTerms = 'Kullanım Koşulları';
+  static const settingsContact = 'İletişim';
+  static const settingsSignOut = 'Çıkış Yap';
+  static const settingsDeleteAccount = 'Hesabı Sil';
+  static const settingsDeleteAccountTitle = 'Hesabı silmek istiyor musun?';
+  static const settingsDeleteAccountMessage =
+      'Hesabın kalıcı olarak silinecek. Bu işlem geri alınamaz.';
+  static const settingsDeleteAccountConfirm = 'Sil';
+  static const settingsCancel = 'Vazgeç';
+
   static const onboardingTitleBrand = 'Biblioteca';
   static const onboardingTitleSuffix = "'ya hoş geldin";
   static const onboardingSubtitle =
@@ -29,6 +59,10 @@ abstract final class AppStrings {
   static const signInSubtitle = 'Hesabına giriş yap ve okumaya devam et.';
   static const signUpTitle = 'Hesap oluştur';
   static const signUpSubtitle = 'Raflarını oluşturmak için hemen kaydol.';
+  static const firstName = 'Ad';
+  static const firstNameHint = 'Adın';
+  static const lastName = 'Soyad';
+  static const lastNameHint = 'Soyadın';
   static const email = 'E-posta';
   static const emailHint = 'ornek@mail.com';
   static const password = 'Şifre';
@@ -63,6 +97,8 @@ abstract final class AppStrings {
   static const authErrorTooManyRequests =
       'Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.';
   static const authErrorNetwork = 'İnternet bağlantını kontrol et.';
+  static const authErrorRequiresRecentLogin =
+      'Güvenlik için çıkış yapıp tekrar giriş yaptıktan sonra dene.';
   static const authErrorUnknown = 'Bir hata oluştu. Lütfen tekrar dene.';
 
   static const emailRequired = 'E-posta gerekli.';
@@ -71,4 +107,14 @@ abstract final class AppStrings {
   static const passwordTooShort = 'Şifre en az 6 karakter olmalı.';
   static const confirmPasswordRequired = 'Şifre tekrarı gerekli.';
   static const passwordsDoNotMatch = 'Şifreler eşleşmiyor.';
+  static const firstNameRequired = 'Ad gerekli.';
+  static const lastNameRequired = 'Soyad gerekli.';
+  static const nameTooLong = 'Ad ve soyad en fazla 40 karakter olabilir.';
+  static const usernameRequired = 'Kullanıcı adı gerekli.';
+  static const usernameTooShort = 'Kullanıcı adı en az 3 karakter olmalı.';
+  static const usernameTooLong = 'Kullanıcı adı en fazla 30 karakter olabilir.';
+  static const usernameInvalid = 'Kullanıcı adında / kullanılamaz.';
+  static const usernameTaken = 'Bu kullanıcı adı alınmış.';
+  static const profileRetry = 'Tekrar dene';
+  static const profilePermissionDenied = 'Profil kaydı için izin yok.';
 }

@@ -1,6 +1,7 @@
-import 'package:biblioteca/app/features/auth/data/datasources/firebase_auth_data_source.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../../domain/repositories/auth_repository.dart';
+import '../datasources/firebase_auth_data_source.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._dataSource);
@@ -41,6 +42,11 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> signOut() {
     return _dataSource.signOut();
+  }
+
+  @override
+  Future<void> deleteCurrentUser() {
+    return _dataSource.deleteCurrentUser();
   }
 
   @override

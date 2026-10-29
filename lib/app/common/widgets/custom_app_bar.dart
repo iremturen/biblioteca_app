@@ -1,8 +1,13 @@
+import 'package:biblioteca/app/common/constants/app_colors.dart';
+import 'package:biblioteca/app/common/constants/app_sizes.dart';
+import 'package:biblioteca/core/constants/app_font_size.dart';
+import 'package:biblioteca/core/constants/app_font_weight.dart';
 import 'package:biblioteca/core/models/custom_app_bar_model.dart';
 import 'package:biblioteca/core/models/custom_icon_model.dart';
 import 'package:biblioteca/core/models/custom_text_model.dart';
 import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_text.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -11,7 +16,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({super.key, this.model = const CustomAppBarModel()});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => Size.fromHeight(
+    kToolbarHeight + (model.showDivider ? AppSizes.appBarDividerHeight : 0),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +28,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     if (leading == null && model.showBackButton) {
       leading = CustomIcon(
         model: CustomIconModel(
-          icon: Icons.arrow_back_ios_new_rounded,
+          icon: CupertinoIcons.chevron_back,
           color: colorScheme.onSurface,
           onPressed: model.onBack ?? () => Navigator.of(context).maybePop(),
         ),
@@ -36,6 +43,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 model: CustomTextModel(
                   text: model.title!,
                   style: model.titleStyle,
+                  fontSize: model.titleFontSize ?? AppFontSize.large.value,
+                  fontWeight: AppFontWeight.bold.value,
                   color: model.titleColor ?? colorScheme.onSurface,
                 ),
               ));
@@ -47,6 +56,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: leading,
       title: title,
       actions: model.actions,
+      bottom: model.showDivider
+          ? const PreferredSize(
+              preferredSize: Size.fromHeight(AppSizes.appBarDividerHeight),
+              child: Divider(
+                height: AppSizes.appBarDividerHeight,
+                thickness: AppSizes.appBarDividerHeight,
+                color: AppColors.borderGray,
+              ),
+            )
+          : null,
     );
   }
 }
