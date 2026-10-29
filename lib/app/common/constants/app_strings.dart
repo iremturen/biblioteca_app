@@ -2,119 +2,145 @@ abstract final class AppStrings {
   AppStrings._();
 
   static const appTitle = 'Biblioteca';
-  static const homeTitle = 'Ana Sayfa';
-  static const notifications = 'Bildirimler';
-  static const navHome = 'Ana Sayfa';
-  static const navExplore = 'Keşfet';
-  static const navLibrary = 'Kitaplığım';
-  static const navFavorites = 'Beğeniler';
-  static const navProfile = 'Profil';
+  static const homeTitle = 'Home';
+  static const notifications = 'Notifications';
+  static const navHome = 'Home';
+  static const navExplore = 'Explore';
+  static const navLibrary = 'My Library';
+  static const navFavorites = 'Favorites';
+  static const navProfile = 'Profile';
+  static const exploreTrendingTitle = 'Top 20 Trending Books';
+  static const exploreTrendingEmpty = 'No trending books right now.';
+  static const exploreUnknownAuthor = 'Unknown author';
+  static const exploreCategoriesTitle = 'Categories';
+  static const exploreCategoryBooksEmpty = 'No books found in this category.';
+  static const exploreCategoryBooksFailed =
+      'Could not load books. Please try again.';
+  static const exploreCategoryFiction = 'FICTION';
+  static const exploreCategoryNonfiction = 'NONFICTION';
+  static const exploreCategorySelfHelp = 'SELF-HELP';
+  static const exploreCategoryClassics = 'CLASSICS';
+  static const exploreCategoryMystery = 'MYSTERY';
+  static const exploreCategoryScienceFantasy = 'SCIENCE FICTION & FANTASY';
+  static const exploreCategoryChildren = 'CHILDREN';
+  static const exploreCategoryYoungAdult = 'YOUNG ADULT';
+  static const exploreCategoryUnknown = 'CATEGORY';
+  static const exploreUntitledBook = 'Untitled book';
+  static const exploreSearchHint = 'Search books or authors';
+  static const exploreSearchMinCharacters =
+      'Enter at least 2 characters to search.';
+  static const exploreSearchEmpty =
+      'No books found. Try another title or author.';
+  static const exploreSearchFailed = 'Search failed. Please try again.';
+  static const exploreSearchClear = 'Clear search';
 
-  static const profileTitle = 'Profil';
-  static const profileUsername = 'Kullanıcı adı';
-  static const profileUsernameHint = 'Kullanıcı adın';
-  static const profileEmailLocked = 'E-posta adresi değiştirilemez.';
-  static const profileSave = 'Kaydet';
-  static const profileUpdated = 'Profilin güncellendi.';
-  static const profileChangePhoto = 'Profil fotoğrafını değiştir';
-  static const profilePhotoGallery = 'Galeriden seç';
-  static const profilePhotoCamera = 'Fotoğraf çek';
-  static const profilePhotoPickFailed = 'Fotoğraf seçilemedi.';
+  static const profileTitle = 'Profile';
+  static const profileUsername = 'Username';
+  static const profileUsernameHint = 'Your username';
+  static const profileEmailLocked = 'Email address cannot be changed.';
+  static const profileSave = 'Save';
+  static const profileUpdated = 'Your profile was updated.';
+  static const profileChangePhoto = 'Change profile photo';
+  static const profilePhotoGallery = 'Choose from gallery';
+  static const profilePhotoCamera = 'Take a photo';
+  static const profilePhotoPickFailed = 'Could not select a photo.';
   static const profilePhotoUploadFailed =
-      'Fotoğraf yüklenemedi. Lütfen tekrar dene.';
+      'Could not upload the photo. Please try again.';
   static const profilePhotoTooLarge =
-      'Fotoğraf çok büyük. Daha küçük bir fotoğraf seç.';
-  static const profileEmailVerified = 'E-posta doğrulandı';
-  static const profileEmailNotVerified = 'E-posta doğrulanmadı';
-  static const profileMemberSince = 'Üyelik tarihi';
+      'This photo is too large. Choose a smaller one.';
+  static const profileEmailVerified = 'Email verified';
+  static const profileEmailNotVerified = 'Email not verified';
+  static const profileMemberSince = 'Member since';
 
-  static const settingsTitle = 'Ayarlar';
-  static const settingsHelpCenter = 'Yardım Merkezi';
-  static const settingsTerms = 'Kullanım Koşulları';
-  static const settingsContact = 'İletişim';
-  static const settingsSignOut = 'Çıkış Yap';
-  static const settingsDeleteAccount = 'Hesabı Sil';
-  static const settingsDeleteAccountTitle = 'Hesabı silmek istiyor musun?';
+  static const settingsTitle = 'Settings';
+  static const settingsHelpCenter = 'Help Center';
+  static const settingsTerms = 'Terms of Use';
+  static const settingsContact = 'Contact';
+  static const settingsSignOut = 'Sign Out';
+  static const settingsDeleteAccount = 'Delete Account';
+  static const settingsDeleteAccountTitle = 'Delete your account?';
   static const settingsDeleteAccountMessage =
-      'Hesabın kalıcı olarak silinecek. Bu işlem geri alınamaz.';
-  static const settingsDeleteAccountConfirm = 'Sil';
-  static const settingsCancel = 'Vazgeç';
+      'Your account will be permanently deleted. This cannot be undone.';
+  static const settingsDeleteAccountConfirm = 'Delete';
+  static const settingsCancel = 'Cancel';
 
   static const onboardingTitleBrand = 'Biblioteca';
-  static const onboardingTitleSuffix = "'ya hoş geldin";
+  static const onboardingTitleSuffix = ' welcomes you';
   static const onboardingSubtitle =
-      'Kitapları keşfet, raflarını oluştur ve okuma ilerlemeni takip et.';
-  static const getStarted = 'Başlayalım';
+      'Discover books, build your shelves, and track your reading.';
+  static const getStarted = 'Get started';
 
   static const welcomeTitle = 'Biblioteca';
-  static const welcomeTermsPrefix = 'Devam ederek ';
-  static const welcomeTerms = 'Kullanım Koşulları';
-  static const welcomeTermsJoin = ' ve ';
-  static const welcomePrivacy = 'Gizlilik Politikası';
-  static const welcomeTermsSuffix = "'nı kabul etmiş olursun.";
-  static const signUp = 'Kayıt Ol';
-  static const signIn = 'Giriş Yap';
+  static const welcomeTermsPrefix = 'By continuing, you agree to the ';
+  static const welcomeTerms = 'Terms of Use';
+  static const welcomeTermsJoin = ' and ';
+  static const welcomePrivacy = 'Privacy Policy';
+  static const welcomeTermsSuffix = '.';
+  static const signUp = 'Sign Up';
+  static const signIn = 'Sign In';
 
-  static const signInTitle = 'Hoş Geldin';
-  static const signInSubtitle = 'Hesabına giriş yap ve okumaya devam et.';
-  static const signUpTitle = 'Hesap oluştur';
-  static const signUpSubtitle = 'Raflarını oluşturmak için hemen kaydol.';
-  static const firstName = 'Ad';
-  static const firstNameHint = 'Adın';
-  static const lastName = 'Soyad';
-  static const lastNameHint = 'Soyadın';
-  static const email = 'E-posta';
-  static const emailHint = 'ornek@mail.com';
-  static const password = 'Şifre';
-  static const passwordHint = 'Şifreni gir';
-  static const confirmPassword = 'Şifre tekrar';
-  static const confirmPasswordHint = 'Şifreni tekrar gir';
-  static const forgotPassword = 'Şifremi unuttum';
-  static const dontHaveAccount = 'Hesabın yok mu?';
-  static const alreadyHaveAccount = 'Zaten hesabın var mı?';
+  static const signInTitle = 'Welcome back';
+  static const signInSubtitle = 'Sign in and keep reading.';
+  static const signUpTitle = 'Create an account';
+  static const signUpSubtitle = 'Sign up to start your shelves.';
+  static const firstName = 'First name';
+  static const firstNameHint = 'Your first name';
+  static const lastName = 'Last name';
+  static const lastNameHint = 'Your last name';
+  static const email = 'Email';
+  static const emailHint = 'name@email.com';
+  static const password = 'Password';
+  static const passwordHint = 'Enter your password';
+  static const confirmPassword = 'Confirm password';
+  static const confirmPasswordHint = 'Enter your password again';
+  static const forgotPassword = 'Forgot password';
+  static const dontHaveAccount = "Don't have an account?";
+  static const alreadyHaveAccount = 'Already have an account?';
 
-  static const verifyEmailTitle = 'E-postanı doğrula';
+  static const verifyEmailTitle = 'Verify your email';
   static const verifyEmailInstructions =
-      'Hesabını etkinleştirmek için aşağıdaki adrese gönderdiğimiz bağlantıya tıkla.';
-  static const sendVerificationEmail = 'Doğrulama e-postasını tekrar gönder';
-  static const checkVerification = 'Doğruladım';
-  static const verificationEmailSent = 'Doğrulama e-postası gönderildi.';
-  static const emailNotVerified = 'E-posta henüz doğrulanmadı.';
-  static const backToSignIn = 'Giriş sayfasına dön';
+      'Tap the link we sent to the address below to activate your account.';
+  static const sendVerificationEmail = 'Resend verification email';
+  static const checkVerification = 'I verified it';
+  static const verificationEmailSent = 'Verification email sent.';
+  static const emailNotVerified = 'Email is not verified yet.';
+  static const backToSignIn = 'Back to sign in';
 
-  static const forgotPasswordTitle = 'Şifreni mi unuttun?';
+  static const forgotPasswordTitle = 'Forgot your password?';
   static const forgotPasswordSubtitle =
-      'E-posta adresini gir, sana şifre sıfırlama bağlantısı gönderelim.';
-  static const sendResetLink = 'Sıfırlama bağlantısı gönder';
-  static const resetLinkSent =
-      'Şifre sıfırlama bağlantısı e-postana gönderildi.';
+      'Enter your email and we will send you a reset link.';
+  static const sendResetLink = 'Send reset link';
+  static const resetLinkSent = 'A password reset link was sent to your email.';
 
-  static const authErrorInvalidEmail = 'Geçersiz e-posta adresi.';
-  static const authErrorUserDisabled = 'Bu hesap devre dışı bırakılmış.';
-  static const authErrorInvalidCredential = 'E-posta veya şifre hatalı.';
-  static const authErrorEmailInUse = 'Bu e-posta ile zaten bir hesap var.';
-  static const authErrorWeakPassword = 'Şifre çok zayıf.';
+  static const authErrorInvalidEmail = 'Invalid email address.';
+  static const authErrorUserDisabled = 'This account has been disabled.';
+  static const authErrorInvalidCredential = 'Incorrect email or password.';
+  static const authErrorEmailInUse =
+      'An account with this email already exists.';
+  static const authErrorWeakPassword = 'Password is too weak.';
   static const authErrorTooManyRequests =
-      'Çok fazla deneme yapıldı. Lütfen daha sonra tekrar dene.';
-  static const authErrorNetwork = 'İnternet bağlantını kontrol et.';
+      'Too many attempts. Please try again later.';
+  static const authErrorNetwork = 'Check your internet connection.';
   static const authErrorRequiresRecentLogin =
-      'Güvenlik için çıkış yapıp tekrar giriş yaptıktan sonra dene.';
-  static const authErrorUnknown = 'Bir hata oluştu. Lütfen tekrar dene.';
+      'For security, sign out and sign in again, then try once more.';
+  static const authErrorUnknown = 'Something went wrong. Please try again.';
 
-  static const emailRequired = 'E-posta gerekli.';
-  static const emailInvalid = 'Geçerli bir e-posta gir.';
-  static const passwordRequired = 'Şifre gerekli.';
-  static const passwordTooShort = 'Şifre en az 6 karakter olmalı.';
-  static const confirmPasswordRequired = 'Şifre tekrarı gerekli.';
-  static const passwordsDoNotMatch = 'Şifreler eşleşmiyor.';
-  static const firstNameRequired = 'Ad gerekli.';
-  static const lastNameRequired = 'Soyad gerekli.';
-  static const nameTooLong = 'Ad ve soyad en fazla 40 karakter olabilir.';
-  static const usernameRequired = 'Kullanıcı adı gerekli.';
-  static const usernameTooShort = 'Kullanıcı adı en az 3 karakter olmalı.';
-  static const usernameTooLong = 'Kullanıcı adı en fazla 30 karakter olabilir.';
-  static const usernameInvalid = 'Kullanıcı adında / kullanılamaz.';
-  static const usernameTaken = 'Bu kullanıcı adı alınmış.';
-  static const profileRetry = 'Tekrar dene';
-  static const profilePermissionDenied = 'Profil kaydı için izin yok.';
+  static const emailRequired = 'Email is required.';
+  static const emailInvalid = 'Enter a valid email.';
+  static const passwordRequired = 'Password is required.';
+  static const passwordTooShort = 'Password must be at least 6 characters.';
+  static const confirmPasswordRequired = 'Please confirm your password.';
+  static const passwordsDoNotMatch = 'Passwords do not match.';
+  static const firstNameRequired = 'First name is required.';
+  static const lastNameRequired = 'Last name is required.';
+  static const nameTooLong =
+      'First and last name can be at most 40 characters.';
+  static const usernameRequired = 'Username is required.';
+  static const usernameTooShort = 'Username must be at least 3 characters.';
+  static const usernameTooLong = 'Username can be at most 30 characters.';
+  static const usernameInvalid = 'Username cannot contain /.';
+  static const usernameTaken = 'This username is taken.';
+  static const profileRetry = 'Try again';
+  static const profilePermissionDenied =
+      'You do not have permission to save this profile.';
 }

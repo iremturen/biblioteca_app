@@ -49,6 +49,7 @@ dependencies:
   shared_preferences: ^2.5.6
   lottie: ^3.6.1
   image_picker: ^1.2.4
+  liquid_glass_easy: ^5.1.0
 
 dev_dependencies:
   flutter_test:

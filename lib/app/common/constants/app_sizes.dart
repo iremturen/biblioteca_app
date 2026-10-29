@@ -31,6 +31,8 @@ abstract final class AppSizes {
   static const double navBarHeight = 68;
   static const double navBarHorizontalMargin = 16;
   static const double navBarBottomMargin = 12;
+  static const double navBarContentClearance =
+      navBarHeight + navBarBottomMargin + 16;
   static const double navBarIconSize = 24;
   static const double navBarShadowBlur = 16;
   static const double navBarShadowOffsetY = 4;
@@ -46,11 +48,36 @@ abstract final class AppSizes {
   static const double profileAvatarBadgeSize = 32;
   static const double profileAvatarBadgeIconSize = 16;
   static const double profileAvatarBadgeBorderWidth = 2;
-  static const double profileBottomPadding = 100;
-
   static const double profileCardIconSize = 22;
   static const double profileCardIconBoxSize = 40;
   static const double profileCardChevronSize = 20;
   static const double profileCardIconBackgroundOpacity = 0.12;
   static const double profileCardMutedOpacity = 0.6;
+
+  static const double categoryCardHeight = 100;
+  static const double categoryCardIllustrationSize = 52;
+  static const double categoryCardIllustrationOpacity = 0.14;
+  static const double exploreTrendingCardWidth = 136;
+  static const double exploreTrendingCoverHeight = 184;
+  static const double exploreTrendingSectionHeight = 268;
+  static const double exploreTrendingPlaceholderIconSize = 36;
+  static const double exploreCategoryGridSpacing = 14;
+  static const double exploreCategoryCardAspectRatio = 1.65;
+  static const double exploreCategorySheetHeightFactor = 0.78;
+  static const double exploreCategoryBookCoverWidth = 48;
+  static const double exploreCategoryBookCoverHeight = 68;
+  static const double exploreCategoryImagePlaceholderIconSize = 24;
+  static const double exploreTrendingLoadingSize = 32;
+  static const double exploreCategorySheetLoadingSize = 32;
+  static const double exploreSearchBookCoverWidth = 72;
+  static const double exploreSearchBookCoverHeight = 102;
+  static const double exploreSearchPaginationThreshold = 240;
+  static const double exploreSearchRowHorizontalPadding = 8;
+  static const double exploreSearchRowVerticalPadding = 4;
+  static const int exploreCategoryGridColumns = 2;
+  static const int exploreCategoryColorCount = 4;
+  static const int exploreBookTitleMaxLines = 1;
+  static const int exploreCategoryTitleMaxLines = 2;
+  static const int exploreCategoryBookTitleMaxLines = 2;
+  static const int exploreSearchBookTitleMaxLines = 2;
 }

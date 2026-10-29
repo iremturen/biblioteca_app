@@ -1,0 +1,47 @@
+import '../../../../common/constants/app_strings.dart';
+import '../../domain/models/book_summary.dart';
+
+class TrendingBookDto {
+  const TrendingBookDto({
+    required this.key,
+    required this.title,
+    this.authorNames = const [],
+    this.coverId,
+    this.firstPublishYear,
+  });
+
+  final String key;
+  final String title;
+  final List<String> authorNames;
+  final int? coverId;
+  final int? firstPublishYear;
+
+  factory TrendingBookDto.fromJson(Map<String, dynamic> json) {
+    return TrendingBookDto(
+      key: json['key'] as String? ?? '',
+      title: json['title'] as String? ?? AppStrings.exploreUntitledBook,
+      authorNames:
+          (json['author_name'] as List<dynamic>?)
+              ?.whereType<String>()
+              .toList() ??
+          const [],
+      coverId: _intValue(json['cover_i']),
+      firstPublishYear: _intValue(json['first_publish_year']),
+    );
+  }
+
+  BookSummary toEntity() {
+    final id = key.startsWith('/works/')
+        ? key.substring('/works/'.length)
+        : key;
+    return BookSummary(
+      workId: id,
+      title: title,
+      authorNames: authorNames,
+      coverId: coverId,
+      firstPublishYear: firstPublishYear,
+    );
+  }
+
+  static int? _intValue(Object? value) => value is num ? value.toInt() : null;
+}

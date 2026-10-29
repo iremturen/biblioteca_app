@@ -38,13 +38,13 @@ void main() {
   });
 
   blocTest<ProfileCubit, ProfileState>(
-    'profil yüklenince hazır duruma geçer',
+    'emits ready when the profile loads',
     build: () => ProfileCubit(repository),
     expect: () => [ProfileState.fromProfile(profile)],
   );
 
   blocTest<ProfileCubit, ProfileState>(
-    'profil yüklenemezse hata mesajı verir',
+    'emits an error message when the profile fails to load',
     setUp: () {
       when(
         () => repository.loadProfile(),
@@ -60,7 +60,7 @@ void main() {
   );
 
   blocTest<ProfileCubit, ProfileState>(
-    'değişmeyen profili yeniden kaydetmez',
+    'does not save an unchanged profile',
     build: () => ProfileCubit(repository),
     act: (cubit) async {
       await Future<void>.delayed(Duration.zero);
@@ -83,7 +83,7 @@ void main() {
   );
 
   blocTest<ProfileCubit, ProfileState>(
-    'kullanıcı adı değişince kaydeder',
+    'saves when the username changes',
     setUp: () {
       when(
         () => repository.updateProfile(
@@ -113,7 +113,7 @@ void main() {
   );
 
   blocTest<ProfileCubit, ProfileState>(
-    'alınmış kullanıcı adını hatayla gösterir',
+    'shows an error when the username is taken',
     setUp: () {
       when(
         () => repository.updateProfile(
@@ -143,7 +143,7 @@ void main() {
   );
 
   blocTest<ProfileCubit, ProfileState>(
-    'fotoğraf kaydedilince profili günceller',
+    'updates the profile when a photo is saved',
     setUp: () {
       when(() => repository.updatePhoto(any())).thenAnswer(
         (_) async => Success(
@@ -187,7 +187,7 @@ void main() {
   );
 
   blocTest<ProfileCubit, ProfileState>(
-    'çok büyük fotoğrafı reddeder',
+    'rejects a photo that is too large',
     setUp: () {
       when(
         () => repository.updatePhoto(any()),
@@ -211,7 +211,7 @@ void main() {
     ],
   );
 
-  test('boş fotoğraf kaydı denemez', () async {
+  test('does not upload an empty photo', () async {
     final cubit = ProfileCubit(repository);
     await Future<void>.delayed(Duration.zero);
 

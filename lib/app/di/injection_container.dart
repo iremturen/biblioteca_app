@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/services/preferences_service.dart';
@@ -11,6 +13,11 @@ import '../features/auth/presentation/cubit/email_verification_cubit.dart';
 import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../features/auth/presentation/cubit/sign_in_cubit.dart';
 import '../features/auth/presentation/cubit/sign_up_cubit.dart';
+import '../features/explore/data/datasources/explore_data_source.dart';
+import '../features/explore/data/repositories/explore_repository_impl.dart';
+import '../features/explore/domain/repositories/explore_repository.dart';
+import '../features/explore/presentation/cubit/explore_cubit.dart';
+import '../features/explore/data/datasources/open_library_rate_limit_interceptor.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -26,8 +33,11 @@ final GetIt getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
   final sharedPreferences = await SharedPreferences.getInstance();
+  await Hive.initFlutter();
+  final apiCacheBox = await Hive.openBox<String>('api_cache');
 
   getIt.registerSingleton<SharedPreferences>(sharedPreferences);
+  getIt.registerSingleton<Box<String>>(apiCacheBox);
 
   getIt.registerSingleton<PreferencesService>(
     PreferencesService(getIt<SharedPreferences>()),
@@ -61,6 +71,30 @@ Future<void> setupDependencies() async {
     () => SignUpCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
   );
   getIt.registerFactory<MainNavigationCubit>(MainNavigationCubit.new);
+
+  // Explore
+  getIt.registerLazySingleton<Dio>(() {
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://openlibrary.org',
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 15),
+        sendTimeout: const Duration(seconds: 10),
+        headers: const {'User-Agent': 'Biblioteca/1.0 (Flutter app)'},
+      ),
+    );
+    dio.interceptors.add(OpenLibraryRateLimitInterceptor());
+    return dio;
+  });
+  getIt.registerLazySingleton<ExploreDataSource>(
+    () => ExploreDataSource(getIt<Dio>(), getIt<Box<String>>()),
+  );
+  getIt.registerLazySingleton<ExploreRepository>(
+    () => ExploreRepositoryImpl(getIt<ExploreDataSource>()),
+  );
+  getIt.registerFactory<ExploreCubit>(
+    () => ExploreCubit(getIt<ExploreRepository>()),
+  );
 
   // Profile
   getIt.registerLazySingleton<ProfileDataSource>(

@@ -8,6 +8,7 @@ import '../features/auth/presentation/cubit/email_verification_cubit.dart';
 import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../features/auth/presentation/pages/email_verification_page.dart';
 import '../features/auth/presentation/pages/forgot_password_page.dart';
+import '../features/explore/presentation/cubit/explore_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';
@@ -58,11 +59,10 @@ abstract final class AppRouter {
           return MultiBlocProvider(
             providers: [
               BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
+              BlocProvider(create: (_) => getIt<ExploreCubit>()..load()),
               BlocProvider(create: (_) => getIt<ProfileCubit>()),
             ],
-            child: MainPage(
-              onSettings: () => context.push(AppRoutes.settings),
-            ),
+            child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
           );
         },
       ),

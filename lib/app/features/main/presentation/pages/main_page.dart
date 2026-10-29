@@ -1,3 +1,4 @@
+import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -5,6 +6,7 @@ import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/pages/home_page.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../const/main_nav_items.dart';
@@ -23,23 +25,32 @@ class MainPage extends StatelessWidget {
       builder: (context, currentIndex) {
         return Scaffold(
           extendBody: true,
-          body: IndexedStack(
-            index: currentIndex,
+          backgroundColor: AppColors.background,
+          body: Stack(
+            fit: StackFit.expand,
             children: [
-              const HomePage(),
-              for (final item in items.sublist(1, items.length - 1))
-                Center(
-                  child: CustomText(model: CustomTextModel(text: item.label)),
+              IndexedStack(
+                index: currentIndex,
+                children: [
+                  const HomePage(),
+                  const ExplorePage(),
+                  for (final item in items.sublist(2, items.length - 1))
+                    Center(
+                      child: CustomText(
+                        model: CustomTextModel(text: item.label),
+                      ),
+                    ),
+                  ProfilePage(onSettings: onSettings),
+                ],
+              ),
+              CustomBottomNavBar(
+                model: CustomBottomNavBarModel(
+                  items: items,
+                  currentIndex: currentIndex,
+                  onTap: context.read<MainNavigationCubit>().selectTab,
                 ),
-              ProfilePage(onSettings: onSettings),
+              ),
             ],
-          ),
-          bottomNavigationBar: CustomBottomNavBar(
-            model: CustomBottomNavBarModel(
-              items: items,
-              currentIndex: currentIndex,
-              onTap: context.read<MainNavigationCubit>().selectTab,
-            ),
           ),
         );
       },

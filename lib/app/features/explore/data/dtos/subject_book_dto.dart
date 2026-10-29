@@ -1,0 +1,45 @@
+import '../../domain/models/book_summary.dart';
+
+class SubjectBookDto {
+  const SubjectBookDto({
+    required this.key,
+    required this.title,
+    this.authorNames = const [],
+    this.coverId,
+  });
+
+  final String key;
+  final String title;
+  final List<String> authorNames;
+  final int? coverId;
+
+  factory SubjectBookDto.fromJson(Map<String, dynamic> json) {
+    final authors = json['authors'];
+    return SubjectBookDto(
+      key: json['key'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      authorNames: authors is List
+          ? authors
+                .whereType<Map<String, dynamic>>()
+                .map((author) => author['name'])
+                .whereType<String>()
+                .toList()
+          : const [],
+      coverId: _intValue(json['cover_id']),
+    );
+  }
+
+  BookSummary toEntity() {
+    final id = key.startsWith('/works/')
+        ? key.substring('/works/'.length)
+        : key;
+    return BookSummary(
+      workId: id,
+      title: title,
+      authorNames: authorNames,
+      coverId: coverId,
+    );
+  }
+
+  static int? _intValue(Object? value) => value is num ? value.toInt() : null;
+}
