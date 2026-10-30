@@ -1,4 +1,5 @@
 import '../../domain/models/author.dart';
+import '../../../../common/utils/open_library_text_reader.dart';
 import '../utils/open_library_author_photo_url.dart';
 
 class AuthorDto {
@@ -23,9 +24,9 @@ class AuthorDto {
     return AuthorDto(
       authorId: authorId,
       name: json['name'] as String? ?? '',
-      bio: _readText(json['bio']),
-      birthDate: _readText(json['birth_date']),
-      deathDate: _readText(json['death_date']),
+      bio: readOpenLibraryText(json['bio']),
+      birthDate: readOpenLibraryText(json['birth_date']),
+      deathDate: readOpenLibraryText(json['death_date']),
       hasPhoto:
           photos is List && photos.any((photo) => photo is num && photo > 0),
     );
@@ -53,17 +54,4 @@ class AuthorDto {
     'death_date': deathDate,
     'photos': hasPhoto ? [1] : const [],
   };
-
-  static String? _readText(Object? raw) {
-    if (raw is String) return _normalize(raw);
-    if (raw is Map<String, dynamic> && raw['value'] is String) {
-      return _normalize(raw['value'] as String);
-    }
-    return null;
-  }
-
-  static String? _normalize(String raw) {
-    final value = raw.trim();
-    return value.isEmpty ? null : value;
-  }
 }

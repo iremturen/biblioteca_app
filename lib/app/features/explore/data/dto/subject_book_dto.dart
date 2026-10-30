@@ -1,5 +1,5 @@
 import '../../domain/models/book_summary.dart';
-import '../utils/open_library_cover_url.dart';
+import '../../../../common/utils/open_library_cover_url.dart';
 
 class SubjectBookDto {
   const SubjectBookDto({

@@ -1,4 +1,4 @@
-import '../../../explore/data/utils/open_library_cover_url.dart';
+import '../../../../common/utils/open_library_cover_url.dart';
 import '../../../explore/domain/models/book_summary.dart';
 import '../../domain/models/author_works_page.dart';
 

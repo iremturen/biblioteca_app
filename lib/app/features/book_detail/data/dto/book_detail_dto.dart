@@ -1,5 +1,6 @@
 import '../../domain/models/book_detail.dart';
-import '../../../explore/data/utils/open_library_cover_url.dart';
+import '../../../../common/utils/open_library_cover_url.dart';
+import '../../../../common/utils/open_library_text_reader.dart';
 
 class BookDetailDto {
   const BookDetailDto({
@@ -27,7 +28,7 @@ class BookDetailDto {
     return BookDetailDto(
       workId: workId,
       title: json['title'] as String? ?? '',
-      description: _readText(json['description']),
+      description: readOpenLibraryText(json['description']),
       subjects: rawSubjects is List
           ? rawSubjects
                 .whereType<String>()
@@ -46,7 +47,7 @@ class BookDetailDto {
                 .map(_authorId)
                 .toList()
           : const [],
-      firstPublishDate: _readText(json['first_publish_date']),
+      firstPublishDate: readOpenLibraryText(json['first_publish_date']),
     );
   }
 
@@ -78,15 +79,6 @@ class BookDetailDto {
         .toList(),
     'first_publish_date': firstPublishDate,
   };
-
-  static String? _readText(Object? raw) {
-    if (raw is String) return raw.trim().isEmpty ? null : raw.trim();
-    if (raw is Map<String, dynamic> && raw['value'] is String) {
-      final value = (raw['value'] as String).trim();
-      return value.isEmpty ? null : value;
-    }
-    return null;
-  }
 
   static int? _firstPositiveId(List<dynamic> values) {
     for (final value in values) {

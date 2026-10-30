@@ -34,11 +34,7 @@ class AuthorDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBar(
-        model: CustomAppBarModel(
-          title: AppStrings.authorDetailTitle,
-          showBackButton: true,
-          showDivider: true,
-        ),
+        model: CustomAppBarModel(showBackButton: true, showDivider: true),
       ),
       body: BlocBuilder<AuthorDetailCubit, AuthorDetailState>(
         builder: (context, state) {
@@ -107,7 +103,13 @@ class _AuthorDetailContent extends StatelessWidget {
               onRetry: cubit.retryAuthor,
             )
           else
-            AuthorBioSection(bio: author?.bio),
+            AuthorBioSection(
+              bio: author?.bio,
+              isExpanded: state.isBioExpanded,
+              onExpandedChanged: cubit.setBioExpanded,
+              birthDate: author?.birthDate,
+              deathDate: author?.deathDate,
+            ),
           SizedBox(height: AppSpacing.large.value),
           CustomText(
             model: CustomTextModel(
@@ -119,6 +121,7 @@ class _AuthorDetailContent extends StatelessWidget {
           SizedBox(height: AppSpacing.small.value),
           AuthorWorksList(
             books: state.works,
+            authorName: displayedAuthorName,
             isLoading: state.isLoadingWorks,
             isLoadingMore: state.isLoadingMore,
             hasReachedEnd: state.hasReachedEnd,

@@ -64,10 +64,10 @@ abstract final class AppSizes {
   static const double bookDetailCoverWidth = 140;
   static const double bookDetailCoverHeight = 210;
   static const int bookDetailVisibleSubjects = 8;
+  static const int expandableTextPreviewMaxLines = 6;
+  static const double expandableTextLineHeight = 1.5;
   static const double authorPhotoSize = 112;
   static const double authorPhotoIconSize = 48;
-  static const double authorWorkCoverWidth = 56;
-  static const double authorWorkCoverHeight = 80;
   static const double authorWorksPaginationThreshold = 240;
   static const double bookDetailSubjectChipSpacing = 4;
   static const double exploreTrendingPlaceholderIconSize = 36;

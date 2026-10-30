@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_chip.dart';
 import '../../../author_detail/domain/models/author_reference.dart';
 
 class MoreBooksByAuthorButton extends StatelessWidget {
@@ -28,23 +27,14 @@ class MoreBooksByAuthorButton extends StatelessWidget {
       runSpacing: AppSpacing.tiny.value,
       children: [
         for (final author in linkedAuthors)
-          TextButton.icon(
-            onPressed: () => onAuthorSelected(author),
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.primary,
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              padding: EdgeInsets.symmetric(vertical: AppSpacing.tiny.value),
-              visualDensity: VisualDensity.compact,
-            ),
-            icon: const Icon(Icons.arrow_forward_rounded),
-            label: CustomText(
-              model: CustomTextModel(
-                text: '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
-                fontSize: AppFontSize.regular.value,
-                color: AppColors.primary,
-              ),
-            ),
+          CustomChip(
+            label: '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
+            backgroundColor: AppColors.mustardGold.withValues(alpha: 0.16),
+            textColor: AppColors.mustardGold,
+            borderColor: AppColors.mustardGold,
+            trailingIcon: Icons.arrow_forward_rounded,
+            fontSize: AppFontSize.regular,
+            onTap: () => onAuthorSelected(author),
           ),
       ],
     );

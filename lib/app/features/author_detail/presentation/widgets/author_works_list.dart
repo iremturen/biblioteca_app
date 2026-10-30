@@ -1,20 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/book_list_card.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../explore/domain/models/book_summary.dart';
 
@@ -22,6 +17,7 @@ class AuthorWorksList extends StatelessWidget {
   const AuthorWorksList({
     super.key,
     required this.books,
+    required this.authorName,
     required this.isLoading,
     required this.isLoadingMore,
     required this.hasReachedEnd,
@@ -32,6 +28,7 @@ class AuthorWorksList extends StatelessWidget {
   });
 
   final List<BookSummary> books;
+  final String authorName;
   final bool isLoading;
   final bool isLoadingMore;
   final bool hasReachedEnd;
@@ -62,15 +59,13 @@ class AuthorWorksList extends StatelessWidget {
     return Column(
       children: [
         for (var index = 0; index < books.length; index++) ...[
-          if (index > 0)
-            Divider(
-              height: 1,
-              color: Theme.of(context).colorScheme.outlineVariant,
-            ),
-          _AuthorWorkTile(
+          BookListCard(
             book: books[index],
+            fallbackAuthorName: authorName,
             onTap: () => onBookSelected(books[index]),
           ),
+          if (index < books.length - 1)
+            SizedBox(height: AppSpacing.small.value),
         ],
         if (isLoadingMore)
           Padding(
@@ -102,77 +97,4 @@ class AuthorWorksList extends StatelessWidget {
       ],
     );
   }
-}
-
-class _AuthorWorkTile extends StatelessWidget {
-  const _AuthorWorkTile({required this.book, required this.onTap});
-
-  final BookSummary book;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ListTile(
-      onTap: onTap,
-      contentPadding: EdgeInsets.symmetric(vertical: AppSpacing.small.value),
-      leading: ClipRRect(
-        borderRadius: BorderRadius.circular(AppBorderRadius.small.value),
-        child: SizedBox(
-          width: AppSizes.authorWorkCoverWidth,
-          height: AppSizes.authorWorkCoverHeight,
-          child: book.coverUrl == null
-              ? _CoverPlaceholder(theme: theme)
-              : CachedNetworkImage(
-                  imageUrl: book.coverUrl!,
-                  fit: BoxFit.cover,
-                  errorWidget: (_, _, _) => _CoverPlaceholder(theme: theme),
-                ),
-        ),
-      ),
-      title: CustomText(
-        model: CustomTextModel(
-          text: book.title,
-          maxLines: AppSizes.exploreCategoryBookTitleMaxLines,
-          overflow: TextOverflow.ellipsis,
-          fontSize: AppFontSize.medium.value,
-          fontWeight: AppFontWeight.medium.value,
-        ),
-      ),
-      subtitle: book.firstPublishYear == null
-          ? null
-          : CustomText(
-              model: CustomTextModel(
-                text: '${book.firstPublishYear}',
-                fontSize: AppFontSize.small.value,
-                color: AppColors.warmGray,
-              ),
-            ),
-      trailing: const CustomIcon(
-        model: CustomIconModel(
-          icon: Icons.chevron_right_rounded,
-          color: AppColors.warmGray,
-        ),
-      ),
-    );
-  }
-}
-
-class _CoverPlaceholder extends StatelessWidget {
-  const _CoverPlaceholder({required this.theme});
-
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: theme.colorScheme.surfaceContainerHighest,
-    child: Center(
-      child: CustomIcon(
-        model: CustomIconModel(
-          icon: Icons.menu_book_rounded,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-    ),
-  );
 }

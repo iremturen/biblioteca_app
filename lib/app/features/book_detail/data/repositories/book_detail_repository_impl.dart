@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/models/book_detail.dart';
@@ -14,8 +18,20 @@ class BookDetailRepositoryImpl implements BookDetailRepository {
     try {
       final dto = await _dataSource.loadBookDetail(workId);
       return Success(dto.toEntity());
+    } on DioException catch (error) {
+      return Error(_failureFromDioException(error));
     } catch (_) {
-      return const Error(NetworkFailure());
+      return const Error(UnknownFailure());
     }
   }
+
+  Failure _failureFromDioException(DioException error) => switch (error.type) {
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.sendTimeout ||
+    DioExceptionType.receiveTimeout ||
+    DioExceptionType.connectionError => const NetworkFailure(),
+    DioExceptionType.unknown when error.error is SocketException =>
+      const NetworkFailure(),
+    _ => const UnknownFailure(),
+  };
 }

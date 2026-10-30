@@ -16,6 +16,7 @@ class AuthorDetailState {
     this.nextOffset = 0,
     this.errorMessage,
     this.worksErrorMessage,
+    this.isBioExpanded = false,
   });
 
   final AuthorReference reference;
@@ -28,6 +29,7 @@ class AuthorDetailState {
   final int nextOffset;
   final String? errorMessage;
   final String? worksErrorMessage;
+  final bool isBioExpanded;
 
   AuthorDetailState copyWith({
     AuthorDetailStatus? status,
@@ -41,6 +43,7 @@ class AuthorDetailState {
     String? worksErrorMessage,
     bool clearErrorMessage = false,
     bool clearWorksErrorMessage = false,
+    bool? isBioExpanded,
   }) {
     return AuthorDetailState(
       reference: reference,
@@ -57,6 +60,7 @@ class AuthorDetailState {
       worksErrorMessage: clearWorksErrorMessage
           ? null
           : worksErrorMessage ?? this.worksErrorMessage,
+      isBioExpanded: isBioExpanded ?? this.isBioExpanded,
     );
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_spacing.dart';
@@ -9,6 +8,7 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_chip.dart';
 import 'book_detail_section.dart';
 
 class BookDetailSubjects extends StatelessWidget {
@@ -41,7 +41,13 @@ class BookDetailSubjects extends StatelessWidget {
           for (final subject in subjects.take(
             AppSizes.bookDetailVisibleSubjects,
           ))
-            _SubjectChip(label: subject),
+            CustomChip(
+              label: subject,
+              backgroundColor: AppColors.terracotta.withValues(alpha: 0.12),
+              textColor: AppColors.terracotta,
+              borderColor: AppColors.terracotta,
+              fontSize: AppFontSize.tiny,
+            ),
           if (subjects.length > AppSizes.bookDetailVisibleSubjects)
             TextButton(
               style: TextButton.styleFrom(
@@ -92,9 +98,17 @@ class BookDetailSubjects extends StatelessWidget {
               Wrap(
                 spacing: AppSizes.bookDetailSubjectChipSpacing,
                 runSpacing: AppSizes.bookDetailSubjectChipSpacing,
-                children: subjects
-                    .map((value) => _SubjectChip(label: value))
-                    .toList(),
+                children: subjects.map((value) {
+                  return CustomChip(
+                    label: value,
+                    backgroundColor: AppColors.terracotta.withValues(
+                      alpha: 0.12,
+                    ),
+                    textColor: AppColors.terracotta,
+                    borderColor: AppColors.terracotta,
+                    fontSize: AppFontSize.tiny,
+                  );
+                }).toList(),
               ),
             ],
           ),
@@ -102,30 +116,4 @@ class BookDetailSubjects extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SubjectChip extends StatelessWidget {
-  const _SubjectChip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Chip(
-    visualDensity: VisualDensity.compact,
-    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-    padding: EdgeInsets.symmetric(horizontal: AppSpacing.tiny.value),
-    labelPadding: EdgeInsets.symmetric(horizontal: AppSpacing.tiny.value),
-    backgroundColor: AppColors.terracotta.withValues(alpha: 0.12),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
-    ),
-    side: const BorderSide(color: AppColors.terracotta),
-    label: CustomText(
-      model: CustomTextModel(
-        text: label,
-        fontSize: AppFontSize.tiny.value,
-        color: AppColors.terracotta,
-      ),
-    ),
-  );
 }

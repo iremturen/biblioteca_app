@@ -2,14 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_sizes.dart';
@@ -23,6 +20,7 @@ import '../cubit/book_detail_state.dart';
 import '../widgets/book_detail_header.dart';
 import '../widgets/book_detail_section.dart';
 import '../widgets/book_detail_subjects.dart';
+import '../../../../common/widgets/expandable_text.dart';
 import '../widgets/more_books_by_author_button.dart';
 
 class BookDetailPage extends StatelessWidget {
@@ -151,18 +149,13 @@ class _BookDetailContent extends StatelessWidget {
           SizedBox(height: AppSpacing.large.value),
           BookDetailSection(
             title: AppStrings.bookDetailAbout,
-            child: CustomText(
-              model: CustomTextModel(
-                text: detail?.description ?? AppStrings.bookDetailNoDescription,
-                fontSize: AppFontSize.medium.value,
-                height: 1.5,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
+            child: ExpandableText(
+              text: detail?.description ?? AppStrings.bookDetailNoDescription,
             ),
           ),
           SizedBox(height: AppSpacing.large.value),
           BookDetailSubjects(subjects: subjects),
-          SizedBox(height: AppSpacing.medium.value),
+          SizedBox(height: AppSpacing.large.value),
           MoreBooksByAuthorButton(
             authors: authors,
             onAuthorSelected: onAuthorSelected,
