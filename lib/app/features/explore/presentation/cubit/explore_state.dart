@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/constants/explore_search_config.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 
 part 'explore_state.freezed.dart';
 

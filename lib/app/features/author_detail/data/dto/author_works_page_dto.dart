@@ -1,5 +1,5 @@
 import '../../../../common/utils/open_library_cover_url.dart';
-import '../../../explore/domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/author_works_page.dart';
 
 class AuthorWorksPageDto {

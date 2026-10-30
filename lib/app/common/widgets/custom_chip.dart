@@ -20,6 +20,7 @@ class CustomChip extends StatelessWidget {
     this.trailingIcon,
     this.fontSize = AppFontSize.small,
     this.fontWeight = AppFontWeight.medium,
+    this.padding,
   });
 
   final String label;
@@ -31,6 +32,7 @@ class CustomChip extends StatelessWidget {
   final IconData? trailingIcon;
   final AppFontSize fontSize;
   final AppFontWeight fontWeight;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +49,12 @@ class CustomChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: radius,
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSpacing.small.value,
-            vertical: AppSpacing.tiny.value,
-          ),
+          padding:
+              padding ??
+              EdgeInsets.symmetric(
+                horizontal: AppSpacing.small.value,
+                vertical: AppSpacing.tiny.value,
+              ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             spacing: AppSpacing.small.value,

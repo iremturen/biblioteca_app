@@ -1,5 +1,5 @@
 import '../../domain/models/book_detail.dart';
-import '../../../explore/domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 
 enum BookDetailStatus { initial, loading, success, failure }
 

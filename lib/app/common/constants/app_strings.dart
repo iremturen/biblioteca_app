@@ -9,6 +9,27 @@ abstract final class AppStrings {
   static const navLibrary = 'My Library';
   static const navFavorites = 'Favorites';
   static const navProfile = 'Profile';
+  static const libraryTitle = 'My Library';
+  static const libraryStatisticsTitle = 'Reading Statistics';
+  static const libraryTotalBooks = 'Total Books';
+  static const libraryReading = 'Reading';
+  static const libraryFinished = 'Finished';
+  static const libraryFilterAll = 'All';
+  static const libraryFilterWantToRead = 'Want to Read';
+  static const libraryFilterReading = 'Reading';
+  static const libraryFilterFinished = 'Finished';
+  static const libraryEmpty =
+      'Your library is empty. Add books from their detail pages.';
+  static const libraryFilterEmpty = 'No books in this shelf yet.';
+  static const libraryLoadFailed = 'Could not load your library.';
+  static const libraryAddToLibrary = 'Add to My Library';
+  static const libraryInMyLibrary = 'In My Library';
+  static const libraryMoveTo = 'Move to';
+  static const libraryRemoveBook = 'Remove from My Library';
+  static const libraryBookRemoved = 'Book removed from your library.';
+  static const libraryShelfWantToRead = 'Want to Read';
+  static const libraryShelfReading = 'Reading';
+  static const libraryShelfFinished = 'Finished';
   static const exploreTrendingTitle = 'Top 20 Trending Books';
   static const exploreTrendingEmpty = 'No trending books right now.';
   static const exploreUnknownAuthor = 'Unknown author';

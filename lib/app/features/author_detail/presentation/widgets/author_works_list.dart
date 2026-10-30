@@ -11,7 +11,7 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_list_card.dart';
 import '../../../../common/widgets/status_message.dart';
-import '../../../explore/domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 
 class AuthorWorksList extends StatelessWidget {
   const AuthorWorksList({

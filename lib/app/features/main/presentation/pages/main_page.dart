@@ -8,6 +8,7 @@ import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/pages/home_page.dart';
+import '../../../library/presentation/pages/library_page.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
@@ -34,7 +35,8 @@ class MainPage extends StatelessWidget {
                 children: [
                   const HomePage(),
                   const ExplorePage(),
-                  for (final item in items.sublist(2, items.length - 1))
+                  const LibraryPage(),
+                  for (final item in items.sublist(3, items.length - 1))
                     Center(
                       child: CustomText(
                         model: CustomTextModel(text: item.label),

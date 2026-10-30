@@ -6,7 +6,7 @@ import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/repositories/explore_repository.dart';
 import 'explore_state.dart';
 

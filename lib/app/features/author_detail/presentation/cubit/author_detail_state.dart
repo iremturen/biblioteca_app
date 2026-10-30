@@ -1,6 +1,6 @@
 import '../../domain/models/author.dart';
 import '../../domain/models/author_reference.dart';
-import '../../../explore/domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 
 enum AuthorDetailStatus { initial, loading, success, failure }
 

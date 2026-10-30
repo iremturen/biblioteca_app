@@ -16,7 +16,7 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_list_card.dart';
 import '../../../../common/widgets/status_message.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../cubit/explore_cubit.dart';
 
 class CategoryBooksSheet extends StatelessWidget {

@@ -34,6 +34,10 @@ import '../features/author_detail/data/repositories/author_detail_repository_imp
 import '../features/author_detail/domain/models/author_reference.dart';
 import '../features/author_detail/domain/repositories/author_detail_repository.dart';
 import '../features/author_detail/presentation/cubit/author_detail_cubit.dart';
+import '../features/library/data/datasources/library_remote_data_source.dart';
+import '../features/library/data/repositories/library_repository_impl.dart';
+import '../features/library/domain/repositories/library_repository.dart';
+import '../features/library/presentation/cubit/library_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -163,6 +167,20 @@ Future<void> setupDependencies() async {
   getIt.registerFactoryParam<AuthorDetailCubit, AuthorReference, void>(
     (reference, _) =>
         AuthorDetailCubit(getIt<AuthorDetailRepository>(), reference),
+  );
+
+  // My Library
+  getIt.registerLazySingleton<LibraryRemoteDataSource>(
+    () => LibraryRemoteDataSource(
+      getIt<FirebaseAuth>(),
+      getIt<FirebaseFirestore>(),
+    ),
+  );
+  getIt.registerLazySingleton<LibraryRepository>(
+    () => LibraryRepositoryImpl(getIt<LibraryRemoteDataSource>()),
+  );
+  getIt.registerFactory<LibraryCubit>(
+    () => LibraryCubit(getIt<LibraryRepository>()),
   );
 
   // Profile

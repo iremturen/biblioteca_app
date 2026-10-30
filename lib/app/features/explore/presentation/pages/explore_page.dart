@@ -10,7 +10,7 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
