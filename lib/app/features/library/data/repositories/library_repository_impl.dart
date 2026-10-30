@@ -47,6 +47,25 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
+  Future<Result<LibraryBook>> updateProgress(
+    String workId,
+    int currentPage,
+    int totalPages,
+  ) async {
+    try {
+      return Success(
+        (await _remote.updateProgress(
+          workId,
+          currentPage,
+          totalPages,
+        )).toEntity(),
+      );
+    } catch (error) {
+      return Error(_mapError(error));
+    }
+  }
+
+  @override
   Future<Result<Unit>> removeBook(String workId) async {
     try {
       await _remote.removeBook(workId);

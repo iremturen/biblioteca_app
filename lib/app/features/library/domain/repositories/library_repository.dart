@@ -15,5 +15,11 @@ abstract class LibraryRepository {
     LibraryShelfStatus shelf,
   );
 
+  Future<Result<LibraryBook>> updateProgress(
+    String workId,
+    int currentPage,
+    int totalPages,
+  );
+
   Future<Result<Unit>> removeBook(String workId);
 }

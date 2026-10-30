@@ -87,9 +87,9 @@ abstract final class AppSizes {
   static const int libraryGridColumns = 2;
   static const double libraryGridSpacing = 16;
   static const double libraryGridChildAspectRatio = 0.56;
-  static const double libraryListCoverWidth = 80;
-  static const double libraryListCoverHeight = 116;
-  static const double libraryListCardPadding = 10;
+  static const double libraryListCoverWidth = 112;
+  static const double libraryListCoverHeight = 168;
+  static const double libraryListCardPadding = 12;
   static const double libraryCoverAspectRatio = 0.72;
   static const double libraryStatsCardPadding = 12;
   static const double libraryStatsCardRadius = 16;

@@ -9,6 +9,7 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/pages/home_page.dart';
 import '../../../library/presentation/pages/library_page.dart';
+import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
@@ -33,7 +34,14 @@ class MainPage extends StatelessWidget {
               IndexedStack(
                 index: currentIndex,
                 children: [
-                  const HomePage(),
+                  HomePage(
+                    onSeeAllReading: () {
+                      context.read<LibraryCubit>().selectFilter(
+                        LibraryFilter.reading,
+                      );
+                      context.read<MainNavigationCubit>().selectTab(2);
+                    },
+                  ),
                   const ExplorePage(),
                   const LibraryPage(),
                   for (final item in items.sublist(3, items.length - 1))

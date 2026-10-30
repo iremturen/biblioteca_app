@@ -189,6 +189,11 @@ class _LibraryPageState extends State<LibraryPage> {
                               libraryBook.book.workId,
                               shelf,
                             ),
+                            onProgressSelected: (pages) => cubit.updateProgress(
+                              libraryBook.book.workId,
+                              pages.$1,
+                              pages.$2,
+                            ),
                             onRemove: () =>
                                 cubit.removeBook(libraryBook.book.workId),
                           ),

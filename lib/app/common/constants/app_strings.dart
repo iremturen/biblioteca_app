@@ -21,6 +21,22 @@ abstract final class AppStrings {
   static const libraryEmpty =
       'Your library is empty. Add books from their detail pages.';
   static const libraryFilterEmpty = 'No books in this shelf yet.';
+  static const libraryProgressCompleted = '% completed';
+  static const libraryProgressUpdate = 'Update progress';
+  static const libraryProgressTitle = 'Reading progress';
+  static const libraryProgressCurrentPage = 'Current page';
+  static const libraryProgressTotalPages = 'Total pages';
+  static const libraryProgressPageCountNotSet = 'Set page count';
+  static const libraryProgressFinished = 'Finished';
+  static const libraryProgressPagesUnit = 'pages';
+  static const libraryProgressInvalid =
+      'Enter a valid total and a current page within its range.';
+  static const libraryProgressSave = 'Save progress';
+  static const libraryProgressCancel = 'Cancel';
+  static const libraryCurrentlyReading = 'Currently Reading';
+  static const libraryCurrentlyReadingEmpty =
+      'Books you are currently reading will appear here.';
+  static const librarySeeAll = 'See all';
   static const libraryLoadFailed = 'Could not load your library.';
   static const libraryAddToLibrary = 'Add to My Library';
   static const libraryInMyLibrary = 'In My Library';

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
@@ -25,43 +26,64 @@ class LibraryBookCard extends StatelessWidget {
     required this.isBusy,
     required this.onBookSelected,
     required this.onShelfSelected,
+    required this.onProgressSelected,
     required this.onRemove,
+    this.showShelfActions = true,
   });
 
   final LibraryBook book;
   final bool isBusy;
   final VoidCallback onBookSelected;
   final ValueChanged<LibraryShelfStatus> onShelfSelected;
+  final ValueChanged<(int, int)> onProgressSelected;
   final VoidCallback onRemove;
+  final bool showShelfActions;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final summary = book.book;
     final shelfColor = _shelfColor(book.shelf);
+    final progressPercent = book.effectiveProgressPercent;
+    final totalPages = book.totalPages;
+    final pageProgressLabel = totalPages != null && totalPages > 0
+        ? '${book.effectiveCurrentPage} / $totalPages ${AppStrings.libraryProgressPagesUnit}'
+        : book.shelf == LibraryShelfStatus.finished
+        ? AppStrings.libraryProgressFinished
+        : AppStrings.libraryProgressPageCountNotSet;
 
     return Material(
-      color: AppColors.white,
+      color: AppColors.background,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
-        side: const BorderSide(color: AppColors.borderGray),
+        borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
+        side: BorderSide(color: AppColors.borderGray.withValues(alpha: 0.7)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Row(
         children: [
-          SizedBox(
-            width: AppSizes.libraryListCoverWidth,
-            height: AppSizes.libraryListCoverHeight,
-            child: InkWell(
-              onTap: onBookSelected,
-              child: summary.coverUrl == null
-                  ? _CoverPlaceholder(theme: theme)
-                  : CachedNetworkImage(
-                      imageUrl: summary.coverUrl!,
-                      fit: BoxFit.cover,
-                      placeholder: (_, _) => _CoverPlaceholder(theme: theme),
-                      errorWidget: (_, _, _) => _CoverPlaceholder(theme: theme),
-                    ),
+          Padding(
+            padding: EdgeInsets.all(AppSpacing.small.value),
+            child: SizedBox(
+              width: AppSizes.libraryListCoverWidth,
+              height: AppSizes.libraryListCoverHeight,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(
+                  AppBorderRadius.medium.value,
+                ),
+                child: InkWell(
+                  onTap: onBookSelected,
+                  child: summary.coverUrl == null
+                      ? _CoverPlaceholder(theme: theme)
+                      : CachedNetworkImage(
+                          imageUrl: summary.coverUrl!,
+                          fit: BoxFit.cover,
+                          placeholder: (_, _) =>
+                              _CoverPlaceholder(theme: theme),
+                          errorWidget: (_, _, _) =>
+                              _CoverPlaceholder(theme: theme),
+                        ),
+                ),
+              ),
             ),
           ),
           Expanded(
@@ -70,14 +92,14 @@ class LibraryBookCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: AppSpacing.tiny.value,
+                spacing: AppSpacing.small.value,
                 children: [
                   CustomText(
                     model: CustomTextModel(
                       text: summary.title,
                       maxLines: AppSizes.libraryBookTitleMaxLines,
                       overflow: TextOverflow.ellipsis,
-                      fontSize: AppFontSize.regular.value,
+                      fontSize: AppFontSize.medium.value,
                       fontWeight: AppFontWeight.bold.value,
                     ),
                   ),
@@ -88,26 +110,82 @@ class LibraryBookCard extends StatelessWidget {
                           : summary.authorNames.join(', '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      fontSize: AppFontSize.small.value,
+                      fontSize: AppFontSize.regular.value,
                       color: AppColors.warmGray,
                     ),
                   ),
-                  Row(
-                    children: [
-                      CustomChip(
-                        label: _shelfLabel(book.shelf),
-                        backgroundColor: shelfColor.withValues(alpha: 0.12),
-                        textColor: shelfColor,
-                        fontSize: AppFontSize.tiny,
-                      ),
-                      const Spacer(),
-                      _BookOptionsMenu(
-                        isBusy: isBusy,
-                        onShelfSelected: onShelfSelected,
-                        onRemove: onRemove,
-                      ),
-                    ],
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: CustomChip(
+                      label: _shelfLabel(book.shelf),
+                      backgroundColor: AppColors.white.withValues(alpha: 0.78),
+                      textColor: shelfColor,
+                      fontSize: AppFontSize.tiny,
+                    ),
                   ),
+                  InkWell(
+                    onTap: isBusy ? null : () => _editProgress(context),
+                    borderRadius: BorderRadius.circular(
+                      AppBorderRadius.small.value,
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: AppSpacing.tiny.value,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppSpacing.tiny.value,
+                        children: [
+                          Text(
+                            pageProgressLabel,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: AppColors.warmGray),
+                          ),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              AppBorderRadius.circular.value,
+                            ),
+                            child: LinearProgressIndicator(
+                              value: progressPercent / 100,
+                              minHeight: 7,
+                              color: AppColors.primary,
+                              backgroundColor: AppColors.searchField,
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                '$progressPercent${AppStrings.libraryProgressCompleted}',
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: AppColors.primary,
+                                      fontWeight: AppFontWeight.medium.value,
+                                    ),
+                              ),
+                              if (showShelfActions)
+                                Text(
+                                  AppStrings.libraryProgressUpdate,
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(color: AppColors.primary),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (showShelfActions)
+                    Row(
+                      children: [
+                        const Spacer(),
+                        _BookOptionsMenu(
+                          isBusy: isBusy,
+                          onShelfSelected: onShelfSelected,
+                          onRemove: onRemove,
+                        ),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -128,6 +206,85 @@ class LibraryBookCard extends StatelessWidget {
     LibraryShelfStatus.reading => AppColors.primary,
     LibraryShelfStatus.finished => AppColors.mustardGold,
   };
+
+  Future<void> _editProgress(BuildContext context) async {
+    final currentPageController = TextEditingController(
+      text: book.effectiveCurrentPage.toString(),
+    );
+    final totalPagesController = TextEditingController(
+      text: book.totalPages?.toString() ?? '',
+    );
+    String? inputError;
+    final newPages = await showDialog<(int, int)>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text(AppStrings.libraryProgressTitle),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: currentPageController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: const InputDecoration(
+                    labelText: AppStrings.libraryProgressCurrentPage,
+                  ),
+                ),
+                TextField(
+                  controller: totalPagesController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: const InputDecoration(
+                    labelText: AppStrings.libraryProgressTotalPages,
+                  ),
+                ),
+                if (inputError != null)
+                  Padding(
+                    padding: EdgeInsets.only(top: AppSpacing.small.value),
+                    child: Text(
+                      inputError!,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.terracotta,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text(AppStrings.libraryProgressCancel),
+            ),
+            FilledButton(
+              onPressed: () {
+                final currentPage = int.tryParse(currentPageController.text);
+                final totalPages = int.tryParse(totalPagesController.text);
+                if (currentPage == null ||
+                    totalPages == null ||
+                    totalPages <= 0 ||
+                    currentPage < 0 ||
+                    currentPage > totalPages) {
+                  setDialogState(
+                    () => inputError = AppStrings.libraryProgressInvalid,
+                  );
+                  return;
+                }
+                Navigator.of(context).pop((currentPage, totalPages));
+              },
+              child: const Text(AppStrings.libraryProgressSave),
+            ),
+          ],
+        ),
+      ),
+    );
+    currentPageController.dispose();
+    totalPagesController.dispose();
+    if (newPages != null) onProgressSelected(newPages);
+  }
 }
 
 class _BookOptionsMenu extends StatelessWidget {

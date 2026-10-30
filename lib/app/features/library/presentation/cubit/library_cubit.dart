@@ -82,12 +82,44 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
-  Future<void> updateShelf(
-    String workId,
-    LibraryShelfStatus shelf,
-  ) async {
+  Future<void> updateShelf(String workId, LibraryShelfStatus shelf) async {
     emit(state.copyWith(isMutating: true, clearErrorMessage: true));
     final result = await _repository.updateShelf(workId, shelf);
+    if (isClosed) return;
+
+    switch (result) {
+      case Success(value: final updatedBook):
+        emit(
+          state.copyWith(
+            books: [
+              for (final item in state.books)
+                if (item.book.workId == workId) updatedBook else item,
+            ],
+            isMutating: false,
+            clearErrorMessage: true,
+          ),
+        );
+      case Error(failure: final failure):
+        emit(
+          state.copyWith(
+            isMutating: false,
+            errorMessage: FailureMessage.of(failure),
+          ),
+        );
+    }
+  }
+
+  Future<void> updateProgress(
+    String workId,
+    int currentPage,
+    int totalPages,
+  ) async {
+    emit(state.copyWith(isMutating: true, clearErrorMessage: true));
+    final result = await _repository.updateProgress(
+      workId,
+      currentPage,
+      totalPages,
+    );
     if (isClosed) return;
 
     switch (result) {
