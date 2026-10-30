@@ -28,7 +28,7 @@ abstract final class AppStrings {
   static const exploreUntitledBook = 'Untitled book';
   static const exploreSearchHint = 'Search books or authors';
   static const exploreSearchMinCharacters =
-      'Enter at least 2 characters to search.';
+      'Enter at least 3 characters to search.';
   static const exploreSearchEmpty =
       'No books found. Try another title or author.';
   static const exploreSearchFailed = 'Search failed. Please try again.';
@@ -41,7 +41,6 @@ abstract final class AppStrings {
   static const bookDetailNoSubjects = 'No subjects listed.';
   static const bookDetailPublished = 'First published';
   static const bookDetailFailed = 'Could not load book details.';
-  static const authorDetailTitle = 'Author';
   static const authorDetailFailed = 'Could not load author details.';
   static const authorAbout = 'About';
   static const authorNoBiography = 'No biography available.';
@@ -51,6 +50,9 @@ abstract final class AppStrings {
   static const authorWorksEmpty = 'No works found for this author.';
   static const authorUnknown = 'Author';
   static const bookDetailMoreByAuthor = 'More books by';
+  static const readAll = 'Read all';
+  static const showLess = 'Show less';
+  static const close = 'Close';
 
   static const profileTitle = 'Profile';
   static const profileUsername = 'Username';

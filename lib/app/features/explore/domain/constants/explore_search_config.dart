@@ -6,6 +6,6 @@ abstract final class ExploreSearchConfig {
   static const initialPage = 0;
   static const firstPage = 1;
   static const emptyTotalCount = 0;
-  static const minimumQueryLength = 2;
+  static const minimumQueryLength = 3;
   static const pageSize = 20;
 }

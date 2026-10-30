@@ -11,6 +11,9 @@ import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
 import '../features/book_detail/presentation/cubit/book_detail_cubit.dart';
 import '../features/book_detail/presentation/pages/book_detail_page.dart';
+import '../features/author_detail/domain/models/author_reference.dart';
+import '../features/author_detail/presentation/cubit/author_detail_cubit.dart';
+import '../features/author_detail/presentation/pages/author_detail_page.dart';
 import '../features/explore/domain/models/book_summary.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
@@ -25,6 +28,7 @@ import '../features/auth/presentation/pages/sign_up_page.dart';
 import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import '../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../common/constants/app_routes.dart';
+import '../common/constants/app_strings.dart';
 
 abstract final class AppRouter {
   AppRouter._();
@@ -81,6 +85,23 @@ abstract final class AppRouter {
             create: (_) =>
                 getIt<BookDetailCubit>()..load(workId, summary: summary),
             child: BookDetailPage(workId: workId, summary: summary),
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoutes.authorDetailName,
+        path: AppRoutes.authorDetail,
+        builder: (context, state) {
+          final authorId = state.pathParameters['authorId']!;
+          final reference = state.extra is AuthorReference
+              ? state.extra! as AuthorReference
+              : AuthorReference(
+                  authorId: authorId,
+                  name: AppStrings.authorUnknown,
+                );
+          return BlocProvider(
+            create: (_) => getIt<AuthorDetailCubit>(param1: reference)..load(),
+            child: AuthorDetailPage(reference: reference),
           );
         },
       ),
