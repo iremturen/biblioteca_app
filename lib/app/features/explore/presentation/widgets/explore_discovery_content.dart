@@ -311,5 +311,5 @@ const _categoryColors = <Color>[
   AppColors.primary,
   AppColors.mustardGold,
   AppColors.terracotta,
-  AppColors.warmBrown,
+  AppColors.terracotta,
 ];

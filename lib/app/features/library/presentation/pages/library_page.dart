@@ -16,27 +16,15 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
+import '../../../../common/widgets/custom_search_bar.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../cubit/library_cubit.dart';
 import '../widgets/library_book_card.dart';
 import '../widgets/library_filter_bar.dart';
-import '../widgets/library_stats_card.dart';
+import '../widgets/library_stats_overview.dart';
 
-class LibraryPage extends StatefulWidget {
+class LibraryPage extends StatelessWidget {
   const LibraryPage({super.key});
-
-  @override
-  State<LibraryPage> createState() => _LibraryPageState();
-}
-
-class _LibraryPageState extends State<LibraryPage> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<LibraryCubit>().load();
-    });
-  }
 
   @override
   Widget build(BuildContext context) => BlocBuilder<LibraryCubit, LibraryState>(
@@ -91,35 +79,27 @@ class _LibraryPageState extends State<LibraryPage> {
                       spacing: AppSizes.spacingMedium,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          spacing: AppSpacing.small.value,
-                          children: [
-                            LibraryStatsCard(
-                              label: AppStrings.libraryTotalBooks,
-                              value: state.books.length,
-                              accentColor: AppColors.primary,
-                            ),
-                            LibraryStatsCard(
-                              label: AppStrings.libraryReading,
-                              value: state.readingCount,
-                              accentColor: AppColors.warmBrown,
-                            ),
-                            LibraryStatsCard(
-                              label: AppStrings.libraryFinished,
-                              value: state.finishedCount,
-                              accentColor: AppColors.mustardGold,
-                            ),
-                          ],
+                        LibraryStatsOverview(
+                          totalBooks: state.books.length,
+                          readingBooks: state.readingCount,
+                          finishedBooks: state.finishedCount,
                         ),
                         LibraryFilterBar(
                           selectedFilter: state.filter,
                           onFilterSelected: cubit.selectFilter,
                         ),
-                        if (state.status == LibraryLoadStatus.loading &&
+                        CustomSearchBar(
+                          hintText: AppStrings.librarySearchHint,
+                          verticalPadding: AppSpacing.small.value + 4,
+                          onChanged: cubit.onSearchChanged,
+                        ),
+                        if ((state.status == LibraryLoadStatus.loading ||
+                                state.isMutating) &&
                             state.books.isNotEmpty) ...[
                           SizedBox(height: AppSpacing.small.value),
                           const LinearProgressIndicator(
                             color: AppColors.primary,
+                            backgroundColor: AppColors.softSage,
                           ),
                         ],
                         if (state.errorMessage != null &&
@@ -134,6 +114,16 @@ class _LibraryPageState extends State<LibraryPage> {
                                 fontSize: AppFontSize.small.value,
                                 color: AppColors.terracotta,
                               ),
+                            ),
+                          ),
+                        if (state.status == LibraryLoadStatus.failure &&
+                            state.books.isNotEmpty)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              onPressed: cubit.load,
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: const Text(AppStrings.profileRetry),
                             ),
                           ),
                       ],
@@ -153,12 +143,20 @@ class _LibraryPageState extends State<LibraryPage> {
                       ),
                     ),
                   )
+                else if (state.status == LibraryLoadStatus.empty)
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: StatusMessage(
+                      message: AppStrings.libraryEmpty,
+                      messageColor: AppColors.warmGray,
+                    ),
+                  )
                 else if (state.filteredBooks.isEmpty)
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: StatusMessage(
-                      message: state.books.isEmpty
-                          ? AppStrings.libraryEmpty
+                      message: state.searchQuery.trim().isNotEmpty
+                          ? AppStrings.librarySearchEmpty
                           : AppStrings.libraryFilterEmpty,
                       messageColor: AppColors.warmGray,
                     ),
@@ -193,6 +191,10 @@ class _LibraryPageState extends State<LibraryPage> {
                               libraryBook.book.workId,
                               pages.$1,
                               pages.$2,
+                            ),
+                            onRatingSelected: (rating) => cubit.updateRating(
+                              libraryBook.book.workId,
+                              rating,
                             ),
                             onRemove: () =>
                                 cubit.removeBook(libraryBook.book.workId),

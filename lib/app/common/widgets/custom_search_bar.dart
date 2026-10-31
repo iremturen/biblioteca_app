@@ -13,9 +13,16 @@ import '../constants/app_colors.dart';
 import '../constants/app_strings.dart';
 
 class CustomSearchBar extends StatefulWidget {
-  const CustomSearchBar({super.key, required this.onChanged});
+  const CustomSearchBar({
+    super.key,
+    required this.onChanged,
+    this.hintText = AppStrings.exploreSearchHint,
+    this.verticalPadding,
+  });
 
   final ValueChanged<String> onChanged;
+  final String hintText;
+  final double? verticalPadding;
 
   @override
   State<CustomSearchBar> createState() => _CustomSearchBarState();
@@ -92,9 +99,10 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                   focusNode: _focusNode,
                   keyboardType: TextInputType.text,
                   textInputAction: TextInputAction.search,
+                  textAlignVertical: TextAlignVertical.center,
                   onChanged: widget.onChanged,
                   decoration: InputDecoration(
-                    hintText: AppStrings.exploreSearchHint,
+                    hintText: widget.hintText,
                     hintStyle: const TextStyle(color: AppColors.warmGray),
                     prefixIcon: const CustomIcon(
                       model: CustomIconModel(
@@ -117,7 +125,8 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                           ),
                     filled: false,
                     contentPadding: EdgeInsets.symmetric(
-                      vertical: AppSpacing.medium.value,
+                      vertical:
+                          widget.verticalPadding ?? AppSpacing.medium.value,
                     ),
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,

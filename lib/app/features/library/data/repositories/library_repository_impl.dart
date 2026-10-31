@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../../../core/errors/failure.dart';
@@ -54,12 +56,20 @@ class LibraryRepositoryImpl implements LibraryRepository {
   ) async {
     try {
       return Success(
-        (await _remote.updateProgress(
-          workId,
-          currentPage,
-          totalPages,
-        )).toEntity(),
+        (await _remote
+                .updateProgress(workId, currentPage, totalPages)
+                .timeout(const Duration(seconds: 15)))
+            .toEntity(),
       );
+    } catch (error) {
+      return Error(_mapError(error));
+    }
+  }
+
+  @override
+  Future<Result<LibraryBook>> updateRating(String workId, int rating) async {
+    try {
+      return Success((await _remote.updateRating(workId, rating)).toEntity());
     } catch (error) {
       return Error(_mapError(error));
     }
@@ -76,6 +86,7 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   Failure _mapError(Object error) {
+    if (error is TimeoutException) return const NetworkFailure();
     if (error is FirebaseAuthException) {
       return error.code == 'no-current-user'
           ? const UnauthenticatedFailure()

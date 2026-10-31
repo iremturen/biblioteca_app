@@ -26,7 +26,7 @@ class LibraryStatsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: accentColor,
         borderRadius: BorderRadius.circular(AppSizes.libraryStatsCardRadius),
-        border: Border.all(color: AppColors.white.withValues(alpha: 0.2)),
+        border: Border.all(color: AppColors.white.withValues(alpha: AppSizes.libraryStatsCardBorderOpacity)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +44,7 @@ class LibraryStatsCard extends StatelessWidget {
               text: label,
               fontSize: AppFontSize.tiny.value,
               color: AppColors.white,
-              maxLines: 2,
+              maxLines: AppSizes.libraryBookTitleMaxLines,
               overflow: TextOverflow.ellipsis,
             ),
           ),

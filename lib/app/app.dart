@@ -13,7 +13,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<LibraryCubit>(
-      create: (_) => getIt<LibraryCubit>(),
+      create: (_) => getIt<LibraryCubit>()..load(),
       child: MaterialApp.router(
         title: AppStrings.appTitle,
         theme: AppTheme.lightTheme,

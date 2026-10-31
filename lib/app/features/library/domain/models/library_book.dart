@@ -10,6 +10,7 @@ class LibraryBook {
     this.currentPage = 0,
     this.totalPages,
     this.finishedAt,
+    this.rating,
   });
 
   final BookSummary book;
@@ -18,6 +19,7 @@ class LibraryBook {
   final int currentPage;
   final int? totalPages;
   final DateTime? finishedAt;
+  final int? rating;
 
   int get effectiveProgressPercent {
     if (shelf == LibraryShelfStatus.finished) return 100;

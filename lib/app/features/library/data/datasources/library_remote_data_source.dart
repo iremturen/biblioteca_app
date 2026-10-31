@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -10,6 +12,7 @@ class LibraryRemoteDataSource {
 
   static const _usersCollection = 'users';
   static const _libraryCollection = 'library';
+  static const _requestTimeout = Duration(seconds: 12);
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
@@ -26,7 +29,10 @@ class LibraryRemoteDataSource {
   }
 
   Future<List<LibraryBookDto>> loadBooks() async {
-    final snapshot = await _library.orderBy('addedAt', descending: true).get();
+    final snapshot = await _library
+        .orderBy('addedAt', descending: true)
+        .get()
+        .timeout(_requestTimeout);
     return snapshot.docs
         .map(
           (document) =>
@@ -43,7 +49,7 @@ class LibraryRemoteDataSource {
     LibraryShelfStatus shelf,
   ) async {
     final reference = _library.doc(book.workId);
-    final existing = await reference.get();
+    final existing = await reference.get().timeout(_requestTimeout);
     final existingData = existing.data();
     final existingBook = existingData == null
         ? null
@@ -66,6 +72,7 @@ class LibraryRemoteDataSource {
       currentPage: currentPage,
       totalPages: totalPages,
       finishedAt: finishedAt,
+      rating: existingBook?.rating,
     );
     final data = dto.toFirestore();
     if (finishedAt != null && existingBook?.finishedAt == null) {
@@ -77,7 +84,7 @@ class LibraryRemoteDataSource {
       data['addedAt'] = FieldValue.serverTimestamp();
     }
     data['updatedAt'] = FieldValue.serverTimestamp();
-    await reference.set(data, SetOptions(merge: true));
+    await reference.set(data, SetOptions(merge: true)).timeout(_requestTimeout);
     return dto;
   }
 
@@ -86,7 +93,7 @@ class LibraryRemoteDataSource {
     LibraryShelfStatus shelf,
   ) async {
     final reference = _library.doc(workId);
-    final snapshot = await reference.get();
+    final snapshot = await reference.get().timeout(_requestTimeout);
     final data = snapshot.data();
     if (data == null) throw StateError('Book is not in the library');
     final existingBook = LibraryBookDto.fromFirestore(workId, data);
@@ -101,17 +108,19 @@ class LibraryRemoteDataSource {
     final finishedAt = shelf == LibraryShelfStatus.finished
         ? existingBook.finishedAt ?? DateTime.now()
         : null;
-    await reference.update({
-      'shelf': shelf.name,
-      'progressPercent': progressPercent,
-      'currentPage': currentPage,
-      'finishedAt': finishedAt == null
-          ? FieldValue.delete()
-          : existingBook.finishedAt == null
-          ? FieldValue.serverTimestamp()
-          : finishedAt,
-      'updatedAt': FieldValue.serverTimestamp(),
-    });
+    await reference
+        .update({
+          'shelf': shelf.name,
+          'progressPercent': progressPercent,
+          'currentPage': currentPage,
+          'finishedAt': finishedAt == null
+              ? FieldValue.delete()
+              : existingBook.finishedAt == null
+              ? FieldValue.serverTimestamp()
+              : finishedAt,
+          'updatedAt': FieldValue.serverTimestamp(),
+        })
+        .timeout(_requestTimeout);
     return LibraryBookDto.fromFirestore(workId, {
       ...data,
       'shelf': shelf.name,
@@ -130,7 +139,7 @@ class LibraryRemoteDataSource {
     final page = currentPage.clamp(0, totalPages).toInt();
     final percent = (page * 100 / totalPages).floor();
     final reference = _library.doc(workId);
-    final snapshot = await reference.get();
+    final snapshot = await reference.get().timeout(_requestTimeout);
     final data = snapshot.data();
     if (data == null) throw StateError('Book is not in the library');
     final existingBook = LibraryBookDto.fromFirestore(workId, data);
@@ -141,18 +150,20 @@ class LibraryRemoteDataSource {
     final finishedAt = isFinished
         ? existingBook.finishedAt ?? DateTime.now()
         : null;
-    await reference.update({
-      'shelf': shelf.name,
-      'progressPercent': percent,
-      'currentPage': page,
-      'totalPages': totalPages,
-      'finishedAt': finishedAt == null
-          ? FieldValue.delete()
-          : existingBook.finishedAt == null
-          ? FieldValue.serverTimestamp()
-          : finishedAt,
-      'updatedAt': FieldValue.serverTimestamp(),
-    });
+    await reference
+        .update({
+          'shelf': shelf.name,
+          'progressPercent': percent,
+          'currentPage': page,
+          'totalPages': totalPages,
+          'finishedAt': finishedAt == null
+              ? FieldValue.delete()
+              : existingBook.finishedAt == null
+              ? FieldValue.serverTimestamp()
+              : finishedAt,
+          'updatedAt': FieldValue.serverTimestamp(),
+        })
+        .timeout(_requestTimeout);
     return LibraryBookDto.fromFirestore(workId, {
       ...data,
       'shelf': shelf.name,
@@ -163,7 +174,22 @@ class LibraryRemoteDataSource {
     });
   }
 
-  Future<void> removeBook(String workId) => _library.doc(workId).delete();
+  Future<LibraryBookDto> updateRating(String workId, int rating) async {
+    if (rating < 1 || rating > 5) {
+      throw ArgumentError.value(rating, 'rating');
+    }
+    final reference = _library.doc(workId);
+    final snapshot = await reference.get().timeout(_requestTimeout);
+    final data = snapshot.data();
+    if (data == null) throw StateError('Book is not in the library');
+    await reference
+        .update({'rating': rating, 'updatedAt': FieldValue.serverTimestamp()})
+        .timeout(_requestTimeout);
+    return LibraryBookDto.fromFirestore(workId, {...data, 'rating': rating});
+  }
+
+  Future<void> removeBook(String workId) =>
+      _library.doc(workId).delete().timeout(_requestTimeout);
 
   int _pageForShelfChange(
     LibraryBookDto? currentBook,

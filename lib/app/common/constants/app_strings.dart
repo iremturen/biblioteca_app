@@ -18,6 +18,8 @@ abstract final class AppStrings {
   static const libraryFilterWantToRead = 'Want to Read';
   static const libraryFilterReading = 'Reading';
   static const libraryFilterFinished = 'Finished';
+  static const librarySearchHint = 'Search your library';
+  static const librarySearchEmpty = 'No books match your search.';
   static const libraryEmpty =
       'Your library is empty. Add books from their detail pages.';
   static const libraryFilterEmpty = 'No books in this shelf yet.';
@@ -33,6 +35,11 @@ abstract final class AppStrings {
       'Enter a valid total and a current page within its range.';
   static const libraryProgressSave = 'Save progress';
   static const libraryProgressCancel = 'Cancel';
+  static const libraryStartReading = 'Start reading';
+  static const libraryFinishBook = 'Finish book';
+  static const libraryRateBook = 'Rate book';
+  static const libraryRatingTitle = 'Rate this book';
+  static const libraryRatingSave = 'Save rating';
   static const libraryCurrentlyReading = 'Currently Reading';
   static const libraryCurrentlyReadingEmpty =
       'Books you are currently reading will appear here.';
@@ -46,6 +53,7 @@ abstract final class AppStrings {
   static const libraryShelfWantToRead = 'Want to Read';
   static const libraryShelfReading = 'Reading';
   static const libraryShelfFinished = 'Finished';
+  static const libraryFinishedOn = 'Finished on';
   static const exploreTrendingTitle = 'Top 20 Trending Books';
   static const exploreTrendingEmpty = 'No trending books right now.';
   static const exploreUnknownAuthor = 'Unknown author';
@@ -73,6 +81,10 @@ abstract final class AppStrings {
 
   static const bookDetailAbout = 'About this book';
   static const bookDetailSubjects = 'Subjects';
+  static const bookDetailAuthors = 'Authors';
+  static const bookDetailShowAllAuthors = 'View all';
+  static const bookDetailShowAllMoreByAuthors = 'View all';
+  static const bookDetailAllMoreByAuthorsTitle = 'More books by these authors';
   static const bookDetailShowAllSubjects = 'View all';
   static const bookDetailNoDescription = 'No description available.';
   static const bookDetailNoSubjects = 'No subjects listed.';

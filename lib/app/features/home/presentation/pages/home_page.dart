@@ -89,6 +89,12 @@ class HomePage extends StatelessWidget {
                 if (state.status == LibraryLoadStatus.loading &&
                     state.books.isEmpty)
                   const LinearProgressIndicator(color: AppColors.primary)
+                else if (readingBooks.isEmpty &&
+                    state.status == LibraryLoadStatus.failure)
+                  StatusMessage(
+                    message: state.errorMessage ?? AppStrings.libraryLoadFailed,
+                    onRetry: context.read<LibraryCubit>().load,
+                  )
                 else if (readingBooks.isEmpty)
                   const StatusMessage(
                     message: AppStrings.libraryCurrentlyReadingEmpty,
@@ -111,6 +117,9 @@ class HomePage extends StatelessWidget {
                       onProgressSelected: (pages) => context
                           .read<LibraryCubit>()
                           .updateProgress(book.book.workId, pages.$1, pages.$2),
+                      onRatingSelected: (rating) => context
+                          .read<LibraryCubit>()
+                          .updateRating(book.book.workId, rating),
                       onRemove: () => context.read<LibraryCubit>().removeBook(
                         book.book.workId,
                       ),

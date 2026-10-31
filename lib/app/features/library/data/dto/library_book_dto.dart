@@ -11,6 +11,7 @@ class LibraryBookDto {
     required this.currentPage,
     required this.totalPages,
     this.finishedAt,
+    this.rating,
   });
 
   final BookSummary book;
@@ -19,6 +20,7 @@ class LibraryBookDto {
   final int currentPage;
   final int? totalPages;
   final DateTime? finishedAt;
+  final int? rating;
 
   factory LibraryBookDto.fromFirestore(
     String documentId,
@@ -50,6 +52,7 @@ class LibraryBookDto {
       currentPage: currentPage,
       totalPages: totalPages,
       finishedAt: _toDateTime(data['finishedAt']),
+      rating: _toInt(data['rating']),
     );
   }
 
@@ -60,6 +63,7 @@ class LibraryBookDto {
     required int currentPage,
     int? totalPages,
     DateTime? finishedAt,
+    int? rating,
   }) => LibraryBookDto(
     book: book,
     shelf: shelf,
@@ -67,6 +71,7 @@ class LibraryBookDto {
     currentPage: currentPage,
     totalPages: totalPages,
     finishedAt: finishedAt,
+    rating: rating,
   );
 
   LibraryBook toEntity() => LibraryBook(
@@ -76,6 +81,7 @@ class LibraryBookDto {
     currentPage: currentPage,
     totalPages: totalPages,
     finishedAt: finishedAt,
+    rating: rating,
   );
 
   Map<String, Object?> toFirestore() => {
@@ -90,6 +96,7 @@ class LibraryBookDto {
     'currentPage': currentPage,
     if (totalPages != null) 'totalPages': totalPages,
     if (finishedAt != null) 'finishedAt': finishedAt,
+    if (rating != null) 'rating': rating,
   };
 
   static List<String> _stringList(Object? raw) =>
