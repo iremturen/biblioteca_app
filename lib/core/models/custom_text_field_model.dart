@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomTextFieldModel {
   final TextEditingController? controller;
@@ -14,7 +15,10 @@ class CustomTextFieldModel {
   final bool? enabled;
   final bool? readOnly;
   final int? maxLines;
+  final int? minLines;
   final int? maxLength;
+  final TextCapitalization textCapitalization;
+  final List<TextInputFormatter>? inputFormatters;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final String? Function(String?)? validator;
@@ -41,7 +45,10 @@ class CustomTextFieldModel {
     this.enabled,
     this.readOnly,
     this.maxLines,
+    this.minLines,
     this.maxLength,
+    this.textCapitalization = TextCapitalization.none,
+    this.inputFormatters,
     this.prefixIcon,
     this.suffixIcon,
     this.validator,

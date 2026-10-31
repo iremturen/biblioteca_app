@@ -42,6 +42,10 @@ class MoreBooksByAuthorButton extends StatelessWidget {
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: AppColors.mustardGold,
+              textStyle: const TextStyle(
+                decoration: TextDecoration.underline,
+                decorationColor: AppColors.mustardGold,
+              ),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               padding: EdgeInsets.symmetric(horizontal: AppSpacing.small.value),

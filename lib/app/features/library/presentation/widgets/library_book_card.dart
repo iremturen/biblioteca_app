@@ -18,6 +18,7 @@ class LibraryBookCard extends StatelessWidget {
     required this.onShelfSelected,
     required this.onProgressSelected,
     required this.onRatingSelected,
+    required this.onNoteSelected,
     required this.onRemove,
     this.showShelfActions = true,
   });
@@ -28,6 +29,7 @@ class LibraryBookCard extends StatelessWidget {
   final ValueChanged<LibraryShelfStatus> onShelfSelected;
   final Future<bool> Function((int, int) pages) onProgressSelected;
   final ValueChanged<int> onRatingSelected;
+  final ValueChanged<String> onNoteSelected;
   final VoidCallback onRemove;
   final bool showShelfActions;
 
@@ -65,6 +67,7 @@ class LibraryBookCard extends StatelessWidget {
               isBusy: isBusy,
               onShelfSelected: onShelfSelected,
               onRatingSelected: onRatingSelected,
+              onNoteSelected: onNoteSelected,
               onRemove: onRemove,
             ),
         ],

@@ -110,9 +110,27 @@ class LibraryBookCardHeader extends StatelessWidget {
                     ),
                   if (book.shelf == LibraryShelfStatus.finished &&
                       book.rating != null)
-                    Text(
-                      '★' * book.rating!,
-                      style: const TextStyle(color: AppColors.mustardGold),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CustomText(
+                          model: CustomTextModel(
+                            text: '★' * book.rating!,
+                            color: AppColors.mustardGold,
+                          ),
+                        ),
+                        SizedBox(width: AppSpacing.tiny.value),
+                        CustomText(
+                          model: CustomTextModel(
+                            text: '${book.rating}/5',
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: AppColors.warmGray,
+                                  fontWeight: AppFontWeight.medium.value,
+                                ),
+                          ),
+                        ),
+                      ],
                     ),
                 ],
               ),

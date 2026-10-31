@@ -96,70 +96,72 @@ class WelcomePage extends StatelessWidget {
                       AppSizes.pagePadding,
                       padding.bottom + AppSizes.pagePadding,
                     ),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: AppSizes.welcomeContentMaxWidth,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AppSizes.spacingSmall,
-                        children: [
-                          CustomButton(
-                            model: CustomButtonModel(
-                              text: AppStrings.signIn,
-                              height: AppSizes.buttonHeight,
-                              isExpanded: true,
-                              borderRadius: buttonShape,
-                              backgroundColor: colorScheme.primary,
-                              foregroundColor: colorScheme.onPrimary,
-                              textStyle: buttonTextStyle,
-                              onPressed: onSignIn,
-                            ),
-                          ),
-                          CustomButton(
-                            model: CustomButtonModel(
-                              text: AppStrings.signUp,
-                              height: AppSizes.buttonHeight,
-                              isExpanded: true,
-                              borderRadius: buttonShape,
-                              backgroundColor: AppColors.white,
-                              foregroundColor: colorScheme.primary,
-                              side: BorderSide(
-                                color: colorScheme.primary,
-                                width: AppSizes.welcomeBorderWidth,
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          maxWidth: AppSizes.welcomeContentMaxWidth,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: AppSizes.spacingSmall,
+                          children: [
+                            CustomButton(
+                              model: CustomButtonModel(
+                                text: AppStrings.signIn,
+                                height: AppSizes.buttonHeight,
+                                isExpanded: true,
+                                borderRadius: buttonShape,
+                                backgroundColor: colorScheme.primary,
+                                foregroundColor: colorScheme.onPrimary,
+                                textStyle: buttonTextStyle,
+                                onPressed: onSignIn,
                               ),
-                              textStyle: buttonTextStyle,
-                              onPressed: onSignUp,
                             ),
-                          ),
-                          CustomText(
-                            model: CustomTextModel(
-                              spans: [
-                                const TextSpan(
-                                  text: AppStrings.welcomeTermsPrefix,
+                            CustomButton(
+                              model: CustomButtonModel(
+                                text: AppStrings.signUp,
+                                height: AppSizes.buttonHeight,
+                                isExpanded: true,
+                                borderRadius: buttonShape,
+                                backgroundColor: AppColors.white,
+                                foregroundColor: colorScheme.primary,
+                                side: BorderSide(
+                                  color: colorScheme.primary,
+                                  width: AppSizes.welcomeBorderWidth,
                                 ),
-                                TextSpan(
-                                  text: AppStrings.welcomeTerms,
-                                  style: linkStyle,
-                                ),
-                                const TextSpan(
-                                  text: AppStrings.welcomeTermsJoin,
-                                ),
-                                TextSpan(
-                                  text: AppStrings.welcomePrivacy,
-                                  style: linkStyle,
-                                ),
-                                const TextSpan(
-                                  text: AppStrings.welcomeTermsSuffix,
-                                ),
-                              ],
-                              textAlign: TextAlign.center,
-                              fontSize: AppSizes.welcomeTermsFontSize,
-                              height: AppSizes.onboardingSubtitleLineHeight,
-                              style: termsStyle,
+                                textStyle: buttonTextStyle,
+                                onPressed: onSignUp,
+                              ),
                             ),
-                          ),
-                        ],
+                            CustomText(
+                              model: CustomTextModel(
+                                spans: [
+                                  const TextSpan(
+                                    text: AppStrings.welcomeTermsPrefix,
+                                  ),
+                                  TextSpan(
+                                    text: AppStrings.welcomeTerms,
+                                    style: linkStyle,
+                                  ),
+                                  const TextSpan(
+                                    text: AppStrings.welcomeTermsJoin,
+                                  ),
+                                  TextSpan(
+                                    text: AppStrings.welcomePrivacy,
+                                    style: linkStyle,
+                                  ),
+                                  const TextSpan(
+                                    text: AppStrings.welcomeTermsSuffix,
+                                  ),
+                                ],
+                                textAlign: TextAlign.center,
+                                fontSize: AppSizes.welcomeTermsFontSize,
+                                height: AppSizes.onboardingSubtitleLineHeight,
+                                style: termsStyle,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

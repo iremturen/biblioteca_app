@@ -95,7 +95,6 @@ abstract final class AppSizes {
   static const double libraryStatsCardPadding = 12;
   static const double libraryStatsCardRadius = 16;
   static const int libraryBookTitleMaxLines = 2;
-  static const int exploreCategoryGridColumns = 2;
   static const int exploreBookTitleMaxLines = 1;
   static const int exploreCategoryTitleMaxLines = 2;
   static const int exploreCategoryBookTitleMaxLines = 2;
