@@ -39,11 +39,11 @@ class CustomBottomNavBar extends StatelessWidget {
       pillStyle: const LiquidGlassTabPillStyle(
         mode: LiquidGlassPillMode.impellerOnly,
         animated: true,
-        color: Color(0x4D176B58),
+        color: AppColors.navPill,
         blur: 3,
       ),
       style: LiquidGlassTabBar.defaultStyle.copyWith(
-        color: const Color(0xE6FCFBF7),
+        color: AppColors.glassBackground,
         blur: 14,
         refractionIndex: 1.015,
         shadow: const LiquidGlassShadow(

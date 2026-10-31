@@ -24,4 +24,11 @@ abstract final class AppColors {
 
   // Borders and dividers
   static const Color borderGray = Color(0xFFE5E4DF);
+
+  // Translucent surfaces and shadows
+  static const Color glassBackground = Color(0xE6FCFBF7);
+  static const Color menuGlass = Color(0x99FCFBF7);
+  static const Color menuSurface = Color(0xD9FCFBF7);
+  static const Color navPill = Color(0x4D176B58);
+  static const Color coverShadow = Color(0x1A000000);
 }

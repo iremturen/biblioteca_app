@@ -1,26 +1,13 @@
-class ReviewState {
-  const ReviewState({
-    this.isSaving = false,
-    this.selectedRating = 0,
-    this.noteInput = '',
-    this.errorMessage,
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final bool isSaving;
-  final int selectedRating;
-  final String noteInput;
-  final String? errorMessage;
+part 'review_state.freezed.dart';
 
-  ReviewState copyWith({
-    bool? isSaving,
-    int? selectedRating,
-    String? noteInput,
+@freezed
+abstract class ReviewState with _$ReviewState {
+  const factory ReviewState({
+    @Default(false) bool isSaving,
+    @Default(0) int selectedRating,
+    @Default('') String noteInput,
     String? errorMessage,
-    bool clearErrorMessage = false,
-  }) => ReviewState(
-    isSaving: isSaving ?? this.isSaving,
-    selectedRating: selectedRating ?? this.selectedRating,
-    noteInput: noteInput ?? this.noteInput,
-    errorMessage: clearErrorMessage ? null : errorMessage ?? this.errorMessage,
-  );
+  }) = _ReviewState;
 }

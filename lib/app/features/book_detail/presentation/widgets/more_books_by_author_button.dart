@@ -72,30 +72,35 @@ class MoreBooksByAuthorButton extends StatelessWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              Text(
-                AppStrings.bookDetailAllMoreByAuthorsTitle,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              SizedBox(height: AppSpacing.medium.value),
-              Wrap(
-                spacing: AppSpacing.small.value,
-                runSpacing: AppSpacing.small.value,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.medium.value,
                 children: [
-                  for (final author in linkedAuthors)
-                    CustomChip(
-                      label:
-                          '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
-                      backgroundColor: AppColors.mustardGold.withValues(
-                        alpha: 0.16,
-                      ),
-                      textColor: AppColors.mustardGold,
-                      borderColor: AppColors.mustardGold,
-                      trailingIcon: Icons.arrow_forward_rounded,
-                      onTap: () {
-                        Navigator.of(sheetContext).pop();
-                        onAuthorSelected(author);
-                      },
-                    ),
+                  Text(
+                    AppStrings.bookDetailAllMoreByAuthorsTitle,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  Wrap(
+                    spacing: AppSpacing.small.value,
+                    runSpacing: AppSpacing.small.value,
+                    children: [
+                      for (final author in linkedAuthors)
+                        CustomChip(
+                          label:
+                              '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
+                          backgroundColor: AppColors.mustardGold.withValues(
+                            alpha: 0.16,
+                          ),
+                          textColor: AppColors.mustardGold,
+                          borderColor: AppColors.mustardGold,
+                          trailingIcon: Icons.arrow_forward_rounded,
+                          onTap: () {
+                            Navigator.of(sheetContext).pop();
+                            onAuthorSelected(author);
+                          },
+                        ),
+                    ],
+                  ),
                 ],
               ),
             ],

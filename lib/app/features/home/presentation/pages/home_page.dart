@@ -70,81 +70,95 @@ class HomePage extends StatelessWidget {
                         MediaQuery.viewPaddingOf(context).bottom,
                   ),
                   children: [
-                    AnnualReadingGoalCard(
-                      goal: profileState.annualReadingGoal,
-                      booksCompleted: booksCompleted,
-                      year: currentYear,
-                    ),
-                    SizedBox(height: AppSpacing.large.value),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: AppSpacing.large.value,
                       children: [
-                        CustomText(
-                          model: CustomTextModel(
-                            text: AppStrings.libraryCurrentlyReading,
-                            fontSize: AppFontSize.large.value,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        AnnualReadingGoalCard(
+                          goal: profileState.annualReadingGoal,
+                          booksCompleted: booksCompleted,
+                          year: currentYear,
                         ),
-                        TextButton(
-                          onPressed: onSeeAllReading,
-                          child: const CustomText(
-                            model: CustomTextModel(
-                              text: AppStrings.librarySeeAll,
-                              style: TextStyle(
-                                decoration: TextDecoration.underline,
-                              ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: AppSpacing.small.value,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                CustomText(
+                                  model: CustomTextModel(
+                                    text: AppStrings.libraryCurrentlyReading,
+                                    fontSize: AppFontSize.large.value,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: onSeeAllReading,
+                                  child: const CustomText(
+                                    model: CustomTextModel(
+                                      text: AppStrings.librarySeeAll,
+                                      style: TextStyle(
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
+                            if (state.status == LibraryLoadStatus.loading &&
+                                state.books.isEmpty)
+                              const LinearProgressIndicator(
+                                color: AppColors.primary,
+                                backgroundColor: AppColors.softSage,
+                              )
+                            else if (readingBooks.isEmpty &&
+                                state.status == LibraryLoadStatus.failure)
+                              StatusMessage(
+                                message:
+                                    state.errorMessage ??
+                                    AppStrings.libraryLoadFailed,
+                                onRetry: context.read<LibraryCubit>().load,
+                              )
+                            else if (readingBooks.isEmpty)
+                              const StatusMessage(
+                                message:
+                                    AppStrings.libraryCurrentlyReadingEmpty,
+                                messageColor: AppColors.warmGray,
+                              )
+                            else
+                              for (final book in readingBooks)
+                                LibraryBookCard(
+                                  book: book,
+                                  isBusy: state.isMutating,
+                                  onBookSelected: () => context.pushNamed<void>(
+                                    AppRoutes.bookDetailName,
+                                    pathParameters: {
+                                      'workId': book.book.workId,
+                                    },
+                                    extra: book.book,
+                                  ),
+                                  onShelfSelected: (shelf) => context
+                                      .read<LibraryCubit>()
+                                      .updateShelf(book.book.workId, shelf),
+                                  onProgressSelected: (pages) => context
+                                      .read<LibraryCubit>()
+                                      .updateProgress(
+                                        book.book.workId,
+                                        pages.$1,
+                                        pages.$2,
+                                      ),
+                                  onRatingSelected: (_) {},
+                                  onNoteSelected: (_) {},
+                                  onRemove: () => context
+                                      .read<LibraryCubit>()
+                                      .removeBook(book.book.workId),
+                                  showShelfActions: false,
+                                ),
+                          ],
                         ),
                       ],
                     ),
-                    if (state.status == LibraryLoadStatus.loading &&
-                        state.books.isEmpty)
-                      const LinearProgressIndicator(
-                        color: AppColors.primary,
-                        backgroundColor: AppColors.softSage,
-                      )
-                    else if (readingBooks.isEmpty &&
-                        state.status == LibraryLoadStatus.failure)
-                      StatusMessage(
-                        message:
-                            state.errorMessage ?? AppStrings.libraryLoadFailed,
-                        onRetry: context.read<LibraryCubit>().load,
-                      )
-                    else if (readingBooks.isEmpty)
-                      const StatusMessage(
-                        message: AppStrings.libraryCurrentlyReadingEmpty,
-                        messageColor: AppColors.warmGray,
-                      )
-                    else
-                      for (final book in readingBooks) ...[
-                        SizedBox(height: AppSpacing.small.value),
-                        LibraryBookCard(
-                          book: book,
-                          isBusy: state.isMutating,
-                          onBookSelected: () => context.pushNamed<void>(
-                            AppRoutes.bookDetailName,
-                            pathParameters: {'workId': book.book.workId},
-                            extra: book.book,
-                          ),
-                          onShelfSelected: (shelf) => context
-                              .read<LibraryCubit>()
-                              .updateShelf(book.book.workId, shelf),
-                          onProgressSelected: (pages) =>
-                              context.read<LibraryCubit>().updateProgress(
-                                book.book.workId,
-                                pages.$1,
-                                pages.$2,
-                              ),
-                          onRatingSelected: (_) {},
-                          onNoteSelected: (_) {},
-                          onRemove: () => context
-                              .read<LibraryCubit>()
-                              .removeBook(book.book.workId),
-                          showShelfActions: false,
-                        ),
-                      ],
                   ],
                 );
               },

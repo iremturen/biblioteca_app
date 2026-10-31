@@ -285,6 +285,7 @@ class _CategoryBookCard extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacing.small.value),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.tiny.value,
             children: [
               Expanded(
                 child: SizedBox(
@@ -308,26 +309,30 @@ class _CategoryBookCard extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: AppSpacing.tiny.value),
-              CustomText(
-                model: CustomTextModel(
-                  text: book.title,
-                  maxLines: AppSizes.exploreCategoryBookTitleMaxLines,
-                  overflow: TextOverflow.ellipsis,
-                  fontSize: AppFontSize.small.value,
-                  fontWeight: AppFontWeight.bold.value,
-                ),
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: book.authorNames.isEmpty
-                      ? AppStrings.exploreUnknownAuthor
-                      : book.authorNames.first,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  fontSize: AppFontSize.tiny.value,
-                  color: AppColors.warmGray,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    model: CustomTextModel(
+                      text: book.title,
+                      maxLines: AppSizes.exploreCategoryBookTitleMaxLines,
+                      overflow: TextOverflow.ellipsis,
+                      fontSize: AppFontSize.small.value,
+                      fontWeight: AppFontWeight.bold.value,
+                    ),
+                  ),
+                  CustomText(
+                    model: CustomTextModel(
+                      text: book.authorNames.isEmpty
+                          ? AppStrings.exploreUnknownAuthor
+                          : book.authorNames.first,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      fontSize: AppFontSize.tiny.value,
+                      color: AppColors.warmGray,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

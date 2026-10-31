@@ -1,10 +1,12 @@
 import '../../../../../core/errors/result.dart';
 import '../models/book_search_page.dart';
 import '../models/subject_books_page.dart';
+import '../models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
 
 abstract class ExploreRepository {
-  Future<Result<List<BookSummary>>> loadTrendingBooks({
+  Future<Result<List<BookSummary>>> loadTrendingBooks(
+    TrendingPeriod period, {
     void Function(List<BookSummary> books)? onStale,
   });
 

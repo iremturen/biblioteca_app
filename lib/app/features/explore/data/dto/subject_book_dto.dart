@@ -1,46 +1,61 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/utils/json_values.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 
-class SubjectBookDto {
-  const SubjectBookDto({
-    required this.key,
-    required this.title,
-    this.authorNames = const [],
-    this.authorKeys = const [],
-    this.coverId,
-  });
+part 'subject_book_dto.freezed.dart';
+part 'subject_book_dto.g.dart';
 
-  final String key;
-  final String title;
-  final List<String> authorNames;
-  final List<String> authorKeys;
-  final int? coverId;
+Map<String, dynamic> _normalizeSubjectBook(Map<String, dynamic> json) {
+  if (json.containsKey('authorNames')) return json;
 
-  factory SubjectBookDto.fromJson(Map<String, dynamic> json) {
-    final authors = json['authors'];
-    return SubjectBookDto(
-      key: json['key'] as String? ?? '',
-      title: json['title'] as String? ?? '',
-      authorNames: authors is List
-          ? authors
-                .whereType<Map<String, dynamic>>()
-                .map((author) => author['name'])
-                .whereType<String>()
-                .toList()
-          : const [],
-      authorKeys: json['author_keys'] is List
-          ? (json['author_keys'] as List<dynamic>).whereType<String>().toList()
-          : authors is List
-          ? authors
-                .whereType<Map<String, dynamic>>()
-                .map((author) => author['key'])
-                .whereType<String>()
-                .map(_authorId)
-                .toList()
-          : const [],
-      coverId: _intValue(json['cover_id']),
-    );
+  final authors = json['authors'];
+  final names = <String>[];
+  final keys = <String>[];
+  if (json['author_keys'] is List) {
+    keys.addAll((json['author_keys'] as List).whereType<String>());
   }
+  if (authors is List) {
+    for (final author in authors.whereType<Map>()) {
+      final name = author['name'];
+      if (name is String) names.add(name);
+      if (json['author_keys'] is! List) {
+        final key = author['key'];
+        if (key is String) {
+          keys.add(
+            key.startsWith('/authors/')
+                ? key.substring('/authors/'.length)
+                : key,
+          );
+        }
+      }
+    }
+  }
+
+  return {
+    'key': json['key'],
+    'title': json['title'],
+    'authorNames': names,
+    'authorKeys': keys,
+    'coverId': json['coverId'] ?? json['cover_id'],
+  };
+}
+
+@freezed
+abstract class SubjectBookDto with _$SubjectBookDto {
+  const SubjectBookDto._();
+
+  const factory SubjectBookDto({
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String key,
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String title,
+    @JsonKey(fromJson: stringList) @Default([]) List<String> authorNames,
+    @JsonKey(fromJson: stringList) @Default([]) List<String> authorKeys,
+    @JsonKey(fromJson: intOrNull) int? coverId,
+  }) = _SubjectBookDto;
+
+  factory SubjectBookDto.fromJson(Map<String, dynamic> json) =>
+      _$SubjectBookDtoFromJson(_normalizeSubjectBook(json));
 
   BookSummary toEntity() {
     final id = key.startsWith('/works/')
@@ -54,25 +69,22 @@ class SubjectBookDto {
       coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
     );
   }
-
-  static int? _intValue(Object? value) => value is num ? value.toInt() : null;
-
-  static String _authorId(String key) =>
-      key.startsWith('/authors/') ? key.substring('/authors/'.length) : key;
 }
 
-class SubjectBooksPageDto {
-  const SubjectBooksPageDto({
-    required this.books,
-    required this.nextOffset,
-    required this.hasMore,
-  });
+@freezed
+abstract class SubjectBooksPageDto with _$SubjectBooksPageDto {
+  const SubjectBooksPageDto._();
 
-  final List<SubjectBookDto> books;
-  final int nextOffset;
-  final bool hasMore;
+  const factory SubjectBooksPageDto({
+    @Default([]) List<SubjectBookDto> books,
+    @Default(0) int nextOffset,
+    @Default(false) bool hasMore,
+  }) = _SubjectBooksPageDto;
 
-  factory SubjectBooksPageDto.fromJson(
+  factory SubjectBooksPageDto.fromJson(Map<String, dynamic> json) =>
+      _$SubjectBooksPageDtoFromJson(json);
+
+  factory SubjectBooksPageDto.fromResponse(
     int offset,
     int pageSize,
     Map<String, dynamic> json,
@@ -98,37 +110,4 @@ class SubjectBooksPageDto {
       hasMore: hasMore,
     );
   }
-
-  factory SubjectBooksPageDto.fromCache(Map<String, dynamic> json) =>
-      SubjectBooksPageDto(
-        books: (json['books'] as List<dynamic>? ?? const [])
-            .whereType<Map<String, dynamic>>()
-            .map(SubjectBookDto.fromJson)
-            .toList(),
-        nextOffset: json['nextOffset'] as int? ?? 0,
-        hasMore: json['hasMore'] as bool? ?? false,
-      );
-
-  Map<String, Object?> toJson() => {
-    'books': books
-        .map(
-          (book) => {
-            'key': book.key,
-            'title': book.title,
-            'authors': List.generate(
-              book.authorNames.length,
-              (index) => {
-                'name': book.authorNames[index],
-                if (index < book.authorKeys.length)
-                  'key': '/authors/${book.authorKeys[index]}',
-              },
-            ),
-            'author_keys': book.authorKeys,
-            'cover_id': book.coverId,
-          },
-        )
-        .toList(),
-    'nextOffset': nextOffset,
-    'hasMore': hasMore,
-  };
 }

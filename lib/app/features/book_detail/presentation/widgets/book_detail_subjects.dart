@@ -87,28 +87,33 @@ class BookDetailSubjects extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacing.large.value),
           child: ListView(
             children: [
-              CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.bookDetailSubjects,
-                  fontSize: AppFontSize.large.value,
-                  fontWeight: AppFontWeight.bold.value,
-                ),
-              ),
-              SizedBox(height: AppSpacing.medium.value),
-              Wrap(
-                spacing: AppSizes.bookDetailSubjectChipSpacing,
-                runSpacing: AppSizes.bookDetailSubjectChipSpacing,
-                children: subjects.map((value) {
-                  return CustomChip(
-                    label: value,
-                    backgroundColor: AppColors.terracotta.withValues(
-                      alpha: 0.12,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.medium.value,
+                children: [
+                  CustomText(
+                    model: CustomTextModel(
+                      text: AppStrings.bookDetailSubjects,
+                      fontSize: AppFontSize.large.value,
+                      fontWeight: AppFontWeight.bold.value,
                     ),
-                    textColor: AppColors.terracotta,
-                    borderColor: AppColors.terracotta,
-                    fontSize: AppFontSize.tiny,
-                  );
-                }).toList(),
+                  ),
+                  Wrap(
+                    spacing: AppSizes.bookDetailSubjectChipSpacing,
+                    runSpacing: AppSizes.bookDetailSubjectChipSpacing,
+                    children: subjects.map((value) {
+                      return CustomChip(
+                        label: value,
+                        backgroundColor: AppColors.terracotta.withValues(
+                          alpha: 0.12,
+                        ),
+                        textColor: AppColors.terracotta,
+                        borderColor: AppColors.terracotta,
+                        fontSize: AppFontSize.tiny,
+                      );
+                    }).toList(),
+                  ),
+                ],
               ),
             ],
           ),

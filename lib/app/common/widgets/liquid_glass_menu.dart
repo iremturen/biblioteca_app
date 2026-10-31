@@ -65,7 +65,7 @@ class LiquidGlassMenu extends StatelessWidget {
           borderAlpha: 0.9,
           blur: 18,
           magnification: 1.04,
-          color: const Color(0x99FCFBF7),
+          color: AppColors.menuGlass,
           child: SizedBox(
             width: menuWidth,
             child: Padding(
@@ -121,11 +121,9 @@ class LiquidGlassMenuItem extends StatelessWidget {
       ),
     ),
     child: Row(
+      spacing: AppSpacing.small.value,
       children: [
-        if (icon != null) ...[
-          Icon(icon, size: 18),
-          SizedBox(width: AppSpacing.small.value),
-        ],
+        if (icon != null) Icon(icon, size: 18),
         Expanded(
           child: CustomText(
             model: CustomTextModel(

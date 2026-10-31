@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../../../../../core/services/json_cache_store.dart';
+import '../../../domain/models/trending_period.dart';
 import '../../dto/book_search_page_dto.dart';
 import '../../dto/subject_book_dto.dart';
 import '../../dto/trending_book_dto.dart';
@@ -8,11 +9,9 @@ import '../../dto/trending_book_dto.dart';
 class ExploreLocalDataSource {
   ExploreLocalDataSource(this._cacheStore);
 
-  static const trendingDuration = Duration(hours: 6);
+  static const trendingDuration = Duration(hours: 24);
   static const subjectDuration = Duration(hours: 24);
   static const searchDuration = Duration(hours: 1);
-
-  static const _trendingKey = 'explore_trending_books_v1';
 
   final JsonCacheStore _cacheStore;
 
@@ -20,9 +19,11 @@ class ExploreLocalDataSource {
   ///
   /// Kayıt bulunamaz veya okunamazsa `null`, varsa kayıt zamanı ve
   /// [TrendingBookDto] listesini içeren bir [CachedJsonEntry] döndürür.
-  CachedJsonEntry<List<TrendingBookDto>>? readTrendingBooks() {
+  CachedJsonEntry<List<TrendingBookDto>>? readTrendingBooks(
+    TrendingPeriod period,
+  ) {
     return _cacheStore.read(
-      _trendingKey,
+      _trendingKey(period),
       decode: (json) => (json['books'] as List<dynamic>)
           .whereType<Map<String, dynamic>>()
           .map(TrendingBookDto.fromJson)
@@ -30,16 +31,22 @@ class ExploreLocalDataSource {
     );
   }
 
-  /// Trend kitaplarını cache JSON biçiminde Hive'a yazar.
+  /// Trend kitaplarını seçilen dönem için cache JSON biçiminde Hive'a yazar.
   ///
   /// Kayıt zamanı da [JsonCacheStore] tarafından eklenir.
-  Future<void> writeTrendingBooks(List<TrendingBookDto> books) {
+  Future<void> writeTrendingBooks(
+    TrendingPeriod period,
+    List<TrendingBookDto> books,
+  ) {
     return _cacheStore.write(
-      _trendingKey,
+      _trendingKey(period),
       books,
-      encode: (items) => {'books': items.map(_trendingToJson).toList()},
+      encode: (items) => {'books': items.map((book) => book.toJson()).toList()},
     );
   }
+
+  String _trendingKey(TrendingPeriod period) =>
+      'explore_trending_${period.name}_v1';
 
   /// [query] ve [page] için saklanmış arama sonuçlarını okur.
   ///
@@ -73,7 +80,7 @@ class ExploreLocalDataSource {
   ) {
     return _cacheStore.read(
       _subjectKey(subjectKey, offset),
-      decode: SubjectBooksPageDto.fromCache,
+      decode: SubjectBooksPageDto.fromJson,
     );
   }
 
@@ -95,20 +102,10 @@ class ExploreLocalDataSource {
   /// Sorgu küçük harfe çevrilip Base64 URL biçiminde kodlanır.
   String _searchKey(String query, int page) {
     final encodedQuery = base64Url.encode(utf8.encode(query.toLowerCase()));
-    return 'explore_search_${encodedQuery}_$page';
+    return 'explore_search_${encodedQuery}_${page}_v2';
   }
 
   /// Subject cache kaydı için sürümlenmiş anahtar üretir.
   String _subjectKey(String subjectKey, int offset) =>
       'explore_subject_${subjectKey}_${offset}_v2';
-
-  /// Trend kitap DTO'sunu cache formatında saklanacak JSON'a dönüştürür.
-  Map<String, Object?> _trendingToJson(TrendingBookDto book) => {
-    'key': book.key,
-    'title': book.title,
-    'author_name': book.authorNames,
-    'author_key': book.authorKeys,
-    'cover_i': book.coverId,
-    'first_publish_year': book.firstPublishYear,
-  };
 }

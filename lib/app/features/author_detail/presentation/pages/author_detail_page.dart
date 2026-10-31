@@ -102,45 +102,54 @@ class _AuthorDetailContent extends StatelessWidget {
               MediaQuery.viewPaddingOf(context).bottom,
         ),
         children: [
-          AuthorProfileHeader(reference: state.reference, author: author),
-          SizedBox(height: AppSpacing.large.value),
-          if (state.status == AuthorDetailStatus.failure)
-            StatusMessage(
-              message: state.errorMessage ?? AppStrings.authorDetailFailed,
-              onRetry: cubit.retryAuthor,
-            )
-          else
-            AuthorBioSection(
-              bio: author?.bio,
-              isExpanded: state.isBioExpanded,
-              onExpandedChanged: cubit.setBioExpanded,
-              birthDate: author?.birthDate,
-              deathDate: author?.deathDate,
-            ),
-          SizedBox(height: AppSpacing.large.value),
-          CustomText(
-            model: CustomTextModel(
-              text: AppStrings.authorWorksTitle,
-              fontSize: AppFontSize.large.value,
-              fontWeight: AppFontWeight.bold.value,
-            ),
-          ),
-          SizedBox(height: AppSpacing.small.value),
-          AuthorWorksList(
-            books: state.works,
-            authorName: displayedAuthorName,
-            isLoading: state.isLoadingWorks,
-            isLoadingMore: state.isLoadingMore,
-            hasReachedEnd: state.hasReachedEnd,
-            errorMessage: state.worksErrorMessage,
-            onRetry: cubit.retryWorks,
-            onRetryMore: cubit.loadMoreWorks,
-            onBookSelected: (book) => _openBookDetail(
-              context,
-              book,
-              state.reference,
-              displayedAuthorName,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.large.value,
+            children: [
+              AuthorProfileHeader(reference: state.reference, author: author),
+              if (state.status == AuthorDetailStatus.failure)
+                StatusMessage(
+                  message: state.errorMessage ?? AppStrings.authorDetailFailed,
+                  onRetry: cubit.retryAuthor,
+                )
+              else
+                AuthorBioSection(
+                  bio: author?.bio,
+                  isExpanded: state.isBioExpanded,
+                  onExpandedChanged: cubit.setBioExpanded,
+                  birthDate: author?.birthDate,
+                  deathDate: author?.deathDate,
+                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.small.value,
+                children: [
+                  CustomText(
+                    model: CustomTextModel(
+                      text: AppStrings.authorWorksTitle,
+                      fontSize: AppFontSize.large.value,
+                      fontWeight: AppFontWeight.bold.value,
+                    ),
+                  ),
+                  AuthorWorksList(
+                    books: state.works,
+                    authorName: displayedAuthorName,
+                    isLoading: state.isLoadingWorks,
+                    isLoadingMore: state.isLoadingMore,
+                    hasReachedEnd: state.hasReachedEnd,
+                    errorMessage: state.worksErrorMessage,
+                    onRetry: cubit.retryWorks,
+                    onRetryMore: cubit.loadMoreWorks,
+                    onBookSelected: (book) => _openBookDetail(
+                      context,
+                      book,
+                      state.reference,
+                      displayedAuthorName,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),

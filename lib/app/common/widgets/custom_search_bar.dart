@@ -84,7 +84,7 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                 shape: LiquidGlassShape.continuousRoundedRectangle(
                   cornerRadius: radius - AppBorderWidth.normal.value,
                 ),
-                color: const Color(0xE6FCFBF7),
+                color: AppColors.glassBackground,
                 blur: _glassBlur,
                 refractionIndex: _glassRefractionIndex,
                 shadow: const LiquidGlassShadow(

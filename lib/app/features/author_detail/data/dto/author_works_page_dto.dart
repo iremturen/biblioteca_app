@@ -1,19 +1,78 @@
-import '../../../../common/utils/open_library_cover_url.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/utils/json_values.dart';
+import '../../../../common/utils/open_library_cover_url.dart';
 import '../../domain/models/author_works_page.dart';
 
-class AuthorWorksPageDto {
-  const AuthorWorksPageDto({
-    required this.books,
-    required this.nextOffset,
-    required this.hasMore,
-  });
+part 'author_works_page_dto.freezed.dart';
+part 'author_works_page_dto.g.dart';
 
-  final List<AuthorWorkDto> books;
-  final int nextOffset;
-  final bool hasMore;
+int? _firstCoverId(Object? raw) {
+  if (raw is! List) return null;
+  for (final value in raw) {
+    final id = intOrNull(value);
+    if (id != null && id > 0) return id;
+  }
+  return null;
+}
 
-  factory AuthorWorksPageDto.fromJson(
+@freezed
+abstract class AuthorWorkDto with _$AuthorWorkDto {
+  const AuthorWorkDto._();
+
+  const factory AuthorWorkDto({
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String workId,
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String title,
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String authorId,
+    @JsonKey(fromJson: intOrNull) int? coverId,
+    @JsonKey(fromJson: intOrNull) int? firstPublishYear,
+  }) = _AuthorWorkDto;
+
+  factory AuthorWorkDto.fromJson(Map<String, dynamic> json) =>
+      _$AuthorWorkDtoFromJson(json);
+
+  factory AuthorWorkDto.fromResponse(
+    String authorId,
+    Map<String, dynamic> json,
+  ) {
+    final key = json['key'] as String? ?? '';
+    return AuthorWorkDto(
+      workId: key.startsWith('/works/') ? key.substring('/works/'.length) : key,
+      title: json['title'] as String? ?? '',
+      authorId: authorId,
+      coverId:
+          _firstCoverId(json['covers']) ??
+          intOrNull(json['cover_id']) ??
+          intOrNull(json['cover_i']),
+      firstPublishYear: intOrNull(json['first_publish_year']),
+    );
+  }
+
+  BookSummary toEntity() => BookSummary(
+    workId: workId,
+    title: title,
+    authorNames: const [],
+    authorKeys: [authorId],
+    coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
+    firstPublishYear: firstPublishYear,
+  );
+}
+
+@freezed
+abstract class AuthorWorksPageDto with _$AuthorWorksPageDto {
+  const AuthorWorksPageDto._();
+
+  const factory AuthorWorksPageDto({
+    @Default([]) List<AuthorWorkDto> books,
+    @Default(0) int nextOffset,
+    @Default(false) bool hasMore,
+  }) = _AuthorWorksPageDto;
+
+  factory AuthorWorksPageDto.fromJson(Map<String, dynamic> json) =>
+      _$AuthorWorksPageDtoFromJson(json);
+
+  factory AuthorWorksPageDto.fromResponse(
     String authorId,
     int offset,
     Map<String, dynamic> json,
@@ -24,7 +83,7 @@ class AuthorWorksPageDto {
     }
     final books = entries
         .whereType<Map<String, dynamic>>()
-        .map((entry) => AuthorWorkDto.fromJson(authorId, entry))
+        .map((entry) => AuthorWorkDto.fromResponse(authorId, entry))
         .where((book) => book.workId.isNotEmpty && book.title.isNotEmpty)
         .toList();
     final links = json['links'];
@@ -44,89 +103,4 @@ class AuthorWorksPageDto {
     nextOffset: nextOffset,
     hasMore: hasMore,
   );
-
-  Map<String, Object?> toJson() => {
-    'books': books.map((book) => book.toJson()).toList(),
-    'nextOffset': nextOffset,
-    'hasMore': hasMore,
-  };
-
-  factory AuthorWorksPageDto.fromCache(Map<String, dynamic> json) =>
-      AuthorWorksPageDto(
-        books: (json['books'] as List<dynamic>? ?? const [])
-            .whereType<Map<String, dynamic>>()
-            .map(AuthorWorkDto.fromCache)
-            .toList(),
-        nextOffset: json['nextOffset'] as int? ?? 0,
-        hasMore: json['hasMore'] as bool? ?? false,
-      );
-}
-
-class AuthorWorkDto {
-  const AuthorWorkDto({
-    required this.workId,
-    required this.title,
-    required this.authorId,
-    this.coverId,
-    this.firstPublishYear,
-  });
-
-  final String workId;
-  final String title;
-  final String authorId;
-  final int? coverId;
-  final int? firstPublishYear;
-
-  factory AuthorWorkDto.fromJson(String authorId, Map<String, dynamic> json) {
-    final key = json['key'] as String? ?? '';
-    return AuthorWorkDto(
-      workId: _workId(key),
-      title: json['title'] as String? ?? '',
-      authorId: authorId,
-      coverId:
-          _coverId(json['covers']) ??
-          _toInt(json['cover_id']) ??
-          _toInt(json['cover_i']),
-      firstPublishYear: _toInt(json['first_publish_year']),
-    );
-  }
-
-  factory AuthorWorkDto.fromCache(Map<String, dynamic> json) => AuthorWorkDto(
-    workId: json['workId'] as String? ?? '',
-    title: json['title'] as String? ?? '',
-    authorId: json['authorId'] as String? ?? '',
-    coverId: _toInt(json['coverId']),
-    firstPublishYear: _toInt(json['firstPublishYear']),
-  );
-
-  BookSummary toEntity() => BookSummary(
-    workId: workId,
-    title: title,
-    authorNames: const [],
-    authorKeys: [authorId],
-    coverUrl: OpenLibraryCoverUrl.fromCoverId(coverId),
-    firstPublishYear: firstPublishYear,
-  );
-
-  Map<String, Object?> toJson() => {
-    'workId': workId,
-    'title': title,
-    'authorId': authorId,
-    'coverId': coverId,
-    'firstPublishYear': firstPublishYear,
-  };
-
-  static String _workId(String key) =>
-      key.startsWith('/works/') ? key.substring('/works/'.length) : key;
-
-  static int? _coverId(Object? raw) {
-    if (raw is! List) return null;
-    for (final value in raw) {
-      final id = _toInt(value);
-      if (id != null && id > 0) return id;
-    }
-    return null;
-  }
-
-  static int? _toInt(Object? raw) => raw is num ? raw.toInt() : null;
 }

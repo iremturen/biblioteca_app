@@ -21,7 +21,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       state.copyWith(
         progressCurrentPageInput: currentPage.toString(),
         progressTotalPagesInput: totalPages?.toString() ?? '',
-        clearProgressInputError: true,
+        progressInputError: null,
       ),
     );
   }
@@ -30,7 +30,7 @@ class LibraryCubit extends Cubit<LibraryState> {
     emit(
       state.copyWith(
         progressCurrentPageInput: value,
-        clearProgressInputError: true,
+        progressInputError: null,
       ),
     );
   }
@@ -39,7 +39,7 @@ class LibraryCubit extends Cubit<LibraryState> {
     emit(
       state.copyWith(
         progressTotalPagesInput: value,
-        clearProgressInputError: true,
+        progressInputError: null,
       ),
     );
   }
@@ -65,7 +65,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       state.copyWith(
         progressCurrentPageInput: '',
         progressTotalPagesInput: '',
-        clearProgressInputError: true,
+        progressInputError: null,
       ),
     );
   }
@@ -75,7 +75,7 @@ class LibraryCubit extends Cubit<LibraryState> {
     emit(
       state.copyWith(
         status: LibraryLoadStatus.loading,
-        clearErrorMessage: true,
+        errorMessage: null,
       ),
     );
     final result = await _repository.loadBooks();
@@ -90,7 +90,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                 : LibraryLoadStatus.success,
             books: books,
             isMutating: false,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):
@@ -115,7 +115,7 @@ class LibraryCubit extends Cubit<LibraryState> {
 
   Future<void> saveBook(BookSummary book, LibraryShelfStatus shelf) async {
     _loadGeneration++;
-    emit(state.copyWith(isMutating: true, clearErrorMessage: true));
+    emit(state.copyWith(isMutating: true, errorMessage: null));
     final result = await _repository.saveBook(book, shelf);
     if (isClosed) return;
 
@@ -130,7 +130,7 @@ class LibraryCubit extends Cubit<LibraryState> {
             status: LibraryLoadStatus.success,
             books: books,
             isMutating: false,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):
@@ -144,7 +144,7 @@ class LibraryCubit extends Cubit<LibraryState> {
   }
 
   Future<void> updateShelf(String workId, LibraryShelfStatus shelf) async {
-    emit(state.copyWith(isMutating: true, clearErrorMessage: true));
+    emit(state.copyWith(isMutating: true, errorMessage: null));
     final result = await _repository.updateShelf(workId, shelf);
     if (isClosed) return;
 
@@ -157,7 +157,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                 if (item.book.workId == workId) updatedBook else item,
             ],
             isMutating: false,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):
@@ -212,7 +212,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                   if (item.book.workId == workId) optimisticBook else item,
               ],
         isMutating: true,
-        clearErrorMessage: true,
+        errorMessage: null,
       ),
     );
     final result = await _repository.updateProgress(
@@ -231,7 +231,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                 if (item.book.workId == workId) updatedBook else item,
             ],
             isMutating: false,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
         return true;
@@ -299,7 +299,7 @@ class LibraryCubit extends Cubit<LibraryState> {
   }
 
   Future<void> removeBook(String workId) async {
-    emit(state.copyWith(isMutating: true, clearErrorMessage: true));
+    emit(state.copyWith(isMutating: true, errorMessage: null));
     final result = await _repository.removeBook(workId);
     if (isClosed) return;
 
@@ -315,7 +315,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                 : LibraryLoadStatus.success,
             books: books,
             isMutating: false,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):

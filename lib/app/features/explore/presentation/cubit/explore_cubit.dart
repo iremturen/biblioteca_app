@@ -6,6 +6,7 @@ import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
+import '../../domain/models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/repositories/explore_repository.dart';
 import 'explore_state.dart';
@@ -15,47 +16,131 @@ export 'explore_state.dart';
 class ExploreCubit extends Cubit<ExploreState> {
   ExploreCubit(this._repository) : super(const ExploreState());
 
+  static const _preloadOrder = [
+    TrendingPeriod.yearly,
+    TrendingPeriod.monthly,
+    TrendingPeriod.trend,
+    TrendingPeriod.daily,
+  ];
+
   final ExploreRepository _repository;
+  final Map<TrendingPeriod, List<BookSummary>> _shelves = {};
+  final Map<TrendingPeriod, Future<void>> _inFlight = {};
+  final Map<TrendingPeriod, int> _trendingGeneration = {};
   Timer? _searchDebounce;
   int _searchGeneration = ExploreSearchConfig.initialGeneration;
   int _categoryBooksGeneration = ExploreSearchConfig.initialGeneration;
+  bool _preloadStarted = false;
 
   Future<void> load() async {
-    if (isClosed || state.status == ExploreStatus.loading) return;
-    emit(state.copyWith(status: ExploreStatus.loading, errorMessage: null));
+    if (isClosed) return;
+    if (_preloadStarted) {
+      if (state.status == ExploreStatus.loading) return;
+      _showLoading(state.trendingPeriod, keepBooks: true);
+      await _ensureLoaded(state.trendingPeriod);
+      return;
+    }
+    _preloadStarted = true;
+    _showLoading(state.trendingPeriod, keepBooks: true);
+    for (final period in _preloadOrder) {
+      _ensureLoaded(period);
+    }
+    await _inFlight[state.trendingPeriod];
+  }
+
+  Future<void> selectTrendingPeriod(TrendingPeriod period) async {
+    if (isClosed || period == state.trendingPeriod) return;
+    if (_shelves.containsKey(period)) {
+      _showShelf(period);
+      return;
+    }
+    _showLoading(period, keepBooks: false);
+    if (_shelves.containsKey(period)) {
+      _showShelf(period);
+      return;
+    }
+    final pending = _inFlight[period];
+    if (pending != null) {
+      await pending;
+    } else {
+      await _ensureLoaded(period);
+    }
+    if (isClosed || state.trendingPeriod != period) return;
+    if (state.status == ExploreStatus.loading && _shelves.containsKey(period)) {
+      _showShelf(period);
+    }
+  }
+
+  Future<void> _ensureLoaded(TrendingPeriod period) {
+    final pending = _inFlight[period];
+    if (pending != null) return pending;
+    final future = _loadTrending(period);
+    _inFlight[period] = future;
+    return future.whenComplete(() {
+      if (identical(_inFlight[period], future)) _inFlight.remove(period);
+    });
+  }
+
+  Future<void> _loadTrending(TrendingPeriod period) async {
+    final generation = (_trendingGeneration[period] ?? 0) + 1;
+    _trendingGeneration[period] = generation;
     var showedStale = false;
     final result = await _repository.loadTrendingBooks(
+      period,
       onStale: (books) {
-        if (isClosed) return;
+        if (!_isCurrent(period, generation)) return;
         showedStale = true;
-        emit(
-          state.copyWith(
-            status: ExploreStatus.success,
-            trendingBooks: books,
-            errorMessage: null,
-          ),
-        );
+        _shelves[period] = books;
+        _showShelfIfSelected(period);
       },
     );
-    if (isClosed) return;
+    if (!_isCurrent(period, generation)) return;
     switch (result) {
       case Success(value: final books):
-        emit(
-          state.copyWith(
-            status: books.isEmpty ? ExploreStatus.empty : ExploreStatus.success,
-            trendingBooks: books,
-            errorMessage: null,
-          ),
-        );
+        _shelves[period] = books;
+        _showShelfIfSelected(period);
       case Error(failure: final failure):
-        if (showedStale) return;
+        if (showedStale || state.trendingPeriod != period) return;
         emit(
           state.copyWith(
             status: ExploreStatus.failure,
+            trendingPeriod: period,
             errorMessage: FailureMessage.of(failure),
           ),
         );
     }
+  }
+
+  bool _isCurrent(TrendingPeriod period, int generation) =>
+      !isClosed && _trendingGeneration[period] == generation;
+
+  void _showLoading(TrendingPeriod period, {required bool keepBooks}) {
+    emit(
+      state.copyWith(
+        trendingPeriod: period,
+        status: ExploreStatus.loading,
+        trendingBooks: keepBooks ? state.trendingBooks : const [],
+        errorMessage: null,
+      ),
+    );
+  }
+
+  void _showShelfIfSelected(TrendingPeriod period) {
+    if (state.trendingPeriod != period) return;
+    _showShelf(period);
+  }
+
+  void _showShelf(TrendingPeriod period) {
+    final books = _shelves[period];
+    if (books == null || isClosed) return;
+    emit(
+      state.copyWith(
+        trendingPeriod: period,
+        status: books.isEmpty ? ExploreStatus.empty : ExploreStatus.success,
+        trendingBooks: books,
+        errorMessage: null,
+      ),
+    );
   }
 
   void onSearchChanged(String rawQuery) {

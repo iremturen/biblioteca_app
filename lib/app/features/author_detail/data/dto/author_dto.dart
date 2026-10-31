@@ -1,39 +1,50 @@
-import '../../domain/models/author.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../../common/utils/json_values.dart';
 import '../../../../common/utils/open_library_text_reader.dart';
+import '../../domain/models/author.dart';
 import '../utils/open_library_author_photo_url.dart';
 
-class AuthorDto {
-  const AuthorDto({
-    required this.authorId,
-    required this.name,
-    this.bio,
-    this.birthDate,
-    this.deathDate,
-    this.hasPhoto = false,
-  });
+part 'author_dto.freezed.dart';
+part 'author_dto.g.dart';
 
-  final String authorId;
-  final String name;
-  final String? bio;
-  final String? birthDate;
-  final String? deathDate;
-  final bool hasPhoto;
+Map<String, dynamic> _normalizeAuthor(Map<String, dynamic> json) {
+  if (json.containsKey('hasPhoto')) return json;
 
-  factory AuthorDto.fromJson(String authorId, Map<String, dynamic> json) {
-    final photos = json['photos'];
-    return AuthorDto(
-      authorId: authorId,
-      name: json['name'] as String? ?? '',
-      bio: readOpenLibraryText(json['bio']),
-      birthDate: readOpenLibraryText(json['birth_date']),
-      deathDate: readOpenLibraryText(json['death_date']),
-      hasPhoto:
-          photos is List && photos.any((photo) => photo is num && photo > 0),
-    );
-  }
+  final photos = json['photos'];
+  return {
+    'authorId': json['authorId'],
+    'name': json['name'],
+    'bio': readOpenLibraryText(json['bio']),
+    'birthDate': readOpenLibraryText(
+      json['birthDate'] ?? json['birth_date'],
+    ),
+    'deathDate': readOpenLibraryText(
+      json['deathDate'] ?? json['death_date'],
+    ),
+    'hasPhoto':
+        photos is List && photos.any((photo) => photo is num && photo > 0),
+  };
+}
 
-  factory AuthorDto.fromCache(Map<String, dynamic> json) =>
-      AuthorDto.fromJson(json['authorId'] as String? ?? '', json);
+@freezed
+abstract class AuthorDto with _$AuthorDto {
+  const AuthorDto._();
+
+  const factory AuthorDto({
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String authorId,
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String name,
+    String? bio,
+    String? birthDate,
+    String? deathDate,
+    @Default(false) bool hasPhoto,
+  }) = _AuthorDto;
+
+  factory AuthorDto.fromJson(Map<String, dynamic> json) =>
+      _$AuthorDtoFromJson(_normalizeAuthor(json));
+
+  factory AuthorDto.fromResponse(String authorId, Map<String, dynamic> json) =>
+      AuthorDto.fromJson({...json, 'authorId': authorId});
 
   Author toEntity() => Author(
     authorId: authorId,
@@ -45,13 +56,4 @@ class AuthorDto {
         ? OpenLibraryAuthorPhotoUrl.fromAuthorId(authorId)
         : null,
   );
-
-  Map<String, Object?> toJson() => {
-    'authorId': authorId,
-    'name': name,
-    'bio': bio,
-    'birth_date': birthDate,
-    'death_date': deathDate,
-    'photos': hasPhoto ? [1] : const [],
-  };
 }

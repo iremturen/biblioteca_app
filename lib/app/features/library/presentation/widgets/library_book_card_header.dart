@@ -38,6 +38,7 @@ class LibraryBookCardHeader extends StatelessWidget {
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppSpacing.small.value,
       children: [
         SizedBox(
           width: AppSizes.libraryListCoverWidth,
@@ -57,7 +58,6 @@ class LibraryBookCardHeader extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(width: AppSpacing.small.value),
         Expanded(
           child: SizedBox(
             height: AppSizes.libraryListCoverHeight,
@@ -112,6 +112,7 @@ class LibraryBookCardHeader extends StatelessWidget {
                       book.rating != null)
                     Row(
                       mainAxisSize: MainAxisSize.min,
+                      spacing: AppSpacing.tiny.value,
                       children: [
                         CustomText(
                           model: CustomTextModel(
@@ -119,7 +120,6 @@ class LibraryBookCardHeader extends StatelessWidget {
                             color: AppColors.mustardGold,
                           ),
                         ),
-                        SizedBox(width: AppSpacing.tiny.value),
                         CustomText(
                           model: CustomTextModel(
                             text: '${book.rating}/5',

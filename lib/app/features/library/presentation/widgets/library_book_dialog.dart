@@ -99,6 +99,7 @@ class LibraryBookDialog extends StatelessWidget {
               _buildProgressFields(context, state, cubit),
               SizedBox(height: AppSpacing.large.value),
               Row(
+                spacing: AppSpacing.small.value,
                 children: [
                   Expanded(
                     child: OutlinedButton(
@@ -118,7 +119,6 @@ class LibraryBookDialog extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: AppSpacing.small.value),
                   Expanded(
                     child: FilledButton(
                       onPressed: () => _saveProgress(context, cubit),

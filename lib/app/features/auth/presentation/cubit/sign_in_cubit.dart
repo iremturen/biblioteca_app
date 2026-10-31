@@ -1,17 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/errors/auth_error_mapper.dart';
+
+import '../../../../../core/errors/failure_message.dart';
+import '../../../../../core/errors/result.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'sign_in_state.dart';
 
-enum SignInStatus { initial, loading, success, emailNotVerified, failure }
-
-class SignInState {
-  const SignInState({this.status = SignInStatus.initial, this.errorMessage});
-
-  final SignInStatus status;
-  final String? errorMessage;
-
-  bool get isLoading => status == SignInStatus.loading;
-}
+export 'sign_in_state.dart';
 
 class SignInCubit extends Cubit<SignInState> {
   SignInCubit(this._authRepository) : super(const SignInState());
@@ -23,27 +17,26 @@ class SignInCubit extends Cubit<SignInState> {
 
     emit(const SignInState(status: SignInStatus.loading));
 
-    try {
-      final credential = await _authRepository.signIn(
-        email: email,
-        password: password,
-      );
-      final verified = credential.user?.emailVerified ?? false;
-
-      emit(
-        SignInState(
-          status: verified
-              ? SignInStatus.success
-              : SignInStatus.emailNotVerified,
-        ),
-      );
-    } catch (error) {
-      emit(
-        SignInState(
-          status: SignInStatus.failure,
-          errorMessage: AuthErrorMapper.message(error),
-        ),
-      );
+    final result = await _authRepository.signIn(
+      email: email,
+      password: password,
+    );
+    switch (result) {
+      case Success(:final value):
+        emit(
+          SignInState(
+            status: value.emailVerified
+                ? SignInStatus.success
+                : SignInStatus.emailNotVerified,
+          ),
+        );
+      case Error(:final failure):
+        emit(
+          SignInState(
+            status: SignInStatus.failure,
+            errorMessage: FailureMessage.of(failure),
+          ),
+        );
     }
   }
 }

@@ -1,28 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/errors/auth_error_mapper.dart';
+import '../../../../../core/errors/failure.dart';
+import '../../../../../core/errors/failure_message.dart';
+import '../../../../../core/errors/result.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'email_verification_state.dart';
 
-enum EmailVerificationStatus {
-  initial,
-  loading,
-  emailSent,
-  verified,
-  notVerified,
-  failure,
-}
-
-class EmailVerificationState {
-  const EmailVerificationState({
-    this.status = EmailVerificationStatus.initial,
-    this.errorMessage,
-  });
-
-  final EmailVerificationStatus status;
-  final String? errorMessage;
-
-  bool get isLoading => status == EmailVerificationStatus.loading;
-}
+export 'email_verification_state.dart';
 
 class EmailVerificationCubit extends Cubit<EmailVerificationState> {
   EmailVerificationCubit(this._authRepository)
@@ -34,13 +18,16 @@ class EmailVerificationCubit extends Cubit<EmailVerificationState> {
     if (state.isLoading) return;
     emit(const EmailVerificationState(status: EmailVerificationStatus.loading));
 
-    try {
-      await _authRepository.sendEmailVerification();
-      emit(
-        const EmailVerificationState(status: EmailVerificationStatus.emailSent),
-      );
-    } catch (error) {
-      _emitFailure(error);
+    final result = await _authRepository.sendEmailVerification();
+    switch (result) {
+      case Success():
+        emit(
+          const EmailVerificationState(
+            status: EmailVerificationStatus.emailSent,
+          ),
+        );
+      case Error(:final failure):
+        _emitFailure(failure);
     }
   }
 
@@ -48,27 +35,30 @@ class EmailVerificationCubit extends Cubit<EmailVerificationState> {
     if (state.isLoading) return;
     emit(const EmailVerificationState(status: EmailVerificationStatus.loading));
 
-    try {
-      final verified = await _authRepository.checkEmailVerified();
-      emit(
-        EmailVerificationState(
-          status: verified
-              ? EmailVerificationStatus.verified
-              : EmailVerificationStatus.notVerified,
-        ),
-      );
-    } catch (error) {
-      _emitFailure(error);
+    final result = await _authRepository.checkEmailVerified();
+    switch (result) {
+      case Success(:final value):
+        emit(
+          EmailVerificationState(
+            status: value
+                ? EmailVerificationStatus.verified
+                : EmailVerificationStatus.notVerified,
+          ),
+        );
+      case Error(:final failure):
+        _emitFailure(failure);
     }
   }
 
-  Future<void> signOut() => _authRepository.signOut();
+  Future<void> signOut() async {
+    await _authRepository.signOut();
+  }
 
-  void _emitFailure(Object error) {
+  void _emitFailure(Failure failure) {
     emit(
       EmailVerificationState(
         status: EmailVerificationStatus.failure,
-        errorMessage: AuthErrorMapper.message(error),
+        errorMessage: FailureMessage.of(failure),
       ),
     );
   }

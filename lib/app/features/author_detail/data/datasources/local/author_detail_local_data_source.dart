@@ -10,7 +10,7 @@ class AuthorDetailLocalDataSource {
   final JsonCacheStore _cacheStore;
 
   CachedJsonEntry<AuthorDto>? readAuthor(String authorId) =>
-      _cacheStore.read(_authorKey(authorId), decode: AuthorDto.fromCache);
+      _cacheStore.read(_authorKey(authorId), decode: AuthorDto.fromJson);
 
   Future<void> writeAuthor(AuthorDto author) => _cacheStore.write(
     _authorKey(author.authorId),
@@ -21,7 +21,7 @@ class AuthorDetailLocalDataSource {
   CachedJsonEntry<AuthorWorksPageDto>? readWorks(String authorId, int offset) =>
       _cacheStore.read(
         _worksKey(authorId, offset),
-        decode: AuthorWorksPageDto.fromCache,
+        decode: AuthorWorksPageDto.fromJson,
       );
 
   Future<void> writeWorks(

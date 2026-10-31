@@ -100,24 +100,17 @@ class LibraryPage extends StatelessWidget {
                           ),
                           if ((state.status == LibraryLoadStatus.loading ||
                                   state.isMutating) &&
-                              state.books.isNotEmpty) ...[
-                            SizedBox(height: AppSpacing.small.value),
+                              state.books.isNotEmpty)
                             const LinearProgressIndicator(
                               color: AppColors.primary,
                               backgroundColor: AppColors.softSage,
                             ),
-                          ],
                           if (errorMessage != null && state.books.isNotEmpty)
-                            Padding(
-                              padding: EdgeInsets.only(
-                                top: AppSpacing.small.value,
-                              ),
-                              child: CustomText(
-                                model: CustomTextModel(
-                                  text: errorMessage,
-                                  fontSize: AppFontSize.small.value,
-                                  color: AppColors.terracotta,
-                                ),
+                            CustomText(
+                              model: CustomTextModel(
+                                text: errorMessage,
+                                fontSize: AppFontSize.small.value,
+                                color: AppColors.terracotta,
                               ),
                             ),
                           if (state.status == LibraryLoadStatus.failure &&

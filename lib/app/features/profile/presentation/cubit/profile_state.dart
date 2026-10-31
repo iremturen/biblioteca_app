@@ -1,0 +1,70 @@
+import 'dart:typed_data';
+
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../../../core/constants/reading_goal_constants.dart';
+import '../../domain/models/user_profile.dart';
+
+part 'profile_state.freezed.dart';
+
+enum ProfileStatus {
+  initial,
+  loading,
+  ready,
+  saving,
+  uploadingPhoto,
+  savingGoal,
+  goalSaved,
+  saved,
+  failure,
+}
+
+@freezed
+abstract class ProfileState with _$ProfileState {
+  const ProfileState._();
+
+  const factory ProfileState({
+    @Default(ProfileStatus.initial) ProfileStatus status,
+    @Default('') String firstName,
+    @Default('') String lastName,
+    @Default('') String username,
+    @Default('') String email,
+    @Default(false) bool hasDisplayName,
+    Uint8List? photoBytes,
+    @Default(false) bool emailVerified,
+    DateTime? memberSince,
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualGoalDraft,
+    String? errorMessage,
+  }) = _ProfileState;
+
+  factory ProfileState.fromProfile(
+    UserProfile? profile, {
+    ProfileStatus status = ProfileStatus.ready,
+    String? errorMessage,
+    int fallbackAnnualReadingGoal = ReadingGoalConstants.defaultAnnualBookGoal,
+  }) {
+    if (profile == null) {
+      return ProfileState(status: status, errorMessage: errorMessage);
+    }
+
+    return ProfileState(
+      status: status,
+      firstName: profile.firstName,
+      lastName: profile.lastName,
+      username: profile.username,
+      email: profile.email,
+      hasDisplayName: profile.hasDisplayName,
+      photoBytes: profile.photoBytes,
+      emailVerified: profile.emailVerified,
+      memberSince: profile.memberSince,
+      annualReadingGoal: profile.annualReadingGoal ?? fallbackAnnualReadingGoal,
+      annualGoalDraft: profile.annualReadingGoal ?? fallbackAnnualReadingGoal,
+      errorMessage: errorMessage,
+    );
+  }
+
+  bool get isSaving =>
+      status == ProfileStatus.saving || status == ProfileStatus.savingGoal;
+  bool get isUploadingPhoto => status == ProfileStatus.uploadingPhoto;
+}

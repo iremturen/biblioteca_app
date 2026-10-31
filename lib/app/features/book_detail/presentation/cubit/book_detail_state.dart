@@ -1,34 +1,18 @@
-import '../../domain/models/book_detail.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../../../common/domain/models/book_summary.dart';
+import '../../domain/models/book_detail.dart';
+
+part 'book_detail_state.freezed.dart';
 
 enum BookDetailStatus { initial, loading, success, failure }
 
-class BookDetailState {
-  const BookDetailState({
-    this.status = BookDetailStatus.initial,
-    this.summary,
-    this.detail,
-    this.errorMessage,
-  });
-
-  final BookDetailStatus status;
-  final BookSummary? summary;
-  final BookDetail? detail;
-  final String? errorMessage;
-
-  BookDetailState copyWith({
-    BookDetailStatus? status,
+@freezed
+abstract class BookDetailState with _$BookDetailState {
+  const factory BookDetailState({
+    @Default(BookDetailStatus.initial) BookDetailStatus status,
+    BookSummary? summary,
     BookDetail? detail,
     String? errorMessage,
-    bool clearErrorMessage = false,
-  }) {
-    return BookDetailState(
-      status: status ?? this.status,
-      summary: summary,
-      detail: detail ?? this.detail,
-      errorMessage: clearErrorMessage
-          ? null
-          : errorMessage ?? this.errorMessage,
-    );
-  }
+  }) = _BookDetailState;
 }

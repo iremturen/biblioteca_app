@@ -3,6 +3,7 @@ import '../../../../../core/errors/result.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/book_search_page.dart';
 import '../../domain/models/subject_books_page.dart';
+import '../../domain/models/trending_period.dart';
 import '../../domain/repositories/explore_repository.dart';
 import '../datasources/explore_data_source.dart';
 import '../dto/subject_book_dto.dart';
@@ -13,11 +14,13 @@ class ExploreRepositoryImpl implements ExploreRepository {
   ExploreRepositoryImpl(this._dataSource);
 
   @override
-  Future<Result<List<BookSummary>>> loadTrendingBooks({
+  Future<Result<List<BookSummary>>> loadTrendingBooks(
+    TrendingPeriod period, {
     void Function(List<BookSummary> books)? onStale,
   }) async {
     try {
       final books = await _dataSource.loadTrendingBooks(
+        period,
         onStale: onStale == null
             ? null
             : (cached) {

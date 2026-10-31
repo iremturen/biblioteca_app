@@ -59,6 +59,7 @@ class _PopularAuthorStory extends StatelessWidget {
           AppSizes.explorePopularAuthorItemWidth,
         ),
         child: Column(
+          spacing: AppSpacing.small.value,
           children: [
             Container(
               width: AppSizes.explorePopularAuthorAvatarSize,
@@ -82,7 +83,6 @@ class _PopularAuthorStory extends StatelessWidget {
                       ),
               ),
             ),
-            SizedBox(height: AppSpacing.small.value),
             CustomText(
               model: CustomTextModel(
                 text: author.name,

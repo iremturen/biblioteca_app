@@ -43,7 +43,7 @@ class LiquidGlassMenuSurface extends StatelessWidget {
           refractionWidth: 16,
           magnification: 1.05,
           blur: 20,
-          color: const Color(0xD9FCFBF7),
+          color: AppColors.menuSurface,
           shadow: LiquidGlassShadow(
             blur: 14,
             opacity: 0.2,

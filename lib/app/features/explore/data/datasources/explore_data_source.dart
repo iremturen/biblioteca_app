@@ -5,6 +5,7 @@ import '../dto/book_search_page_dto.dart';
 import '../dto/subject_book_dto.dart';
 import '../dto/trending_book_dto.dart';
 import '../../domain/constants/explore_search_config.dart';
+import '../../domain/models/trending_period.dart';
 import 'local/explore_local_data_source.dart';
 import 'remote/explore_remote_data_source.dart';
 
@@ -43,15 +44,16 @@ class ExploreDataSource {
   /// Trend kitapları cache süresini ve eski veri dönüşünü gözeterek yükler.
   ///
   /// Taze cache'i kullanır; aksi durumda API'yi çağırıp sonucu cache'e yazar.
-  Future<List<TrendingBookDto>> loadTrendingBooks({
+  Future<List<TrendingBookDto>> loadTrendingBooks(
+    TrendingPeriod period, {
     void Function(List<TrendingBookDto> books)? onStale,
   }) {
-    final cached = _local.readTrendingBooks();
+    final cached = _local.readTrendingBooks(period);
     return _readThroughCache(
       cached: cached,
       cacheDuration: ExploreLocalDataSource.trendingDuration,
-      loadRemote: _remote.loadTrendingBooks,
-      saveToCache: _local.writeTrendingBooks,
+      loadRemote: () => _remote.loadTrendingBooks(period),
+      saveToCache: (books) => _local.writeTrendingBooks(period, books),
       onStale: onStale,
     );
   }

@@ -1,22 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'sign_up_state.dart';
 
-enum SignUpStatus { initial, loading, success, failure }
-
-class SignUpState {
-  const SignUpState({this.status = SignUpStatus.initial, this.errorMessage});
-
-  final SignUpStatus status;
-  final String? errorMessage;
-
-  bool get isLoading => status == SignUpStatus.loading;
-}
+export 'sign_up_state.dart';
 
 class SignUpCubit extends Cubit<SignUpState> {
   SignUpCubit(this._authRepository, this._profileRepository)
@@ -36,13 +27,15 @@ class SignUpCubit extends Cubit<SignUpState> {
 
     emit(const SignUpState(status: SignUpStatus.loading));
 
-    try {
-      await _authRepository.signUp(email: email, password: password);
-    } catch (error) {
+    final signedUp = await _authRepository.signUp(
+      email: email,
+      password: password,
+    );
+    if (signedUp case Error(:final failure)) {
       emit(
         SignUpState(
           status: SignUpStatus.failure,
-          errorMessage: AuthErrorMapper.message(error),
+          errorMessage: FailureMessage.of(failure),
         ),
       );
       return;
@@ -64,16 +57,12 @@ class SignUpCubit extends Cubit<SignUpState> {
       return;
     }
 
-    try {
-      await _authRepository.sendEmailVerification();
-    } catch (_) {}
+    await _authRepository.sendEmailVerification();
 
     emit(const SignUpState(status: SignUpStatus.success));
   }
 
   Future<void> _deleteFreshAccount() async {
-    try {
-      await _authRepository.deleteCurrentUser();
-    } catch (_) {}
+    await _authRepository.deleteCurrentUser();
   }
 }

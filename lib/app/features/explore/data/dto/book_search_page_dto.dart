@@ -1,48 +1,37 @@
-import '../../domain/constants/explore_search_config.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../../common/utils/json_values.dart';
 import '../../domain/models/book_search_page.dart';
 import 'trending_book_dto.dart';
 
-class BookSearchPageDto {
-  const BookSearchPageDto({required this.totalCount, required this.books});
+part 'book_search_page_dto.freezed.dart';
+part 'book_search_page_dto.g.dart';
 
-  final int totalCount;
-  final List<TrendingBookDto> books;
+List<TrendingBookDto> _trendingBooks(Object? raw) {
+  if (raw is! List) return const [];
+  return raw
+      .whereType<Map<String, dynamic>>()
+      .map(TrendingBookDto.fromJson)
+      .where((book) => book.key.isNotEmpty && book.title.isNotEmpty)
+      .toList();
+}
 
-  factory BookSearchPageDto.fromJson(Map<String, dynamic> json) {
-    final rawBooks = json['docs'];
-    final rawTotal = json['numFound'] ?? json['num_found'];
-    return BookSearchPageDto(
-      totalCount: rawTotal is num
-          ? rawTotal.toInt()
-          : ExploreSearchConfig.emptyTotalCount,
-      books: rawBooks is List
-          ? rawBooks
-                .whereType<Map<String, dynamic>>()
-                .map(TrendingBookDto.fromJson)
-                .where((book) => book.key.isNotEmpty && book.title.isNotEmpty)
-                .toList()
-          : const [],
-    );
-  }
+@freezed
+abstract class BookSearchPageDto with _$BookSearchPageDto {
+  const BookSearchPageDto._();
+
+  const factory BookSearchPageDto({
+    @JsonKey(name: 'numFound', fromJson: intOrZero) @Default(0) int totalCount,
+    @JsonKey(name: 'docs', fromJson: _trendingBooks)
+    @Default([])
+    List<TrendingBookDto> books,
+  }) = _BookSearchPageDto;
+
+  factory BookSearchPageDto.fromJson(Map<String, dynamic> json) =>
+      _$BookSearchPageDtoFromJson(json);
 
   BookSearchPage toEntity() => BookSearchPage(
     totalCount: totalCount,
     books: books.map((book) => book.toEntity()).toList(),
   );
-
-  Map<String, dynamic> toJson() => {
-    'numFound': totalCount,
-    'docs': books
-        .map(
-          (book) => {
-            'key': book.key,
-            'title': book.title,
-            'author_name': book.authorNames,
-            'author_key': book.authorKeys,
-            'cover_i': book.coverId,
-            'first_publish_year': book.firstPublishYear,
-          },
-        )
-        .toList(),
-  };
 }

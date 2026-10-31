@@ -2,21 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../domain/repositories/settings_repository.dart';
+import 'settings_state.dart';
 
-enum SettingsStatus { initial, signingOut, signedOut, deletingAccount, failure }
-
-class SettingsState {
-  const SettingsState({
-    this.status = SettingsStatus.initial,
-    this.errorMessage,
-  });
-
-  final SettingsStatus status;
-  final String? errorMessage;
-
-  bool get isSigningOut => status == SettingsStatus.signingOut;
-  bool get isDeletingAccount => status == SettingsStatus.deletingAccount;
-}
+export 'settings_state.dart';
 
 class SettingsCubit extends Cubit<SettingsState> {
   SettingsCubit(this._settingsRepository) : super(const SettingsState());

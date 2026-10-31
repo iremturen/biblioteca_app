@@ -27,7 +27,7 @@ class BookDetailCubit extends Cubit<BookDetailState> {
           state.copyWith(
             status: BookDetailStatus.success,
             detail: detail,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):

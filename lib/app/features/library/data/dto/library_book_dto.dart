@@ -1,63 +1,73 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/utils/json_values.dart';
 import '../../domain/models/library_book.dart';
 
-class LibraryBookDto {
-  const LibraryBookDto({
-    required this.book,
-    required this.shelf,
-    required this.progressPercent,
-    required this.currentPage,
-    required this.totalPages,
-    this.finishedAt,
-    this.rating,
-    this.note,
-  });
+part 'library_book_dto.freezed.dart';
+part 'library_book_dto.g.dart';
 
-  final BookSummary book;
-  final LibraryShelfStatus shelf;
-  final int progressPercent;
-  final int currentPage;
-  final int? totalPages;
-  final DateTime? finishedAt;
-  final int? rating;
-  final String? note;
+class BookSummaryConverter implements JsonConverter<BookSummary, Object?> {
+  const BookSummaryConverter();
 
-  factory LibraryBookDto.fromFirestore(
-    String documentId,
-    Map<String, dynamic> data,
-  ) {
-    final shelfName = data['shelf'] as String?;
-    final shelf = LibraryShelfStatus.values.firstWhere(
-      (status) => status.name == shelfName,
-      orElse: () => LibraryShelfStatus.wantToRead,
-    );
-    final currentPage = _toInt(data['currentPage']) ?? 0;
-    final totalPages = _toInt(data['totalPages']);
-    final derivedProgress = totalPages != null && totalPages > 0
-        ? (currentPage.clamp(0, totalPages) * 100 / totalPages).floor()
-        : shelf == LibraryShelfStatus.finished
-        ? 100
-        : 0;
-    return LibraryBookDto(
-      book: BookSummary(
-        workId: data['workId'] as String? ?? documentId,
-        title: data['title'] as String? ?? '',
-        authorNames: _stringList(data['authorNames']),
-        authorKeys: _stringList(data['authorKeys']),
-        coverUrl: data['coverUrl'] as String?,
-        firstPublishYear: _toInt(data['firstPublishYear']),
-      ),
-      shelf: shelf,
-      progressPercent: _toInt(data['progressPercent']) ?? derivedProgress,
-      currentPage: currentPage,
-      totalPages: totalPages,
-      finishedAt: _toDateTime(data['finishedAt']),
-      rating: _toInt(data['rating']),
-      note: data['note'] as String?,
+  @override
+  BookSummary fromJson(Object? json) {
+    final map = json is Map ? Map<String, dynamic>.from(json) : const {};
+    final coverUrl = map['coverUrl'];
+    return BookSummary(
+      workId: map['workId'] is String ? map['workId'] as String : '',
+      title: map['title'] is String ? map['title'] as String : '',
+      authorNames: stringList(map['authorNames']),
+      authorKeys: stringList(map['authorKeys']),
+      coverUrl: coverUrl is String ? coverUrl : null,
+      firstPublishYear: intOrNull(map['firstPublishYear']),
     );
   }
+
+  @override
+  Map<String, dynamic> toJson(BookSummary book) => {
+    'workId': book.workId,
+    'title': book.title,
+    'authorNames': book.authorNames,
+    'authorKeys': book.authorKeys,
+    'coverUrl': book.coverUrl,
+    'firstPublishYear': book.firstPublishYear,
+  };
+}
+
+class NullableDateTimeConverter implements JsonConverter<DateTime?, Object?> {
+  const NullableDateTimeConverter();
+
+  @override
+  DateTime? fromJson(Object? json) => switch (json) {
+    final Timestamp timestamp => timestamp.toDate(),
+    final DateTime dateTime => dateTime,
+    final String value => DateTime.tryParse(value),
+    _ => null,
+  };
+
+  @override
+  String? toJson(DateTime? object) => object?.toIso8601String();
+}
+
+@freezed
+abstract class LibraryBookDto with _$LibraryBookDto {
+  const LibraryBookDto._();
+
+  const factory LibraryBookDto({
+    @BookSummaryConverter() required BookSummary book,
+    required LibraryShelfStatus shelf,
+    @JsonKey(fromJson: intOrZero) @Default(0) int progressPercent,
+    @JsonKey(fromJson: intOrZero) @Default(0) int currentPage,
+    @JsonKey(fromJson: intOrNull) int? totalPages,
+    @NullableDateTimeConverter() DateTime? finishedAt,
+    @JsonKey(fromJson: intOrNull) int? rating,
+    String? note,
+  }) = _LibraryBookDto;
+
+  factory LibraryBookDto.fromJson(Map<String, dynamic> json) =>
+      _$LibraryBookDtoFromJson(json);
 
   factory LibraryBookDto.fromValues({
     required BookSummary book,
@@ -78,6 +88,43 @@ class LibraryBookDto {
     rating: rating,
     note: note,
   );
+
+  factory LibraryBookDto.fromFirestore(
+    String documentId,
+    Map<String, dynamic> data,
+  ) {
+    final shelfName = data['shelf'] as String?;
+    final shelf = LibraryShelfStatus.values.any(
+      (status) => status.name == shelfName,
+    )
+        ? shelfName
+        : LibraryShelfStatus.wantToRead.name;
+    final currentPage = intOrNull(data['currentPage']) ?? 0;
+    final totalPages = intOrNull(data['totalPages']);
+    final derivedProgress = totalPages != null && totalPages > 0
+        ? (currentPage.clamp(0, totalPages) * 100 / totalPages).floor()
+        : shelf == LibraryShelfStatus.finished.name
+        ? 100
+        : 0;
+
+    return LibraryBookDto.fromJson({
+      'book': {
+        'workId': data['workId'] is String ? data['workId'] : documentId,
+        'title': data['title'],
+        'authorNames': data['authorNames'],
+        'authorKeys': data['authorKeys'],
+        'coverUrl': data['coverUrl'],
+        'firstPublishYear': data['firstPublishYear'],
+      },
+      'shelf': shelf,
+      'progressPercent': intOrNull(data['progressPercent']) ?? derivedProgress,
+      'currentPage': currentPage,
+      'totalPages': totalPages,
+      'finishedAt': data['finishedAt'],
+      'rating': data['rating'],
+      'note': data['note'],
+    });
+  }
 
   LibraryBook toEntity() => LibraryBook(
     book: book,
@@ -104,16 +151,5 @@ class LibraryBookDto {
     if (finishedAt != null) 'finishedAt': finishedAt,
     if (rating != null) 'rating': rating,
     if (note != null) 'note': note,
-  };
-
-  static List<String> _stringList(Object? raw) =>
-      raw is List ? raw.whereType<String>().toList(growable: false) : const [];
-
-  static int? _toInt(Object? raw) => raw is num ? raw.toInt() : null;
-
-  static DateTime? _toDateTime(Object? raw) => switch (raw) {
-    final Timestamp timestamp => timestamp.toDate(),
-    final DateTime dateTime => dateTime,
-    _ => null,
   };
 }

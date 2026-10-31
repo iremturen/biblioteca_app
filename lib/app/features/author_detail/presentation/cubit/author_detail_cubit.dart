@@ -30,8 +30,8 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
         hasReachedEnd: false,
         nextOffset: 0,
         works: const [],
-        clearErrorMessage: true,
-        clearWorksErrorMessage: true,
+        errorMessage: null,
+        worksErrorMessage: null,
       ),
     );
 
@@ -53,7 +53,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
     emit(
       state.copyWith(
         status: AuthorDetailStatus.loading,
-        clearErrorMessage: true,
+        errorMessage: null,
       ),
     );
     final result = await _repository.loadAuthor(state.reference.authorId);
@@ -63,7 +63,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
 
   Future<void> retryWorks() async {
     if (state.isLoadingWorks || state.isLoadingMore) return;
-    emit(state.copyWith(isLoadingWorks: true, clearWorksErrorMessage: true));
+    emit(state.copyWith(isLoadingWorks: true, worksErrorMessage: null));
     final result = await _repository.loadAuthorWorks(
       state.reference.authorId,
       0,
@@ -78,7 +78,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
     }
     final generation = _generation;
     final offset = state.nextOffset;
-    emit(state.copyWith(isLoadingMore: true, clearWorksErrorMessage: true));
+    emit(state.copyWith(isLoadingMore: true, worksErrorMessage: null));
     final result = await _repository.loadAuthorWorks(
       state.reference.authorId,
       offset,
@@ -94,7 +94,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
           state.copyWith(
             status: AuthorDetailStatus.success,
             author: author,
-            clearErrorMessage: true,
+            errorMessage: null,
           ),
         );
       case Error(failure: final failure):
@@ -123,7 +123,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
             hasReachedEnd: !page.hasMore || page.books.isEmpty,
             isLoadingWorks: false,
             isLoadingMore: false,
-            clearWorksErrorMessage: true,
+            worksErrorMessage: null,
           ),
         );
       case Error(failure: final failure):

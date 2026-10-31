@@ -114,9 +114,9 @@ class _ReadingGoalDialogState extends State<ReadingGoalDialog> {
                 model: CustomTextModel(
                   text: AppStrings.onboardingReadingGoalDescription,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.warmGray,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: AppColors.warmGray),
                 ),
               ),
               SizedBox(height: AppSpacing.medium.value),
@@ -131,6 +131,7 @@ class _ReadingGoalDialogState extends State<ReadingGoalDialog> {
               ),
               SizedBox(height: AppSpacing.large.value),
               Row(
+                spacing: AppSpacing.small.value,
                 children: [
                   Expanded(
                     child: OutlinedButton(
@@ -150,7 +151,6 @@ class _ReadingGoalDialogState extends State<ReadingGoalDialog> {
                       ),
                     ),
                   ),
-                  SizedBox(width: AppSpacing.small.value),
                   Expanded(
                     child: FilledButton(
                       onPressed: _isValid

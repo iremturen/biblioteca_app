@@ -135,11 +135,9 @@ class _CardActionButton extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.tiny.value,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: 18),
-            SizedBox(width: AppSpacing.tiny.value),
-          ],
+          if (icon != null) Icon(icon, size: 18),
           CustomText(model: CustomTextModel(text: label)),
         ],
       ),

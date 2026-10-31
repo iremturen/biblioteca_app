@@ -58,15 +58,17 @@ class AuthorWorksList extends StatelessWidget {
 
     return Column(
       children: [
-        for (var index = 0; index < books.length; index++) ...[
-          BookListCard(
-            book: books[index],
-            fallbackAuthorName: authorName,
-            onTap: () => onBookSelected(books[index]),
-          ),
-          if (index < books.length - 1)
-            SizedBox(height: AppSpacing.small.value),
-        ],
+        Column(
+          spacing: AppSpacing.small.value,
+          children: [
+            for (final book in books)
+              BookListCard(
+                book: book,
+                fallbackAuthorName: authorName,
+                onTap: () => onBookSelected(book),
+              ),
+          ],
+        ),
         if (isLoadingMore)
           Padding(
             padding: EdgeInsets.all(AppSpacing.medium.value),

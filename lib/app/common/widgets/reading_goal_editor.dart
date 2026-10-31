@@ -70,6 +70,7 @@ class ReadingGoalEditor extends StatelessWidget {
         SizedBox(height: AppSpacing.small.value),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
+          spacing: AppSpacing.small.value,
           children: [
             _GoalStepButton(
               icon: CupertinoIcons.minus,
@@ -77,7 +78,6 @@ class ReadingGoalEditor extends StatelessWidget {
               enabled: canDecrease,
               onPressed: () => onGoalSelected(goal - 1),
             ),
-            SizedBox(width: AppSpacing.small.value),
             SizedBox(
               width: _numberFieldWidth,
               child: CustomTextField(
@@ -111,7 +111,6 @@ class ReadingGoalEditor extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: AppSpacing.small.value),
             _GoalStepButton(
               icon: CupertinoIcons.plus,
               tooltip: AppStrings.increaseReadingGoal,

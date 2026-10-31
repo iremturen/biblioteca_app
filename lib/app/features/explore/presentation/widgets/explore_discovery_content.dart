@@ -23,9 +23,11 @@ import '../../../author_detail/domain/models/author_reference.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_chip.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/explore_category.dart';
+import '../../domain/models/trending_period.dart';
 import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
 import 'custom_category_card.dart';
@@ -53,39 +55,73 @@ class ExploreDiscoveryContent extends StatelessWidget {
             MediaQuery.viewPaddingOf(context).bottom,
       ),
       children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.large.value,
-            0,
-            AppSpacing.large.value,
-            AppSpacing.small.value,
-          ),
-          child: CustomText(
-            model: CustomTextModel(
-              text: AppStrings.exploreTrendingTitle,
-              fontSize: AppFontSize.large.value,
-              fontWeight: AppFontWeight.bold.value,
-            ),
-          ),
-        ),
         BlocBuilder<ExploreCubit, ExploreState>(
-          builder: (context, state) => switch (state.status) {
-            ExploreStatus.initial ||
-            ExploreStatus.loading => const ExploreTrendingLoading(),
-            ExploreStatus.success => ExploreTrendingBooks(
-              books: state.trendingBooks,
-              onBookSelected: onBookSelected,
-            ),
-            ExploreStatus.empty => const StatusMessage(
-              message: AppStrings.exploreTrendingEmpty,
-            ),
-            ExploreStatus.failure => StatusMessage(
-              message:
-                  state.errorMessage ??
-                  FailureMessage.of(const NetworkFailure()),
-              onRetry: context.read<ExploreCubit>().load,
-            ),
-          },
+          builder: (context, state) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.large.value,
+                ),
+                child: Row(
+                  spacing: AppSpacing.small.value,
+                  children: [
+                    for (final period in TrendingPeriod.values)
+                      CustomChip(
+                        label: _trendingFilterLabel(period),
+                        fontSize: AppFontSize.medium,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.medium.value,
+                          vertical: AppSpacing.small.value,
+                        ),
+                        backgroundColor: period == state.trendingPeriod
+                            ? AppColors.primary
+                            : AppColors.softSage,
+                        textColor: period == state.trendingPeriod
+                            ? AppColors.white
+                            : AppColors.primary,
+                        onTap: () => context
+                            .read<ExploreCubit>()
+                            .selectTrendingPeriod(period),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.large.value,
+                  AppSpacing.medium.value,
+                  AppSpacing.large.value,
+                  AppSpacing.small.value,
+                ),
+                child: CustomText(
+                  model: CustomTextModel(
+                    text: _trendingTitle(state.trendingPeriod),
+                    fontSize: AppFontSize.large.value,
+                    fontWeight: AppFontWeight.bold.value,
+                  ),
+                ),
+              ),
+              switch (state.status) {
+                ExploreStatus.initial ||
+                ExploreStatus.loading => const ExploreTrendingLoading(),
+                ExploreStatus.success => ExploreTrendingBooks(
+                  books: state.trendingBooks,
+                  onBookSelected: onBookSelected,
+                ),
+                ExploreStatus.empty => const StatusMessage(
+                  message: AppStrings.exploreTrendingEmpty,
+                ),
+                ExploreStatus.failure => StatusMessage(
+                  message:
+                      state.errorMessage ??
+                      FailureMessage.of(const NetworkFailure()),
+                  onRetry: context.read<ExploreCubit>().load,
+                ),
+              },
+            ],
+          ),
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(
@@ -332,6 +368,20 @@ class ExploreTrendingLoading extends StatelessWidget {
     ),
   );
 }
+
+String _trendingTitle(TrendingPeriod period) => switch (period) {
+  TrendingPeriod.trend => AppStrings.exploreTrendingTitle,
+  TrendingPeriod.daily => AppStrings.exploreTrendingDailyTitle,
+  TrendingPeriod.monthly => AppStrings.exploreTrendingMonthlyTitle,
+  TrendingPeriod.yearly => AppStrings.exploreTrendingYearlyTitle,
+};
+
+String _trendingFilterLabel(TrendingPeriod period) => switch (period) {
+  TrendingPeriod.trend => AppStrings.exploreTrendingFilterTrend,
+  TrendingPeriod.daily => AppStrings.exploreTrendingFilterDaily,
+  TrendingPeriod.monthly => AppStrings.exploreTrendingFilterMonthly,
+  TrendingPeriod.yearly => AppStrings.exploreTrendingFilterYearly,
+};
 
 const _categoryIcons = <String, IconData>{
   'fiction': Icons.auto_stories,

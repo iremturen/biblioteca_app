@@ -123,7 +123,10 @@ Future<void> setupDependencies() async {
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 15),
         sendTimeout: const Duration(seconds: 10),
-        headers: const {'User-Agent': 'Biblioteca/1.0 (Flutter app)'},
+        headers: const {
+          'User-Agent':
+              'Biblioteca/1.0 (72929400+iremturen@users.noreply.github.com)',
+        },
       ),
     );
     dio.interceptors.add(OpenLibraryRateLimitInterceptor());

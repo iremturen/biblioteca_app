@@ -134,6 +134,7 @@ class BookNoteDialog extends StatelessWidget {
               ),
               SizedBox(height: AppSpacing.large.value),
               Row(
+                spacing: AppSpacing.small.value,
                 children: [
                   Expanded(
                     child: OutlinedButton(
@@ -153,7 +154,6 @@ class BookNoteDialog extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: AppSpacing.small.value),
                   Expanded(
                     child: FilledButton(
                       onPressed: () =>

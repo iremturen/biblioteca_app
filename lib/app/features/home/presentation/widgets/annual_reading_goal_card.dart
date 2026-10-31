@@ -71,6 +71,7 @@ class AnnualReadingGoalCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Row(
+                    spacing: AppSpacing.tiny.value,
                     children: [
                       CustomText(
                         model: CustomTextModel(
@@ -80,7 +81,6 @@ class AnnualReadingGoalCard extends StatelessWidget {
                           color: AppColors.white,
                         ),
                       ),
-                      SizedBox(width: AppSpacing.tiny.value),
                       Flexible(
                         child: CustomText(
                           model: CustomTextModel(
@@ -120,6 +120,7 @@ class AnnualReadingGoalCard extends StatelessWidget {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: AppSpacing.small.value,
               children: [
                 Expanded(
                   child: CustomText(
@@ -131,7 +132,6 @@ class AnnualReadingGoalCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: AppSpacing.small.value),
                 Expanded(
                   child: CustomText(
                     model: CustomTextModel(
@@ -150,13 +150,13 @@ class AnnualReadingGoalCard extends StatelessWidget {
             ),
             if (hasReachedGoal || progress >= 0.5)
               Row(
+                spacing: AppSpacing.small.value,
                 children: [
                   Icon(
                     CupertinoIcons.scope,
                     size: AppFontSize.medium.value,
                     color: AppColors.mustardGold,
                   ),
-                  SizedBox(width: AppSpacing.small.value),
                   CustomText(
                     model: CustomTextModel(
                       text: hasReachedGoal

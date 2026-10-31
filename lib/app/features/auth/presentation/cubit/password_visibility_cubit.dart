@@ -1,25 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class PasswordVisibilityState {
-  const PasswordVisibilityState({
-    this.passwordVisible = false,
-    this.confirmPasswordVisible = false,
-  });
+import 'password_visibility_state.dart';
 
-  final bool passwordVisible;
-  final bool confirmPasswordVisible;
-
-  PasswordVisibilityState copyWith({
-    bool? passwordVisible,
-    bool? confirmPasswordVisible,
-  }) {
-    return PasswordVisibilityState(
-      passwordVisible: passwordVisible ?? this.passwordVisible,
-      confirmPasswordVisible:
-          confirmPasswordVisible ?? this.confirmPasswordVisible,
-    );
-  }
-}
+export 'password_visibility_state.dart';
 
 class PasswordVisibilityCubit extends Cubit<PasswordVisibilityState> {
   PasswordVisibilityCubit() : super(const PasswordVisibilityState());

@@ -14,14 +14,14 @@ class BookDetailRemoteDataSource {
     final redirectId = _redirectWorkId(firstResponse);
     if (redirectId == null) {
       _validateWork(firstResponse);
-      return BookDetailDto.fromJson(workId, firstResponse);
+      return BookDetailDto.fromResponse(workId, firstResponse);
     }
 
     final redirectedResponse = await _getWork(redirectId);
     _validateWork(redirectedResponse);
     final resolvedId =
         _workIdFromPath(redirectedResponse['key'] as String?) ?? redirectId;
-    return BookDetailDto.fromJson(resolvedId, redirectedResponse);
+    return BookDetailDto.fromResponse(resolvedId, redirectedResponse);
   }
 
   Future<Map<String, dynamic>> _getWork(String workId) async {

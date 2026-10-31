@@ -1,16 +1,45 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../../../../core/constants/reading_goal_constants.dart';
 
-abstract class OnboardingState {
-  const OnboardingState({
-    this.annualReadingGoal = ReadingGoalConstants.defaultAnnualBookGoal,
-    this.annualReadingGoalInput =
-        '${ReadingGoalConstants.defaultAnnualBookGoal}',
-    this.annualGoalInputRevision = 0,
-  });
+part 'onboarding_state.freezed.dart';
 
-  final int annualReadingGoal;
-  final String annualReadingGoalInput;
-  final int annualGoalInputRevision;
+const _defaultGoalInput = '${ReadingGoalConstants.defaultAnnualBookGoal}';
+
+@freezed
+abstract class OnboardingState with _$OnboardingState {
+  const OnboardingState._();
+
+  const factory OnboardingState.initial({
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
+    @Default(_defaultGoalInput) String annualReadingGoalInput,
+    @Default(0) int annualGoalInputRevision,
+  }) = OnboardingInitial;
+
+  const factory OnboardingState.loading({
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
+    @Default(_defaultGoalInput) String annualReadingGoalInput,
+    @Default(0) int annualGoalInputRevision,
+  }) = OnboardingLoading;
+
+  const factory OnboardingState.required({
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
+    @Default(_defaultGoalInput) String annualReadingGoalInput,
+    @Default(0) int annualGoalInputRevision,
+  }) = OnboardingRequired;
+
+  const factory OnboardingState.completed({
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
+    @Default(_defaultGoalInput) String annualReadingGoalInput,
+    @Default(0) int annualGoalInputRevision,
+  }) = OnboardingCompleted;
+
+  const factory OnboardingState.error(
+    Object error, {
+    @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
+    @Default(_defaultGoalInput) String annualReadingGoalInput,
+    @Default(0) int annualGoalInputRevision,
+  }) = OnboardingError;
 
   bool get hasValidAnnualGoalInput {
     final value = int.tryParse(annualReadingGoalInput);
@@ -18,47 +47,4 @@ abstract class OnboardingState {
         value >= ReadingGoalConstants.minimumAnnualBookGoal &&
         value <= ReadingGoalConstants.maximumAnnualBookGoal;
   }
-}
-
-class OnboardingInitial extends OnboardingState {
-  const OnboardingInitial({
-    super.annualReadingGoal,
-    super.annualReadingGoalInput,
-    super.annualGoalInputRevision,
-  });
-}
-
-class OnboardingLoading extends OnboardingState {
-  const OnboardingLoading({
-    super.annualReadingGoal,
-    super.annualReadingGoalInput,
-    super.annualGoalInputRevision,
-  });
-}
-
-class OnboardingRequired extends OnboardingState {
-  const OnboardingRequired({
-    super.annualReadingGoal,
-    super.annualReadingGoalInput,
-    super.annualGoalInputRevision,
-  });
-}
-
-class OnboardingCompleted extends OnboardingState {
-  const OnboardingCompleted({
-    super.annualReadingGoal,
-    super.annualReadingGoalInput,
-    super.annualGoalInputRevision,
-  });
-}
-
-class OnboardingError extends OnboardingState {
-  OnboardingError(
-    this.error, {
-    super.annualReadingGoal,
-    super.annualReadingGoalInput,
-    super.annualGoalInputRevision,
-  });
-
-  final Object error;
 }

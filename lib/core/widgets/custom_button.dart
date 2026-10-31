@@ -41,11 +41,9 @@ class CustomButton extends StatelessWidget {
             : Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
+                spacing: AppSpacing.small.value,
                 children: [
-                  if (model.icon != null) ...[
-                    Icon(model.icon),
-                    SizedBox(width: AppSpacing.small.value),
-                  ],
+                  if (model.icon != null) Icon(model.icon),
                   Flexible(
                     child: Text(model.text, overflow: TextOverflow.ellipsis),
                   ),

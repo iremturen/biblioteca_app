@@ -18,7 +18,7 @@ class AuthorDetailRemoteDataSource {
     if (data == null || data['name'] is! String) {
       throw const FormatException('Invalid author response');
     }
-    return AuthorDto.fromJson(authorId, data);
+    return AuthorDto.fromResponse(authorId, data);
   }
 
   Future<AuthorWorksPageDto> loadAuthorWorks(
@@ -33,6 +33,6 @@ class AuthorDetailRemoteDataSource {
     if (data == null) {
       throw const FormatException('Invalid author works response');
     }
-    return AuthorWorksPageDto.fromJson(authorId, offset, data);
+    return AuthorWorksPageDto.fromResponse(authorId, offset, data);
   }
 }

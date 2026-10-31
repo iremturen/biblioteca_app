@@ -14,7 +14,7 @@ class ReviewCubit extends Cubit<ReviewState> {
   final ReviewRepository _repository;
 
   void beginRating(int? rating) {
-    emit(state.copyWith(selectedRating: rating ?? 0, clearErrorMessage: true));
+    emit(state.copyWith(selectedRating: rating ?? 0, errorMessage: null));
   }
 
   void selectRating(int rating) {
@@ -22,7 +22,7 @@ class ReviewCubit extends Cubit<ReviewState> {
   }
 
   void beginNote(String? note) {
-    emit(state.copyWith(noteInput: note ?? '', clearErrorMessage: true));
+    emit(state.copyWith(noteInput: note ?? '', errorMessage: null));
   }
 
   void updateNoteInput(String value) {
@@ -40,13 +40,13 @@ class ReviewCubit extends Cubit<ReviewState> {
       _saveReview(BookReview(workId: workId, note: note.trim()));
 
   Future<bool> _saveReview(BookReview review) async {
-    emit(state.copyWith(isSaving: true, clearErrorMessage: true));
+    emit(state.copyWith(isSaving: true, errorMessage: null));
     final result = await _repository.saveReview(review);
     if (isClosed) return false;
 
     switch (result) {
       case Success():
-        emit(state.copyWith(isSaving: false, clearErrorMessage: true));
+        emit(state.copyWith(isSaving: false, errorMessage: null));
         return true;
       case Error(failure: final failure):
         emit(

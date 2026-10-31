@@ -62,7 +62,7 @@ class BookDetailHeader extends StatelessWidget {
                 ),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x1A000000),
+                    color: AppColors.coverShadow,
                     blurRadius: 18,
                     offset: Offset(0, 8),
                   ),
@@ -175,41 +175,46 @@ class BookDetailHeader extends StatelessWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.bookDetailAuthors,
-                  fontSize: AppFontSize.large.value,
-                  fontWeight: AppFontWeight.bold.value,
-                ),
-              ),
-              SizedBox(height: AppSpacing.medium.value),
-              Wrap(
-                spacing: AppSpacing.small.value,
-                runSpacing: AppSpacing.small.value,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.medium.value,
                 children: [
-                  for (final author in authors)
-                    if (author.authorId.isEmpty)
-                      CustomChip(
-                        label: author.name,
-                        backgroundColor: AppColors.mustardGold.withValues(
-                          alpha: 0.16,
-                        ),
-                        textColor: AppColors.mustardGold,
-                        borderColor: AppColors.mustardGold,
-                      )
-                    else
-                      CustomChip(
-                        label: author.name,
-                        backgroundColor: AppColors.mustardGold.withValues(
-                          alpha: 0.16,
-                        ),
-                        textColor: AppColors.mustardGold,
-                        borderColor: AppColors.mustardGold,
-                        onTap: () {
-                          Navigator.of(sheetContext).pop();
-                          onAuthorSelected(author);
-                        },
-                      ),
+                  CustomText(
+                    model: CustomTextModel(
+                      text: AppStrings.bookDetailAuthors,
+                      fontSize: AppFontSize.large.value,
+                      fontWeight: AppFontWeight.bold.value,
+                    ),
+                  ),
+                  Wrap(
+                    spacing: AppSpacing.small.value,
+                    runSpacing: AppSpacing.small.value,
+                    children: [
+                      for (final author in authors)
+                        if (author.authorId.isEmpty)
+                          CustomChip(
+                            label: author.name,
+                            backgroundColor: AppColors.mustardGold.withValues(
+                              alpha: 0.16,
+                            ),
+                            textColor: AppColors.mustardGold,
+                            borderColor: AppColors.mustardGold,
+                          )
+                        else
+                          CustomChip(
+                            label: author.name,
+                            backgroundColor: AppColors.mustardGold.withValues(
+                              alpha: 0.16,
+                            ),
+                            textColor: AppColors.mustardGold,
+                            borderColor: AppColors.mustardGold,
+                            onTap: () {
+                              Navigator.of(sheetContext).pop();
+                              onAuthorSelected(author);
+                            },
+                          ),
+                    ],
+                  ),
                 ],
               ),
             ],

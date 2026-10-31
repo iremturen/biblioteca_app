@@ -1,0 +1,18 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'settings_state.freezed.dart';
+
+enum SettingsStatus { initial, signingOut, signedOut, deletingAccount, failure }
+
+@freezed
+abstract class SettingsState with _$SettingsState {
+  const SettingsState._();
+
+  const factory SettingsState({
+    @Default(SettingsStatus.initial) SettingsStatus status,
+    String? errorMessage,
+  }) = _SettingsState;
+
+  bool get isSigningOut => status == SettingsStatus.signingOut;
+  bool get isDeletingAccount => status == SettingsStatus.deletingAccount;
+}

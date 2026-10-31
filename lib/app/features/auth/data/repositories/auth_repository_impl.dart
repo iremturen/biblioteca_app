@@ -1,5 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../../../../core/errors/failure.dart';
+import '../../../../../core/errors/result.dart';
+import '../../domain/models/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_data_source.dart';
 
@@ -9,46 +12,122 @@ class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuthDataSource _dataSource;
 
   @override
-  Future<UserCredential> signIn({
+  Future<Result<AuthUser>> signIn({
     required String email,
     required String password,
   }) {
-    return _dataSource.signIn(email: email, password: password);
+    return _guard(() async {
+      final credential = await _dataSource.signIn(
+        email: email,
+        password: password,
+      );
+      return _requireAuthUser(credential.user);
+    });
   }
 
   @override
-  Future<UserCredential> signUp({
+  Future<Result<AuthUser>> signUp({
     required String email,
     required String password,
   }) {
-    return _dataSource.signUp(email: email, password: password);
+    return _guard(() async {
+      final credential = await _dataSource.signUp(
+        email: email,
+        password: password,
+      );
+      return _requireAuthUser(credential.user);
+    });
   }
 
   @override
-  Future<void> sendEmailVerification() {
-    return _dataSource.sendEmailVerification();
+  Future<Result<Unit>> sendEmailVerification() {
+    return _guard(() async {
+      await _dataSource.sendEmailVerification();
+      return const Unit();
+    });
   }
 
   @override
-  Future<bool> checkEmailVerified() {
-    return _dataSource.reloadAndCheckEmailVerified();
+  Future<Result<bool>> checkEmailVerified() {
+    return _guard(_dataSource.reloadAndCheckEmailVerified);
   }
 
   @override
-  Future<void> sendPasswordResetEmail(String email) {
-    return _dataSource.sendPasswordResetEmail(email);
+  Future<Result<Unit>> sendPasswordResetEmail(String email) {
+    return _guard(() async {
+      await _dataSource.sendPasswordResetEmail(email);
+      return const Unit();
+    });
   }
 
   @override
-  Future<void> signOut() {
-    return _dataSource.signOut();
+  Future<Result<Unit>> signOut() {
+    return _guard(() async {
+      await _dataSource.signOut();
+      return const Unit();
+    });
   }
 
   @override
-  Future<void> deleteCurrentUser() {
-    return _dataSource.deleteCurrentUser();
+  Future<Result<Unit>> deleteCurrentUser() {
+    return _guard(() async {
+      await _dataSource.deleteCurrentUser();
+      return const Unit();
+    });
   }
 
   @override
-  User? get currentUser => _dataSource.currentUser;
+  AuthUser? get currentUser {
+    final user = _dataSource.currentUser;
+    if (user == null) return null;
+    return _toAuthUser(user);
+  }
+
+  Future<Result<T>> _guard<T>(Future<T> Function() action) async {
+    try {
+      return Success<T>(await action());
+    } on FirebaseAuthException catch (error) {
+      return Error<T>(_mapAuth(error));
+    } catch (_) {
+      return Error<T>(const UnknownFailure());
+    }
+  }
+
+  Failure _mapAuth(FirebaseAuthException error) {
+    return switch (error.code) {
+      'invalid-email' => const AuthFailure(AuthFailureReason.invalidEmail),
+      'user-disabled' => const AuthFailure(AuthFailureReason.userDisabled),
+      'user-not-found' ||
+      'wrong-password' ||
+      'invalid-credential' => const AuthFailure(
+        AuthFailureReason.invalidCredential,
+      ),
+      'email-already-in-use' => const AuthFailure(AuthFailureReason.emailInUse),
+      'weak-password' => const AuthFailure(AuthFailureReason.weakPassword),
+      'too-many-requests' => const AuthFailure(
+        AuthFailureReason.tooManyRequests,
+      ),
+      'requires-recent-login' => const AuthFailure(
+        AuthFailureReason.requiresRecentLogin,
+      ),
+      'network-request-failed' => const NetworkFailure(),
+      'no-current-user' => const UnauthenticatedFailure(),
+      _ => const UnknownFailure(),
+    };
+  }
+
+  AuthUser _requireAuthUser(User? user) {
+    if (user == null) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+    return _toAuthUser(user);
+  }
+
+  AuthUser _toAuthUser(User user) {
+    return AuthUser(
+      id: user.uid,
+      email: user.email ?? '',
+      emailVerified: user.emailVerified,
+    );
+  }
 }

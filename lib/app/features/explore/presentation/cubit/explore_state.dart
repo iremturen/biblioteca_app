@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/constants/explore_search_config.dart';
+import '../../domain/models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
 
 part 'explore_state.freezed.dart';
@@ -15,6 +16,7 @@ enum ExploreCategoryBooksStatus { initial, loading, success, empty, failure }
 abstract class ExploreState with _$ExploreState {
   const factory ExploreState({
     @Default(ExploreStatus.initial) ExploreStatus status,
+    @Default(TrendingPeriod.trend) TrendingPeriod trendingPeriod,
     String? errorMessage,
     @Default([]) List<BookSummary> trendingBooks,
     @Default('') String searchQuery,

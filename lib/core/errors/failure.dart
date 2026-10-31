@@ -25,3 +25,19 @@ final class UnauthenticatedFailure extends Failure {
 final class UnknownFailure extends Failure {
   const UnknownFailure();
 }
+
+enum AuthFailureReason {
+  invalidEmail,
+  userDisabled,
+  invalidCredential,
+  emailInUse,
+  weakPassword,
+  tooManyRequests,
+  requiresRecentLogin,
+}
+
+final class AuthFailure extends Failure {
+  const AuthFailure(this.reason);
+
+  final AuthFailureReason reason;
+}

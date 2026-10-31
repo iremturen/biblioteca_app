@@ -9,7 +9,7 @@ class BookDetailLocalDataSource {
   final JsonCacheStore _cacheStore;
 
   CachedJsonEntry<BookDetailDto>? read(String workId) =>
-      _cacheStore.read(_cacheKey(workId), decode: BookDetailDto.fromCache);
+      _cacheStore.read(_cacheKey(workId), decode: BookDetailDto.fromJson);
 
   Future<void> write(String requestedWorkId, BookDetailDto detail) =>
       _cacheStore.write(

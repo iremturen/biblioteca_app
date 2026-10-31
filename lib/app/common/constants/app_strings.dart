@@ -74,6 +74,13 @@ abstract final class AppStrings {
   static const libraryShelfFinished = 'Finished';
   static const libraryFinishedOn = 'Finished on';
   static const exploreTrendingTitle = 'Top 20 Trending Books';
+  static const exploreTrendingDailyTitle = 'Top 20 Daily Books';
+  static const exploreTrendingMonthlyTitle = 'Top 20 Monthly Books';
+  static const exploreTrendingYearlyTitle = 'Top 20 Yearly Books';
+  static const exploreTrendingFilterTrend = 'Trend';
+  static const exploreTrendingFilterDaily = 'Daily';
+  static const exploreTrendingFilterMonthly = 'Monthly';
+  static const exploreTrendingFilterYearly = 'Yearly';
   static const exploreTrendingEmpty = 'No trending books right now.';
   static const exploreUnknownAuthor = 'Unknown author';
   static const explorePopularAuthorsTitle = 'Popular Authors';

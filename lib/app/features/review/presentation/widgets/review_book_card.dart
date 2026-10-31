@@ -43,6 +43,7 @@ class ReviewBookCard extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacing.small.value),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
+        spacing: AppSpacing.small.value,
         children: [
           SizedBox(
             width: 52,
@@ -73,7 +74,6 @@ class ReviewBookCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: AppSpacing.small.value),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -109,13 +109,13 @@ class ReviewBookCard extends StatelessWidget {
                 if (book.rating != null)
                   Row(
                     mainAxisSize: MainAxisSize.min,
+                    spacing: AppSpacing.tiny.value,
                     children: [
                       const Icon(
                         CupertinoIcons.star_fill,
                         size: 14,
                         color: AppColors.mustardGold,
                       ),
-                      SizedBox(width: AppSpacing.tiny.value),
                       CustomText(
                         model: CustomTextModel(
                           text: '${book.rating}/5',

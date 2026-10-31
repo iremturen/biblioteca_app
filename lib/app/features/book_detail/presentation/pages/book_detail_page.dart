@@ -254,18 +254,23 @@ class _BookDetailContent extends StatelessWidget {
         ],
         if (state.status == BookDetailStatus.success) ...[
           SizedBox(height: AppSpacing.large.value),
-          BookDetailSection(
-            title: AppStrings.bookDetailAbout,
-            child: ExpandableText(
-              text: detail?.description ?? AppStrings.bookDetailNoDescription,
-            ),
-          ),
-          SizedBox(height: AppSpacing.large.value),
-          BookDetailSubjects(subjects: subjects),
-          SizedBox(height: AppSpacing.large.value),
-          MoreBooksByAuthorButton(
-            authors: authors,
-            onAuthorSelected: onAuthorSelected,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.large.value,
+            children: [
+              BookDetailSection(
+                title: AppStrings.bookDetailAbout,
+                child: ExpandableText(
+                  text:
+                      detail?.description ?? AppStrings.bookDetailNoDescription,
+                ),
+              ),
+              BookDetailSubjects(subjects: subjects),
+              MoreBooksByAuthorButton(
+                authors: authors,
+                onAuthorSelected: onAuthorSelected,
+              ),
+            ],
           ),
         ],
       ],

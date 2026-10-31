@@ -1,25 +1,26 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import '../../../../../core/errors/result.dart';
+import '../models/auth_user.dart';
 
 abstract class AuthRepository {
-  Future<UserCredential> signIn({
+  Future<Result<AuthUser>> signIn({
     required String email,
     required String password,
   });
 
-  Future<UserCredential> signUp({
+  Future<Result<AuthUser>> signUp({
     required String email,
     required String password,
   });
 
-  Future<void> sendEmailVerification();
+  Future<Result<Unit>> sendEmailVerification();
 
-  Future<bool> checkEmailVerified();
+  Future<Result<bool>> checkEmailVerified();
 
-  Future<void> sendPasswordResetEmail(String email);
+  Future<Result<Unit>> sendPasswordResetEmail(String email);
 
-  Future<void> signOut();
+  Future<Result<Unit>> signOut();
 
-  Future<void> deleteCurrentUser();
+  Future<Result<Unit>> deleteCurrentUser();
 
-  User? get currentUser;
+  AuthUser? get currentUser;
 }

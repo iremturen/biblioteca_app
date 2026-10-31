@@ -1,42 +1,40 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/utils/json_values.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 
-class TrendingBookDto {
-  const TrendingBookDto({
-    required this.key,
-    required this.title,
-    this.authorNames = const [],
-    this.authorKeys = const [],
-    this.coverId,
-    this.firstPublishYear,
-  });
+part 'trending_book_dto.freezed.dart';
+part 'trending_book_dto.g.dart';
 
-  final String key;
-  final String title;
-  final List<String> authorNames;
-  final List<String> authorKeys;
-  final int? coverId;
-  final int? firstPublishYear;
+String _trendingTitle(Object? value) {
+  if (value is String && value.isNotEmpty) return value;
+  return AppStrings.exploreUntitledBook;
+}
 
-  factory TrendingBookDto.fromJson(Map<String, dynamic> json) {
-    return TrendingBookDto(
-      key: json['key'] as String? ?? '',
-      title: json['title'] as String? ?? AppStrings.exploreUntitledBook,
-      authorNames:
-          (json['author_name'] as List<dynamic>?)
-              ?.whereType<String>()
-              .toList() ??
-          const [],
-      authorKeys:
-          (json['author_key'] as List<dynamic>?)
-              ?.whereType<String>()
-              .toList() ??
-          const [],
-      coverId: _intValue(json['cover_i']),
-      firstPublishYear: _intValue(json['first_publish_year']),
-    );
-  }
+@freezed
+abstract class TrendingBookDto with _$TrendingBookDto {
+  const TrendingBookDto._();
+
+  const factory TrendingBookDto({
+    @JsonKey(fromJson: stringOrEmpty) @Default('') String key,
+    @JsonKey(fromJson: _trendingTitle)
+    @Default(AppStrings.exploreUntitledBook)
+    String title,
+    @JsonKey(name: 'author_name', fromJson: stringList)
+    @Default([])
+    List<String> authorNames,
+    @JsonKey(name: 'author_key', fromJson: stringList)
+    @Default([])
+    List<String> authorKeys,
+    @JsonKey(name: 'cover_i', fromJson: intOrNull) int? coverId,
+    @JsonKey(name: 'first_publish_year', fromJson: intOrNull)
+    int? firstPublishYear,
+  }) = _TrendingBookDto;
+
+  factory TrendingBookDto.fromJson(Map<String, dynamic> json) =>
+      _$TrendingBookDtoFromJson(json);
 
   BookSummary toEntity() {
     final id = key.startsWith('/works/')
@@ -51,6 +49,4 @@ class TrendingBookDto {
       firstPublishYear: firstPublishYear,
     );
   }
-
-  static int? _intValue(Object? value) => value is num ? value.toInt() : null;
 }

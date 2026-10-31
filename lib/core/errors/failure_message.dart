@@ -12,6 +12,18 @@ abstract final class FailureMessage {
       PhotoTooLargeFailure() => AppStrings.profilePhotoTooLarge,
       UnauthenticatedFailure() ||
       UnknownFailure() => AppStrings.authErrorUnknown,
+      AuthFailure(:final reason) => switch (reason) {
+        AuthFailureReason.invalidEmail => AppStrings.authErrorInvalidEmail,
+        AuthFailureReason.userDisabled => AppStrings.authErrorUserDisabled,
+        AuthFailureReason.invalidCredential =>
+          AppStrings.authErrorInvalidCredential,
+        AuthFailureReason.emailInUse => AppStrings.authErrorEmailInUse,
+        AuthFailureReason.weakPassword => AppStrings.authErrorWeakPassword,
+        AuthFailureReason.tooManyRequests =>
+          AppStrings.authErrorTooManyRequests,
+        AuthFailureReason.requiresRecentLogin =>
+          AppStrings.authErrorRequiresRecentLogin,
+      },
     };
   }
 }
