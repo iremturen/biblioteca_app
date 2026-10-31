@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../domain/models/library_book.dart';
@@ -43,20 +45,24 @@ class LibraryBookProgressSection extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      totalPages != null && totalPages > 0
-                          ? '${book.effectiveCurrentPage} / $totalPages ${AppStrings.libraryProgressPagesUnit}'
-                          : AppStrings.libraryProgressPageCountNotSet,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.warmGray,
+                    CustomText(
+                      model: CustomTextModel(
+                        text: totalPages != null && totalPages > 0
+                            ? '${book.effectiveCurrentPage} / $totalPages ${AppStrings.libraryProgressPagesUnit}'
+                            : AppStrings.libraryProgressPageCountNotSet,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.warmGray,
+                        ),
                       ),
                     ),
                     const Spacer(),
-                    Text(
-                      '$progressPercent%',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: AppFontWeight.bold.value,
+                    CustomText(
+                      model: CustomTextModel(
+                        text: '$progressPercent%',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: AppFontWeight.bold.value,
+                        ),
                       ),
                     ),
                   ],
@@ -98,6 +104,7 @@ class LibraryBookProgressSection extends StatelessWidget {
       context,
       currentPage: book.effectiveCurrentPage,
       totalPages: book.totalPages,
+      bookTitle: book.book.title,
     );
     if (pages != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

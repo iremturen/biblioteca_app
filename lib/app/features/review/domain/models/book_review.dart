@@ -1,0 +1,26 @@
+class BookReview {
+  BookReview({required String workId, int? rating, String? note})
+    : workId = workId.trim(),
+      rating = rating,
+      note = note {
+    if (this.workId.isEmpty) {
+      throw ArgumentError.value(workId, 'workId', 'Must not be empty.');
+    }
+    if (rating != null && (rating < 1 || rating > 5)) {
+      throw ArgumentError.value(rating, 'rating', 'Must be between 1 and 5.');
+    }
+    if (note != null && note.length > maxNoteLength) {
+      throw ArgumentError.value(
+        note.length,
+        'note',
+        'Must not exceed $maxNoteLength characters.',
+      );
+    }
+  }
+
+  static const maxNoteLength = 1000;
+
+  final String workId;
+  final int? rating;
+  final String? note;
+}

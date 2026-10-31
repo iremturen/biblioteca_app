@@ -82,7 +82,9 @@ class HomePage extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: onSeeAllReading,
-                      child: const Text(AppStrings.librarySeeAll),
+                      child: const CustomText(
+                        model: CustomTextModel(text: AppStrings.librarySeeAll),
+                      ),
                     ),
                   ],
                 ),
@@ -117,9 +119,8 @@ class HomePage extends StatelessWidget {
                       onProgressSelected: (pages) => context
                           .read<LibraryCubit>()
                           .updateProgress(book.book.workId, pages.$1, pages.$2),
-                      onRatingSelected: (rating) => context
-                          .read<LibraryCubit>()
-                          .updateRating(book.book.workId, rating),
+                      onRatingSelected: (_) {},
+                      onNoteSelected: (_) {},
                       onRemove: () => context.read<LibraryCubit>().removeBook(
                         book.book.workId,
                       ),

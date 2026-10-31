@@ -67,15 +67,6 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
-  Future<Result<LibraryBook>> updateRating(String workId, int rating) async {
-    try {
-      return Success((await _remote.updateRating(workId, rating)).toEntity());
-    } catch (error) {
-      return Error(_mapError(error));
-    }
-  }
-
-  @override
   Future<Result<Unit>> removeBook(String workId) async {
     try {
       await _remote.removeBook(workId);

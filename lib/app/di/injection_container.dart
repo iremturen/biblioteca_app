@@ -38,6 +38,10 @@ import '../features/library/data/datasources/library_remote_data_source.dart';
 import '../features/library/data/repositories/library_repository_impl.dart';
 import '../features/library/domain/repositories/library_repository.dart';
 import '../features/library/presentation/cubit/library_cubit.dart';
+import '../features/review/data/datasources/review_remote_data_source.dart';
+import '../features/review/data/repositories/review_repository_impl.dart';
+import '../features/review/domain/repositories/review_repository.dart';
+import '../features/review/presentation/cubit/review_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -181,6 +185,20 @@ Future<void> setupDependencies() async {
   );
   getIt.registerFactory<LibraryCubit>(
     () => LibraryCubit(getIt<LibraryRepository>()),
+  );
+
+  // Reviews for books in the user's library.
+  getIt.registerLazySingleton<ReviewRemoteDataSource>(
+    () => ReviewRemoteDataSource(
+      getIt<FirebaseAuth>(),
+      getIt<FirebaseFirestore>(),
+    ),
+  );
+  getIt.registerLazySingleton<ReviewRepository>(
+    () => ReviewRepositoryImpl(getIt<ReviewRemoteDataSource>()),
+  );
+  getIt.registerFactory<ReviewCubit>(
+    () => ReviewCubit(getIt<ReviewRepository>()),
   );
 
   // Profile

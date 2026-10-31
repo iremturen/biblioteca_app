@@ -11,6 +11,7 @@ import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/utils/device_size.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_sizes.dart';
@@ -36,28 +37,34 @@ class AuthorDetailPage extends StatelessWidget {
       appBar: const CustomAppBar(
         model: CustomAppBarModel(showBackButton: true, showDivider: true),
       ),
-      body: BlocBuilder<AuthorDetailCubit, AuthorDetailState>(
-        builder: (context, state) {
-          if (state.author == null &&
-              state.status == AuthorDetailStatus.loading) {
-            return Center(
-              child: CustomLoading(
-                model: CustomLoadingModel(
-                  size: AppLoadingSize.large.value,
-                  color: AppColors.primary,
-                ),
-              ),
-            );
-          }
-          if (state.author == null &&
-              state.status == AuthorDetailStatus.failure) {
-            return StatusMessage(
-              message: state.errorMessage ?? AppStrings.authorDetailFailed,
-              onRetry: () => context.read<AuthorDetailCubit>().retryAuthor(),
-            );
-          }
-          return _AuthorDetailContent(state: state);
-        },
+      body: Center(
+        child: SizedBox(
+          width: DeviceSize.contentWidth(context),
+          child: BlocBuilder<AuthorDetailCubit, AuthorDetailState>(
+            builder: (context, state) {
+              if (state.author == null &&
+                  state.status == AuthorDetailStatus.loading) {
+                return Center(
+                  child: CustomLoading(
+                    model: CustomLoadingModel(
+                      size: AppLoadingSize.large.value,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                );
+              }
+              if (state.author == null &&
+                  state.status == AuthorDetailStatus.failure) {
+                return StatusMessage(
+                  message: state.errorMessage ?? AppStrings.authorDetailFailed,
+                  onRetry: () =>
+                      context.read<AuthorDetailCubit>().retryAuthor(),
+                );
+              }
+              return _AuthorDetailContent(state: state);
+            },
+          ),
+        ),
       ),
     );
   }

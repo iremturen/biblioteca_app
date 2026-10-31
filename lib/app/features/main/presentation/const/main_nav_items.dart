@@ -22,9 +22,9 @@ abstract final class MainNavItems {
       isHighlighted: true,
     ),
     CustomBottomNavItemModel(
-      icon: CupertinoIcons.heart,
-      activeIcon: CupertinoIcons.heart_fill,
-      label: AppStrings.navFavorites,
+      icon: CupertinoIcons.star,
+      activeIcon: CupertinoIcons.star_fill,
+      label: AppStrings.navReviews,
     ),
     CustomBottomNavItemModel(
       icon: CupertinoIcons.person,

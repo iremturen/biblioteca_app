@@ -1,5 +1,6 @@
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
+import 'package:biblioteca/core/utils/device_size.dart';
 import 'package:biblioteca/core/models/custom_bottom_nav_bar_model.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
@@ -23,9 +24,7 @@ class CustomBottomNavBar extends StatelessWidget {
       ],
       selectedIndex: model.currentIndex,
       onChanged: model.onTap,
-      width:
-          MediaQuery.sizeOf(context).width -
-          (AppSizes.navBarHorizontalMargin * 2),
+      width: DeviceSize.bottomNavWidth(context),
       height: AppSizes.navBarHeight,
       margin: const EdgeInsets.only(bottom: AppSizes.navBarBottomMargin),
       itemStyle: LiquidGlassTabItemStyle(

@@ -26,7 +26,11 @@ class LibraryStatsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: accentColor,
         borderRadius: BorderRadius.circular(AppSizes.libraryStatsCardRadius),
-        border: Border.all(color: AppColors.white.withValues(alpha: AppSizes.libraryStatsCardBorderOpacity)),
+        border: Border.all(
+          color: AppColors.white.withValues(
+            alpha: AppSizes.libraryStatsCardBorderOpacity,
+          ),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

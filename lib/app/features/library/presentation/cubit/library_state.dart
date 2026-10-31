@@ -15,7 +15,6 @@ class LibraryState {
     this.progressCurrentPageInput = '',
     this.progressTotalPagesInput = '',
     this.progressInputError,
-    this.dialogRating = 0,
   });
 
   final LibraryLoadStatus status;
@@ -27,7 +26,6 @@ class LibraryState {
   final String progressCurrentPageInput;
   final String progressTotalPagesInput;
   final String? progressInputError;
-  final int dialogRating;
 
   List<LibraryBook> get _booksForSelectedFilter => switch (filter) {
     LibraryFilter.all => books,
@@ -81,7 +79,6 @@ class LibraryState {
     String? progressTotalPagesInput,
     String? progressInputError,
     bool clearProgressInputError = false,
-    int? dialogRating,
   }) => LibraryState(
     status: status ?? this.status,
     books: books ?? this.books,
@@ -96,6 +93,5 @@ class LibraryState {
     progressInputError: clearProgressInputError
         ? null
         : progressInputError ?? this.progressInputError,
-    dialogRating: dialogRating ?? this.dialogRating,
   );
 }

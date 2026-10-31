@@ -7,6 +7,7 @@ import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/constants/device_size_constants.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/models/custom_container_model.dart';
@@ -17,6 +18,7 @@ import '../../../../../core/widgets/custom_container.dart';
 import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/utils/device_size.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
@@ -111,24 +113,40 @@ class ExploreCategoryGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: exploreCategories.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: AppSizes.exploreCategoryGridColumns,
-          crossAxisSpacing: AppSizes.exploreCategoryGridSpacing,
-          mainAxisSpacing: AppSizes.exploreCategoryGridSpacing,
-          childAspectRatio: AppSizes.exploreCategoryCardAspectRatio,
-        ),
-        itemBuilder: (context, index) {
-          final category = exploreCategories[index];
-          return CustomCategoryCard(
-            title: exploreCategoryTitle(category.id),
-            icon: _categoryIcons[category.id]!,
-            backgroundColor: _categoryColors[index % _categoryColors.length],
-            textColor: AppColors.white,
-            onTap: () => onCategorySelected(category),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final columns =
+              constraints.maxWidth >= DeviceSizeConstants.wideLayoutBreakpoint
+              ? DeviceSizeConstants.exploreGridWideColumnCount
+              : constraints.maxWidth >=
+                    DeviceSizeConstants.tabletWidthBreakpoint
+              ? DeviceSizeConstants.exploreGridTabletColumnCount
+              : DeviceSize.width(context) <
+                    DeviceSizeConstants.compactWidthBreakpoint
+              ? DeviceSizeConstants.exploreGridCompactColumnCount
+              : DeviceSizeConstants.exploreGridPhoneColumnCount;
+
+          return GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: exploreCategories.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              crossAxisSpacing: AppSizes.exploreCategoryGridSpacing,
+              mainAxisSpacing: AppSizes.exploreCategoryGridSpacing,
+              childAspectRatio: AppSizes.exploreCategoryCardAspectRatio,
+            ),
+            itemBuilder: (context, index) {
+              final category = exploreCategories[index];
+              return CustomCategoryCard(
+                title: exploreCategoryTitle(category.id),
+                icon: _categoryIcons[category.id]!,
+                backgroundColor:
+                    _categoryColors[index % _categoryColors.length],
+                textColor: AppColors.white,
+                onTap: () => onCategorySelected(category),
+              );
+            },
           );
         },
       ),

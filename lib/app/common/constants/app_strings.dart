@@ -7,7 +7,7 @@ abstract final class AppStrings {
   static const navHome = 'Home';
   static const navExplore = 'Explore';
   static const navLibrary = 'My Library';
-  static const navFavorites = 'Favorites';
+  static const navReviews = 'Reviews';
   static const navProfile = 'Profile';
   static const libraryTitle = 'My Library';
   static const libraryStatisticsTitle = 'Reading Statistics';
@@ -33,13 +33,26 @@ abstract final class AppStrings {
   static const libraryProgressPagesUnit = 'pages';
   static const libraryProgressInvalid =
       'Enter a valid total and a current page within its range.';
-  static const libraryProgressSave = 'Save progress';
+  static const libraryProgressSave = 'Save';
   static const libraryProgressCancel = 'Cancel';
   static const libraryStartReading = 'Start reading';
   static const libraryFinishBook = 'Finish book';
   static const libraryRateBook = 'Rate book';
   static const libraryRatingTitle = 'Rate this book';
+  static const libraryRatingPrompt = 'Tap a star to choose your rating';
   static const libraryRatingSave = 'Save rating';
+  static const libraryAddNote = 'Add note';
+  static const libraryEditNote = 'Edit note';
+  static const libraryNoteTitle = 'Personal note';
+  static const libraryNoteHint = 'Write a note about this book';
+  static const libraryNotePrivacy = 'Only you can see this note.';
+  static const libraryNoteSave = 'Save note';
+  static const reviewTitle = 'Reviews & Notes';
+  static const reviewEmpty =
+      'Books with your ratings or notes will appear here.';
+  static const reviewNoteLabel = 'Your note';
+  static const reviewEdit = 'Edit review';
+  static const reviewEditRating = 'Edit rating';
   static const libraryCurrentlyReading = 'Currently Reading';
   static const libraryCurrentlyReadingEmpty =
       'Books you are currently reading will appear here.';

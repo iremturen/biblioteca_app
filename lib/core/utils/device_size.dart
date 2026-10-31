@@ -1,9 +1,26 @@
 import 'package:flutter/material.dart';
 
+import '../constants/device_size_constants.dart';
+
 abstract final class DeviceSize {
   static Size screenSize(BuildContext context) => MediaQuery.sizeOf(context);
 
   static double width(BuildContext context) => screenSize(context).width;
 
   static double height(BuildContext context) => screenSize(context).height;
+
+  static double contentWidth(BuildContext context) {
+    final screenWidth = width(context);
+    return screenWidth < DeviceSizeConstants.maxContentWidth
+        ? screenWidth
+        : DeviceSizeConstants.maxContentWidth;
+  }
+
+  static double bottomNavWidth(BuildContext context) {
+    final availableWidth =
+        width(context) - DeviceSizeConstants.bottomNavHorizontalInset;
+    return availableWidth < DeviceSizeConstants.maxBottomNavWidth
+        ? availableWidth
+        : DeviceSizeConstants.maxBottomNavWidth;
+  }
 }

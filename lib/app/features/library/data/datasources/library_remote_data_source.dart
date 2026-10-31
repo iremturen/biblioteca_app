@@ -73,6 +73,7 @@ class LibraryRemoteDataSource {
       totalPages: totalPages,
       finishedAt: finishedAt,
       rating: existingBook?.rating,
+      note: existingBook?.note,
     );
     final data = dto.toFirestore();
     if (finishedAt != null && existingBook?.finishedAt == null) {
@@ -172,20 +173,6 @@ class LibraryRemoteDataSource {
       'totalPages': totalPages,
       'finishedAt': finishedAt,
     });
-  }
-
-  Future<LibraryBookDto> updateRating(String workId, int rating) async {
-    if (rating < 1 || rating > 5) {
-      throw ArgumentError.value(rating, 'rating');
-    }
-    final reference = _library.doc(workId);
-    final snapshot = await reference.get().timeout(_requestTimeout);
-    final data = snapshot.data();
-    if (data == null) throw StateError('Book is not in the library');
-    await reference
-        .update({'rating': rating, 'updatedAt': FieldValue.serverTimestamp()})
-        .timeout(_requestTimeout);
-    return LibraryBookDto.fromFirestore(workId, {...data, 'rating': rating});
   }
 
   Future<void> removeBook(String workId) =>

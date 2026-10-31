@@ -21,7 +21,5 @@ abstract class LibraryRepository {
     int totalPages,
   );
 
-  Future<Result<LibraryBook>> updateRating(String workId, int rating);
-
   Future<Result<Unit>> removeBook(String workId);
 }

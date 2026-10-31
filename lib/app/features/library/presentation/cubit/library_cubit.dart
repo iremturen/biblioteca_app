@@ -60,21 +60,12 @@ class LibraryCubit extends Cubit<LibraryState> {
     return (currentPage, totalPages);
   }
 
-  void beginRatingEdit(int? rating) {
-    emit(state.copyWith(dialogRating: rating ?? 0));
-  }
-
-  void selectDialogRating(int rating) {
-    emit(state.copyWith(dialogRating: rating));
-  }
-
   void clearDialogInputs() {
     emit(
       state.copyWith(
         progressCurrentPageInput: '',
         progressTotalPagesInput: '',
         clearProgressInputError: true,
-        dialogRating: 0,
       ),
     );
   }
@@ -210,6 +201,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                 ? originalBook.finishedAt ?? DateTime.now()
                 : null,
             rating: originalBook.rating,
+            note: originalBook.note,
           );
     emit(
       state.copyWith(
@@ -260,31 +252,50 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
-  Future<void> updateRating(String workId, int rating) async {
-    emit(state.copyWith(isMutating: true, clearErrorMessage: true));
-    final result = await _repository.updateRating(workId, rating);
-    if (isClosed) return;
+  void updateBookRating(String workId, int rating) {
+    emit(
+      state.copyWith(
+        books: [
+          for (final item in state.books)
+            if (item.book.workId == workId)
+              LibraryBook(
+                book: item.book,
+                shelf: item.shelf,
+                progressPercent: item.progressPercent,
+                currentPage: item.currentPage,
+                totalPages: item.totalPages,
+                finishedAt: item.finishedAt,
+                rating: rating,
+                note: item.note,
+              )
+            else
+              item,
+        ],
+      ),
+    );
+  }
 
-    switch (result) {
-      case Success(value: final updatedBook):
-        emit(
-          state.copyWith(
-            books: [
-              for (final item in state.books)
-                if (item.book.workId == workId) updatedBook else item,
-            ],
-            isMutating: false,
-            clearErrorMessage: true,
-          ),
-        );
-      case Error(failure: final failure):
-        emit(
-          state.copyWith(
-            isMutating: false,
-            errorMessage: FailureMessage.of(failure),
-          ),
-        );
-    }
+  void updateBookNote(String workId, String? note) {
+    emit(
+      state.copyWith(
+        books: [
+          for (final item in state.books)
+            if (item.book.workId == workId)
+              LibraryBook(
+                book: item.book,
+                shelf: item.shelf,
+                progressPercent: item.progressPercent,
+                currentPage: item.currentPage,
+                totalPages: item.totalPages,
+                finishedAt: item.finishedAt,
+                rating: item.rating,
+                note: note,
+              )
+            else
+              item,
+        ],
+      ),
+    );
   }
 
   Future<void> removeBook(String workId) async {
