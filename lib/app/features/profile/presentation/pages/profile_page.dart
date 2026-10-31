@@ -445,7 +445,7 @@ class _AvatarCameraBadge extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.warmBrown,
+          color: AppColors.terracotta,
           border: Border.all(
             color: AppColors.background,
             width: AppSizes.profileAvatarBadgeBorderWidth,

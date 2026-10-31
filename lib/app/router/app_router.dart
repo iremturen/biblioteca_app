@@ -14,7 +14,7 @@ import '../features/book_detail/presentation/pages/book_detail_page.dart';
 import '../features/author_detail/domain/models/author_reference.dart';
 import '../features/author_detail/presentation/cubit/author_detail_cubit.dart';
 import '../features/author_detail/presentation/pages/author_detail_page.dart';
-import '../features/explore/domain/models/book_summary.dart';
+import '../common/domain/models/book_summary.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';

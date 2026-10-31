@@ -8,6 +8,8 @@ import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/pages/home_page.dart';
+import '../../../library/presentation/pages/library_page.dart';
+import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
@@ -23,34 +25,53 @@ class MainPage extends StatelessWidget {
 
     return BlocBuilder<MainNavigationCubit, int>(
       builder: (context, currentIndex) {
-        return Scaffold(
-          extendBody: true,
-          backgroundColor: AppColors.background,
-          body: Stack(
-            fit: StackFit.expand,
-            children: [
-              IndexedStack(
-                index: currentIndex,
-                children: [
-                  const HomePage(),
-                  const ExplorePage(),
-                  for (final item in items.sublist(2, items.length - 1))
-                    Center(
-                      child: CustomText(
-                        model: CustomTextModel(text: item.label),
-                      ),
+        return BlocListener<MainNavigationCubit, int>(
+          listener: (context, index) {
+            if (index == 2) {
+              final libraryCubit = context.read<LibraryCubit>();
+              if (libraryCubit.state.status == LibraryLoadStatus.initial ||
+                  libraryCubit.state.status == LibraryLoadStatus.failure) {
+                libraryCubit.load();
+              }
+            }
+          },
+          child: Scaffold(
+            extendBody: true,
+            backgroundColor: AppColors.background,
+            body: Stack(
+              fit: StackFit.expand,
+              children: [
+                IndexedStack(
+                  index: currentIndex,
+                  children: [
+                    HomePage(
+                      onSeeAllReading: () {
+                        context.read<LibraryCubit>().selectFilter(
+                          LibraryFilter.reading,
+                        );
+                        context.read<MainNavigationCubit>().selectTab(2);
+                      },
                     ),
-                  ProfilePage(onSettings: onSettings),
-                ],
-              ),
-              CustomBottomNavBar(
-                model: CustomBottomNavBarModel(
-                  items: items,
-                  currentIndex: currentIndex,
-                  onTap: context.read<MainNavigationCubit>().selectTab,
+                    const ExplorePage(),
+                    const LibraryPage(),
+                    for (final item in items.sublist(3, items.length - 1))
+                      Center(
+                        child: CustomText(
+                          model: CustomTextModel(text: item.label),
+                        ),
+                      ),
+                    ProfilePage(onSettings: onSettings),
+                  ],
                 ),
-              ),
-            ],
+                CustomBottomNavBar(
+                  model: CustomBottomNavBarModel(
+                    items: items,
+                    currentIndex: currentIndex,
+                    onTap: context.read<MainNavigationCubit>().selectTab,
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },

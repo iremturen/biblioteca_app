@@ -1,4 +1,4 @@
-import 'book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 
 class BookSearchPage {
   final int totalCount;

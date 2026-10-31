@@ -10,6 +10,11 @@ service cloud.firestore {
         && request.resource.data.username.size() >= 3
         && request.resource.data.username.size() <= 30
         && !request.resource.data.username.matches('.*/.*');
+
+      match /library/{bookId} {
+        allow read, create, update, delete: if request.auth != null
+          && request.auth.uid == userId;
+      }
     }
   }
 }

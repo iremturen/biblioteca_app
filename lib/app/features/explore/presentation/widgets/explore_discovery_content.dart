@@ -21,7 +21,7 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/status_message.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
@@ -311,5 +311,5 @@ const _categoryColors = <Color>[
   AppColors.primary,
   AppColors.mustardGold,
   AppColors.terracotta,
-  AppColors.warmBrown,
+  AppColors.terracotta,
 ];

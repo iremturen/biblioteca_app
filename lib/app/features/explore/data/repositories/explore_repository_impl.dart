@@ -1,6 +1,6 @@
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/result.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/book_search_page.dart';
 import '../../domain/repositories/explore_repository.dart';
 import '../datasources/explore_data_source.dart';

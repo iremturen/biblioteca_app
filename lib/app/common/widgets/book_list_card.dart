@@ -17,7 +17,7 @@ import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
-import '../../features/explore/domain/models/book_summary.dart';
+import '../domain/models/book_summary.dart';
 
 /// Displays a book's cover, title, author, and publication year in a tappable row.
 class BookListCard extends StatelessWidget {

@@ -17,7 +17,7 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/status_message.dart';
-import '../../../explore/domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/author_reference.dart';
 import '../cubit/author_detail_cubit.dart';
 import '../cubit/author_detail_state.dart';

@@ -6,7 +6,7 @@ import '../../domain/models/author.dart';
 import '../../domain/models/author_reference.dart';
 import '../../domain/models/author_works_page.dart';
 import '../../domain/repositories/author_detail_repository.dart';
-import '../../../explore/domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import 'author_detail_state.dart';
 
 class AuthorDetailCubit extends Cubit<AuthorDetailState> {

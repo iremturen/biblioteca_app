@@ -66,7 +66,7 @@ class CustomProfileCard extends StatelessWidget {
 
   Widget _buildItem(BuildContext context, CustomProfileCardItemModel item) {
     final colorScheme = Theme.of(context).colorScheme;
-    final iconColor = item.iconColor ?? AppColors.warmBrown;
+    final iconColor = item.iconColor ?? AppColors.terracotta;
 
     return InkWell(
       onTap: item.onTap,

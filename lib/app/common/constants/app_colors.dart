@@ -16,7 +16,6 @@ abstract final class AppColors {
   // Accent colors
   static const Color mustardGold = Color(0xFFD99A26);
   static const Color terracotta = Color(0xFFD87736);
-  static const Color warmBrown = Color(0xFF9A6136);
 
   // Text
   static const Color charcoal = Color(0xFF222222);

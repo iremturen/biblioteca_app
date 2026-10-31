@@ -1,6 +1,6 @@
 import '../../../../../core/errors/result.dart';
 import '../models/book_search_page.dart';
-import '../models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 
 abstract class ExploreRepository {
   Future<Result<List<BookSummary>>> loadTrendingBooks();

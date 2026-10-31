@@ -1,5 +1,5 @@
 import '../../../../common/constants/app_strings.dart';
-import '../../domain/models/book_summary.dart';
+import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 
 class TrendingBookDto {

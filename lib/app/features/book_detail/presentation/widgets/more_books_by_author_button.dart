@@ -19,14 +19,16 @@ class MoreBooksByAuthorButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final linkedAuthors = authors.where((author) => author.authorId.isNotEmpty);
+    final linkedAuthors = authors
+        .where((author) => author.authorId.isNotEmpty)
+        .toList(growable: false);
     if (linkedAuthors.isEmpty) return const SizedBox.shrink();
 
     return Wrap(
       spacing: AppSpacing.small.value,
       runSpacing: AppSpacing.tiny.value,
       children: [
-        for (final author in linkedAuthors)
+        for (final author in linkedAuthors.take(2))
           CustomChip(
             label: '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
             backgroundColor: AppColors.mustardGold.withValues(alpha: 0.16),
@@ -36,7 +38,66 @@ class MoreBooksByAuthorButton extends StatelessWidget {
             fontSize: AppFontSize.regular,
             onTap: () => onAuthorSelected(author),
           ),
+        if (linkedAuthors.length > 2)
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.mustardGold,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.small.value),
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: () => _showAllAuthors(context, linkedAuthors),
+            child: const Text(AppStrings.bookDetailShowAllMoreByAuthors),
+          ),
       ],
+    );
+  }
+
+  void _showAllAuthors(
+    BuildContext context,
+    List<AuthorReference> linkedAuthors,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(AppSpacing.large.value),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              Text(
+                AppStrings.bookDetailAllMoreByAuthorsTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              SizedBox(height: AppSpacing.medium.value),
+              Wrap(
+                spacing: AppSpacing.small.value,
+                runSpacing: AppSpacing.small.value,
+                children: [
+                  for (final author in linkedAuthors)
+                    CustomChip(
+                      label:
+                          '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
+                      backgroundColor: AppColors.mustardGold.withValues(
+                        alpha: 0.16,
+                      ),
+                      textColor: AppColors.mustardGold,
+                      borderColor: AppColors.mustardGold,
+                      trailingIcon: Icons.arrow_forward_rounded,
+                      onTap: () {
+                        Navigator.of(sheetContext).pop();
+                        onAuthorSelected(author);
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
