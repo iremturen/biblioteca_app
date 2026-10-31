@@ -3,6 +3,7 @@ abstract final class AppRoutes {
 
   static const home = '/';
   static const onboarding = '/onboarding';
+  static const readingGoalSetup = '/reading-goal';
   static const welcome = '/welcome';
   static const signIn = '/sign-in';
   static const signUp = '/sign-up';

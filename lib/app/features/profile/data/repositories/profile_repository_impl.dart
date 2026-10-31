@@ -56,6 +56,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
+  Future<Result<UserProfile>> updateAnnualReadingGoal(int goal) =>
+      _guard(() => _dataSource.updateAnnualReadingGoal(goal));
+
+  @override
   Future<Result<Unit>> deleteAccountData() {
     return _guard(() async {
       await _dataSource.deleteAccountData();

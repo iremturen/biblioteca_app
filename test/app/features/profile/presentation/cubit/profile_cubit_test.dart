@@ -4,16 +4,21 @@ import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/profile/domain/models/user_profile.dart';
 import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
 import 'package:biblioteca/app/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:biblioteca/core/constants/reading_goal_constants.dart';
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
+import 'package:biblioteca/core/services/preferences_service.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockProfileRepository extends Mock implements ProfileRepository {}
 
+class MockPreferencesService extends Mock implements PreferencesService {}
+
 void main() {
   late MockProfileRepository repository;
+  late MockPreferencesService preferences;
 
   final profile = UserProfile(
     firstName: 'Irem',
@@ -24,6 +29,7 @@ void main() {
     photoBytes: Uint8List.fromList(const [1, 2, 3]),
     emailVerified: true,
     memberSince: DateTime.utc(2026, 1, 2),
+    annualReadingGoal: ReadingGoalConstants.defaultAnnualBookGoal,
   );
 
   setUpAll(() {
@@ -32,6 +38,13 @@ void main() {
 
   setUp(() {
     repository = MockProfileRepository();
+    preferences = MockPreferencesService();
+    when(
+      () => preferences.annualReadingGoal,
+    ).thenReturn(ReadingGoalConstants.defaultAnnualBookGoal);
+    when(
+      () => preferences.setAnnualReadingGoal(any()),
+    ).thenAnswer((_) async {});
     when(
       () => repository.loadProfile(),
     ).thenAnswer((_) async => Success(profile));
@@ -39,7 +52,7 @@ void main() {
 
   blocTest<ProfileCubit, ProfileState>(
     'emits ready when the profile loads',
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     expect: () => [ProfileState.fromProfile(profile)],
   );
 
@@ -50,7 +63,7 @@ void main() {
         () => repository.loadProfile(),
       ).thenAnswer((_) async => const Error(NetworkFailure()));
     },
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     expect: () => [
       const ProfileState(
         status: ProfileStatus.failure,
@@ -61,7 +74,7 @@ void main() {
 
   blocTest<ProfileCubit, ProfileState>(
     'does not save an unchanged profile',
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     act: (cubit) async {
       await Future<void>.delayed(Duration.zero);
       await cubit.saveProfile(
@@ -93,7 +106,7 @@ void main() {
         ),
       ).thenAnswer((_) async => Success(profile.copyWithUsername('yeniad')));
     },
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     act: (cubit) async {
       await Future<void>.delayed(Duration.zero);
       await cubit.saveProfile(
@@ -123,7 +136,7 @@ void main() {
         ),
       ).thenAnswer((_) async => const Error(UsernameTakenFailure()));
     },
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     act: (cubit) async {
       await Future<void>.delayed(Duration.zero);
       await cubit.saveProfile(
@@ -160,7 +173,7 @@ void main() {
         ),
       );
     },
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     act: (cubit) async {
       await Future<void>.delayed(Duration.zero);
       await cubit.uploadPhoto(Uint8List.fromList(const [9]));
@@ -193,7 +206,7 @@ void main() {
         () => repository.updatePhoto(any()),
       ).thenAnswer((_) async => const Error(PhotoTooLargeFailure()));
     },
-    build: () => ProfileCubit(repository),
+    build: () => ProfileCubit(repository, preferences),
     act: (cubit) async {
       await Future<void>.delayed(Duration.zero);
       final saved = await cubit.uploadPhoto(Uint8List.fromList(const [9]));
@@ -212,7 +225,7 @@ void main() {
   );
 
   test('does not upload an empty photo', () async {
-    final cubit = ProfileCubit(repository);
+    final cubit = ProfileCubit(repository, preferences);
     await Future<void>.delayed(Duration.zero);
 
     final saved = await cubit.uploadPhoto(Uint8List(0));
@@ -235,6 +248,7 @@ extension on UserProfile {
       photoBytes: photoBytes,
       emailVerified: emailVerified,
       memberSince: memberSince,
+      annualReadingGoal: annualReadingGoal,
     );
   }
 }

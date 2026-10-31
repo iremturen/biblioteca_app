@@ -40,12 +40,12 @@ class SettingsCubit extends Cubit<SettingsState> {
     }
   }
 
-  Future<void> deleteAccount() async {
+  Future<void> deleteAccount({required String password}) async {
     if (state.isSigningOut || state.isDeletingAccount) return;
     emit(const SettingsState(status: SettingsStatus.deletingAccount));
 
     try {
-      await _settingsRepository.deleteAccount();
+      await _settingsRepository.deleteAccount(password: password);
       emit(const SettingsState(status: SettingsStatus.signedOut));
     } catch (error) {
       emit(

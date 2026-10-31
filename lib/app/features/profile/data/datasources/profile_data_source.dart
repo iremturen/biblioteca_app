@@ -14,6 +14,10 @@ class ProfileDataSource {
   static const maxPhotoBytes = 400 * 1024;
 
   static const _usersCollection = 'users';
+  static const _usernamesCollection = 'usernames';
+  static const _libraryCollection = 'library';
+  static const _accountDeletionBatchSize = 400;
+  static const _accountDeletionTimeout = Duration(seconds: 15);
   static const _minUsernameLength = 3;
   static const _maxUsernameLength = 30;
 
@@ -25,7 +29,17 @@ class ProfileDataSource {
 
   Future<UserProfile> loadProfile() async {
     final user = _requireUser();
-    final snapshot = await _users.doc(user.uid).get();
+    final userRef = _users.doc(user.uid);
+    var snapshot = await userRef.get();
+    final data = snapshot.data() ?? const <String, dynamic>{};
+    final username =
+        (data['usernameDisplay'] as String?)?.trim() ??
+        (data['username'] as String?)?.trim() ??
+        '';
+    if (snapshot.exists && username.isNotEmpty) {
+      await _ensureUsernameIndex(userRef, username, user.uid);
+      snapshot = await userRef.get();
+    }
     return _toProfile(user, snapshot.data() ?? const {});
   }
 
@@ -37,13 +51,24 @@ class ProfileDataSource {
     final user = _requireUser();
     final trimmedUsername = username.trim();
     if (!_isUsable(trimmedUsername)) throw const UsernameTakenException();
-    await _ensureUsernameAvailable(trimmedUsername, user.uid);
-
-    await _users.doc(user.uid).set({
-      'firstName': firstName.trim(),
-      'lastName': lastName.trim(),
-      'username': trimmedUsername,
-      'createdAt': FieldValue.serverTimestamp(),
+    final profileRef = _users.doc(user.uid);
+    final usernameKey = trimmedUsername.toLowerCase();
+    final usernameRef = _usernameRef(usernameKey);
+    await _firestore.runTransaction((transaction) async {
+      final usernameSnapshot = await transaction.get(usernameRef);
+      final usernameOwner = usernameSnapshot.data()?['uid'];
+      if (usernameSnapshot.exists && usernameOwner != user.uid) {
+        throw const UsernameTakenException();
+      }
+      transaction.set(profileRef, {
+        'firstName': firstName.trim(),
+        'lastName': lastName.trim(),
+        'username': usernameKey,
+        'usernameLower': usernameKey,
+        'usernameDisplay': trimmedUsername,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      transaction.set(usernameRef, {'uid': user.uid});
     });
 
     final snapshot = await _users.doc(user.uid).get();
@@ -58,21 +83,46 @@ class ProfileDataSource {
     final user = _requireUser();
     final trimmedUsername = username.trim();
     if (!_isUsable(trimmedUsername)) throw const UsernameTakenException();
-    await _ensureUsernameAvailable(trimmedUsername, user.uid);
-
     final userRef = _users.doc(user.uid);
-    final snapshot = await userRef.get();
-    final data = <String, dynamic>{
-      'firstName': firstName.trim(),
-      'lastName': lastName.trim(),
-      'username': trimmedUsername,
-      'updatedAt': FieldValue.serverTimestamp(),
-    };
-    if (!snapshot.exists) {
-      data['createdAt'] = FieldValue.serverTimestamp();
-    }
+    final usernameKey = trimmedUsername.toLowerCase();
+    final nextUsernameRef = _usernameRef(usernameKey);
+    await _firestore.runTransaction((transaction) async {
+      final profileSnapshot = await transaction.get(userRef);
+      final currentData = profileSnapshot.data() ?? const <String, dynamic>{};
+      final currentUsername =
+          (currentData['usernameLower'] as String?) ??
+          (currentData['username'] as String? ?? '').toLowerCase();
+      final currentUsernameRef = currentUsername.isEmpty
+          ? null
+          : _firestore.collection(_usernamesCollection).doc(currentUsername);
+      final nextUsernameSnapshot = await transaction.get(nextUsernameRef);
+      final currentUsernameSnapshot =
+          currentUsernameRef == null ||
+              currentUsernameRef.path == nextUsernameRef.path
+          ? null
+          : await transaction.get(currentUsernameRef);
 
-    await userRef.set(data, SetOptions(merge: true));
+      final usernameOwner = nextUsernameSnapshot.data()?['uid'];
+      if (nextUsernameSnapshot.exists && usernameOwner != user.uid) {
+        throw const UsernameTakenException();
+      }
+
+      transaction.set(userRef, {
+        'firstName': firstName.trim(),
+        'lastName': lastName.trim(),
+        'username': usernameKey,
+        'usernameLower': usernameKey,
+        'usernameDisplay': trimmedUsername,
+        if (!profileSnapshot.exists) 'createdAt': FieldValue.serverTimestamp(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+      transaction.set(nextUsernameRef, {'uid': user.uid});
+      if (currentUsernameRef != null &&
+          currentUsernameRef.path != nextUsernameRef.path &&
+          currentUsernameSnapshot?.data()?['uid'] == user.uid) {
+        transaction.delete(currentUsernameRef);
+      }
+    });
     final updated = await userRef.get();
     return _toProfile(user, updated.data() ?? const {});
   }
@@ -91,20 +141,95 @@ class ProfileDataSource {
     return _toProfile(user, snapshot.data() ?? const {});
   }
 
+  Future<UserProfile> updateAnnualReadingGoal(int goal) async {
+    final user = _requireUser();
+    final userRef = _users.doc(user.uid);
+    await userRef.set({
+      'annualReadingGoal': goal,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+    final snapshot = await userRef.get();
+    return _toProfile(user, snapshot.data() ?? const {});
+  }
+
   Future<void> deleteAccountData() async {
     final user = _requireUser();
     final userRef = _users.doc(user.uid);
-    final snapshot = await userRef.get();
-    if (snapshot.exists) await userRef.delete();
+    final libraryRef = userRef.collection(_libraryCollection);
+
+    while (true) {
+      final books = await libraryRef
+          .limit(_accountDeletionBatchSize)
+          .get()
+          .timeout(_accountDeletionTimeout);
+      if (books.docs.isEmpty) break;
+
+      final batch = _firestore.batch();
+      for (final book in books.docs) {
+        batch.delete(book.reference);
+      }
+      await batch.commit().timeout(_accountDeletionTimeout);
+    }
+
+    final profileSnapshot = await userRef.get().timeout(
+      _accountDeletionTimeout,
+    );
+    final username =
+        (profileSnapshot.data()?['usernameLower'] as String?) ??
+        (profileSnapshot.data()?['username'] as String? ?? '').toLowerCase();
+    final usernameRef = username.isEmpty
+        ? null
+        : _firestore.collection(_usernamesCollection).doc(username);
+    final usernameSnapshot = usernameRef == null
+        ? null
+        : await usernameRef.get().timeout(_accountDeletionTimeout);
+    final batch = _firestore.batch();
+    var hasPendingDeletes = false;
+    if (usernameRef != null && usernameSnapshot?.exists == true) {
+      batch.delete(usernameRef);
+      hasPendingDeletes = true;
+    }
+    if (profileSnapshot.exists) {
+      batch.delete(userRef);
+      hasPendingDeletes = true;
+    }
+    if (hasPendingDeletes) {
+      await batch.commit().timeout(_accountDeletionTimeout);
+    }
   }
 
-  Future<void> _ensureUsernameAvailable(String username, String uid) async {
-    final existing = await _users
-        .where('username', isEqualTo: username)
-        .limit(20)
-        .get();
-    final taken = existing.docs.any((document) => document.id != uid);
-    if (taken) throw const UsernameTakenException();
+  DocumentReference<Map<String, dynamic>> _usernameRef(String username) =>
+      _firestore
+          .collection(_usernamesCollection)
+          .doc(username.trim().toLowerCase());
+
+  Future<void> _ensureUsernameIndex(
+    DocumentReference<Map<String, dynamic>> userRef,
+    String username,
+    String uid,
+  ) async {
+    final usernameKey = username.trim().toLowerCase();
+    final usernameRef = _usernameRef(usernameKey);
+    await _firestore.runTransaction((transaction) async {
+      final profileSnapshot = await transaction.get(userRef);
+      if (!profileSnapshot.exists ||
+          ((profileSnapshot.data()?['usernameDisplay'] as String?)?.trim() ??
+                  (profileSnapshot.data()?['username'] as String?)?.trim()) !=
+              username) {
+        return;
+      }
+      final usernameSnapshot = await transaction.get(usernameRef);
+      final usernameOwner = usernameSnapshot.data()?['uid'];
+      if (usernameSnapshot.exists && usernameOwner != uid) {
+        throw const UsernameTakenException();
+      }
+      transaction.set(userRef, {
+        'username': usernameKey,
+        'usernameLower': usernameKey,
+        'usernameDisplay': username,
+      }, SetOptions(merge: true));
+      transaction.set(usernameRef, {'uid': uid});
+    });
   }
 
   User _requireUser() {
@@ -116,7 +241,10 @@ class ProfileDataSource {
   }
 
   UserProfile _toProfile(User user, Map<String, dynamic> data) {
-    final username = (data['username'] as String?)?.trim() ?? '';
+    final username =
+        (data['usernameDisplay'] as String?)?.trim() ??
+        (data['username'] as String?)?.trim() ??
+        '';
     final createdAt = data['createdAt'];
 
     return UserProfile(
@@ -130,8 +258,11 @@ class ProfileDataSource {
       memberSince: createdAt is Timestamp
           ? createdAt.toDate()
           : user.metadata.creationTime,
+      annualReadingGoal: _toInt(data['annualReadingGoal']),
     );
   }
+
+  int? _toInt(Object? value) => value is num ? value.toInt() : null;
 
   Uint8List? _decodePhoto(Object? value) {
     if (value is! String || value.isEmpty) return null;

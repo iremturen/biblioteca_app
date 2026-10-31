@@ -31,6 +31,7 @@ import '../features/auth/presentation/pages/sign_in_page.dart';
 import '../features/auth/presentation/pages/sign_up_page.dart';
 import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import '../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../features/onboarding/presentation/pages/reading_goal_setup_page.dart';
 import '../common/constants/app_routes.dart';
 import '../common/constants/app_strings.dart';
 
@@ -46,21 +47,24 @@ abstract final class AppRouter {
       final isAuthenticated = user != null && user.emailVerified;
       final location = state.matchedLocation;
       final isOnboarding = location == AppRoutes.onboarding;
+      final isReadingGoalSetup = location == AppRoutes.readingGoalSetup;
       final isHome = location == AppRoutes.home;
       const guestOnlyRoutes = {
-        AppRoutes.onboarding,
         AppRoutes.welcome,
         AppRoutes.signIn,
         AppRoutes.signUp,
       };
 
-      if (!onboardingCompleted && !isOnboarding) return AppRoutes.onboarding;
+      if (!onboardingCompleted && !isOnboarding && !isReadingGoalSetup) {
+        return AppRoutes.onboarding;
+      }
       if (isAuthenticated && guestOnlyRoutes.contains(location)) {
         return AppRoutes.home;
       }
       if (!isAuthenticated && onboardingCompleted && (isOnboarding || isHome)) {
         return AppRoutes.welcome;
       }
+      if (isReadingGoalSetup && user == null) return AppRoutes.welcome;
       return null;
     },
     routes: [
@@ -155,6 +159,15 @@ abstract final class AppRouter {
         ),
       ),
       GoRoute(
+        path: AppRoutes.readingGoalSetup,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<OnboardingCubit>(),
+          child: ReadingGoalSetupPage(
+            onCompleted: () => context.go(AppRoutes.home),
+          ),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.signIn,
         builder: (context, state) => BlocProvider(
           create: (_) => getIt<SignInCubit>(),
@@ -172,7 +185,8 @@ abstract final class AppRouter {
           create: (_) => getIt<SignUpCubit>(),
           child: SignUpPage(
             onSignIn: () => context.pushReplacement(AppRoutes.signIn),
-            onSignedUp: () => context.go(AppRoutes.emailVerification),
+            onSignedUp: () =>
+                context.go('${AppRoutes.emailVerification}?setupGoal=true'),
           ),
         ),
       ),
@@ -182,7 +196,11 @@ abstract final class AppRouter {
           create: (_) => getIt<EmailVerificationCubit>(),
           child: EmailVerificationPage(
             email: getIt<AuthRepository>().currentUser?.email ?? '',
-            onVerified: () => context.go(AppRoutes.home),
+            onVerified: () => context.go(
+              state.uri.queryParameters['setupGoal'] == 'true'
+                  ? AppRoutes.readingGoalSetup
+                  : AppRoutes.home,
+            ),
             onBackToSignIn: () => context.go(AppRoutes.signIn),
           ),
         ),

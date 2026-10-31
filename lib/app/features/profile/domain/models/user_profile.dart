@@ -10,6 +10,7 @@ class UserProfile {
     this.photoBytes,
     this.emailVerified = false,
     this.memberSince,
+    this.annualReadingGoal,
   });
 
   final String firstName;
@@ -20,4 +21,5 @@ class UserProfile {
   final Uint8List? photoBytes;
   final bool emailVerified;
   final DateTime? memberSince;
+  final int? annualReadingGoal;
 }
