@@ -23,7 +23,20 @@ class ExploreCubit extends Cubit<ExploreState> {
   Future<void> load() async {
     if (isClosed || state.status == ExploreStatus.loading) return;
     emit(state.copyWith(status: ExploreStatus.loading, errorMessage: null));
-    final result = await _repository.loadTrendingBooks();
+    var showedStale = false;
+    final result = await _repository.loadTrendingBooks(
+      onStale: (books) {
+        if (isClosed) return;
+        showedStale = true;
+        emit(
+          state.copyWith(
+            status: ExploreStatus.success,
+            trendingBooks: books,
+            errorMessage: null,
+          ),
+        );
+      },
+    );
     if (isClosed) return;
     switch (result) {
       case Success(value: final books):
@@ -35,6 +48,7 @@ class ExploreCubit extends Cubit<ExploreState> {
           ),
         );
       case Error(failure: final failure):
+        if (showedStale) return;
         emit(
           state.copyWith(
             status: ExploreStatus.failure,
@@ -116,15 +130,22 @@ class ExploreCubit extends Cubit<ExploreState> {
       ),
     );
 
+    var showedStale = false;
     final result = await _repository.searchBooks(
       query,
       ExploreSearchConfig.firstPage,
+      onStale: (page) {
+        if (isClosed || generation != _searchGeneration) return;
+        showedStale = true;
+        _emitSearchPage(page, ExploreSearchConfig.firstPage, append: false);
+      },
     );
     if (isClosed || generation != _searchGeneration) return;
     switch (result) {
       case Success(value: final page):
         _emitSearchPage(page, ExploreSearchConfig.firstPage, append: false);
       case Error(failure: final failure):
+        if (showedStale) return;
         emit(
           state.copyWith(
             searchStatus: ExploreSearchStatus.failure,
@@ -170,7 +191,24 @@ class ExploreCubit extends Cubit<ExploreState> {
       ),
     );
 
-    final result = await _repository.loadCategoryBooks(subjectKeys, 0);
+    var showedStale = false;
+    final result = await _repository.loadCategoryBooks(
+      subjectKeys,
+      0,
+      onStale: (page) {
+        if (isClosed || generation != _categoryBooksGeneration) return;
+        showedStale = true;
+        emit(
+          state.copyWith(
+            categoryBooksStatus: ExploreCategoryBooksStatus.success,
+            categoryBooks: _uniqueBooks(page.books),
+            categoryBooksErrorMessage: null,
+            categoryNextOffset: page.nextOffset,
+            hasReachedCategoryBooksEnd: !page.hasMore,
+          ),
+        );
+      },
+    );
     if (isClosed || generation != _categoryBooksGeneration) return;
 
     switch (result) {
@@ -187,6 +225,7 @@ class ExploreCubit extends Cubit<ExploreState> {
           ),
         );
       case Error(failure: final failure):
+        if (showedStale) return;
         emit(
           state.copyWith(
             categoryBooksStatus: ExploreCategoryBooksStatus.failure,

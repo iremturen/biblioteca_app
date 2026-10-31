@@ -105,11 +105,12 @@ class SettingsPage extends StatelessWidget {
             showDivider: true,
           ),
         ),
-        body: Center(
-          child: SizedBox(
-            width: DeviceSize.contentWidth(context),
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(AppSpacing.medium.value),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.all(AppSpacing.medium.value),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: DeviceSize.contentWidth(context),
               child: Column(
                 spacing: AppSpacing.large.value,
                 children: [

@@ -37,8 +37,18 @@ class ProfileDataSource {
         (data['username'] as String?)?.trim() ??
         '';
     if (snapshot.exists && username.isNotEmpty) {
-      await _ensureUsernameIndex(userRef, username, user.uid);
-      snapshot = await userRef.get();
+      final usernameKey = username.trim().toLowerCase();
+      final needsIndexRepair =
+          data['username'] != usernameKey ||
+          data['usernameLower'] != usernameKey;
+      if (needsIndexRepair) {
+        try {
+          await _ensureUsernameIndex(userRef, username, user.uid);
+          snapshot = await userRef.get();
+        } on FirebaseException catch (error) {
+          if (error.code != 'permission-denied') rethrow;
+        }
+      }
     }
     return _toProfile(user, snapshot.data() ?? const {});
   }

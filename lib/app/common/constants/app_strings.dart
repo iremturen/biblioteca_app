@@ -76,6 +76,7 @@ abstract final class AppStrings {
   static const exploreTrendingTitle = 'Top 20 Trending Books';
   static const exploreTrendingEmpty = 'No trending books right now.';
   static const exploreUnknownAuthor = 'Unknown author';
+  static const explorePopularAuthorsTitle = 'Popular Authors';
   static const exploreCategoriesTitle = 'Categories';
   static const exploreCategoryBooksEmpty = 'No books found in this category.';
   static const exploreCategoryBooksFailed =

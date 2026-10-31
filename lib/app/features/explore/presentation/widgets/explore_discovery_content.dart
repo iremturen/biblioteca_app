@@ -19,6 +19,7 @@ import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/utils/device_size.dart';
+import '../../../author_detail/domain/models/author_reference.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
@@ -28,16 +29,19 @@ import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
 import 'custom_category_card.dart';
+import 'explore_popular_authors.dart';
 
 class ExploreDiscoveryContent extends StatelessWidget {
   const ExploreDiscoveryContent({
     super.key,
     required this.onCategorySelected,
     required this.onBookSelected,
+    required this.onAuthorSelected,
   });
 
   final ValueChanged<ExploreCategory> onCategorySelected;
   final ValueChanged<BookSummary> onBookSelected;
+  final ValueChanged<AuthorReference> onAuthorSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +90,23 @@ class ExploreDiscoveryContent extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(
             AppSpacing.large.value,
-            0,
+            AppSpacing.small.value,
+            AppSpacing.large.value,
+            AppSpacing.small.value,
+          ),
+          child: CustomText(
+            model: CustomTextModel(
+              text: AppStrings.explorePopularAuthorsTitle,
+              fontSize: AppFontSize.large.value,
+              fontWeight: AppFontWeight.bold.value,
+            ),
+          ),
+        ),
+        ExplorePopularAuthors(onAuthorSelected: onAuthorSelected),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.large.value,
+            AppSpacing.medium.value,
             AppSpacing.large.value,
             AppSpacing.small.value,
           ),
@@ -323,4 +343,3 @@ const _categoryIcons = <String, IconData>{
   'children': Icons.toys,
   'young_adult': Icons.school,
 };
-

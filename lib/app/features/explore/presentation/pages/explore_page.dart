@@ -7,6 +7,7 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../author_detail/domain/models/author_reference.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
@@ -75,6 +76,8 @@ class ExplorePage extends StatelessWidget {
                     onCategorySelected: (category) =>
                         _openCategory(context, category),
                     onBookSelected: (book) => _openBookDetail(context, book),
+                    onAuthorSelected: (author) =>
+                        _openAuthorDetail(context, author),
                   );
                 },
               ),
@@ -90,6 +93,14 @@ class ExplorePage extends StatelessWidget {
       AppRoutes.bookDetailName,
       pathParameters: {'workId': book.workId},
       extra: book,
+    );
+  }
+
+  void _openAuthorDetail(BuildContext context, AuthorReference author) {
+    context.pushNamed<void>(
+      AppRoutes.authorDetailName,
+      pathParameters: {'authorId': author.authorId},
+      extra: author,
     );
   }
 

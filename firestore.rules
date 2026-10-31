@@ -1,45 +1,71 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validUsername(data) {
+      return data.username is string
+        && data.usernameLower is string
+        && data.username == data.usernameLower
+        && data.username.size() >= 3
+        && data.username.size() <= 30
+        && !data.username.matches('.*/.*');
+    }
+
     function hasOwnedUsernameIndex(usernameLower) {
-      return request.auth != null
-        && usernameLower is string
+      return usernameLower is string
         && existsAfter(/databases/$(database)/documents/usernames/$(usernameLower))
         && getAfter(/databases/$(database)/documents/usernames/$(usernameLower)).data.uid
           == request.auth.uid;
     }
 
+    function usernameUnchanged() {
+      return resource.data.get('username', '') == request.resource.data.get('username', '')
+        && resource.data.get('usernameLower', '') == request.resource.data.get('usernameLower', '');
+    }
+
     match /users/{userId} {
-      allow get: if request.auth != null && request.auth.uid == userId;
-      allow delete: if request.auth != null
-        && request.auth.uid == userId
+      allow get: if isOwner(userId);
+      allow delete: if isOwner(userId)
         && (!('usernameLower' in resource.data)
           || !existsAfter(/databases/$(database)/documents/usernames/$(resource.data.usernameLower)));
-      allow create, update: if request.auth != null
-        && request.auth.uid == userId
-        && request.resource.data.username is string
-        && request.resource.data.usernameLower is string
-        && request.resource.data.username == request.resource.data.usernameLower
-        && request.resource.data.username.size() >= 3
-        && request.resource.data.username.size() <= 30
-        && !request.resource.data.username.matches('.*/.*')
+      allow create: if isOwner(userId)
+        && validUsername(request.resource.data)
         && hasOwnedUsernameIndex(request.resource.data.usernameLower);
+      allow update: if isOwner(userId)
+        && (
+          usernameUnchanged()
+          || (
+            validUsername(request.resource.data)
+            && hasOwnedUsernameIndex(request.resource.data.usernameLower)
+          )
+        );
 
       match /library/{bookId} {
-        allow read, create, update, delete: if request.auth != null
-          && request.auth.uid == userId;
+        allow read, create, update, delete: if isOwner(userId);
       }
     }
 
     match /usernames/{usernameLower} {
-      allow get: if request.auth != null;
+      allow get: if isSignedIn();
       allow list: if false;
-      allow create, update: if request.auth != null
+      allow create: if isSignedIn()
+        && usernameLower.size() >= 3
+        && usernameLower.size() <= 30
+        && !usernameLower.matches('.*/.*')
         && request.resource.data.keys().hasOnly(['uid'])
-        && request.resource.data.uid == request.auth.uid
-        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.usernameLower
-          == usernameLower;
-      allow delete: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isSignedIn()
         && resource.data.uid == request.auth.uid
         && (!existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
           || getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.usernameLower

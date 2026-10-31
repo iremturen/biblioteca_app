@@ -25,26 +25,34 @@ class ExploreDataSource {
   /// Throws:
   /// * [DioException]: İstek iptal edilir veya cache yokken API hatası oluşursa.
   /// * [FormatException]: Yanıt geçersiz ve kullanılabilir cache yoksa.
-  Future<BookSearchPageDto> searchBooks(String query, int page) {
+  Future<BookSearchPageDto> searchBooks(
+    String query,
+    int page, {
+    void Function(BookSearchPageDto page)? onStale,
+  }) {
     final cached = _local.readSearchPage(query, page);
     return _readThroughCache(
       cached: cached,
       cacheDuration: ExploreLocalDataSource.searchDuration,
       loadRemote: () => _remote.searchBooks(query, page),
       saveToCache: (pageData) => _local.writeSearchPage(query, page, pageData),
+      onStale: onStale,
     );
   }
 
   /// Trend kitapları cache süresini ve eski veri dönüşünü gözeterek yükler.
   ///
   /// Taze cache'i kullanır; aksi durumda API'yi çağırıp sonucu cache'e yazar.
-  Future<List<TrendingBookDto>> loadTrendingBooks() {
+  Future<List<TrendingBookDto>> loadTrendingBooks({
+    void Function(List<TrendingBookDto> books)? onStale,
+  }) {
     final cached = _local.readTrendingBooks();
     return _readThroughCache(
       cached: cached,
       cacheDuration: ExploreLocalDataSource.trendingDuration,
       loadRemote: _remote.loadTrendingBooks,
       saveToCache: _local.writeTrendingBooks,
+      onStale: onStale,
     );
   }
 
@@ -53,8 +61,9 @@ class ExploreDataSource {
   /// Birleştirme kitap anahtarına (`key`) göre yapılır.
   Future<SubjectBooksPageDto> loadCategoryBooks(
     List<String> subjectKeys,
-    int offset,
-  ) async {
+    int offset, {
+    void Function(SubjectBooksPageDto page)? onStale,
+  }) async {
     if (subjectKeys.isEmpty) {
       return SubjectBooksPageDto(
         books: const [],
@@ -63,10 +72,36 @@ class ExploreDataSource {
       );
     }
 
-    final uniqueBooks = <String, SubjectBookDto>{};
+    final cachedEntries = [
+      for (final subjectKey in subjectKeys)
+        _local.readSubjectBooks(subjectKey, offset),
+    ];
+    final allFresh = cachedEntries.every(
+      (entry) =>
+          entry != null &&
+          entry.isFresh(ExploreLocalDataSource.subjectDuration),
+    );
+    if (!allFresh) {
+      final stalePage = _mergeSubjectPages(
+        offset,
+        cachedEntries.whereType<CachedJsonEntry<SubjectBooksPageDto>>().map(
+          (entry) => entry.value,
+        ),
+      );
+      if (stalePage.books.isNotEmpty) onStale?.call(stalePage);
+    }
+
     final pages = await Future.wait(
       subjectKeys.map((subjectKey) => _loadSubjectBooks(subjectKey, offset)),
     );
+    return _mergeSubjectPages(offset, pages);
+  }
+
+  SubjectBooksPageDto _mergeSubjectPages(
+    int offset,
+    Iterable<SubjectBooksPageDto> pages,
+  ) {
+    final uniqueBooks = <String, SubjectBookDto>{};
     for (final page in pages) {
       for (final book in page.books) {
         if (book.key.isNotEmpty && book.title.isNotEmpty) {
@@ -95,14 +130,16 @@ class ExploreDataSource {
   /// Cache okuma, API'den yenileme, kaydetme ve eski veriye dönme akışını yürütür.
   ///
   /// İptal edilen istekleri eski cache ile maskelemez; iptal hatasını üst
-  /// katmana iletir.
+  /// katmana iletir. Süresi dolmuş cache, ağ bitmeden [onStale] ile bildirilir.
   Future<T> _readThroughCache<T>({
     required CachedJsonEntry<T>? cached,
     required Duration cacheDuration,
     required Future<T> Function() loadRemote,
     required Future<void> Function(T value) saveToCache,
+    void Function(T value)? onStale,
   }) async {
     if (cached != null && cached.isFresh(cacheDuration)) return cached.value;
+    if (cached != null) onStale?.call(cached.value);
 
     try {
       final value = await loadRemote();

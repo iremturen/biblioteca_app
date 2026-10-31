@@ -111,7 +111,12 @@ abstract final class AppSizes {
   static const double categoryCardIllustrationOpacity = 0.14;
   static const double exploreTrendingCardWidth = 136;
   static const double exploreTrendingCoverHeight = 184;
-  static const double exploreTrendingSectionHeight = 268;
+  static const double exploreTrendingSectionHeight = 260;
+  static const double explorePopularAuthorAvatarSize = 78;
+  static const double explorePopularAuthorRingWidth = 2;
+  static const double explorePopularAuthorItemWidth = 96;
+  static const double explorePopularAuthorSectionHeight = 140;
+  static const double explorePopularAuthorIconSize = 32;
   static const double bookDetailCoverWidth = 140;
   static const double bookDetailCoverHeight = 210;
   static const int bookDetailVisibleSubjects = 8;

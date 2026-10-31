@@ -9,9 +9,6 @@ class ExploreRemoteDataSource {
   ExploreRemoteDataSource(this._dio);
 
   static const _trendingPageSize = 20;
-  static const _trendingQuery = 'trending_z_score:{0 TO *]';
-  static const _trendingFields =
-      'key,title,author_name,author_key,cover_i,first_publish_year';
   static const _searchFields =
       'key,title,author_name,author_key,cover_i,first_publish_year';
 
@@ -25,26 +22,20 @@ class ExploreRemoteDataSource {
     _searchCancelToken = null;
   }
 
-  /// Open Library'den trend olan ilk 20 kitabı getirir.
+  /// Open Library'nin günlük trend listesinden ilk 20 kitabı getirir.
   ///
-  /// `/search.json` endpoint'ini `sort=trending` ile sorgular ve kayıtları
-  /// [TrendingBookDto] listesine dönüştürür. `key` veya `title` alanı boş
-  /// olan kitaplar sonuçlardan çıkarılır.
+  /// `/trending/daily.json` hazır sıralamayı döndürür. `key` veya `title`
+  /// alanı boş olan kitaplar sonuçlardan çıkarılır.
   ///
   /// Throws:
-  /// * [FormatException]: Yanıttaki `docs` alanı liste değilse.
+  /// * [FormatException]: Yanıttaki `works` alanı liste değilse.
   /// * [DioException]: Ağ veya HTTP hatası oluşursa.
   Future<List<TrendingBookDto>> loadTrendingBooks() async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/search.json',
-      queryParameters: {
-        'q': _trendingQuery,
-        'sort': 'trending',
-        'fields': _trendingFields,
-        'limit': _trendingPageSize,
-      },
+      '/trending/daily.json',
+      queryParameters: {'limit': _trendingPageSize},
     );
-    final docs = response.data?['docs'];
+    final docs = response.data?['works'];
     if (docs is! List) throw const FormatException('Invalid books response');
 
     return docs
