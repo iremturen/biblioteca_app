@@ -2,6 +2,7 @@ import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/result.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/book_search_page.dart';
+import '../../domain/models/subject_books_page.dart';
 import '../../domain/repositories/explore_repository.dart';
 import '../datasources/explore_data_source.dart';
 
@@ -21,12 +22,19 @@ class ExploreRepositoryImpl implements ExploreRepository {
   }
 
   @override
-  Future<Result<List<BookSummary>>> loadCategoryBooks(
+  Future<Result<SubjectBooksPage>> loadCategoryBooks(
     List<String> subjectKeys,
+    int offset,
   ) async {
     try {
-      final books = await _dataSource.loadCategoryBooks(subjectKeys);
-      return Success(books.map((book) => book.toEntity()).toList());
+      final page = await _dataSource.loadCategoryBooks(subjectKeys, offset);
+      return Success(
+        SubjectBooksPage(
+          books: page.books.map((book) => book.toEntity()).toList(),
+          nextOffset: page.nextOffset,
+          hasMore: page.hasMore,
+        ),
+      );
     } catch (_) {
       return const Error(NetworkFailure());
     }

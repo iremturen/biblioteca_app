@@ -8,4 +8,5 @@ abstract final class ExploreSearchConfig {
   static const emptyTotalCount = 0;
   static const minimumQueryLength = 3;
   static const pageSize = 20;
+  static const subjectPageSize = 12;
 }

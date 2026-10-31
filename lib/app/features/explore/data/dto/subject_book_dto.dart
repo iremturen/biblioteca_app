@@ -60,3 +60,75 @@ class SubjectBookDto {
   static String _authorId(String key) =>
       key.startsWith('/authors/') ? key.substring('/authors/'.length) : key;
 }
+
+class SubjectBooksPageDto {
+  const SubjectBooksPageDto({
+    required this.books,
+    required this.nextOffset,
+    required this.hasMore,
+  });
+
+  final List<SubjectBookDto> books;
+  final int nextOffset;
+  final bool hasMore;
+
+  factory SubjectBooksPageDto.fromJson(
+    int offset,
+    int pageSize,
+    Map<String, dynamic> json,
+  ) {
+    final rawWorks = json['works'];
+    if (rawWorks is! List) {
+      throw const FormatException('Invalid subject response');
+    }
+
+    final rawCount = json['work_count'];
+    final nextOffset = offset + rawWorks.length;
+    final hasMore = rawCount is num
+        ? nextOffset < rawCount
+        : rawWorks.length >= pageSize;
+
+    return SubjectBooksPageDto(
+      books: rawWorks
+          .whereType<Map<String, dynamic>>()
+          .map(SubjectBookDto.fromJson)
+          .where((book) => book.key.isNotEmpty && book.title.isNotEmpty)
+          .toList(),
+      nextOffset: nextOffset,
+      hasMore: hasMore,
+    );
+  }
+
+  factory SubjectBooksPageDto.fromCache(Map<String, dynamic> json) =>
+      SubjectBooksPageDto(
+        books: (json['books'] as List<dynamic>? ?? const [])
+            .whereType<Map<String, dynamic>>()
+            .map(SubjectBookDto.fromJson)
+            .toList(),
+        nextOffset: json['nextOffset'] as int? ?? 0,
+        hasMore: json['hasMore'] as bool? ?? false,
+      );
+
+  Map<String, Object?> toJson() => {
+    'books': books
+        .map(
+          (book) => {
+            'key': book.key,
+            'title': book.title,
+            'authors': List.generate(
+              book.authorNames.length,
+              (index) => {
+                'name': book.authorNames[index],
+                if (index < book.authorKeys.length)
+                  'key': '/authors/${book.authorKeys[index]}',
+              },
+            ),
+            'author_keys': book.authorKeys,
+            'cover_id': book.coverId,
+          },
+        )
+        .toList(),
+    'nextOffset': nextOffset,
+    'hasMore': hasMore,
+  };
+}

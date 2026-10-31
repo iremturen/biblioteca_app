@@ -39,6 +39,12 @@ abstract final class AppTheme {
         onSurface: AppColors.charcoal,
       ),
 
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.primary,
+        linearTrackColor: AppColors.softSage,
+        circularTrackColor: AppColors.softSage,
+      ),
+
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.charcoal,

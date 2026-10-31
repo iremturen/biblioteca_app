@@ -163,21 +163,27 @@ class ExploreCubit extends Cubit<ExploreState> {
         categoryBooksStatus: ExploreCategoryBooksStatus.loading,
         categoryBooks: const [],
         categoryBooksErrorMessage: null,
+        categoryNextOffset: 0,
+        isLoadingMoreCategoryBooks: false,
+        hasReachedCategoryBooksEnd: false,
+        categoryBooksLoadMoreError: false,
       ),
     );
 
-    final result = await _repository.loadCategoryBooks(subjectKeys);
+    final result = await _repository.loadCategoryBooks(subjectKeys, 0);
     if (isClosed || generation != _categoryBooksGeneration) return;
 
     switch (result) {
-      case Success(value: final books):
+      case Success(value: final page):
         emit(
           state.copyWith(
-            categoryBooksStatus: books.isEmpty
+            categoryBooksStatus: page.books.isEmpty
                 ? ExploreCategoryBooksStatus.empty
                 : ExploreCategoryBooksStatus.success,
-            categoryBooks: books,
+            categoryBooks: _uniqueBooks(page.books),
             categoryBooksErrorMessage: null,
+            categoryNextOffset: page.nextOffset,
+            hasReachedCategoryBooksEnd: !page.hasMore || page.books.isEmpty,
           ),
         );
       case Error(failure: final failure):
@@ -185,6 +191,52 @@ class ExploreCubit extends Cubit<ExploreState> {
           state.copyWith(
             categoryBooksStatus: ExploreCategoryBooksStatus.failure,
             categoryBooksErrorMessage: FailureMessage.of(failure),
+          ),
+        );
+    }
+  }
+
+  Future<void> loadNextCategoryBooks(List<String> subjectKeys) async {
+    if (state.categoryBooksStatus != ExploreCategoryBooksStatus.success ||
+        state.isLoadingMoreCategoryBooks ||
+        state.hasReachedCategoryBooksEnd) {
+      return;
+    }
+
+    final generation = _categoryBooksGeneration;
+    emit(
+      state.copyWith(
+        isLoadingMoreCategoryBooks: true,
+        categoryBooksLoadMoreError: false,
+      ),
+    );
+
+    final result = await _repository.loadCategoryBooks(
+      subjectKeys,
+      state.categoryNextOffset,
+    );
+    if (isClosed || generation != _categoryBooksGeneration) return;
+
+    switch (result) {
+      case Success(value: final page):
+        final books = _uniqueBooks([...state.categoryBooks, ...page.books]);
+        emit(
+          state.copyWith(
+            categoryBooksStatus: books.isEmpty
+                ? ExploreCategoryBooksStatus.empty
+                : ExploreCategoryBooksStatus.success,
+            categoryBooks: books,
+            categoryNextOffset: page.nextOffset,
+            isLoadingMoreCategoryBooks: false,
+            hasReachedCategoryBooksEnd: !page.hasMore || page.books.isEmpty,
+            categoryBooksLoadMoreError: false,
+          ),
+        );
+      case Error():
+        emit(
+          state.copyWith(
+            isLoadingMoreCategoryBooks: false,
+            categoryBooksLoadMoreError: true,
           ),
         );
     }

@@ -11,6 +11,8 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const bookDetail = '/books/:workId';
   static const bookDetailName = 'bookDetail';
+  static const exploreCategoryBooks = '/explore/categories/:categoryId';
+  static const exploreCategoryBooksName = 'exploreCategoryBooks';
   static const authorDetail = '/authors/:authorId';
   static const authorDetailName = 'authorDetail';
 }

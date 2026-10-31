@@ -90,7 +90,10 @@ class HomePage extends StatelessWidget {
                 ),
                 if (state.status == LibraryLoadStatus.loading &&
                     state.books.isEmpty)
-                  const LinearProgressIndicator(color: AppColors.primary)
+                  const LinearProgressIndicator(
+                    color: AppColors.primary,
+                    backgroundColor: AppColors.softSage,
+                  )
                 else if (readingBooks.isEmpty &&
                     state.status == LibraryLoadStatus.failure)
                   StatusMessage(

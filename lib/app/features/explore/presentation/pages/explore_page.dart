@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -12,9 +10,7 @@ import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/explore_category.dart';
-import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
-import '../widgets/category_books_sheet.dart';
 import '../widgets/explore_discovery_content.dart';
 import '../widgets/explore_search_results.dart';
 
@@ -83,20 +79,9 @@ class ExplorePage extends StatelessWidget {
   }
 
   void _openCategory(BuildContext context, ExploreCategory category) {
-    final cubit = context.read<ExploreCubit>();
-    unawaited(cubit.loadCategoryBooks(category.subjectKeys));
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (sheetContext) => CategoryBooksSheet(
-        title: exploreCategoryTitle(category.id),
-        subjectKeys: category.subjectKeys,
-        onBookSelected: (book) {
-          Navigator.of(sheetContext).pop();
-          _openBookDetail(context, book);
-        },
-      ),
+    context.pushNamed<void>(
+      AppRoutes.exploreCategoryBooksName,
+      pathParameters: {'categoryId': category.id},
     );
   }
 }

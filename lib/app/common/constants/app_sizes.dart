@@ -74,6 +74,8 @@ abstract final class AppSizes {
   static const double exploreCategoryGridSpacing = 14;
   static const double exploreCategoryCardAspectRatio = 1.65;
   static const double exploreCategorySheetHeightFactor = 0.78;
+  static const double exploreCategoryBookGridAspectRatio = 0.58;
+  static const double exploreCategoryBookCoverAspectRatio = 0.72;
   static const double exploreCategoryBookCoverWidth = 48;
   static const double exploreCategoryBookCoverHeight = 68;
   static const double exploreCategoryImagePlaceholderIconSize = 24;
