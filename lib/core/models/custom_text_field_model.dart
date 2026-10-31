@@ -27,6 +27,7 @@ class CustomTextFieldModel {
   final VoidCallback? onTap;
   final InputDecoration? decoration;
   final TextStyle? textStyle;
+  final TextAlign textAlign;
   final TextAlignVertical? textAlignVertical;
   final Color? fillColor;
   final BorderRadius? borderRadius;
@@ -57,6 +58,7 @@ class CustomTextFieldModel {
     this.onTap,
     this.decoration,
     this.textStyle,
+    this.textAlign = TextAlign.start,
     this.textAlignVertical,
     this.fillColor,
     this.borderRadius,

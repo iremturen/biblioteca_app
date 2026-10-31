@@ -57,6 +57,12 @@ abstract final class AppStrings {
   static const libraryCurrentlyReadingEmpty =
       'Books you are currently reading will appear here.';
   static const librarySeeAll = 'See all';
+  static const homeReadingGoalLabel = 'YOUR {year} READING GOAL';
+  static const homeReadingGoalHeadline = 'Keep turning pages!';
+  static const homeReadingGoalCompleted = 'books completed';
+  static const homeReadingGoalRemaining = 'books to go!';
+  static const homeReadingGoalHalfway = "You're halfway to your goal!";
+  static const homeReadingGoalReached = 'You reached your goal!';
   static const libraryLoadFailed = 'Could not load your library.';
   static const libraryAddToLibrary = 'Add to My Library';
   static const libraryInMyLibrary = 'In My Library';
@@ -88,7 +94,7 @@ abstract final class AppStrings {
   static const exploreSearchMinCharacters =
       'Enter at least 3 characters to search.';
   static const exploreSearchEmpty =
-      'No books found. Try another title or author.';
+      'No books found. Check the spelling or try a broader title or author name.';
   static const exploreSearchFailed = 'Search failed. Please try again.';
   static const exploreSearchClear = 'Clear search';
 
@@ -133,6 +139,10 @@ abstract final class AppStrings {
   static const profileEmailVerified = 'Email verified';
   static const profileEmailNotVerified = 'Email not verified';
   static const profileMemberSince = 'Member since';
+  static const profileAnnualReadingGoal = 'Annual reading goal';
+  static const profileAnnualReadingGoalValue = '{count} books this year';
+  static const profileReadingGoalUpdated = 'Your reading goal was updated.';
+  static const profileReadingGoalDialogTitle = 'Set your reading goal';
 
   static const settingsTitle = 'Settings';
   static const settingsHelpCenter = 'Help Center';
@@ -144,15 +154,38 @@ abstract final class AppStrings {
   static const settingsDeleteAccountMessage =
       'Your account will be permanently deleted. This cannot be undone.';
   static const settingsDeleteAccountConfirm = 'Delete';
+  static const settingsDeletePasswordTitle = 'Confirm your password';
+  static const settingsDeletePasswordHint = 'Password';
+  static const settingsDeletePasswordRequired =
+      'Enter your password to delete your account.';
   static const settingsCancel = 'Cancel';
 
   static const onboardingTitleBrand = 'Biblioteca';
   static const onboardingTitleSuffix = ' welcomes you';
   static const onboardingSubtitle =
       'Discover books, build your shelves, and track your reading.';
+  static const onboardingReadingGoalTitle = 'Set your annual reading goal';
+  static const onboardingReadingGoalDescription =
+      'How many books would you like to finish this year?';
+  static const onboardingReadingGoalBooks = 'books';
+  static const readingGoalWelcome = 'Welcome to Biblioteca';
+  static const readingGoalContinue = 'Continue';
+  static const readingGoalStepLabel = 'PERSONALIZE YOUR READING YEAR';
+  static const readingGoalCardLabel = 'YOUR ANNUAL TARGET';
+  static const readingGoalInvalid = 'Enter a number from 1 to 365.';
+  static const readingGoalCanChangeLater =
+      'You can change your goal anytime from your profile.';
+  static const decreaseReadingGoal = 'Decrease reading goal';
+  static const increaseReadingGoal = 'Increase reading goal';
   static const getStarted = 'Get started';
 
   static const welcomeTitle = 'Biblioteca';
+  static const welcomeHeroEyebrow = 'YOUR PERSONAL READING SPACE';
+  static const welcomeHeadline = 'Find your next favorite story.';
+  static const welcomeSubtitle =
+      'Explore books, keep your reading organized, and make every page count.';
+  static const welcomeOr = 'OR';
+  static const welcomeGoogleSignIn = 'Continue with Google';
   static const welcomeTermsPrefix = 'By continuing, you agree to the ';
   static const welcomeTerms = 'Terms of Use';
   static const welcomeTermsJoin = ' and ';

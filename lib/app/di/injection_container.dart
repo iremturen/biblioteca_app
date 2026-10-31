@@ -55,8 +55,26 @@ import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
+const _installationInitializedKey = 'installationInitialized';
+
 Future<void> setupDependencies() async {
   final sharedPreferences = await SharedPreferences.getInstance();
+  final preferencesService = PreferencesService(sharedPreferences);
+  final installationInitialized =
+      sharedPreferences.getBool(_installationInitializedKey) ?? false;
+  if (!installationInitialized) {
+    // Firebase Auth can survive an iOS reinstall through Keychain. When local
+    // onboarding state is gone, discard that orphaned session so the app starts
+    // as a signed-out installation again. Keep sessions during app upgrades.
+    if (!preferencesService.onboardingCompleted) {
+      if (FirebaseAuth.instance.currentUser != null) {
+        await FirebaseAuth.instance.signOut();
+      }
+      await sharedPreferences.clear();
+    }
+    await sharedPreferences.setBool(_installationInitializedKey, true);
+  }
+
   await Hive.initFlutter();
   final apiCacheBox = await Hive.openBox<String>('api_cache');
 
@@ -66,9 +84,7 @@ Future<void> setupDependencies() async {
     () => JsonCacheStore(getIt<Box<String>>()),
   );
 
-  getIt.registerSingleton<PreferencesService>(
-    PreferencesService(getIt<SharedPreferences>()),
-  );
+  getIt.registerSingleton<PreferencesService>(preferencesService);
 
   // Firebase Authentication and Firestore
   getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
@@ -209,7 +225,7 @@ Future<void> setupDependencies() async {
     () => ProfileRepositoryImpl(getIt<ProfileDataSource>()),
   );
   getIt.registerFactory<ProfileCubit>(
-    () => ProfileCubit(getIt<ProfileRepository>()),
+    () => ProfileCubit(getIt<ProfileRepository>(), getIt<PreferencesService>()),
   );
 
   // Settings
@@ -220,6 +236,7 @@ Future<void> setupDependencies() async {
     () => SettingsRepositoryImpl(
       getIt<SettingsDataSource>(),
       getIt<ProfileRepository>(),
+      getIt<PreferencesService>(),
     ),
   );
   getIt.registerFactory<SettingsCubit>(

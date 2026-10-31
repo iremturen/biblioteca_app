@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../../../core/constants/app_font_size.dart';
+import '../../../../../core/constants/app_font_family.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/models/custom_button_model.dart';
 import '../../../../../core/models/custom_container_model.dart';
@@ -25,14 +27,8 @@ class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final padding = MediaQuery.paddingOf(context);
-    final buttonTextStyle = TextStyle(
-      fontSize: AppFontSize.medium.value,
-      fontWeight: AppFontWeight.medium.value,
-    );
-    final buttonShape = BorderRadius.circular(AppSizes.welcomeButtonRadius);
     final termsStyle = TextStyle(
-      color: colorScheme.onSurface.withValues(alpha: 0.6),
+      color: colorScheme.onSurface.withValues(alpha: 0.58),
     );
     final linkStyle = termsStyle.copyWith(
       decoration: TextDecoration.underline,
@@ -41,98 +37,249 @@ class WelcomePage extends StatelessWidget {
     );
 
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Column(
-                children: [
-                  CustomContainer(
-                    model: CustomContainerModel(
-                      width: double.infinity,
-                      height:
-                          constraints.maxHeight *
-                          AppSizes.welcomeHeroHeightFactor,
-                      padding: EdgeInsets.only(top: padding.top),
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        color: AppColors.softSage,
-                        borderRadius: BorderRadius.vertical(
-                          bottom: Radius.circular(AppSizes.welcomeHeroRadius),
-                        ),
-                      ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Image.asset(
-                              AppAssets.appIcon,
-                              width: AppSizes.welcomeLogoSize,
-                              height: AppSizes.welcomeLogoSize,
-                              fit: BoxFit.contain,
-                            ),
-                            CustomText(
-                              model: CustomTextModel(
-                                text: AppStrings.welcomeTitle,
-                                fontSize: AppSizes.welcomeBrandFontSize,
-                                fontWeight: AppFontWeight.bold.value,
-                                style: const TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                ),
-                                color: colorScheme.primary,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final illustrationHeight =
+                (constraints.maxWidth * AppSizes.welcomeIllustrationWidthFactor)
+                    .clamp(
+                      AppSizes.welcomeIllustrationMinHeight,
+                      AppSizes.welcomeIllustrationMaxHeight,
+                    )
+                    .toDouble();
+
+            return CustomScrollView(
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
                       AppSizes.pagePadding,
-                      AppSizes.spacingLarge,
+                      AppSizes.welcomeTopSpacing,
                       AppSizes.pagePadding,
-                      padding.bottom + AppSizes.pagePadding,
+                      AppSizes.welcomeBottomSpacing,
                     ),
-                    child: Center(
+                    child: Align(
+                      alignment: Alignment.topCenter,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(
                           maxWidth: AppSizes.welcomeContentMaxWidth,
                         ),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: AppSizes.spacingSmall,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            CustomButton(
-                              model: CustomButtonModel(
-                                text: AppStrings.signIn,
-                                height: AppSizes.buttonHeight,
-                                isExpanded: true,
-                                borderRadius: buttonShape,
-                                backgroundColor: colorScheme.primary,
-                                foregroundColor: colorScheme.onPrimary,
-                                textStyle: buttonTextStyle,
-                                onPressed: onSignIn,
-                              ),
-                            ),
-                            CustomButton(
-                              model: CustomButtonModel(
-                                text: AppStrings.signUp,
-                                height: AppSizes.buttonHeight,
-                                isExpanded: true,
-                                borderRadius: buttonShape,
-                                backgroundColor: AppColors.white,
-                                foregroundColor: colorScheme.primary,
-                                side: BorderSide(
-                                  color: colorScheme.primary,
-                                  width: AppSizes.welcomeBorderWidth,
+                            Align(
+                              alignment: Alignment.topCenter,
+                              heightFactor:
+                                  AppSizes.welcomeIllustrationVisibleFactor,
+                              child: SizedBox(
+                                height: illustrationHeight,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    CustomContainer(
+                                      model: CustomContainerModel(
+                                        width:
+                                            illustrationHeight *
+                                            AppSizes
+                                                .welcomeIllustrationCircleFactor,
+                                        height:
+                                            illustrationHeight *
+                                            AppSizes
+                                                .welcomeIllustrationCircleFactor,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          gradient: const LinearGradient(
+                                            begin: Alignment.topLeft,
+                                            end: Alignment.bottomRight,
+                                            colors: [
+                                              AppColors.softSage,
+                                              AppColors.searchField,
+                                            ],
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: AppColors.primary
+                                                  .withValues(
+                                                    alpha: AppSizes
+                                                        .welcomeArtShadowOpacity,
+                                                  ),
+                                              blurRadius:
+                                                  AppSizes.welcomeArtShadowBlur,
+                                              offset: const Offset(
+                                                0,
+                                                AppSizes.welcomeArtShadowOffset,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Image.asset(
+                                      AppAssets.appIcon,
+                                      width:
+                                          illustrationHeight *
+                                          AppSizes.welcomeTransparentLogoScale,
+                                      height:
+                                          illustrationHeight *
+                                          AppSizes.welcomeTransparentLogoScale,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ],
                                 ),
-                                textStyle: buttonTextStyle,
-                                onPressed: onSignUp,
                               ),
                             ),
+                            CustomText(
+                              model: CustomTextModel(
+                                text: AppStrings.welcomeTitle,
+                                textAlign: TextAlign.center,
+                                fontSize: AppSizes.welcomeBrandDisplayFontSize,
+                                fontWeight: AppFontWeight.bold.value,
+                                style: const TextStyle(
+                                  fontFamily: AppFontFamily.heading,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            CustomText(
+                              model: CustomTextModel(
+                                text: AppStrings.welcomeHeadline,
+                                textAlign: TextAlign.center,
+                                fontSize: AppSizes.welcomeHeadlineFontSize,
+                                fontWeight: AppFontWeight.bold.value,
+                                color: colorScheme.onSurface,
+                              ),
+                            ),
+                            CustomText(
+                              model: CustomTextModel(
+                                text: AppStrings.welcomeSubtitle,
+                                textAlign: TextAlign.center,
+                                fontSize: AppFontSize.medium.value,
+                                color: colorScheme.onSurface.withValues(
+                                  alpha: AppSizes.welcomeSubtitleOpacity,
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                top: AppSizes.welcomeButtonsTopSpacing,
+                              ),
+                              child: Column(
+                                spacing: AppSizes.spacingSmall,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  CustomButton(
+                                    model: CustomButtonModel(
+                                      text: AppStrings.signUp,
+                                      height: AppSizes.buttonHeight,
+                                      isExpanded: true,
+                                      borderRadius: BorderRadius.circular(
+                                        AppSizes.welcomeButtonRadius,
+                                      ),
+                                      backgroundColor: colorScheme.primary,
+                                      foregroundColor: colorScheme.onPrimary,
+                                      textStyle: TextStyle(
+                                        fontSize: AppFontSize.medium.value,
+                                        fontWeight: AppFontWeight.medium.value,
+                                      ),
+                                      onPressed: onSignUp,
+                                    ),
+                                  ),
+                                  CustomButton(
+                                    model: CustomButtonModel(
+                                      text: AppStrings.signIn,
+                                      height: AppSizes.buttonHeight,
+                                      isExpanded: true,
+                                      borderRadius: BorderRadius.circular(
+                                        AppSizes.welcomeButtonRadius,
+                                      ),
+                                      backgroundColor: AppColors.white,
+                                      foregroundColor: colorScheme.primary,
+                                      side: const BorderSide(
+                                        color: AppColors.borderGray,
+                                      ),
+                                      textStyle: TextStyle(
+                                        fontSize: AppFontSize.medium.value,
+                                        fontWeight: AppFontWeight.medium.value,
+                                      ),
+                                      onPressed: onSignIn,
+                                    ),
+                                  ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(
+                                          color: AppColors.borderGray
+                                              .withValues(
+                                                alpha: AppSizes
+                                                    .welcomeOrDividerOpacity,
+                                              ),
+                                          thickness: AppSizes
+                                              .welcomeOrDividerThickness,
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: AppSizes
+                                              .welcomeOrHorizontalPadding,
+                                        ),
+                                        child: CustomText(
+                                          model: CustomTextModel(
+                                            text: AppStrings.welcomeOr,
+                                            fontSize:
+                                                AppSizes.welcomeOrFontSize,
+                                            fontWeight:
+                                                AppFontWeight.medium.value,
+                                            color: AppColors.warmGray
+                                                .withValues(
+                                                  alpha: AppSizes
+                                                      .welcomeOrTextOpacity,
+                                                ),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Divider(
+                                          color: AppColors.borderGray
+                                              .withValues(
+                                                alpha: AppSizes
+                                                    .welcomeOrDividerOpacity,
+                                              ),
+                                          thickness: AppSizes
+                                              .welcomeOrDividerThickness,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  CustomButton(
+                                    model: CustomButtonModel(
+                                      text: AppStrings.welcomeGoogleSignIn,
+                                      icon: Icons.g_mobiledata,
+                                      height: AppSizes.buttonHeight,
+                                      isExpanded: true,
+                                      borderRadius: BorderRadius.circular(
+                                        AppSizes.welcomeButtonRadius,
+                                      ),
+                                      backgroundColor: AppColors.white,
+                                      foregroundColor: AppColors.charcoal,
+                                      side: const BorderSide(
+                                        color: AppColors.borderGray,
+                                      ),
+                                      textStyle: TextStyle(
+                                        fontSize: AppFontSize.medium.value,
+                                        fontWeight: AppFontWeight.medium.value,
+                                      ),
+                                      onPressed: () {},
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Spacer(),
                             CustomText(
                               model: CustomTextModel(
                                 spans: [
@@ -165,11 +312,11 @@ class WelcomePage extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          );
-        },
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

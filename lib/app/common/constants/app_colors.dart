@@ -8,6 +8,7 @@ abstract final class AppColors {
 
   // Primary
   static const Color primary = Color(0xFF176B58);
+  static const Color welcomeDeepGreen = Color(0xFF104D43);
 
   // Secondary surfaces
   static const Color softSage = Color(0xFFDCEBE4);

@@ -9,6 +9,19 @@ class SettingsDataSource {
     return _firebaseAuth.signOut();
   }
 
+  Future<void> reauthenticateForAccountDeletion(String password) async {
+    final user = _firebaseAuth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null || email.isEmpty) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+    final credential = EmailAuthProvider.credential(
+      email: email,
+      password: password,
+    );
+    await user.reauthenticateWithCredential(credential);
+  }
+
   Future<void> deleteAccount() {
     final user = _firebaseAuth.currentUser;
     if (user == null) {

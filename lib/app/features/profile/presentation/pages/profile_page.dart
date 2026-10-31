@@ -4,6 +4,7 @@ import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
+import 'package:biblioteca/app/common/widgets/reading_goal_dialog.dart';
 import 'package:biblioteca/app/common/widgets/status_message.dart';
 import 'package:biblioteca/core/constants/app_loading_size.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
@@ -90,6 +91,16 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
+  Future<void> _editAnnualReadingGoal() async {
+    final cubit = context.read<ProfileCubit>();
+    final goal = await ReadingGoalDialog.show(
+      context,
+      goal: cubit.state.annualReadingGoal,
+    );
+    if (goal == null || !mounted) return;
+    await cubit.saveAnnualReadingGoal(goal: goal);
+  }
+
   bool get _canUseCamera {
     final platform = Theme.of(context).platform;
     return platform == TargetPlatform.iOS || platform == TargetPlatform.android;
@@ -172,6 +183,16 @@ class _ProfilePageState extends State<ProfilePage> {
             );
           return;
         }
+        if (state.status == ProfileStatus.goalSaved) {
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(
+                content: Text(AppStrings.profileReadingGoalUpdated),
+              ),
+            );
+          return;
+        }
         if (state.status == ProfileStatus.failure && state.email.isNotEmpty) {
           messenger
             ..hideCurrentSnackBar()
@@ -222,11 +243,13 @@ class _ProfilePageState extends State<ProfilePage> {
             }
 
             return SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
               padding: EdgeInsets.fromLTRB(
                 AppSpacing.medium.value,
                 AppSpacing.medium.value,
                 AppSpacing.medium.value,
                 AppSizes.navBarContentClearance +
+                    AppSizes.navBarHeight +
                     MediaQuery.viewPaddingOf(context).bottom,
               ),
               child: Form(
@@ -303,6 +326,22 @@ class _ProfilePageState extends State<ProfilePage> {
                         height: AppSizes.buttonHeight,
                         isExpanded: true,
                         isLoading: state.isSaving,
+                      ),
+                    ),
+                    CustomProfileCard(
+                      model: CustomProfileCardModel(
+                        title: AppStrings.profileAnnualReadingGoal,
+                        items: [
+                          CustomProfileCardItemModel(
+                            icon: CupertinoIcons.book,
+                            title: AppStrings.profileAnnualReadingGoalValue
+                                .replaceAll(
+                                  '{count}',
+                                  '${state.annualReadingGoal}',
+                                ),
+                            onTap: _editAnnualReadingGoal,
+                          ),
+                        ],
                       ),
                     ),
                     CustomProfileCard(

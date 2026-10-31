@@ -1,20 +1,49 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function hasOwnedUsernameIndex(usernameLower) {
+      return request.auth != null
+        && usernameLower is string
+        && existsAfter(/databases/$(database)/documents/usernames/$(usernameLower))
+        && getAfter(/databases/$(database)/documents/usernames/$(usernameLower)).data.uid
+          == request.auth.uid;
+    }
+
     match /users/{userId} {
-      allow get, delete: if request.auth != null && request.auth.uid == userId;
-      allow list: if request.auth != null;
+      allow get: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null
+        && request.auth.uid == userId
+        && (!('usernameLower' in resource.data)
+          || !existsAfter(/databases/$(database)/documents/usernames/$(resource.data.usernameLower)));
       allow create, update: if request.auth != null
         && request.auth.uid == userId
         && request.resource.data.username is string
+        && request.resource.data.usernameLower is string
+        && request.resource.data.username == request.resource.data.usernameLower
         && request.resource.data.username.size() >= 3
         && request.resource.data.username.size() <= 30
-        && !request.resource.data.username.matches('.*/.*');
+        && !request.resource.data.username.matches('.*/.*')
+        && hasOwnedUsernameIndex(request.resource.data.usernameLower);
 
       match /library/{bookId} {
         allow read, create, update, delete: if request.auth != null
           && request.auth.uid == userId;
       }
+    }
+
+    match /usernames/{usernameLower} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.usernameLower
+          == usernameLower;
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && (!existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+          || getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.usernameLower
+            != usernameLower);
     }
   }
 }

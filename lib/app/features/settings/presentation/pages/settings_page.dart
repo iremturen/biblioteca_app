@@ -36,7 +36,50 @@ class SettingsPage extends StatelessWidget {
         ],
       ),
     );
-    if (confirmed == true) cubit.deleteAccount();
+    if (confirmed != true || !context.mounted) return;
+
+    final passwordController = TextEditingController();
+    try {
+      final password = await showCupertinoDialog<String>(
+        context: context,
+        builder: (dialogContext) => CupertinoAlertDialog(
+          title: const Text(AppStrings.settingsDeletePasswordTitle),
+          content: Padding(
+            padding: EdgeInsets.only(top: AppSpacing.small.value),
+            child: CupertinoTextField(
+              controller: passwordController,
+              obscureText: true,
+              placeholder: AppStrings.settingsDeletePasswordHint,
+              textInputAction: TextInputAction.done,
+            ),
+          ),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text(AppStrings.settingsCancel),
+            ),
+            CupertinoDialogAction(
+              isDestructiveAction: true,
+              onPressed: () =>
+                  Navigator.of(dialogContext).pop(passwordController.text),
+              child: const Text(AppStrings.settingsDeleteAccountConfirm),
+            ),
+          ],
+        ),
+      );
+      if (!context.mounted || password == null) return;
+      if (password.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(AppStrings.settingsDeletePasswordRequired),
+          ),
+        );
+        return;
+      }
+      await cubit.deleteAccount(password: password);
+    } finally {
+      passwordController.dispose();
+    }
   }
 
   @override

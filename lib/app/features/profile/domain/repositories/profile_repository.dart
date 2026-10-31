@@ -20,5 +20,7 @@ abstract class ProfileRepository {
 
   Future<Result<UserProfile>> updatePhoto(Uint8List bytes);
 
+  Future<Result<UserProfile>> updateAnnualReadingGoal(int goal);
+
   Future<Result<Unit>> deleteAccountData();
 }

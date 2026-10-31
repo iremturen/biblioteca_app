@@ -44,6 +44,7 @@ class CustomTextField extends StatelessWidget {
       onFieldSubmitted: model.onSubmitted,
       onTap: model.onTap,
       style: model.textStyle,
+      textAlign: model.textAlign,
       textAlignVertical: model.textAlignVertical,
       decoration: model.decoration ?? defaultDecoration,
     );
