@@ -11,6 +11,7 @@ abstract final class DeviceSizeConstants {
   static const int exploreGridPhoneColumnCount = 2;
   static const int exploreGridTabletColumnCount = 3;
   static const int exploreGridWideColumnCount = 4;
+  static const int exploreCategoryBooksColumnCount = 3;
 
   static const double compactBookCoverWidth = 104;
   static const double compactBookCoverHeight = 156;

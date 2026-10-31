@@ -4,6 +4,7 @@ import '../../../../../core/services/json_cache_store.dart';
 import '../dto/book_search_page_dto.dart';
 import '../dto/subject_book_dto.dart';
 import '../dto/trending_book_dto.dart';
+import '../../domain/constants/explore_search_config.dart';
 import 'local/explore_local_data_source.dart';
 import 'remote/explore_remote_data_source.dart';
 
@@ -50,29 +51,44 @@ class ExploreDataSource {
   /// Bir veya daha fazla subject'in kitaplarını birleştirip tekrarları ayıklar.
   ///
   /// Birleştirme kitap anahtarına (`key`) göre yapılır.
-  Future<List<SubjectBookDto>> loadCategoryBooks(
+  Future<SubjectBooksPageDto> loadCategoryBooks(
     List<String> subjectKeys,
+    int offset,
   ) async {
+    if (subjectKeys.isEmpty) {
+      return SubjectBooksPageDto(
+        books: const [],
+        nextOffset: offset,
+        hasMore: false,
+      );
+    }
+
     final uniqueBooks = <String, SubjectBookDto>{};
-    for (final subjectKey in subjectKeys) {
-      final books = await _loadSubjectBooks(subjectKey);
-      for (final book in books) {
+    final pages = await Future.wait(
+      subjectKeys.map((subjectKey) => _loadSubjectBooks(subjectKey, offset)),
+    );
+    for (final page in pages) {
+      for (final book in page.books) {
         if (book.key.isNotEmpty && book.title.isNotEmpty) {
           uniqueBooks.putIfAbsent(book.key, () => book);
         }
       }
     }
-    return uniqueBooks.values.toList();
+    return SubjectBooksPageDto(
+      books: uniqueBooks.values.toList(),
+      nextOffset: offset + ExploreSearchConfig.subjectPageSize,
+      hasMore: pages.any((page) => page.hasMore),
+    );
   }
 
   /// Tek bir subject'in kitaplarını cache'ten veya API'den yükler.
-  Future<List<SubjectBookDto>> _loadSubjectBooks(String subjectKey) {
-    final cached = _local.readSubjectBooks(subjectKey);
+  Future<SubjectBooksPageDto> _loadSubjectBooks(String subjectKey, int offset) {
+    final cached = _local.readSubjectBooks(subjectKey, offset);
     return _readThroughCache(
       cached: cached,
       cacheDuration: ExploreLocalDataSource.subjectDuration,
-      loadRemote: () => _remote.loadSubjectBooks(subjectKey),
-      saveToCache: (books) => _local.writeSubjectBooks(subjectKey, books),
+      loadRemote: () => _remote.loadSubjectBooks(subjectKey, offset),
+      saveToCache: (page) => _local.writeSubjectBooks(subjectKey, offset, page),
     );
   }
 

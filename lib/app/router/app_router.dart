@@ -9,6 +9,10 @@ import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../features/auth/presentation/pages/email_verification_page.dart';
 import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
+import '../features/explore/presentation/cubit/category_books_search_cubit.dart';
+import '../features/explore/presentation/constants/explore_categories.dart';
+import '../features/explore/presentation/pages/category_books_page.dart';
+import '../features/explore/domain/models/explore_category.dart';
 import '../features/book_detail/presentation/cubit/book_detail_cubit.dart';
 import '../features/book_detail/presentation/pages/book_detail_page.dart';
 import '../features/author_detail/domain/models/author_reference.dart';
@@ -70,6 +74,28 @@ abstract final class AppRouter {
               BlocProvider(create: (_) => getIt<ProfileCubit>()),
             ],
             child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoutes.exploreCategoryBooksName,
+        path: AppRoutes.exploreCategoryBooks,
+        builder: (context, state) {
+          final categoryId = state.pathParameters['categoryId'];
+          final category = exploreCategories.firstWhere(
+            (item) => item.id == categoryId,
+            orElse: () => const ExploreCategory(id: 'unknown', subjectKeys: []),
+          );
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) =>
+                    getIt<ExploreCubit>()
+                      ..loadCategoryBooks(category.subjectKeys),
+              ),
+              BlocProvider(create: (_) => CategoryBooksSearchCubit()),
+            ],
+            child: CategoryBooksPage(category: category),
           );
         },
       ),

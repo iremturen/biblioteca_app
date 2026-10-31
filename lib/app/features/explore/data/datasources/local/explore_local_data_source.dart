@@ -67,25 +67,26 @@ class ExploreLocalDataSource {
   /// Bir subject için saklanmış kitap listesini okur.
   ///
   /// Cache kaydı bulunamaz veya çözümlenemezse `null` döndürür.
-  CachedJsonEntry<List<SubjectBookDto>>? readSubjectBooks(String subjectKey) {
+  CachedJsonEntry<SubjectBooksPageDto>? readSubjectBooks(
+    String subjectKey,
+    int offset,
+  ) {
     return _cacheStore.read(
-      _subjectKey(subjectKey),
-      decode: (json) => (json['books'] as List<dynamic>)
-          .whereType<Map<String, dynamic>>()
-          .map(SubjectBookDto.fromJson)
-          .toList(),
+      _subjectKey(subjectKey, offset),
+      decode: SubjectBooksPageDto.fromCache,
     );
   }
 
   /// Subject kitaplarını Hive cache'e ve kayıt zamanıyla birlikte yazar.
   Future<void> writeSubjectBooks(
     String subjectKey,
-    List<SubjectBookDto> books,
+    int offset,
+    SubjectBooksPageDto page,
   ) {
     return _cacheStore.write(
-      _subjectKey(subjectKey),
-      books,
-      encode: (items) => {'books': items.map(_subjectToJson).toList()},
+      _subjectKey(subjectKey, offset),
+      page,
+      encode: (value) => value.toJson(),
     );
   }
 
@@ -98,7 +99,8 @@ class ExploreLocalDataSource {
   }
 
   /// Subject cache kaydı için sürümlenmiş anahtar üretir.
-  String _subjectKey(String subjectKey) => 'explore_subject_${subjectKey}_v1';
+  String _subjectKey(String subjectKey, int offset) =>
+      'explore_subject_${subjectKey}_${offset}_v2';
 
   /// Trend kitap DTO'sunu cache formatında saklanacak JSON'a dönüştürür.
   Map<String, Object?> _trendingToJson(TrendingBookDto book) => {
@@ -108,21 +110,5 @@ class ExploreLocalDataSource {
     'author_key': book.authorKeys,
     'cover_i': book.coverId,
     'first_publish_year': book.firstPublishYear,
-  };
-
-  /// Subject kitap DTO'sunu cache formatında saklanacak JSON'a dönüştürür.
-  Map<String, Object?> _subjectToJson(SubjectBookDto book) => {
-    'key': book.key,
-    'title': book.title,
-    'authors': List.generate(
-      book.authorNames.length,
-      (index) => {
-        'name': book.authorNames[index],
-        if (index < book.authorKeys.length)
-          'key': '/authors/${book.authorKeys[index]}',
-      },
-    ),
-    'author_keys': book.authorKeys,
-    'cover_id': book.coverId,
   };
 }

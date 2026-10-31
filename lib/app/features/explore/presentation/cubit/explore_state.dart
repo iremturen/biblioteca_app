@@ -30,5 +30,9 @@ abstract class ExploreState with _$ExploreState {
     ExploreCategoryBooksStatus categoryBooksStatus,
     @Default([]) List<BookSummary> categoryBooks,
     String? categoryBooksErrorMessage,
+    @Default(0) int categoryNextOffset,
+    @Default(false) bool isLoadingMoreCategoryBooks,
+    @Default(false) bool hasReachedCategoryBooksEnd,
+    @Default(false) bool categoryBooksLoadMoreError,
   }) = _ExploreState;
 }

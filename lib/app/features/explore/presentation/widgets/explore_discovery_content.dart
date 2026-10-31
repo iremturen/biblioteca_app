@@ -141,8 +141,7 @@ class ExploreCategoryGrid extends StatelessWidget {
               return CustomCategoryCard(
                 title: exploreCategoryTitle(category.id),
                 icon: _categoryIcons[category.id]!,
-                backgroundColor:
-                    _categoryColors[index % _categoryColors.length],
+                backgroundColor: AppColors.terracotta,
                 textColor: AppColors.white,
                 onTap: () => onCategorySelected(category),
               );
@@ -325,9 +324,3 @@ const _categoryIcons = <String, IconData>{
   'young_adult': Icons.school,
 };
 
-const _categoryColors = <Color>[
-  AppColors.primary,
-  AppColors.mustardGold,
-  AppColors.terracotta,
-  AppColors.terracotta,
-];

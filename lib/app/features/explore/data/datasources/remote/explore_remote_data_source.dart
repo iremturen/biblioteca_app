@@ -9,7 +9,6 @@ class ExploreRemoteDataSource {
   ExploreRemoteDataSource(this._dio);
 
   static const _trendingPageSize = 20;
-  static const _subjectPageSize = 12;
   static const _trendingQuery = 'trending_z_score:{0 TO *]';
   static const _trendingFields =
       'key,title,author_name,author_key,cover_i,first_publish_year';
@@ -89,18 +88,25 @@ class ExploreRemoteDataSource {
   /// Throws:
   /// * [FormatException]: Yanıttaki `works` alanı liste değilse.
   /// * [DioException]: Ağ veya HTTP hatası oluşursa.
-  Future<List<SubjectBookDto>> loadSubjectBooks(String subjectKey) async {
+  Future<SubjectBooksPageDto> loadSubjectBooks(
+    String subjectKey,
+    int offset,
+  ) async {
     final response = await _dio.get<Map<String, dynamic>>(
       '/subjects/$subjectKey.json',
-      queryParameters: {'limit': _subjectPageSize},
+      queryParameters: {
+        'limit': ExploreSearchConfig.subjectPageSize,
+        'offset': offset,
+      },
     );
-    final works = response.data?['works'];
-    if (works is! List) {
+    final data = response.data;
+    if (data == null || data['works'] is! List) {
       throw const FormatException('Invalid subject response');
     }
-    return works
-        .whereType<Map<String, dynamic>>()
-        .map(SubjectBookDto.fromJson)
-        .toList();
+    return SubjectBooksPageDto.fromJson(
+      offset,
+      ExploreSearchConfig.subjectPageSize,
+      data,
+    );
   }
 }
