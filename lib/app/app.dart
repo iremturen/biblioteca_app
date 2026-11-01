@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../core/widgets/keyboard_dismiss.dart';
 import 'common/constants/app_strings.dart';
 import 'di/injection_container.dart';
 import 'features/library/presentation/cubit/library_cubit.dart';
@@ -15,15 +16,15 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<LibraryCubit>(
-          create: (_) => getIt<LibraryCubit>()..load(),
-        ),
+        BlocProvider<LibraryCubit>(create: (_) => getIt<LibraryCubit>()),
         BlocProvider<ReviewCubit>(create: (_) => getIt<ReviewCubit>()),
       ],
       child: MaterialApp.router(
         title: AppStrings.appTitle,
         theme: AppTheme.lightTheme,
         routerConfig: AppRouter.router,
+        builder: (context, child) =>
+            KeyboardDismiss(child: child ?? const SizedBox.shrink()),
       ),
     );
   }

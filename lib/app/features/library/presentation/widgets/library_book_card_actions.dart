@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/liquid_glass_menu.dart';
 import '../../domain/models/library_book.dart';
 import '../../../review/presentation/widgets/book_note_dialog.dart';
 import '../../../review/presentation/widgets/book_rating_dialog.dart';
+import 'package:biblioteca/core/constants/app_font_size.dart';
 
 class LibraryBookCardActions extends StatelessWidget {
   const LibraryBookCardActions({
@@ -129,16 +133,31 @@ class _CardActionButton extends StatelessWidget {
     child: FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(40),
+        minimumSize: const Size.fromHeight(AppSizes.libraryActionButtonHeight),
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.small.value),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         spacing: AppSpacing.tiny.value,
         children: [
-          if (icon != null) Icon(icon, size: 18),
-          CustomText(model: CustomTextModel(text: label)),
+          if (icon != null)
+            CustomIcon(
+              model: CustomIconModel(
+                icon: icon,
+                size: AppFontSize.medium.value,
+              ),
+            ),
+          Flexible(
+            child: CustomText(
+              model: CustomTextModel(
+                text: label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
         ],
       ),
     ),
@@ -156,7 +175,7 @@ class _BookOptionsMenu extends StatelessWidget {
   final ValueChanged<LibraryShelfStatus> onShelfSelected;
   final VoidCallback onRemove;
 
-  static const double _menuWidth = 208;
+  static const double _menuWidth = AppSizes.libraryOptionsMenuWidth;
 
   @override
   Widget build(BuildContext context) => LiquidGlassMenu(
@@ -169,7 +188,10 @@ class _BookOptionsMenu extends StatelessWidget {
           label: _shelfLabel(shelf),
           onPressed: isBusy ? null : () => onShelfSelected(shelf),
         ),
-      const Divider(height: 8, color: AppColors.borderGray),
+      Divider(
+        height: AppSpacing.small.value,
+        color: AppColors.borderGray,
+      ),
       LiquidGlassMenuItem(
         label: AppStrings.libraryRemoveBook,
         color: AppColors.terracotta,
@@ -178,14 +200,17 @@ class _BookOptionsMenu extends StatelessWidget {
     ],
     triggerBuilder: (context, controller) => IconButton(
       padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+      constraints: const BoxConstraints(
+        minWidth: AppSizes.libraryMenuButtonSize,
+        minHeight: AppSizes.libraryMenuButtonSize,
+      ),
       onPressed: isBusy
           ? null
           : () => controller.isOpen ? controller.close() : controller.open(),
-      icon: const Icon(
+      icon: Icon(
         CupertinoIcons.ellipsis_vertical,
         color: AppColors.charcoal,
-        size: 24,
+        size: AppSpacing.large.value,
       ),
     ),
   );

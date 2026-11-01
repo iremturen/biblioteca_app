@@ -1,5 +1,4 @@
 import 'package:biblioteca/app/common/constants/app_colors.dart';
-import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
 import 'package:biblioteca/core/constants/app_font_weight.dart';
 import 'package:biblioteca/core/models/custom_app_bar_model.dart';
@@ -9,6 +8,7 @@ import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final CustomAppBarModel model;
@@ -17,7 +17,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(
-    kToolbarHeight + (model.showDivider ? AppSizes.appBarDividerHeight : 0),
+    kToolbarHeight + (model.showDivider ? AppBorderWidth.thin.value : 0),
   );
 
   @override
@@ -57,11 +57,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title,
       actions: model.actions,
       bottom: model.showDivider
-          ? const PreferredSize(
-              preferredSize: Size.fromHeight(AppSizes.appBarDividerHeight),
+          ? PreferredSize(
+              preferredSize: Size.fromHeight(AppBorderWidth.thin.value),
               child: Divider(
-                height: AppSizes.appBarDividerHeight,
-                thickness: AppSizes.appBarDividerHeight,
+                height: AppBorderWidth.thin.value,
+                thickness: AppBorderWidth.thin.value,
                 color: AppColors.borderGray,
               ),
             )

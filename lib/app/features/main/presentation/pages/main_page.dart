@@ -1,6 +1,7 @@
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/utils/device_size.dart';
 import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
@@ -35,7 +36,7 @@ class MainPage extends StatelessWidget {
               }
             }
           },
-          child: Scaffold(
+          child: CustomScaffold(
             extendBody: true,
             backgroundColor: AppColors.background,
             body: Stack(

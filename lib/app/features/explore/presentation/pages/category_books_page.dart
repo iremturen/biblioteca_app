@@ -1,20 +1,18 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:biblioteca/app/features/explore/presentation/constants/explore_layout_constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/constants/device_size_constants.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/utils/device_size.dart';
-import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -24,6 +22,7 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
 import '../../../../common/widgets/status_message.dart';
+import '../../../../common/widgets/book_cover.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
@@ -37,7 +36,7 @@ class CategoryBooksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           title: exploreCategoryTitle(category.id),
@@ -192,8 +191,7 @@ class _CategoryBooksGrid extends StatelessWidget {
               padding: EdgeInsets.all(AppSpacing.medium.value),
               itemCount: books.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount:
-                    DeviceSizeConstants.exploreCategoryBooksColumnCount,
+                crossAxisCount: ExploreLayoutConstants.categoryBooksColumnCount,
                 crossAxisSpacing: AppSpacing.small.value,
                 mainAxisSpacing: AppSpacing.small.value,
                 childAspectRatio: AppSizes.exploreCategoryBookGridAspectRatio,
@@ -290,21 +288,11 @@ class _CategoryBookCard extends StatelessWidget {
               Expanded(
                 child: SizedBox(
                   width: double.infinity,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      AppBorderRadius.small.value,
-                    ),
-                    child: AspectRatio(
-                      aspectRatio: AppSizes.exploreCategoryBookCoverAspectRatio,
-                      child: book.coverUrl == null
-                          ? _coverPlaceholder(theme)
-                          : CachedNetworkImage(
-                              imageUrl: book.coverUrl!,
-                              fit: BoxFit.cover,
-                              placeholder: (_, _) => _coverPlaceholder(theme),
-                              errorWidget: (_, _, _) =>
-                                  _coverPlaceholder(theme),
-                            ),
+                  child: AspectRatio(
+                    aspectRatio: AppSizes.exploreCategoryBookCoverAspectRatio,
+                    child: BookCover(
+                      imageUrl: book.coverUrl,
+                      borderRadius: AppBorderRadius.small.value,
                     ),
                   ),
                 ),
@@ -340,16 +328,4 @@ class _CategoryBookCard extends StatelessWidget {
       ),
     );
   }
-
-  Widget _coverPlaceholder(ThemeData theme) => ColoredBox(
-    color: theme.colorScheme.surfaceContainerHighest,
-    child: Center(
-      child: CustomIcon(
-        model: CustomIconModel(
-          icon: Icons.menu_book_rounded,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-    ),
-  );
 }

@@ -23,4 +23,15 @@ class BookReview {
   final String workId;
   final int? rating;
   final String? note;
+
+  @override
+  bool operator ==(Object other) {
+    return other is BookReview &&
+        other.workId == workId &&
+        other.rating == rating &&
+        other.note == note;
+  }
+
+  @override
+  int get hashCode => Object.hash(workId, rating, note);
 }

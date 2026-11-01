@@ -36,13 +36,23 @@ void main() {
     when(
       () => profileRepository.deleteAccountData(),
     ).thenAnswer((_) async => const Success(Unit()));
+    when(() => dataSource.currentUserId).thenReturn('user-1');
+    when(
+      () => preferences.clearReadingGoalForUser(any()),
+    ).thenAnswer((_) async {});
     when(() => preferences.resetAnnualReadingGoal()).thenAnswer((_) async {});
+    when(
+      () => profileRepository.clearCachedProfile(any()),
+    ).thenAnswer((_) async {});
   });
 
-  test('signs out through the data source', () async {
+  test('signs out and deletes the cached profile', () async {
     await repository.signOut();
 
-    verify(() => dataSource.signOut()).called(1);
+    verifyInOrder([
+      () => dataSource.signOut(),
+      () => profileRepository.clearCachedProfile('user-1'),
+    ]);
   });
 
   test('deletes profile data before the auth account', () async {
@@ -52,6 +62,8 @@ void main() {
       () => dataSource.reauthenticateForAccountDeletion('secret'),
       () => profileRepository.deleteAccountData(),
       () => dataSource.deleteAccount(),
+      () => preferences.clearReadingGoalForUser('user-1'),
+      () => profileRepository.clearCachedProfile('user-1'),
       () => preferences.resetAnnualReadingGoal(),
     ]);
   });

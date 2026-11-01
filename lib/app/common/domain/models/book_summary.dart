@@ -1,3 +1,5 @@
+import '../value_equality.dart';
+
 class BookSummary {
   final String workId;
   final String title;
@@ -14,4 +16,25 @@ class BookSummary {
     this.coverUrl,
     this.firstPublishYear,
   });
+
+  @override
+  bool operator ==(Object other) {
+    return other is BookSummary &&
+        other.workId == workId &&
+        other.title == title &&
+        listEquals(other.authorNames, authorNames) &&
+        listEquals(other.authorKeys, authorKeys) &&
+        other.coverUrl == coverUrl &&
+        other.firstPublishYear == firstPublishYear;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    workId,
+    title,
+    listHash(authorNames),
+    listHash(authorKeys),
+    coverUrl,
+    firstPublishYear,
+  );
 }

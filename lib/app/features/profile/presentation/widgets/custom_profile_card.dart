@@ -13,6 +13,8 @@ import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_text.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
+import 'package:biblioteca/core/constants/app_loading_size.dart';
 
 class CustomProfileCard extends StatelessWidget {
   final CustomProfileCardModel model;
@@ -35,7 +37,7 @@ class CustomProfileCard extends StatelessWidget {
               fontSize: AppFontSize.small.value,
               fontWeight: AppFontWeight.bold.value,
               color: colorScheme.onSurface.withValues(
-                alpha: AppSizes.profileCardMutedOpacity,
+                alpha: AppOpacity.muted.value,
               ),
             ),
           ),
@@ -84,9 +86,7 @@ class CustomProfileCard extends StatelessWidget {
                 height: AppSizes.profileCardIconBoxSize,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: iconColor.withValues(
-                    alpha: AppSizes.profileCardIconBackgroundOpacity,
-                  ),
+                  color: iconColor.withValues(alpha: AppOpacity.subtle.value),
                   borderRadius: BorderRadius.circular(
                     AppBorderRadius.large.value,
                   ),
@@ -116,9 +116,9 @@ class CustomProfileCard extends StatelessWidget {
               CustomIcon(
                 model: CustomIconModel(
                   icon: CupertinoIcons.chevron_right,
-                  size: AppSizes.profileCardChevronSize,
+                  size: AppLoadingSize.small.value,
                   color: colorScheme.onSurface.withValues(
-                    alpha: AppSizes.profileCardMutedOpacity,
+                    alpha: AppOpacity.muted.value,
                   ),
                 ),
               ),

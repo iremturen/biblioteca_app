@@ -22,9 +22,23 @@ class PreferencesService {
     await _preferences.setInt(_annualReadingGoalKey, goal);
   }
 
+  int? readingGoalForUser(String userId) {
+    return _preferences.getInt(_readingGoalKey(userId));
+  }
+
+  Future<void> setReadingGoalForUser(String userId, int goal) async {
+    await _preferences.setInt(_readingGoalKey(userId), goal);
+  }
+
+  Future<void> clearReadingGoalForUser(String userId) async {
+    await _preferences.remove(_readingGoalKey(userId));
+  }
+
   Future<void> resetAnnualReadingGoal() async {
     await _preferences.remove(_annualReadingGoalKey);
   }
+
+  String _readingGoalKey(String userId) => '${_annualReadingGoalKey}_$userId';
 
   Future<void> setOnboardingCompleted(bool value) async {
     await _preferences.setBool(_onboardingCompletedKey, value);

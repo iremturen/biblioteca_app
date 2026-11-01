@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
+import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/utils/device_size.dart';
@@ -38,7 +41,7 @@ class BookDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
       appBar: const CustomAppBar(
         model: CustomAppBarModel(showBackButton: true, showDivider: true),
       ),
@@ -124,7 +127,7 @@ class _BookDetailContent extends StatelessWidget {
         ),
     ];
 
-    return ListView(
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.large.value,
         AppSpacing.large.value,
@@ -132,148 +135,150 @@ class _BookDetailContent extends StatelessWidget {
         AppSizes.navBarContentClearance +
             MediaQuery.viewPaddingOf(context).bottom,
       ),
-      children: [
-        BookDetailHeader(
-          title: title,
-          authors: authors,
-          onAuthorSelected: onAuthorSelected,
-          coverUrl: detail?.coverUrl ?? summary?.coverUrl,
-          firstPublishDate: firstPublishDate,
-        ),
-        if (summary != null || detail != null) ...[
-          SizedBox(height: AppSpacing.medium.value),
-          BlocBuilder<LibraryCubit, LibraryState>(
-            builder: (context, libraryState) {
-              final bookId = summary?.workId ?? detail!.workId;
-              LibraryBook? savedBook;
-              for (final libraryBook in libraryState.books) {
-                if (libraryBook.book.workId == bookId) {
-                  savedBook = libraryBook;
-                  break;
-                }
-              }
-              final book =
-                  summary ??
-                  BookSummary(
-                    workId: detail!.workId,
-                    title: detail.title,
-                    authorNames: authorNames,
-                    authorKeys: detail.authorKeys,
-                    coverUrl: detail.coverUrl,
-                    firstPublishYear: int.tryParse(
-                      detail.firstPublishDate?.substring(0, 4) ?? '',
-                    ),
-                  );
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            BookDetailHeader(
+              title: title,
+              authors: authors,
+              onAuthorSelected: onAuthorSelected,
+              coverUrl: detail?.coverUrl ?? summary?.coverUrl,
+              firstPublishDate: firstPublishDate,
+            ),
+            if (summary != null || detail != null) ...[
+              SizedBox(height: AppSpacing.medium.value),
+              BlocBuilder<LibraryCubit, LibraryState>(
+                builder: (context, libraryState) {
+                  final bookId = summary?.workId ?? detail!.workId;
+                  LibraryBook? savedBook;
+                  for (final libraryBook in libraryState.books) {
+                    if (libraryBook.book.workId == bookId) {
+                      savedBook = libraryBook;
+                      break;
+                    }
+                  }
+                  final book = detail == null
+                      ? summary!
+                      : detail.toSummary(carried: summary);
 
-              return LiquidGlassMenu(
-                menuWidth: 220,
-                menuChildren: [
-                  for (final shelf in LibraryShelfStatus.values)
-                    LiquidGlassMenuItem(
-                      label: _shelfLabel(shelf),
-                      onPressed: libraryState.isMutating
-                          ? null
-                          : () => context.read<LibraryCubit>().saveBook(
-                              book,
-                              shelf,
-                            ),
-                    ),
-                ],
-                triggerBuilder: (context, controller) => SizedBox(
-                  width: double.infinity,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(
-                      AppBorderRadius.large.value,
-                    ),
-                    onTap: libraryState.isMutating
-                        ? null
-                        : () => controller.isOpen
-                              ? controller.close()
-                              : controller.open(),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
+                  return LiquidGlassMenu(
+                    menuWidth: AppSizes.bookDetailShelfMenuWidth,
+                    menuChildren: [
+                      for (final shelf in LibraryShelfStatus.values)
+                        LiquidGlassMenuItem(
+                          label: _shelfLabel(shelf),
+                          onPressed: libraryState.isMutating
+                              ? null
+                              : () => context.read<LibraryCubit>().saveBook(
+                                  book,
+                                  shelf,
+                                ),
+                        ),
+                    ],
+                    triggerBuilder: (context, controller) => SizedBox(
+                      width: double.infinity,
+                      child: InkWell(
                         borderRadius: BorderRadius.circular(
                           AppBorderRadius.large.value,
                         ),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSpacing.medium.value,
-                          vertical: AppSpacing.small.value,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: AppSpacing.small.value,
-                          children: [
-                            Icon(
-                              savedBook == null
-                                  ? Icons.bookmark_add_outlined
-                                  : Icons.bookmark_added_outlined,
-                              color: AppColors.white,
+                        onTap: libraryState.isMutating
+                            ? null
+                            : () => controller.isOpen
+                                  ? controller.close()
+                                  : controller.open(),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(
+                              AppBorderRadius.large.value,
                             ),
-                            CustomText(
-                              model: CustomTextModel(
-                                text: savedBook == null
-                                    ? AppStrings.libraryAddToLibrary
-                                    : '${AppStrings.libraryInMyLibrary} · ${_shelfLabel(savedBook.shelf)}',
-                                color: AppColors.white,
-                              ),
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: AppSpacing.medium.value,
+                              vertical: AppSpacing.small.value,
                             ),
-                            const Icon(
-                              Icons.keyboard_arrow_down_rounded,
-                              color: AppColors.white,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              spacing: AppSpacing.small.value,
+                              children: [
+                                CustomIcon(
+                                  model: CustomIconModel(
+                                    icon: savedBook == null
+                                        ? Icons.bookmark_add_outlined
+                                        : Icons.bookmark_added_outlined,
+                                    color: AppColors.white,
+                                  ),
+                                ),
+                                CustomText(
+                                  model: CustomTextModel(
+                                    text: savedBook == null
+                                        ? AppStrings.libraryAddToLibrary
+                                        : '${AppStrings.libraryInMyLibrary} · ${_shelfLabel(savedBook.shelf)}',
+                                    color: AppColors.white,
+                                  ),
+                                ),
+                                const CustomIcon(
+                                  model: CustomIconModel(
+                                    icon: Icons.keyboard_arrow_down_rounded,
+                                    color: AppColors.white,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ],
-        if (state.status == BookDetailStatus.loading) ...[
-          SizedBox(height: AppSpacing.large.value),
-          Center(
-            child: CustomLoading(
-              model: CustomLoadingModel(
-                size: AppLoadingSize.small.value,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-        ],
-        if (state.status == BookDetailStatus.failure) ...[
-          SizedBox(height: AppSpacing.medium.value),
-          StatusMessage(
-            message: state.errorMessage ?? AppStrings.bookDetailFailed,
-            onRetry: onRetry,
-          ),
-        ],
-        if (state.status == BookDetailStatus.success) ...[
-          SizedBox(height: AppSpacing.large.value),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.large.value,
-            children: [
-              BookDetailSection(
-                title: AppStrings.bookDetailAbout,
-                child: ExpandableText(
-                  text:
-                      detail?.description ?? AppStrings.bookDetailNoDescription,
-                ),
-              ),
-              BookDetailSubjects(subjects: subjects),
-              MoreBooksByAuthorButton(
-                authors: authors,
-                onAuthorSelected: onAuthorSelected,
+                  );
+                },
               ),
             ],
-          ),
-        ],
-      ],
+            if (state.status == BookDetailStatus.loading) ...[
+              SizedBox(height: AppSpacing.large.value),
+              Center(
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.small.value,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+            ],
+            if (state.status == BookDetailStatus.failure) ...[
+              SizedBox(height: AppSpacing.medium.value),
+              StatusMessage(
+                message: state.errorMessage ?? AppStrings.bookDetailFailed,
+                onRetry: onRetry,
+              ),
+            ],
+            if (state.status == BookDetailStatus.success) ...[
+              SizedBox(height: AppSpacing.large.value),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.large.value,
+                children: [
+                  BookDetailSection(
+                    title: AppStrings.bookDetailAbout,
+                    child: ExpandableText(
+                      text:
+                          detail?.description ??
+                          AppStrings.bookDetailNoDescription,
+                    ),
+                  ),
+                  BookDetailSubjects(subjects: subjects),
+                  MoreBooksByAuthorButton(
+                    authors: authors,
+                    onAuthorSelected: onAuthorSelected,
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 

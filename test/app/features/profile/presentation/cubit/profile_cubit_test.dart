@@ -48,6 +48,7 @@ void main() {
     when(
       () => repository.loadProfile(),
     ).thenAnswer((_) async => Success(profile));
+    when(() => repository.cachedProfile(any())).thenReturn(null);
   });
 
   blocTest<ProfileCubit, ProfileState>(
@@ -222,6 +223,127 @@ void main() {
         errorMessage: AppStrings.profilePhotoTooLarge,
       ),
     ],
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'shows the signed-in account goal',
+    setUp: () {
+      when(() => preferences.readingGoalForUser('user-b')).thenReturn(12);
+      when(
+        () => preferences.setReadingGoalForUser(any(), any()),
+      ).thenAnswer((_) async {});
+      when(() => repository.loadProfile()).thenAnswer(
+        (_) async => Success(
+          UserProfile(
+            firstName: profile.firstName,
+            lastName: profile.lastName,
+            username: profile.username,
+            email: profile.email,
+            hasDisplayName: profile.hasDisplayName,
+            annualReadingGoal: 40,
+          ),
+        ),
+      );
+    },
+    build: () => ProfileCubit(repository, preferences, userId: 'user-b'),
+    expect: () => [
+      ProfileState.fromProfile(
+        UserProfile(
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          username: profile.username,
+          email: profile.email,
+          hasDisplayName: profile.hasDisplayName,
+          annualReadingGoal: 40,
+        ),
+      ),
+    ],
+    verify: (_) {
+      verify(() => preferences.setReadingGoalForUser('user-b', 40)).called(1);
+      verifyNever(() => repository.updateAnnualReadingGoal(any()));
+      verifyNever(() => preferences.setAnnualReadingGoal(any()));
+    },
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'uses the default goal when the account has none',
+    setUp: () {
+      when(() => preferences.readingGoalForUser('user-b')).thenReturn(12);
+      when(
+        () => preferences.setReadingGoalForUser(any(), any()),
+      ).thenAnswer((_) async {});
+      final account = UserProfile(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        username: profile.username,
+        email: profile.email,
+        hasDisplayName: profile.hasDisplayName,
+      );
+      when(
+        () => repository.loadProfile(),
+      ).thenAnswer((_) async => Success(account));
+      when(
+        () => repository.updateAnnualReadingGoal(
+          ReadingGoalConstants.defaultAnnualBookGoal,
+        ),
+      ).thenAnswer(
+        (_) async => Success(
+          UserProfile(
+            firstName: account.firstName,
+            lastName: account.lastName,
+            username: account.username,
+            email: account.email,
+            hasDisplayName: account.hasDisplayName,
+            annualReadingGoal: ReadingGoalConstants.defaultAnnualBookGoal,
+          ),
+        ),
+      );
+    },
+    build: () => ProfileCubit(repository, preferences, userId: 'user-b'),
+    expect: () => [
+      ProfileState.fromProfile(
+        UserProfile(
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          username: profile.username,
+          email: profile.email,
+          hasDisplayName: profile.hasDisplayName,
+        ),
+        fallbackAnnualReadingGoal: ReadingGoalConstants.defaultAnnualBookGoal,
+      ),
+    ],
+    verify: (_) {
+      verify(
+        () => repository.updateAnnualReadingGoal(
+          ReadingGoalConstants.defaultAnnualBookGoal,
+        ),
+      ).called(1);
+      verify(
+        () => preferences.setReadingGoalForUser(
+          'user-b',
+          ReadingGoalConstants.defaultAnnualBookGoal,
+        ),
+      ).called(1);
+      verifyNever(() => preferences.setAnnualReadingGoal(12));
+    },
+  );
+
+  blocTest<ProfileCubit, ProfileState>(
+    'shows the cached profile and keeps it when refresh fails',
+    setUp: () {
+      when(() => repository.cachedProfile('user-b')).thenReturn(profile);
+      when(() => preferences.readingGoalForUser('user-b')).thenReturn(12);
+      when(
+        () => repository.loadProfile(),
+      ).thenAnswer((_) async => const Error(NetworkFailure()));
+    },
+    build: () => ProfileCubit(repository, preferences, userId: 'user-b'),
+    expect: () => <ProfileState>[],
+    verify: (cubit) {
+      expect(cubit.state.status, ProfileStatus.ready);
+      expect(cubit.state.firstName, profile.firstName);
+      expect(cubit.state.email, profile.email);
+    },
   );
 
   test('does not upload an empty photo', () async {

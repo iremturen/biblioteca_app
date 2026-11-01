@@ -24,6 +24,8 @@ class ProfileDataSource {
   final FirebaseAuth _firebaseAuth;
   final FirebaseFirestore _firestore;
 
+  String? get currentUserId => _firebaseAuth.currentUser?.uid;
+
   CollectionReference<Map<String, dynamic>> get _users =>
       _firestore.collection(_usersCollection);
 

@@ -8,17 +8,24 @@ import '../../../../../core/errors/result.dart';
 import '../../../../../core/errors/username_taken_exception.dart';
 import '../../domain/models/user_profile.dart';
 import '../../domain/repositories/profile_repository.dart';
+import '../datasources/local/profile_local_data_source.dart';
 import '../datasources/profile_data_source.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
-  ProfileRepositoryImpl(this._dataSource);
+  ProfileRepositoryImpl(this._dataSource, this._local);
 
   final ProfileDataSource _dataSource;
+  final ProfileLocalDataSource _local;
 
   @override
-  Future<Result<UserProfile>> loadProfile() {
-    return _guard(_dataSource.loadProfile);
-  }
+  UserProfile? cachedProfile(String userId) => _local.read(userId)?.value;
+
+  @override
+  Future<void> clearCachedProfile(String userId) => _local.delete(userId);
+
+  @override
+  Future<Result<UserProfile>> loadProfile() =>
+      _remembered(_dataSource.loadProfile);
 
   @override
   Future<Result<UserProfile>> createProfile({
@@ -26,7 +33,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     required String lastName,
     required String username,
   }) {
-    return _guard(
+    return _remembered(
       () => _dataSource.createProfile(
         firstName: firstName,
         lastName: lastName,
@@ -41,7 +48,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     required String lastName,
     required String username,
   }) {
-    return _guard(
+    return _remembered(
       () => _dataSource.updateProfile(
         firstName: firstName,
         lastName: lastName,
@@ -52,12 +59,12 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<Result<UserProfile>> updatePhoto(Uint8List bytes) {
-    return _guard(() => _dataSource.updatePhoto(bytes));
+    return _remembered(() => _dataSource.updatePhoto(bytes));
   }
 
   @override
   Future<Result<UserProfile>> updateAnnualReadingGoal(int goal) =>
-      _guard(() => _dataSource.updateAnnualReadingGoal(goal));
+      _remembered(() => _dataSource.updateAnnualReadingGoal(goal));
 
   @override
   Future<Result<Unit>> deleteAccountData() {
@@ -65,6 +72,22 @@ class ProfileRepositoryImpl implements ProfileRepository {
       await _dataSource.deleteAccountData();
       return const Unit();
     });
+  }
+
+  Future<Result<UserProfile>> _remembered(
+    Future<UserProfile> Function() action,
+  ) {
+    return _guard(() async {
+      final profile = await action();
+      await _remember(profile);
+      return profile;
+    });
+  }
+
+  Future<void> _remember(UserProfile profile) async {
+    final userId = _dataSource.currentUserId;
+    if (userId == null) return;
+    await _local.write(userId, profile);
   }
 
   Future<Result<T>> _guard<T>(Future<T> Function() action) async {

@@ -16,14 +16,23 @@ class SettingsRepositoryImpl implements SettingsRepository {
   final PreferencesService _preferences;
 
   @override
-  Future<void> signOut() => _dataSource.signOut();
+  Future<void> signOut() async {
+    final userId = _dataSource.currentUserId;
+    await _dataSource.signOut();
+    if (userId != null) await _profileRepository.clearCachedProfile(userId);
+  }
 
   @override
   Future<void> deleteAccount({required String password}) async {
     await _dataSource.reauthenticateForAccountDeletion(password);
+    final userId = _dataSource.currentUserId;
     final deleted = await _profileRepository.deleteAccountData();
     if (deleted case Error(:final failure)) throw failure;
     await _dataSource.deleteAccount();
+    if (userId != null) {
+      await _preferences.clearReadingGoalForUser(userId);
+      await _profileRepository.clearCachedProfile(userId);
+    }
     await _preferences.resetAnnualReadingGoal();
   }
 }

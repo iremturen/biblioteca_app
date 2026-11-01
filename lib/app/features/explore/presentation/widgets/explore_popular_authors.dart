@@ -12,6 +12,8 @@ import '../../../author_detail/domain/models/author_reference.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../constants/popular_authors.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
+import 'package:biblioteca/core/constants/app_loading_size.dart';
 
 class ExplorePopularAuthors extends StatelessWidget {
   const ExplorePopularAuthors({super.key, required this.onAuthorSelected});
@@ -68,7 +70,7 @@ class _PopularAuthorStory extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: AppColors.primary,
-                  width: AppSizes.explorePopularAuthorRingWidth,
+                  width: AppBorderWidth.thick.value,
                 ),
               ),
               child: ClipOval(
@@ -88,7 +90,7 @@ class _PopularAuthorStory extends StatelessWidget {
                 text: author.name,
                 fontSize: AppFontSize.small.value,
                 textAlign: TextAlign.center,
-                maxLines: 2,
+                maxLines: AppSizes.exploreAuthorNameMaxLines,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -104,13 +106,13 @@ class _AuthorPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(
+    return ColoredBox(
       color: AppColors.softSage,
       child: Center(
         child: CustomIcon(
           model: CustomIconModel(
             icon: Icons.person_rounded,
-            size: AppSizes.explorePopularAuthorIconSize,
+            size: AppLoadingSize.medium.value,
             color: AppColors.primary,
           ),
         ),

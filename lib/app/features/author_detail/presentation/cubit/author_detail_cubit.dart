@@ -51,10 +51,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
 
   Future<void> retryAuthor() async {
     emit(
-      state.copyWith(
-        status: AuthorDetailStatus.loading,
-        errorMessage: null,
-      ),
+      state.copyWith(status: AuthorDetailStatus.loading, errorMessage: null),
     );
     final result = await _repository.loadAuthor(state.reference.authorId);
     if (isClosed) return;

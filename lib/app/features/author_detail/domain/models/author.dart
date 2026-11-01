@@ -14,4 +14,19 @@ class Author {
   final String? birthDate;
   final String? deathDate;
   final String? photoUrl;
+
+  @override
+  bool operator ==(Object other) {
+    return other is Author &&
+        other.authorId == authorId &&
+        other.name == name &&
+        other.bio == bio &&
+        other.birthDate == birthDate &&
+        other.deathDate == deathDate &&
+        other.photoUrl == photoUrl;
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(authorId, name, bio, birthDate, deathDate, photoUrl);
 }

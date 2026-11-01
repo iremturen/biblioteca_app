@@ -3,4 +3,14 @@ class AuthorReference {
 
   final String authorId;
   final String name;
+
+  @override
+  bool operator ==(Object other) {
+    return other is AuthorReference &&
+        other.authorId == authorId &&
+        other.name == name;
+  }
+
+  @override
+  int get hashCode => Object.hash(authorId, name);
 }

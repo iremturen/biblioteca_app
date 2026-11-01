@@ -26,15 +26,18 @@ abstract class LibraryState with _$LibraryState {
 
   List<LibraryBook> get _booksForSelectedFilter => switch (filter) {
     LibraryFilter.all => books,
-    LibraryFilter.wantToRead => books
-        .where((book) => book.shelf == LibraryShelfStatus.wantToRead)
-        .toList(growable: false),
-    LibraryFilter.reading => books
-        .where((book) => book.shelf == LibraryShelfStatus.reading)
-        .toList(growable: false),
-    LibraryFilter.finished => books
-        .where((book) => book.shelf == LibraryShelfStatus.finished)
-        .toList(growable: false),
+    LibraryFilter.wantToRead =>
+      books
+          .where((book) => book.shelf == LibraryShelfStatus.wantToRead)
+          .toList(growable: false),
+    LibraryFilter.reading =>
+      books
+          .where((book) => book.shelf == LibraryShelfStatus.reading)
+          .toList(growable: false),
+    LibraryFilter.finished =>
+      books
+          .where((book) => book.shelf == LibraryShelfStatus.finished)
+          .toList(growable: false),
   };
 
   List<LibraryBook> get filteredBooks {

@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../domain/models/library_book.dart';
 import 'library_book_card_actions.dart';
 import 'library_book_card_header.dart';
 import 'library_book_progress_section.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class LibraryBookCard extends StatelessWidget {
   const LibraryBookCard({
@@ -36,11 +38,13 @@ class LibraryBookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: AppColors.white,
-    elevation: 2,
-    shadowColor: AppColors.charcoal.withValues(alpha: 0.12),
+    elevation: AppSizes.libraryCardElevation,
+    shadowColor: AppColors.charcoal.withValues(alpha: AppOpacity.subtle.value),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
-      side: BorderSide(color: AppColors.borderGray.withValues(alpha: 0.7)),
+      side: BorderSide(
+        color: AppColors.borderGray.withValues(alpha: AppOpacity.muted.value),
+      ),
     ),
     clipBehavior: Clip.antiAlias,
     child: Padding(

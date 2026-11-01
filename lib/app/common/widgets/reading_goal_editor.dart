@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/constants/app_border_radius.dart';
 import '../../../core/constants/app_font_size.dart';
+import '../../../core/constants/app_loading_size.dart';
 import '../../../core/constants/app_font_weight.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/reading_goal_constants.dart';
@@ -18,6 +19,7 @@ import '../../../core/widgets/custom_text_field.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class ReadingGoalEditor extends StatelessWidget {
   const ReadingGoalEditor({
@@ -39,10 +41,10 @@ class ReadingGoalEditor extends StatelessWidget {
   final ValueChanged<int> onGoalSelected;
   final bool decorated;
 
-  static const double _bookWidth = 54;
-  static const double _bookHeight = 72;
-  static const double _stepButtonSize = 48;
-  static const double _numberFieldWidth = 112;
+  static const double _bookWidth = AppSizes.readingGoalBookWidth;
+  static const double _bookHeight = AppSizes.readingGoalBookHeight;
+  static final double _stepButtonSize = AppLoadingSize.large.value;
+  static const double _numberFieldWidth = AppSizes.readingGoalFieldWidth;
 
   static OutlineInputBorder _numberBorder(BorderSide side) {
     return OutlineInputBorder(
@@ -87,7 +89,7 @@ class ReadingGoalEditor extends StatelessWidget {
                   keyboardType: TextInputType.number,
                   textInputAction: TextInputAction.done,
                   textAlign: TextAlign.center,
-                  maxLength: 3,
+                  maxLength: AppSizes.readingGoalFieldMaxLength,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   onChanged: onInputChanged,
                   textAlignVertical: TextAlignVertical.center,
@@ -95,13 +97,15 @@ class ReadingGoalEditor extends StatelessWidget {
                     fontSize: AppSizes.readingGoalNumberFontSize,
                     fontWeight: AppFontWeight.bold.value,
                     color: AppColors.charcoal,
-                    height: 1.1,
+                    height: AppSizes.readingGoalNumberLineHeight,
                   ),
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: AppColors.searchField,
                     counterText: '',
-                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: AppSpacing.small.value,
+                    ),
                     border: _numberBorder(BorderSide.none),
                     enabledBorder: _numberBorder(BorderSide.none),
                     focusedBorder: _numberBorder(
@@ -156,9 +160,11 @@ class ReadingGoalEditor extends StatelessWidget {
           border: Border.all(color: AppColors.borderGray),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.06),
-              blurRadius: 24,
-              offset: const Offset(0, 10),
+              color: AppColors.primary.withValues(
+                alpha: AppOpacity.subtle.value,
+              ),
+              blurRadius: AppSpacing.large.value,
+              offset: Offset(0, AppSpacing.compact.value),
             ),
           ],
         ),
@@ -181,13 +187,17 @@ class _GoalBook extends StatelessWidget {
         children: [
           Positioned(
             left: 0,
-            bottom: 4,
+            bottom: AppSpacing.extraSmall.value,
             child: Transform.rotate(
-              angle: -0.14,
+              angle: -AppSizes.readingGoalBookTilt,
               child: CustomContainer(
                 model: CustomContainerModel(
-                  width: ReadingGoalEditor._bookWidth - 8,
-                  height: ReadingGoalEditor._bookHeight - 10,
+                  width:
+                      ReadingGoalEditor._bookWidth -
+                      AppSpacing.small.value,
+                  height:
+                      ReadingGoalEditor._bookHeight -
+                      AppSpacing.compact.value,
                   decoration: BoxDecoration(
                     color: AppColors.softSage,
                     borderRadius: BorderRadius.circular(
@@ -210,21 +220,23 @@ class _GoalBook extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primary.withValues(alpha: 0.22),
-                    blurRadius: 16,
-                    offset: const Offset(0, 8),
+                    color: AppColors.primary.withValues(
+                      alpha: AppOpacity.light.value,
+                    ),
+                    blurRadius: AppSpacing.medium.value,
+                    offset: Offset(0, AppSpacing.small.value),
                   ),
                 ],
               ),
-              child: const Stack(
+              child: Stack(
                 children: [
-                  Positioned(
+                  const Positioned(
                     left: 0,
                     top: 0,
                     bottom: 0,
                     child: CustomContainer(
                       model: CustomContainerModel(
-                        width: 7,
+                        width: AppSizes.readingGoalSpineWidth,
                         decoration: BoxDecoration(
                           color: AppColors.welcomeDeepGreen,
                         ),
@@ -232,19 +244,21 @@ class _GoalBook extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    top: 12,
+                    top: AppSpacing.compact.value,
                     left: 0,
                     right: 0,
                     child: Align(
                       alignment: Alignment.topCenter,
                       child: CustomContainer(
                         model: CustomContainerModel(
-                          width: 8,
-                          height: 22,
+                          width: AppSpacing.small.value,
+                          height: AppSizes.readingGoalBookmarkHeight,
                           decoration: BoxDecoration(
                             color: AppColors.mustardGold,
                             borderRadius: BorderRadius.vertical(
-                              bottom: Radius.circular(3),
+                              bottom: Radius.circular(
+                                AppBorderRadius.small.value,
+                              ),
                             ),
                           ),
                         ),

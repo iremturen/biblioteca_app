@@ -11,6 +11,7 @@ import 'package:biblioteca/core/widgets/custom_container.dart';
 import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class CustomCategoryCard extends StatelessWidget {
   const CustomCategoryCard({
@@ -59,7 +60,7 @@ class CustomCategoryCard extends StatelessWidget {
                         icon: icon,
                         size: AppSizes.categoryCardIllustrationSize,
                         color: textColor.withValues(
-                          alpha: AppSizes.categoryCardIllustrationOpacity,
+                          alpha: AppOpacity.subtle.value,
                         ),
                       ),
                     ),

@@ -2,14 +2,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/result.dart';
+import '../../../profile/domain/repositories/profile_repository.dart';
 import '../../domain/models/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_data_source.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._dataSource);
+  AuthRepositoryImpl(this._dataSource, this._profiles);
 
   final FirebaseAuthDataSource _dataSource;
+  final ProfileRepository _profiles;
 
   @override
   Future<Result<AuthUser>> signIn({
@@ -63,7 +65,9 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Result<Unit>> signOut() {
     return _guard(() async {
+      final userId = _dataSource.currentUser?.uid;
       await _dataSource.signOut();
+      if (userId != null) await _profiles.clearCachedProfile(userId);
       return const Unit();
     });
   }
@@ -83,6 +87,9 @@ class AuthRepositoryImpl implements AuthRepository {
     return _toAuthUser(user);
   }
 
+  @override
+  Stream<String?> get userIds => _dataSource.userIds;
+
   Future<Result<T>> _guard<T>(Future<T> Function() action) async {
     try {
       return Success<T>(await action());
@@ -97,11 +104,8 @@ class AuthRepositoryImpl implements AuthRepository {
     return switch (error.code) {
       'invalid-email' => const AuthFailure(AuthFailureReason.invalidEmail),
       'user-disabled' => const AuthFailure(AuthFailureReason.userDisabled),
-      'user-not-found' ||
-      'wrong-password' ||
-      'invalid-credential' => const AuthFailure(
-        AuthFailureReason.invalidCredential,
-      ),
+      'user-not-found' || 'wrong-password' || 'invalid-credential' =>
+        const AuthFailure(AuthFailureReason.invalidCredential),
       'email-already-in-use' => const AuthFailure(AuthFailureReason.emailInUse),
       'weak-password' => const AuthFailure(AuthFailureReason.weakPassword),
       'too-many-requests' => const AuthFailure(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
@@ -33,7 +34,7 @@ class AuthorDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return CustomScaffold(
       appBar: const CustomAppBar(
         model: CustomAppBarModel(showBackButton: true, showDivider: true),
       ),
@@ -93,63 +94,75 @@ class _AuthorDetailContent extends StatelessWidget {
         }
         return false;
       },
-      child: ListView(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.large.value,
-          AppSpacing.large.value,
-          AppSpacing.large.value,
-          AppSizes.navBarContentClearance +
-              MediaQuery.viewPaddingOf(context).bottom,
-        ),
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.large.value,
-            children: [
-              AuthorProfileHeader(reference: state.reference, author: author),
-              if (state.status == AuthorDetailStatus.failure)
-                StatusMessage(
-                  message: state.errorMessage ?? AppStrings.authorDetailFailed,
-                  onRetry: cubit.retryAuthor,
-                )
-              else
-                AuthorBioSection(
-                  bio: author?.bio,
-                  isExpanded: state.isBioExpanded,
-                  onExpandedChanged: cubit.setBioExpanded,
-                  birthDate: author?.birthDate,
-                  deathDate: author?.deathDate,
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.large.value,
+              AppSpacing.large.value,
+              AppSpacing.large.value,
+              AppSizes.navBarContentClearance +
+                  MediaQuery.viewPaddingOf(context).bottom,
+            ),
+            sliver: SliverMainAxisGroup(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.large.value,
+                    children: [
+                      AuthorProfileHeader(
+                        reference: state.reference,
+                        author: author,
+                      ),
+                      if (state.status == AuthorDetailStatus.failure)
+                        StatusMessage(
+                          message:
+                              state.errorMessage ??
+                              AppStrings.authorDetailFailed,
+                          onRetry: cubit.retryAuthor,
+                        )
+                      else
+                        AuthorBioSection(
+                          bio: author?.bio,
+                          isExpanded: state.isBioExpanded,
+                          onExpandedChanged: cubit.setBioExpanded,
+                          birthDate: author?.birthDate,
+                          deathDate: author?.deathDate,
+                        ),
+                      CustomText(
+                        model: CustomTextModel(
+                          text: AppStrings.authorWorksTitle,
+                          fontSize: AppFontSize.large.value,
+                          fontWeight: AppFontWeight.bold.value,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.small.value,
-                children: [
-                  CustomText(
-                    model: CustomTextModel(
-                      text: AppStrings.authorWorksTitle,
-                      fontSize: AppFontSize.large.value,
-                      fontWeight: AppFontWeight.bold.value,
-                    ),
+                SliverPadding(
+                  padding: EdgeInsets.only(top: AppSpacing.small.value),
+                  sliver: SliverMainAxisGroup(
+                    slivers: AuthorWorksList(
+                      books: state.works,
+                      authorName: displayedAuthorName,
+                      isLoading: state.isLoadingWorks,
+                      isLoadingMore: state.isLoadingMore,
+                      hasReachedEnd: state.hasReachedEnd,
+                      errorMessage: state.worksErrorMessage,
+                      onRetry: cubit.retryWorks,
+                      onRetryMore: cubit.loadMoreWorks,
+                      onBookSelected: (book) => _openBookDetail(
+                        context,
+                        book,
+                        state.reference,
+                        displayedAuthorName,
+                      ),
+                    ).slivers(),
                   ),
-                  AuthorWorksList(
-                    books: state.works,
-                    authorName: displayedAuthorName,
-                    isLoading: state.isLoadingWorks,
-                    isLoadingMore: state.isLoadingMore,
-                    hasReachedEnd: state.hasReachedEnd,
-                    errorMessage: state.worksErrorMessage,
-                    onRetry: cubit.retryWorks,
-                    onRetryMore: cubit.loadMoreWorks,
-                    onBookSelected: (book) => _openBookDetail(
-                      context,
-                      book,
-                      state.reference,
-                      displayedAuthorName,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ],
       ),

@@ -16,12 +16,8 @@ Map<String, dynamic> _normalizeAuthor(Map<String, dynamic> json) {
     'authorId': json['authorId'],
     'name': json['name'],
     'bio': readOpenLibraryText(json['bio']),
-    'birthDate': readOpenLibraryText(
-      json['birthDate'] ?? json['birth_date'],
-    ),
-    'deathDate': readOpenLibraryText(
-      json['deathDate'] ?? json['death_date'],
-    ),
+    'birthDate': readOpenLibraryText(json['birthDate'] ?? json['birth_date']),
+    'deathDate': readOpenLibraryText(json['deathDate'] ?? json['death_date']),
     'hasPhoto':
         photos is List && photos.any((photo) => photo is num && photo > 0),
   };

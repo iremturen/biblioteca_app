@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import '../../../../common/domain/value_equality.dart';
+
 class UserProfile {
   const UserProfile({
     required this.firstName,
@@ -22,4 +24,31 @@ class UserProfile {
   final bool emailVerified;
   final DateTime? memberSince;
   final int? annualReadingGoal;
+
+  @override
+  bool operator ==(Object other) {
+    return other is UserProfile &&
+        other.firstName == firstName &&
+        other.lastName == lastName &&
+        other.username == username &&
+        other.email == email &&
+        other.hasDisplayName == hasDisplayName &&
+        listEquals(other.photoBytes ?? const [], photoBytes ?? const []) &&
+        other.emailVerified == emailVerified &&
+        other.memberSince == memberSince &&
+        other.annualReadingGoal == annualReadingGoal;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    firstName,
+    lastName,
+    username,
+    email,
+    hasDisplayName,
+    listHash(photoBytes ?? const []),
+    emailVerified,
+    memberSince,
+    annualReadingGoal,
+  );
 }

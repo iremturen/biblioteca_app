@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/common/domain/models/book_summary.dart';
 import 'package:biblioteca/app/features/library/domain/models/library_book.dart';
@@ -235,6 +237,36 @@ void main() {
       ),
     ],
   );
+
+  test('replaces the shelf when another account signs in', () async {
+    final users = StreamController<String?>();
+    when(
+      () => repository.loadBooks(),
+    ).thenAnswer((_) async => const Success([reading]));
+    final cubit = LibraryCubit(repository, userIds: users.stream);
+    addTearDown(() async {
+      await cubit.close();
+      await users.close();
+    });
+
+    users.add('user-a');
+    await cubit.stream.firstWhere((state) => state.books.isNotEmpty);
+    expect(cubit.state.books.single.book.workId, 'OL1W');
+
+    when(
+      () => repository.loadBooks(),
+    ).thenAnswer((_) async => const Success([finished]));
+    users.add('user-b');
+    await cubit.stream.firstWhere(
+      (state) => state.books.any((book) => book.book.workId == 'OL2W'),
+    );
+    expect(cubit.state.books, [finished]);
+
+    users.add(null);
+    await cubit.stream.firstWhere((state) => state.books.isEmpty);
+    expect(cubit.state.status, LibraryLoadStatus.initial);
+    verify(() => repository.loadBooks()).called(2);
+  });
 
   test('rejects progress that is outside the book', () {
     final cubit = LibraryCubit(repository);

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
@@ -14,6 +15,8 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../cubit/email_verification_cubit.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class EmailVerificationPage extends StatelessWidget {
   const EmailVerificationPage({
@@ -30,7 +33,11 @@ class EmailVerificationPage extends StatelessWidget {
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+      ..showSnackBar(
+        SnackBar(
+          content: CustomText(model: CustomTextModel(text: message)),
+        ),
+      );
   }
 
   @override
@@ -56,17 +63,17 @@ class EmailVerificationPage extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<EmailVerificationCubit>();
 
-        return Scaffold(
+        return CustomScaffold(
           body: SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSizes.pagePadding),
+                padding: EdgeInsets.all(AppSpacing.large.value),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
                     maxWidth: AppSizes.authFormMaxWidth,
                   ),
                   child: Column(
-                    spacing: AppSizes.spacingMedium,
+                    spacing: AppSpacing.large.value,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const CustomIcon(
@@ -91,7 +98,9 @@ class EmailVerificationPage extends StatelessWidget {
                               '${AppStrings.verifyEmailInstructions}\n\n$email',
                           fontSize: AppFontSize.medium.value,
                           textAlign: TextAlign.center,
-                          color: colorScheme.onSurface.withValues(alpha: 0.7),
+                          color: colorScheme.onSurface.withValues(
+                            alpha: AppOpacity.muted.value,
+                          ),
                         ),
                       ),
                       CustomButton(

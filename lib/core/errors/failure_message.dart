@@ -1,4 +1,4 @@
-import '../../app/common/constants/app_strings.dart';
+import '../constants/core_strings.dart';
 import 'failure.dart';
 
 abstract final class FailureMessage {
@@ -6,23 +6,23 @@ abstract final class FailureMessage {
 
   static String of(Failure failure) {
     return switch (failure) {
-      NetworkFailure() => AppStrings.authErrorNetwork,
-      PermissionDeniedFailure() => AppStrings.profilePermissionDenied,
-      UsernameTakenFailure() => AppStrings.usernameTaken,
-      PhotoTooLargeFailure() => AppStrings.profilePhotoTooLarge,
+      NetworkFailure() => CoreStrings.authErrorNetwork,
+      PermissionDeniedFailure() => CoreStrings.profilePermissionDenied,
+      UsernameTakenFailure() => CoreStrings.usernameTaken,
+      PhotoTooLargeFailure() => CoreStrings.profilePhotoTooLarge,
       UnauthenticatedFailure() ||
-      UnknownFailure() => AppStrings.authErrorUnknown,
+      UnknownFailure() => CoreStrings.authErrorUnknown,
       AuthFailure(:final reason) => switch (reason) {
-        AuthFailureReason.invalidEmail => AppStrings.authErrorInvalidEmail,
-        AuthFailureReason.userDisabled => AppStrings.authErrorUserDisabled,
+        AuthFailureReason.invalidEmail => CoreStrings.authErrorInvalidEmail,
+        AuthFailureReason.userDisabled => CoreStrings.authErrorUserDisabled,
         AuthFailureReason.invalidCredential =>
-          AppStrings.authErrorInvalidCredential,
-        AuthFailureReason.emailInUse => AppStrings.authErrorEmailInUse,
-        AuthFailureReason.weakPassword => AppStrings.authErrorWeakPassword,
+          CoreStrings.authErrorInvalidCredential,
+        AuthFailureReason.emailInUse => CoreStrings.authErrorEmailInUse,
+        AuthFailureReason.weakPassword => CoreStrings.authErrorWeakPassword,
         AuthFailureReason.tooManyRequests =>
-          AppStrings.authErrorTooManyRequests,
+          CoreStrings.authErrorTooManyRequests,
         AuthFailureReason.requiresRecentLogin =>
-          AppStrings.authErrorRequiresRecentLogin,
+          CoreStrings.authErrorRequiresRecentLogin,
       },
     };
   }

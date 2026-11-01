@@ -43,6 +43,7 @@ import '../features/review/data/repositories/review_repository_impl.dart';
 import '../features/review/domain/repositories/review_repository.dart';
 import '../features/review/presentation/cubit/review_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
+import '../features/profile/data/datasources/local/profile_local_data_source.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
 import '../features/profile/data/repositories/profile_repository_impl.dart';
@@ -60,58 +61,65 @@ const _installationInitializedKey = 'installationInitialized';
 Future<void> setupDependencies() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   final preferencesService = PreferencesService(sharedPreferences);
-  final installationInitialized =
-      sharedPreferences.getBool(_installationInitializedKey) ?? false;
-  if (!installationInitialized) {
-    // Firebase Auth can survive an iOS reinstall through Keychain. When local
-    // onboarding state is gone, discard that orphaned session so the app starts
-    // as a signed-out installation again. Keep sessions during app upgrades.
-    if (!preferencesService.onboardingCompleted) {
-      if (FirebaseAuth.instance.currentUser != null) {
-        await FirebaseAuth.instance.signOut();
-      }
-      await sharedPreferences.clear();
-    }
-    await sharedPreferences.setBool(_installationInitializedKey, true);
-  }
+  await _discardOrphanedAuthSession(sharedPreferences, preferencesService);
 
   await Hive.initFlutter();
   final apiCacheBox = await Hive.openBox<String>('api_cache');
 
-  getIt.registerSingleton<SharedPreferences>(sharedPreferences);
-  getIt.registerSingleton<Box<String>>(apiCacheBox);
   getIt.registerLazySingleton<JsonCacheStore>(
-    () => JsonCacheStore(getIt<Box<String>>()),
+    () => JsonCacheStore(apiCacheBox),
   );
-
   getIt.registerSingleton<PreferencesService>(preferencesService);
 
-  // Firebase Authentication and Firestore
   getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   getIt.registerLazySingleton<FirebaseFirestore>(
     () => FirebaseFirestore.instance,
   );
 
+  getIt.registerLazySingleton<ProfileDataSource>(
+    () => ProfileDataSource(getIt<FirebaseAuth>(), getIt<FirebaseFirestore>()),
+  );
+  getIt.registerLazySingleton<ProfileLocalDataSource>(
+    () => ProfileLocalDataSource(getIt<JsonCacheStore>()),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(
+      getIt<ProfileDataSource>(),
+      getIt<ProfileLocalDataSource>(),
+    ),
+  );
+
   getIt.registerLazySingleton<FirebaseAuthDataSource>(
     () => FirebaseAuthDataSource(getIt<FirebaseAuth>()),
   );
-
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(getIt<FirebaseAuthDataSource>()),
+    () => AuthRepositoryImpl(
+      getIt<FirebaseAuthDataSource>(),
+      getIt<ProfileRepository>(),
+    ),
+  );
+  getIt.registerFactory<ProfileCubit>(
+    () => ProfileCubit(
+      getIt<ProfileRepository>(),
+      getIt<PreferencesService>(),
+      userId: getIt<AuthRepository>().currentUser?.id,
+    ),
   );
 
-  // Onboarding
   getIt.registerFactory<OnboardingCubit>(
     () => OnboardingCubit(getIt<PreferencesService>()),
   );
-
-  // Authentication Cubits
   getIt.registerFactory<SignInCubit>(
     () => SignInCubit(getIt<AuthRepository>()),
   );
-
   getIt.registerFactory<SignUpCubit>(
     () => SignUpCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
+  );
+  getIt.registerFactory<EmailVerificationCubit>(
+    () => EmailVerificationCubit(getIt<AuthRepository>()),
+  );
+  getIt.registerFactory<ForgotPasswordCubit>(
+    () => ForgotPasswordCubit(getIt<AuthRepository>()),
   );
   getIt.registerFactory<MainNavigationCubit>(MainNavigationCubit.new);
 
@@ -203,7 +211,10 @@ Future<void> setupDependencies() async {
     () => LibraryRepositoryImpl(getIt<LibraryRemoteDataSource>()),
   );
   getIt.registerFactory<LibraryCubit>(
-    () => LibraryCubit(getIt<LibraryRepository>()),
+    () => LibraryCubit(
+      getIt<LibraryRepository>(),
+      userIds: getIt<AuthRepository>().userIds,
+    ),
   );
 
   // Reviews for books in the user's library.
@@ -220,17 +231,6 @@ Future<void> setupDependencies() async {
     () => ReviewCubit(getIt<ReviewRepository>()),
   );
 
-  // Profile
-  getIt.registerLazySingleton<ProfileDataSource>(
-    () => ProfileDataSource(getIt<FirebaseAuth>(), getIt<FirebaseFirestore>()),
-  );
-  getIt.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepositoryImpl(getIt<ProfileDataSource>()),
-  );
-  getIt.registerFactory<ProfileCubit>(
-    () => ProfileCubit(getIt<ProfileRepository>(), getIt<PreferencesService>()),
-  );
-
   // Settings
   getIt.registerLazySingleton<SettingsDataSource>(
     () => SettingsDataSource(getIt<FirebaseAuth>()),
@@ -245,10 +245,24 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<SettingsCubit>(
     () => SettingsCubit(getIt<SettingsRepository>()),
   );
-  getIt.registerFactory<EmailVerificationCubit>(
-    () => EmailVerificationCubit(getIt<AuthRepository>()),
-  );
-  getIt.registerFactory<ForgotPasswordCubit>(
-    () => ForgotPasswordCubit(getIt<AuthRepository>()),
-  );
+}
+
+Future<void> _discardOrphanedAuthSession(
+  SharedPreferences sharedPreferences,
+  PreferencesService preferencesService,
+) async {
+  final installationInitialized =
+      sharedPreferences.getBool(_installationInitializedKey) ?? false;
+  if (installationInitialized) return;
+
+  // Firebase Auth can survive an iOS reinstall through Keychain. When local
+  // onboarding state is gone, discard that orphaned session so the app starts
+  // as a signed-out installation again. Keep sessions during app upgrades.
+  if (!preferencesService.onboardingCompleted) {
+    if (FirebaseAuth.instance.currentUser != null) {
+      await FirebaseAuth.instance.signOut();
+    }
+    await sharedPreferences.clear();
+  }
+  await sharedPreferences.setBool(_installationInitializedKey, true);
 }

@@ -1,9 +1,10 @@
-import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
 import 'package:flutter/material.dart';
 
 import '../common/constants/app_colors.dart';
 import '../../core/constants/app_font_family.dart';
+import 'package:biblioteca/core/constants/app_border_radius.dart';
+import 'package:biblioteca/core/constants/app_font_weight.dart';
 
 abstract final class AppTheme {
   AppTheme._();
@@ -53,7 +54,7 @@ abstract final class AppTheme {
         titleTextStyle: TextStyle(
           fontFamily: AppFontFamily.heading,
           fontSize: AppFontSize.medium.value,
-          fontWeight: FontWeight.w600,
+          fontWeight: AppFontWeight.medium.value,
           color: AppColors.charcoal,
         ),
       ),
@@ -63,7 +64,7 @@ abstract final class AppTheme {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSizes.borderRadius),
+          borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
           side: const BorderSide(color: AppColors.borderGray),
         ),
         margin: EdgeInsets.zero,
@@ -73,7 +74,7 @@ abstract final class AppTheme {
         backgroundColor: AppColors.white,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSizes.borderRadius),
+          borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
         ),
       ),
     );

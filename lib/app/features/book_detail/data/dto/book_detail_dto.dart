@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../common/utils/json_values.dart';
+import '../../../../common/utils/open_library_ids.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 import '../../../../common/utils/open_library_text_reader.dart';
 import '../../domain/models/book_detail.dart';
@@ -38,9 +39,10 @@ Map<String, dynamic> _normalizeBookDetail(Map<String, dynamic> json) {
               .map((author) => author['key'])
               .whereType<String>()
               .map(
-                (key) => key.startsWith('/authors/')
-                    ? key.substring('/authors/'.length)
-                    : key,
+                (key) => OpenLibraryIds.withoutPrefix(
+                  key,
+                  OpenLibraryIds.authorPrefix,
+                ),
               )
               .toList()
         : const <String>[],

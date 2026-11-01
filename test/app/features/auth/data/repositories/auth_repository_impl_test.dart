@@ -1,6 +1,7 @@
 import 'package:biblioteca/app/features/auth/data/datasources/firebase_auth_data_source.dart';
 import 'package:biblioteca/app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:biblioteca/app/features/auth/domain/models/auth_user.dart';
+import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -16,13 +17,18 @@ class MockUserCredential extends Mock implements UserCredential {}
 
 class MockUser extends Mock implements User {}
 
+class MockProfileRepository extends Mock implements ProfileRepository {}
+
 void main() {
   late MockFirebaseAuthDataSource dataSource;
+  late MockProfileRepository profiles;
   late AuthRepositoryImpl repository;
 
   setUp(() {
     dataSource = MockFirebaseAuthDataSource();
-    repository = AuthRepositoryImpl(dataSource);
+    profiles = MockProfileRepository();
+    repository = AuthRepositoryImpl(dataSource, profiles);
+    when(() => profiles.clearCachedProfile(any())).thenAnswer((_) async {});
   });
 
   test('maps a signed-in Firebase user to AuthUser', () async {
@@ -92,6 +98,7 @@ void main() {
       () => dataSource.signOut(),
     ).thenThrow(FirebaseAuthException(code: 'network-request-failed'));
     expectFailure(await repository.signOut(), isA<NetworkFailure>());
+    verifyNever(() => profiles.clearCachedProfile(any()));
 
     when(
       () => dataSource.deleteCurrentUser(),
@@ -128,6 +135,7 @@ void main() {
 
     expect(expectSuccess(await repository.checkEmailVerified()), isTrue);
     expect(expectSuccess(await repository.signOut()), const Unit());
+    verify(() => profiles.clearCachedProfile('user-1')).called(1);
     expect(
       repository.currentUser,
       predicate<AuthUser>(

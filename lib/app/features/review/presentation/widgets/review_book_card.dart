@@ -1,15 +1,21 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/book_cover.dart';
 import '../../../../common/widgets/liquid_glass_menu.dart';
 import '../../../library/domain/models/library_book.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
+import 'package:biblioteca/core/constants/app_font_size.dart';
+import 'package:biblioteca/core/constants/app_font_weight.dart';
 
 class ReviewBookCard extends StatelessWidget {
   const ReviewBookCard({
@@ -27,16 +33,20 @@ class ReviewBookCard extends StatelessWidget {
   final VoidCallback onEditNote;
   final VoidCallback onEditRating;
 
-  static const double _menuWidth = 184;
+  static const double _menuWidth = AppSizes.reviewOptionsMenuWidth;
 
   @override
   Widget build(BuildContext context) => Material(
     color: AppColors.white,
-    elevation: 1,
-    shadowColor: AppColors.charcoal.withValues(alpha: 0.08),
+    elevation: AppSizes.reviewCardElevation,
+    shadowColor: AppColors.charcoal.withValues(
+      alpha: AppOpacity.subtle.value,
+    ),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
-      side: BorderSide(color: AppColors.borderGray.withValues(alpha: 0.8)),
+      side: BorderSide(
+        color: AppColors.borderGray.withValues(alpha: AppOpacity.strong.value),
+      ),
     ),
     clipBehavior: Clip.antiAlias,
     child: Padding(
@@ -45,34 +55,15 @@ class ReviewBookCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         spacing: AppSpacing.small.value,
         children: [
-          SizedBox(
-            width: 52,
-            height: 74,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppBorderRadius.small.value),
-              child: InkWell(
-                onTap: onBookSelected,
-                child: book.book.coverUrl == null
-                    ? const ColoredBox(
-                        color: AppColors.softSage,
-                        child: Icon(
-                          CupertinoIcons.book,
-                          color: AppColors.primary,
-                        ),
-                      )
-                    : CachedNetworkImage(
-                        imageUrl: book.book.coverUrl!,
-                        fit: BoxFit.cover,
-                        errorWidget: (_, _, _) => const ColoredBox(
-                          color: AppColors.softSage,
-                          child: Icon(
-                            CupertinoIcons.book,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ),
-              ),
-            ),
+          BookCover(
+            imageUrl: book.book.coverUrl,
+            width: AppSizes.reviewCoverWidth,
+            height: AppSizes.reviewCoverHeight,
+            borderRadius: AppBorderRadius.small.value,
+            icon: CupertinoIcons.book,
+            iconColor: AppColors.primary,
+            backgroundColor: AppColors.softSage,
+            onTap: onBookSelected,
           ),
           Expanded(
             child: Column(
@@ -89,7 +80,7 @@ class ReviewBookCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: AppColors.charcoal,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: AppFontWeight.bold.value,
                       ),
                     ),
                   ),
@@ -111,18 +102,23 @@ class ReviewBookCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     spacing: AppSpacing.tiny.value,
                     children: [
-                      const Icon(
-                        CupertinoIcons.star_fill,
-                        size: 14,
-                        color: AppColors.mustardGold,
+                      CustomIcon(
+                        model: CustomIconModel(
+                          icon: CupertinoIcons.star_fill,
+                          size: AppFontSize.regular.value,
+                          color: AppColors.mustardGold,
+                        ),
                       ),
                       CustomText(
                         model: CustomTextModel(
-                          text: '${book.rating}/5',
+                          text: AppStrings.ratingOutOfFive.replaceAll(
+                            '{rating}',
+                            '${book.rating}',
+                          ),
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
                                 color: AppColors.charcoal,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: AppFontWeight.medium.value,
                               ),
                         ),
                       ),
@@ -132,11 +128,11 @@ class ReviewBookCard extends StatelessWidget {
                   CustomText(
                     model: CustomTextModel(
                       text: book.note!,
-                      maxLines: 2,
+                      maxLines: AppSizes.reviewNoteMaxLines,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.warmGray,
-                        height: 1.25,
+                        height: AppSizes.reviewNoteLineHeight,
                       ),
                     ),
                   ),

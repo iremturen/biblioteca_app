@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/utils/json_values.dart';
+import '../../../../common/utils/open_library_ids.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 import '../../domain/models/author_works_page.dart';
 
@@ -11,10 +12,16 @@ part 'author_works_page_dto.g.dart';
 int? _firstCoverId(Object? raw) {
   if (raw is! List) return null;
   for (final value in raw) {
-    final id = intOrNull(value);
-    if (id != null && id > 0) return id;
+    final id = _positiveCoverId(value);
+    if (id != null) return id;
   }
   return null;
+}
+
+int? _positiveCoverId(Object? raw) {
+  final id = intOrNull(raw);
+  if (id == null || id <= 0) return null;
+  return id;
 }
 
 @freezed
@@ -38,13 +45,13 @@ abstract class AuthorWorkDto with _$AuthorWorkDto {
   ) {
     final key = json['key'] as String? ?? '';
     return AuthorWorkDto(
-      workId: key.startsWith('/works/') ? key.substring('/works/'.length) : key,
+      workId: OpenLibraryIds.withoutPrefix(key, OpenLibraryIds.workPrefix),
       title: json['title'] as String? ?? '',
       authorId: authorId,
       coverId:
           _firstCoverId(json['covers']) ??
-          intOrNull(json['cover_id']) ??
-          intOrNull(json['cover_i']),
+          _positiveCoverId(json['cover_id']) ??
+          _positiveCoverId(json['cover_i']),
       firstPublishYear: intOrNull(json['first_publish_year']),
     );
   }

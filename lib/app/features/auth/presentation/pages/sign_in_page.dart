@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
@@ -14,11 +15,14 @@ import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/widgets/custom_text_field.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/widgets/custom_app_bar.dart';
+import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../cubit/password_visibility_cubit.dart';
 import '../cubit/sign_in_cubit.dart';
 import '../widgets/auth_widgets.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({
@@ -79,106 +83,110 @@ class _SignInPageState extends State<SignInPage> {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  SnackBar(content: Text(state.errorMessage ?? '')),
+                  SnackBar(
+                    content: CustomText(
+                      model: CustomTextModel(text: state.errorMessage ?? ''),
+                    ),
+                  ),
                 );
             case SignInStatus.initial:
             case SignInStatus.loading:
               break;
           }
         },
-        child: Scaffold(
-          appBar: AppBar(),
+        child: CustomScaffold(
+          appBar: const CustomAppBar(
+            model: CustomAppBarModel(showBackButton: true),
+          ),
           body: SafeArea(
             child: LayoutBuilder(
-              builder: (context, constraints) => ListView(
-                padding: const EdgeInsets.all(AppSizes.pagePadding),
-                children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight:
-                          constraints.maxHeight - AppSizes.pagePadding * 2,
-                    ),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: AppSizes.authFormMaxWidth,
-                        ),
-                        child: Form(
-                          key: _formKey,
-                          child: Column(
-                            spacing: AppSizes.spacingMedium,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              const AuthHeader(
-                                title: AppStrings.signInTitle,
-                                subtitle: AppStrings.signInSubtitle,
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: EdgeInsets.all(AppSpacing.large.value),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight:
+                        constraints.maxHeight - AppSpacing.large.value * 2,
+                  ),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppSizes.authFormMaxWidth,
+                      ),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          spacing: AppSpacing.large.value,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const AuthHeader(
+                              title: AppStrings.signInTitle,
+                              subtitle: AppStrings.signInSubtitle,
+                            ),
+                            CustomTextField(
+                              model: CustomTextFieldModel(
+                                controller: _emailController,
+                                label: AppStrings.email,
+                                hint: AppStrings.emailHint,
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.next,
+                                fillColor: AppColors.white,
+                                prefixIcon: const CustomIcon(
+                                  model: CustomIconModel(
+                                    icon: CupertinoIcons.mail,
+                                  ),
+                                ),
+                                validator: AppValidators.validateEmail,
                               ),
-                              CustomTextField(
-                                model: CustomTextFieldModel(
-                                  controller: _emailController,
-                                  label: AppStrings.email,
-                                  hint: AppStrings.emailHint,
-                                  keyboardType: TextInputType.emailAddress,
-                                  textInputAction: TextInputAction.next,
-                                  fillColor: AppColors.white,
-                                  prefixIcon: const CustomIcon(
-                                    model: CustomIconModel(
-                                      icon: CupertinoIcons.mail,
+                            ),
+                            AuthPasswordField(
+                              controller: _passwordController,
+                              label: AppStrings.password,
+                              hint: AppStrings.passwordHint,
+                              validator: AppValidators.validateSignInPassword,
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) => _submit(),
+                            ),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: TextButton(
+                                onPressed: widget.onForgotPassword,
+                                child: CustomText(
+                                  model: CustomTextModel(
+                                    text: AppStrings.forgotPassword,
+                                    fontSize: AppFontSize.small.value,
+                                    fontWeight: AppFontWeight.medium.value,
+                                    color: colorScheme.primary,
+                                    style: const TextStyle(
+                                      decoration: TextDecoration.underline,
                                     ),
                                   ),
-                                  validator: AppValidators.validateEmail,
                                 ),
                               ),
-                              AuthPasswordField(
-                                controller: _passwordController,
-                                label: AppStrings.password,
-                                hint: AppStrings.passwordHint,
-                                validator: AppValidators.validateSignInPassword,
-                                textInputAction: TextInputAction.done,
-                                onSubmitted: (_) => _submit(),
-                              ),
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: TextButton(
-                                  onPressed: widget.onForgotPassword,
-                                  child: CustomText(
-                                    model: CustomTextModel(
-                                      text: AppStrings.forgotPassword,
-                                      fontSize: AppFontSize.small.value,
-                                      fontWeight: AppFontWeight.medium.value,
-                                      color: colorScheme.primary,
-                                      style: const TextStyle(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                  ),
+                            ),
+                            BlocBuilder<SignInCubit, SignInState>(
+                              builder: (context, state) => CustomButton(
+                                model: CustomButtonModel(
+                                  text: AppStrings.signIn,
+                                  onPressed: _submit,
+                                  backgroundColor: AppColors.terracotta,
+                                  foregroundColor: AppColors.white,
+                                  height: AppSizes.buttonHeight,
+                                  isExpanded: true,
+                                  isLoading: state.isLoading,
                                 ),
                               ),
-                              BlocBuilder<SignInCubit, SignInState>(
-                                builder: (context, state) => CustomButton(
-                                  model: CustomButtonModel(
-                                    text: AppStrings.signIn,
-                                    onPressed: _submit,
-                                    backgroundColor: AppColors.terracotta,
-                                    foregroundColor: AppColors.white,
-                                    height: AppSizes.buttonHeight,
-                                    isExpanded: true,
-                                    isLoading: state.isLoading,
-                                  ),
-                                ),
-                              ),
-                              AuthFooter(
-                                question: AppStrings.dontHaveAccount,
-                                actionText: AppStrings.signUp,
-                                onPressed: widget.onSignUp,
-                              ),
-                            ],
-                          ),
+                            ),
+                            AuthFooter(
+                              question: AppStrings.dontHaveAccount,
+                              actionText: AppStrings.signUp,
+                              onPressed: widget.onSignUp,
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                ],
+                ),
               ),
             ),
           ),

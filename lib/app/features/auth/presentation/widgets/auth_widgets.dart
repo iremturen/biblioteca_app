@@ -10,8 +10,9 @@ import '../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
 import '../cubit/password_visibility_cubit.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({super.key, required this.title, required this.subtitle});
@@ -24,7 +25,7 @@ class AuthHeader extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Column(
-      spacing: AppSizes.spacingSmall,
+      spacing: AppSpacing.compact.value,
       children: [
         CustomText(
           model: CustomTextModel(
@@ -40,7 +41,9 @@ class AuthHeader extends StatelessWidget {
             text: subtitle,
             textAlign: TextAlign.center,
             fontSize: AppFontSize.medium.value,
-            color: colorScheme.onSurface.withValues(alpha: 0.7),
+            color: colorScheme.onSurface.withValues(
+              alpha: AppOpacity.muted.value,
+            ),
           ),
         ),
       ],
@@ -125,13 +128,15 @@ class AuthFooter extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 4,
+      spacing: AppSpacing.extraSmall.value,
       children: [
         CustomText(
           model: CustomTextModel(
             text: question,
             fontSize: AppFontSize.small.value,
-            color: colorScheme.onSurface.withValues(alpha: 0.7),
+            color: colorScheme.onSurface.withValues(
+              alpha: AppOpacity.muted.value,
+            ),
           ),
         ),
         TextButton(

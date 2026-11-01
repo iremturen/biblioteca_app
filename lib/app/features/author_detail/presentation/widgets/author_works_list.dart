@@ -13,9 +13,8 @@ import '../../../../common/widgets/book_list_card.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../../common/domain/models/book_summary.dart';
 
-class AuthorWorksList extends StatelessWidget {
+class AuthorWorksList {
   const AuthorWorksList({
-    super.key,
     required this.books,
     required this.authorName,
     required this.isLoading,
@@ -37,40 +36,53 @@ class AuthorWorksList extends StatelessWidget {
   final VoidCallback onRetryMore;
   final ValueChanged<BookSummary> onBookSelected;
 
-  @override
-  Widget build(BuildContext context) {
+  List<Widget> slivers() {
     if (isLoading && books.isEmpty) {
-      return Center(
-        child: CustomLoading(
-          model: CustomLoadingModel(
-            size: AppLoadingSize.medium.value,
-            color: AppColors.primary,
+      return [
+        SliverToBoxAdapter(
+          child: Center(
+            child: CustomLoading(
+              model: CustomLoadingModel(
+                size: AppLoadingSize.medium.value,
+                color: AppColors.primary,
+              ),
+            ),
           ),
         ),
-      );
+      ];
     }
     if (errorMessage != null && books.isEmpty) {
-      return StatusMessage(message: errorMessage!, onRetry: onRetry);
+      return [
+        SliverToBoxAdapter(
+          child: StatusMessage(message: errorMessage!, onRetry: onRetry),
+        ),
+      ];
     }
     if (books.isEmpty) {
-      return const StatusMessage(message: AppStrings.authorWorksEmpty);
+      return const [
+        SliverToBoxAdapter(
+          child: StatusMessage(message: AppStrings.authorWorksEmpty),
+        ),
+      ];
     }
 
-    return Column(
-      children: [
-        Column(
-          spacing: AppSpacing.small.value,
-          children: [
-            for (final book in books)
-              BookListCard(
-                book: book,
-                fallbackAuthorName: authorName,
-                onTap: () => onBookSelected(book),
-              ),
-          ],
+    return [
+      SliverList.builder(
+        itemCount: books.length,
+        itemBuilder: (context, index) => Padding(
+          padding: EdgeInsets.only(
+            bottom: index == books.length - 1 ? 0 : AppSpacing.small.value,
+          ),
+          child: BookListCard(
+            book: books[index],
+            fallbackAuthorName: authorName,
+            onTap: () => onBookSelected(books[index]),
+          ),
         ),
-        if (isLoadingMore)
-          Padding(
+      ),
+      if (isLoadingMore)
+        SliverToBoxAdapter(
+          child: Padding(
             padding: EdgeInsets.all(AppSpacing.medium.value),
             child: Center(
               child: CustomLoading(
@@ -80,9 +92,11 @@ class AuthorWorksList extends StatelessWidget {
                 ),
               ),
             ),
-          )
-        else if (errorMessage != null)
-          Center(
+          ),
+        )
+      else if (errorMessage != null)
+        SliverToBoxAdapter(
+          child: Center(
             child: TextButton(
               onPressed: onRetryMore,
               child: CustomText(
@@ -93,10 +107,10 @@ class AuthorWorksList extends StatelessWidget {
                 ),
               ),
             ),
-          )
-        else if (!hasReachedEnd && books.isNotEmpty)
-          SizedBox(height: AppSpacing.large.value),
-      ],
-    );
+          ),
+        )
+      else if (!hasReachedEnd)
+        SliverToBoxAdapter(child: SizedBox(height: AppSpacing.large.value)),
+    ];
   }
 }

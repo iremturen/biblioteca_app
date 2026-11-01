@@ -5,6 +5,8 @@ class SettingsDataSource {
 
   final FirebaseAuth _firebaseAuth;
 
+  String? get currentUserId => _firebaseAuth.currentUser?.uid;
+
   Future<void> signOut() {
     return _firebaseAuth.signOut();
   }

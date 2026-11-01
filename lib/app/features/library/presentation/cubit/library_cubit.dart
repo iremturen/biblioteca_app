@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/failure_message.dart';
@@ -11,10 +13,38 @@ import 'library_state.dart';
 export 'library_state.dart';
 
 class LibraryCubit extends Cubit<LibraryState> {
-  LibraryCubit(this._repository) : super(const LibraryState());
+  LibraryCubit(this._repository, {Stream<String?>? userIds})
+    : super(const LibraryState()) {
+    _userIds = userIds?.listen(_onUserChanged);
+  }
 
   final LibraryRepository _repository;
   int _loadGeneration = 0;
+  String? _activeUserId;
+  var _hasUserEvent = false;
+  StreamSubscription<String?>? _userIds;
+
+  void _onUserChanged(String? userId) {
+    if (_hasUserEvent && userId == _activeUserId) return;
+    final accountChanged = _hasUserEvent;
+    _hasUserEvent = true;
+    _activeUserId = userId;
+    if (userId == null) {
+      _loadGeneration++;
+      if (!isClosed) emit(const LibraryState());
+      return;
+    }
+    if (accountChanged && !isClosed) {
+      emit(const LibraryState(status: LibraryLoadStatus.loading));
+    }
+    load();
+  }
+
+  @override
+  Future<void> close() {
+    _userIds?.cancel();
+    return super.close();
+  }
 
   void beginProgressEdit({required int currentPage, int? totalPages}) {
     emit(
@@ -28,19 +58,13 @@ class LibraryCubit extends Cubit<LibraryState> {
 
   void updateProgressCurrentPageInput(String value) {
     emit(
-      state.copyWith(
-        progressCurrentPageInput: value,
-        progressInputError: null,
-      ),
+      state.copyWith(progressCurrentPageInput: value, progressInputError: null),
     );
   }
 
   void updateProgressTotalPagesInput(String value) {
     emit(
-      state.copyWith(
-        progressTotalPagesInput: value,
-        progressInputError: null,
-      ),
+      state.copyWith(progressTotalPagesInput: value, progressInputError: null),
     );
   }
 
@@ -72,12 +96,7 @@ class LibraryCubit extends Cubit<LibraryState> {
 
   Future<void> load() async {
     final generation = ++_loadGeneration;
-    emit(
-      state.copyWith(
-        status: LibraryLoadStatus.loading,
-        errorMessage: null,
-      ),
-    );
+    emit(state.copyWith(status: LibraryLoadStatus.loading, errorMessage: null));
     final result = await _repository.loadBooks();
     if (isClosed || generation != _loadGeneration) return;
 
@@ -257,17 +276,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       state.copyWith(
         books: [
           for (final item in state.books)
-            if (item.book.workId == workId)
-              LibraryBook(
-                book: item.book,
-                shelf: item.shelf,
-                progressPercent: item.progressPercent,
-                currentPage: item.currentPage,
-                totalPages: item.totalPages,
-                finishedAt: item.finishedAt,
-                rating: rating,
-                note: item.note,
-              )
+            if (item.book.workId == workId) item.copyWith(rating: rating)
             else
               item,
         ],
@@ -281,16 +290,7 @@ class LibraryCubit extends Cubit<LibraryState> {
         books: [
           for (final item in state.books)
             if (item.book.workId == workId)
-              LibraryBook(
-                book: item.book,
-                shelf: item.shelf,
-                progressPercent: item.progressPercent,
-                currentPage: item.currentPage,
-                totalPages: item.totalPages,
-                finishedAt: item.finishedAt,
-                rating: item.rating,
-                note: note,
-              )
+              item.copyWith(note: note, clearNote: note == null)
             else
               item,
         ],

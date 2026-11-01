@@ -3,7 +3,7 @@ String? readOpenLibraryText(Object? raw) {
   final String value;
   if (raw is String) {
     value = raw;
-  } else if (raw is Map<String, dynamic> && raw['value'] is String) {
+  } else if (raw is Map && raw['value'] is String) {
     value = raw['value'] as String;
   } else {
     return null;

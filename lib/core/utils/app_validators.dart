@@ -1,4 +1,4 @@
-import '../../app/common/constants/app_strings.dart';
+import '../constants/core_strings.dart';
 
 abstract final class AppValidators {
   AppValidators._();
@@ -14,27 +14,29 @@ abstract final class AppValidators {
       value != null && _emailPattern.hasMatch(value.trim());
 
   static String? validateEmail(String? value) {
-    if (value == null || value.trim().isEmpty) return AppStrings.emailRequired;
-    if (!isValidEmail(value)) return AppStrings.emailInvalid;
+    if (value == null || value.trim().isEmpty) return CoreStrings.emailRequired;
+    if (!isValidEmail(value)) return CoreStrings.emailInvalid;
     return null;
   }
 
   static String? validatePassword(String? value) {
-    if (value == null || value.isEmpty) return AppStrings.passwordRequired;
-    if (value.length < minPasswordLength) return AppStrings.passwordTooShort;
+    if (value == null || value.isEmpty) return CoreStrings.passwordRequired;
+    if (value.length < minPasswordLength) return CoreStrings.passwordTooShort;
     return null;
   }
 
   static String? validateSignInPassword(String? value) {
-    if (value == null || value.isEmpty) return AppStrings.passwordRequired;
+    if (value == null || value.isEmpty) return CoreStrings.passwordRequired;
     return null;
   }
 
-  static String? validateFirstName(String? value) =>
-      _validatePersonName(value, requiredMessage: AppStrings.firstNameRequired);
+  static String? validateFirstName(String? value) => _validatePersonName(
+    value,
+    requiredMessage: CoreStrings.firstNameRequired,
+  );
 
   static String? validateLastName(String? value) =>
-      _validatePersonName(value, requiredMessage: AppStrings.lastNameRequired);
+      _validatePersonName(value, requiredMessage: CoreStrings.lastNameRequired);
 
   static String? _validatePersonName(
     String? value, {
@@ -42,24 +44,26 @@ abstract final class AppValidators {
   }) {
     final trimmed = value?.trim() ?? '';
     if (trimmed.isEmpty) return requiredMessage;
-    if (trimmed.length > maxNameLength) return AppStrings.nameTooLong;
+    if (trimmed.length > maxNameLength) return CoreStrings.nameTooLong;
     return null;
   }
 
   static String? validateUsername(String? value) {
     final trimmed = value?.trim() ?? '';
-    if (trimmed.isEmpty) return AppStrings.usernameRequired;
-    if (trimmed.contains('/')) return AppStrings.usernameInvalid;
-    if (trimmed.length < minUsernameLength) return AppStrings.usernameTooShort;
-    if (trimmed.length > maxUsernameLength) return AppStrings.usernameTooLong;
+    if (trimmed.isEmpty) return CoreStrings.usernameRequired;
+    if (trimmed.contains('/')) return CoreStrings.usernameInvalid;
+    if (trimmed.length < minUsernameLength) {
+      return CoreStrings.usernameTooShort;
+    }
+    if (trimmed.length > maxUsernameLength) return CoreStrings.usernameTooLong;
     return null;
   }
 
   static String? validateConfirmPassword(String? value, String password) {
     if (value == null || value.isEmpty) {
-      return AppStrings.confirmPasswordRequired;
+      return CoreStrings.confirmPasswordRequired;
     }
-    if (value != password) return AppStrings.passwordsDoNotMatch;
+    if (value != password) return CoreStrings.passwordsDoNotMatch;
     return null;
   }
 }

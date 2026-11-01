@@ -1,16 +1,15 @@
+import '../../../core/constants/core_strings.dart';
+
 abstract final class AppStrings {
   AppStrings._();
 
   static const appTitle = 'Biblioteca';
-  static const homeTitle = 'Home';
-  static const notifications = 'Notifications';
   static const navHome = 'Home';
   static const navExplore = 'Explore';
   static const navLibrary = 'My Library';
   static const navReviews = 'Reviews';
   static const navProfile = 'Profile';
   static const libraryTitle = 'My Library';
-  static const libraryStatisticsTitle = 'Reading Statistics';
   static const libraryTotalBooks = 'Total Books';
   static const libraryReading = 'Reading';
   static const libraryFinished = 'Finished';
@@ -23,13 +22,11 @@ abstract final class AppStrings {
   static const libraryEmpty =
       'Your library is empty. Add books from their detail pages.';
   static const libraryFilterEmpty = 'No books in this shelf yet.';
-  static const libraryProgressCompleted = '% completed';
-  static const libraryProgressUpdate = 'Update progress';
   static const libraryProgressTitle = 'Reading progress';
+  static const libraryProgressUpdate = 'Update progress';
   static const libraryProgressCurrentPage = 'Current page';
   static const libraryProgressTotalPages = 'Total pages';
   static const libraryProgressPageCountNotSet = 'Set page count';
-  static const libraryProgressFinished = 'Finished';
   static const libraryProgressPagesUnit = 'pages';
   static const libraryProgressInvalid =
       'Enter a valid total and a current page within its range.';
@@ -50,7 +47,6 @@ abstract final class AppStrings {
   static const reviewTitle = 'Reviews & Notes';
   static const reviewEmpty =
       'Books with your ratings or notes will appear here.';
-  static const reviewNoteLabel = 'Your note';
   static const reviewEdit = 'Edit review';
   static const reviewEditRating = 'Edit rating';
   static const libraryCurrentlyReading = 'Currently Reading';
@@ -66,9 +62,7 @@ abstract final class AppStrings {
   static const libraryLoadFailed = 'Could not load your library.';
   static const libraryAddToLibrary = 'Add to My Library';
   static const libraryInMyLibrary = 'In My Library';
-  static const libraryMoveTo = 'Move to';
   static const libraryRemoveBook = 'Remove from My Library';
-  static const libraryBookRemoved = 'Book removed from your library.';
   static const libraryShelfWantToRead = 'Want to Read';
   static const libraryShelfReading = 'Reading';
   static const libraryShelfFinished = 'Finished';
@@ -142,8 +136,7 @@ abstract final class AppStrings {
   static const profilePhotoPickFailed = 'Could not select a photo.';
   static const profilePhotoUploadFailed =
       'Could not upload the photo. Please try again.';
-  static const profilePhotoTooLarge =
-      'This photo is too large. Choose a smaller one.';
+  static const profilePhotoTooLarge = CoreStrings.profilePhotoTooLarge;
   static const profileEmailVerified = 'Email verified';
   static const profileEmailNotVerified = 'Email not verified';
   static const profileMemberSince = 'Member since';
@@ -172,7 +165,6 @@ abstract final class AppStrings {
   static const onboardingTitleSuffix = ' welcomes you';
   static const onboardingSubtitle =
       'Discover books, build your shelves, and track your reading.';
-  static const onboardingReadingGoalTitle = 'Set your annual reading goal';
   static const onboardingReadingGoalDescription =
       'How many books would you like to finish this year?';
   static const onboardingReadingGoalBooks = 'books';
@@ -188,7 +180,6 @@ abstract final class AppStrings {
   static const getStarted = 'Get started';
 
   static const welcomeTitle = 'Biblioteca';
-  static const welcomeHeroEyebrow = 'YOUR PERSONAL READING SPACE';
   static const welcomeHeadline = 'Find your next favorite story.';
   static const welcomeSubtitle =
       'Explore books, keep your reading organized, and make every page count.';
@@ -202,7 +193,7 @@ abstract final class AppStrings {
   static const signUp = 'Sign Up';
   static const signIn = 'Sign In';
 
-  static const signInTitle = 'Welcome back';
+  static const signInTitle = 'Welcome';
   static const signInSubtitle = 'Sign in and keep reading.';
   static const signUpTitle = 'Create an account';
   static const signUpSubtitle = 'Sign up to start your shelves.';
@@ -235,35 +226,36 @@ abstract final class AppStrings {
   static const sendResetLink = 'Send reset link';
   static const resetLinkSent = 'A password reset link was sent to your email.';
 
-  static const authErrorInvalidEmail = 'Invalid email address.';
-  static const authErrorUserDisabled = 'This account has been disabled.';
-  static const authErrorInvalidCredential = 'Incorrect email or password.';
-  static const authErrorEmailInUse =
-      'An account with this email already exists.';
-  static const authErrorWeakPassword = 'Password is too weak.';
-  static const authErrorTooManyRequests =
-      'Too many attempts. Please try again later.';
-  static const authErrorNetwork = 'Check your internet connection.';
+  static const authErrorInvalidEmail = CoreStrings.authErrorInvalidEmail;
+  static const authErrorUserDisabled = CoreStrings.authErrorUserDisabled;
+  static const authErrorInvalidCredential =
+      CoreStrings.authErrorInvalidCredential;
+  static const authErrorEmailInUse = CoreStrings.authErrorEmailInUse;
+  static const authErrorWeakPassword = CoreStrings.authErrorWeakPassword;
+  static const authErrorTooManyRequests = CoreStrings.authErrorTooManyRequests;
+  static const authErrorNetwork = CoreStrings.authErrorNetwork;
   static const authErrorRequiresRecentLogin =
-      'For security, sign out and sign in again, then try once more.';
-  static const authErrorUnknown = 'Something went wrong. Please try again.';
+      CoreStrings.authErrorRequiresRecentLogin;
+  static const authErrorUnknown = CoreStrings.authErrorUnknown;
 
-  static const emailRequired = 'Email is required.';
-  static const emailInvalid = 'Enter a valid email.';
-  static const passwordRequired = 'Password is required.';
-  static const passwordTooShort = 'Password must be at least 6 characters.';
-  static const confirmPasswordRequired = 'Please confirm your password.';
-  static const passwordsDoNotMatch = 'Passwords do not match.';
-  static const firstNameRequired = 'First name is required.';
-  static const lastNameRequired = 'Last name is required.';
-  static const nameTooLong =
-      'First and last name can be at most 40 characters.';
-  static const usernameRequired = 'Username is required.';
-  static const usernameTooShort = 'Username must be at least 3 characters.';
-  static const usernameTooLong = 'Username can be at most 30 characters.';
-  static const usernameInvalid = 'Username cannot contain /.';
-  static const usernameTaken = 'This username is taken.';
+  static const emailRequired = CoreStrings.emailRequired;
+  static const emailInvalid = CoreStrings.emailInvalid;
+  static const passwordRequired = CoreStrings.passwordRequired;
+  static const passwordTooShort = CoreStrings.passwordTooShort;
+  static const confirmPasswordRequired = CoreStrings.confirmPasswordRequired;
+  static const passwordsDoNotMatch = CoreStrings.passwordsDoNotMatch;
+  static const firstNameRequired = CoreStrings.firstNameRequired;
+  static const lastNameRequired = CoreStrings.lastNameRequired;
+  static const nameTooLong = CoreStrings.nameTooLong;
+  static const usernameRequired = CoreStrings.usernameRequired;
+  static const usernameTooShort = CoreStrings.usernameTooShort;
+  static const usernameTooLong = CoreStrings.usernameTooLong;
+  static const usernameInvalid = CoreStrings.usernameInvalid;
+  static const usernameTaken = CoreStrings.usernameTaken;
+  static const ratingStar = '★';
+  static const ratingOutOfFive = '{rating}/5';
+  static const ratingOutOfFiveSpaced = '{rating} / 5';
+  static const percentValue = '{value}%';
   static const profileRetry = 'Try again';
-  static const profilePermissionDenied =
-      'You do not have permission to save this profile.';
+  static const profilePermissionDenied = CoreStrings.profilePermissionDenied;
 }

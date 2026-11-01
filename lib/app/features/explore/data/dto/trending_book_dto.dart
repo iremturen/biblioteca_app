@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/utils/json_values.dart';
+import '../../../../common/utils/open_library_ids.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 
 part 'trending_book_dto.freezed.dart';
@@ -37,9 +38,7 @@ abstract class TrendingBookDto with _$TrendingBookDto {
       _$TrendingBookDtoFromJson(json);
 
   BookSummary toEntity() {
-    final id = key.startsWith('/works/')
-        ? key.substring('/works/'.length)
-        : key;
+    final id = OpenLibraryIds.withoutPrefix(key, OpenLibraryIds.workPrefix);
     return BookSummary(
       workId: id,
       title: title,

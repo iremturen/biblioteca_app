@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/models/custom_container_model.dart';
+import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_container.dart';
+import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../cubit/review_cubit.dart';
+import 'package:biblioteca/core/constants/app_border_radius.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
+import 'package:biblioteca/core/constants/app_font_size.dart';
+import 'package:biblioteca/core/constants/app_font_weight.dart';
 
 class BookRatingDialog extends StatelessWidget {
   const BookRatingDialog._({required this.bookTitle});
@@ -37,163 +47,200 @@ class BookRatingDialog extends StatelessWidget {
       return Dialog(
         backgroundColor: Colors.transparent,
         insetPadding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 380),
-          padding: EdgeInsets.all(AppSpacing.large.value),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: AppColors.borderGray.withValues(alpha: 0.8),
+        child: CustomContainer(
+          model: CustomContainerModel(
+            constraints: const BoxConstraints(
+              maxWidth: AppSizes.dialogMaxWidth,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.charcoal.withValues(alpha: 0.12),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
+            padding: EdgeInsets.all(AppSpacing.large.value),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(
+                AppBorderRadius.extraLarge.value,
               ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  const Spacer(),
-                  IconButton(
-                    tooltip: AppStrings.libraryProgressCancel,
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                    color: AppColors.warmGray,
+              border: Border.all(
+                color: AppColors.borderGray.withValues(
+                  alpha: AppOpacity.strong.value,
+                ),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.charcoal.withValues(
+                    alpha: AppOpacity.subtle.value,
                   ),
-                ],
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.libraryRatingTitle,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.warmGray,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  blurRadius: AppSpacing.large.value,
+                  offset: Offset(0, AppSpacing.compact.value),
                 ),
-              ),
-              SizedBox(height: AppSpacing.small.value),
-              CustomText(
-                model: CustomTextModel(
-                  text: bookTitle,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: AppColors.charcoal,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              SizedBox(height: AppSpacing.medium.value),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.small.value,
-                  vertical: AppSpacing.tiny.value,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.background,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.borderGray),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.charcoal.withValues(alpha: 0.07),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
                   children: [
-                    for (var star = 1; star <= 5; star++)
-                      IconButton(
-                        tooltip: '$star',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: () => cubit.selectRating(star),
-                        icon: Icon(
-                          star <= state.selectedRating
-                              ? Icons.star_rounded
-                              : Icons.star_outline_rounded,
-                          color: star <= state.selectedRating
-                              ? AppColors.mustardGold
-                              : AppColors.warmGray,
-                          size: 34,
-                        ),
+                    const Spacer(),
+                    CustomIcon(
+                      model: CustomIconModel(
+                        icon: Icons.close_rounded,
+                        tooltip: AppStrings.libraryProgressCancel,
+                        color: AppColors.warmGray,
+                        onPressed: () => Navigator.of(context).pop(),
                       ),
+                    ),
                   ],
                 ),
-              ),
-              SizedBox(height: AppSpacing.small.value),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                child: CustomText(
-                  key: ValueKey(state.selectedRating),
+                CustomText(
                   model: CustomTextModel(
-                    text: state.selectedRating == 0
-                        ? AppStrings.libraryRatingPrompt
-                        : '${state.selectedRating} / 5',
+                    text: AppStrings.libraryRatingTitle,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: state.selectedRating == 0
-                          ? AppColors.warmGray
-                          : AppColors.primary,
-                      fontWeight: FontWeight.w600,
+                      color: AppColors.warmGray,
+                      fontWeight: AppFontWeight.medium.value,
                     ),
                   ),
                 ),
-              ),
-              SizedBox(height: AppSpacing.large.value),
-              Row(
-                spacing: AppSpacing.small.value,
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                        foregroundColor: AppColors.charcoal,
-                        side: const BorderSide(color: AppColors.borderGray),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
+                SizedBox(height: AppSpacing.small.value),
+                CustomText(
+                  model: CustomTextModel(
+                    text: bookTitle,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: AppColors.charcoal,
+                      fontWeight: AppFontWeight.bold.value,
+                    ),
+                  ),
+                ),
+                SizedBox(height: AppSpacing.medium.value),
+                CustomContainer(
+                  model: CustomContainerModel(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppSpacing.small.value,
+                      vertical: AppSpacing.tiny.value,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.circular(
+                        AppBorderRadius.extraLarge.value,
                       ),
-                      child: const CustomText(
-                        model: CustomTextModel(
-                          text: AppStrings.libraryProgressCancel,
+                      border: Border.all(color: AppColors.borderGray),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.charcoal.withValues(
+                            alpha: AppOpacity.subtle.value,
+                          ),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
                         ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (var star = 1; star <= 5; star++)
+                          IconButton(
+                            tooltip: '$star',
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () => cubit.selectRating(star),
+                            icon: Icon(
+                              star <= state.selectedRating
+                                  ? Icons.star_rounded
+                                  : Icons.star_outline_rounded,
+                              color: star <= state.selectedRating
+                                  ? AppColors.mustardGold
+                                  : AppColors.warmGray,
+                              size: AppSizes.ratingStarSize,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: AppSpacing.small.value),
+                AnimatedSwitcher(
+                  duration: const Duration(
+                    milliseconds: AppSizes.ratingAnimationMilliseconds,
+                  ),
+                  child: CustomText(
+                    key: ValueKey(state.selectedRating),
+                    model: CustomTextModel(
+                      text: state.selectedRating == 0
+                          ? AppStrings.libraryRatingPrompt
+                          : AppStrings.ratingOutOfFiveSpaced.replaceAll(
+                              '{rating}',
+                              '${state.selectedRating}',
+                            ),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: state.selectedRating == 0
+                            ? AppColors.warmGray
+                            : AppColors.primary,
+                        fontWeight: AppFontWeight.medium.value,
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: state.selectedRating == 0
-                          ? null
-                          : () =>
-                                Navigator.of(context).pop(state.selectedRating),
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                        backgroundColor: AppColors.terracotta,
-                        foregroundColor: AppColors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                ),
+                SizedBox(height: AppSpacing.large.value),
+                Row(
+                  spacing: AppSpacing.small.value,
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: Size.fromHeight(
+                            AppLoadingSize.large.value,
+                          ),
+                          foregroundColor: AppColors.charcoal,
+                          side: const BorderSide(color: AppColors.borderGray),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppBorderRadius.large.value,
+                            ),
+                          ),
                         ),
-                      ),
-                      icon: const Icon(Icons.check_rounded, size: 18),
-                      label: const CustomText(
-                        model: CustomTextModel(
-                          text: AppStrings.libraryRatingSave,
+                        child: const CustomText(
+                          model: CustomTextModel(
+                            text: AppStrings.libraryProgressCancel,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: state.selectedRating == 0
+                            ? null
+                            : () => Navigator.of(
+                                context,
+                              ).pop(state.selectedRating),
+                        style: FilledButton.styleFrom(
+                          minimumSize: Size.fromHeight(
+                            AppLoadingSize.large.value,
+                          ),
+                          backgroundColor: AppColors.terracotta,
+                          foregroundColor: AppColors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppBorderRadius.large.value,
+                            ),
+                          ),
+                        ),
+                        icon: CustomIcon(
+                          model: CustomIconModel(
+                            icon: Icons.check_rounded,
+                            size: AppFontSize.medium.value,
+                          ),
+                        ),
+                        label: const CustomText(
+                          model: CustomTextModel(
+                            text: AppStrings.libraryRatingSave,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       );

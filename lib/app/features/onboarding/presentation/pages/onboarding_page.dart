@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/models/custom_button_model.dart';
@@ -12,6 +13,8 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../cubit/onboarding_cubit.dart';
 import '../cubit/onboarding_state.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key, required this.onCompleted});
@@ -27,7 +30,7 @@ class OnboardingPage extends StatelessWidget {
         if (state is OnboardingCompleted) onCompleted();
       },
       builder: (context, state) {
-        return Scaffold(
+        return CustomScaffold(
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -40,14 +43,14 @@ class OnboardingPage extends StatelessWidget {
                         );
 
                 return SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppSizes.pagePadding),
+                  padding: EdgeInsets.all(AppSpacing.large.value),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight:
-                          constraints.maxHeight - AppSizes.pagePadding * 2,
+                          constraints.maxHeight - AppSpacing.large.value * 2,
                     ),
                     child: Column(
-                      spacing: AppSizes.spacingLarge,
+                      spacing: AppSpacing.extraLarge.value,
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -89,7 +92,9 @@ class OnboardingPage extends StatelessWidget {
                             textAlign: TextAlign.center,
                             fontSize: AppFontSize.medium.value,
                             height: AppSizes.onboardingSubtitleLineHeight,
-                            color: colorScheme.onSurface.withValues(alpha: 0.7),
+                            color: colorScheme.onSurface.withValues(
+                              alpha: AppOpacity.muted.value,
+                            ),
                           ),
                         ),
                         CustomButton(

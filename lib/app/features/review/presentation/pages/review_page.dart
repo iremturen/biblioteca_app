@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
@@ -41,7 +42,7 @@ class ReviewPage extends StatelessWidget {
         final errorMessage =
             reviewState.errorMessage ?? libraryState.errorMessage;
 
-        return Scaffold(
+        return CustomScaffold(
           backgroundColor: AppColors.background,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(
@@ -111,9 +112,9 @@ class ReviewPage extends StatelessWidget {
                   else
                     SliverPadding(
                       padding: EdgeInsets.fromLTRB(
-                        AppSizes.pagePadding,
+                        AppSpacing.large.value,
                         AppSpacing.medium.value,
-                        AppSizes.pagePadding,
+                        AppSpacing.large.value,
                         AppSizes.navBarContentClearance +
                             MediaQuery.viewPaddingOf(context).bottom,
                       ),

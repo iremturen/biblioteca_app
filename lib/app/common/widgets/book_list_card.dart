@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_border_radius.dart';
@@ -6,18 +5,13 @@ import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_font_weight.dart';
 import '../../../core/constants/app_loading_size.dart';
 import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_container_model.dart';
-import '../../../core/models/custom_icon_model.dart';
-import '../../../core/models/custom_loading_model.dart';
 import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_container.dart';
-import '../../../core/widgets/custom_icon.dart';
-import '../../../core/widgets/custom_loading.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
 import '../domain/models/book_summary.dart';
+import 'book_cover.dart';
 
 /// Displays a book's cover, title, author, and publication year in a tappable row.
 class BookListCard extends StatelessWidget {
@@ -34,7 +28,6 @@ class BookListCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final authorName = book.authorNames.isNotEmpty
         ? book.authorNames.join(', ')
         : fallbackAuthorName ?? AppStrings.exploreUnknownAuthor;
@@ -49,23 +42,14 @@ class BookListCard extends StatelessWidget {
           child: Row(
             spacing: AppSpacing.medium.value,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(
-                  AppBorderRadius.small.value,
-                ),
-                child: SizedBox(
-                  width: AppSizes.exploreSearchBookCoverWidth,
-                  height: AppSizes.exploreSearchBookCoverHeight,
-                  child: book.coverUrl == null
-                      ? _CoverPlaceholder(theme: theme)
-                      : CachedNetworkImage(
-                          imageUrl: book.coverUrl!,
-                          fit: BoxFit.cover,
-                          placeholder: (_, _) => _LoadingCover(theme: theme),
-                          errorWidget: (_, _, _) =>
-                              _CoverPlaceholder(theme: theme),
-                        ),
-                ),
+              BookCover(
+                imageUrl: book.coverUrl,
+                width: AppSizes.bookListCoverWidth,
+                height: AppSizes.bookListCoverHeight,
+                borderRadius: AppBorderRadius.small.value,
+                placeholderBorderColor: AppColors.borderGray,
+                showLoadingIndicator: true,
+                loadingSize: AppLoadingSize.small.value,
               ),
               Expanded(
                 child: Column(
@@ -75,7 +59,7 @@ class BookListCard extends StatelessWidget {
                     CustomText(
                       model: CustomTextModel(
                         text: book.title,
-                        maxLines: AppSizes.exploreSearchBookTitleMaxLines,
+                        maxLines: AppSizes.bookListTitleMaxLines,
                         overflow: TextOverflow.ellipsis,
                         fontSize: AppFontSize.medium.value,
                         fontWeight: AppFontWeight.bold.value,
@@ -84,7 +68,7 @@ class BookListCard extends StatelessWidget {
                     CustomText(
                       model: CustomTextModel(
                         text: authorName,
-                        maxLines: AppSizes.exploreBookTitleMaxLines,
+                        maxLines: AppSizes.bookListAuthorMaxLines,
                         overflow: TextOverflow.ellipsis,
                         fontSize: AppFontSize.small.value,
                         color: AppColors.warmGray,
@@ -107,48 +91,4 @@ class BookListCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _CoverPlaceholder extends StatelessWidget {
-  const _CoverPlaceholder({required this.theme});
-
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) => CustomContainer(
-    model: CustomContainerModel(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        border: Border.all(color: AppColors.borderGray),
-        borderRadius: BorderRadius.circular(AppBorderRadius.small.value),
-      ),
-      alignment: Alignment.center,
-      child: CustomIcon(
-        model: CustomIconModel(
-          icon: Icons.menu_book_rounded,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
-    ),
-  );
-}
-
-class _LoadingCover extends StatelessWidget {
-  const _LoadingCover({required this.theme});
-
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) => CustomContainer(
-    model: CustomContainerModel(
-      color: theme.colorScheme.surfaceContainerHighest,
-      alignment: Alignment.center,
-      child: CustomLoading(
-        model: CustomLoadingModel(
-          size: AppLoadingSize.small.value,
-          color: AppColors.primary,
-        ),
-      ),
-    ),
-  );
 }

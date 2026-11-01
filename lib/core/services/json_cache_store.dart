@@ -47,6 +47,8 @@ class JsonCacheStore {
       }),
     );
   }
+
+  Future<void> delete(String key) => _box.delete(key);
 }
 
 class CachedJsonEntry<T> {

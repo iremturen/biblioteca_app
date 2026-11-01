@@ -4,6 +4,10 @@ import '../../../../../core/errors/result.dart';
 import '../models/user_profile.dart';
 
 abstract class ProfileRepository {
+  UserProfile? cachedProfile(String userId);
+
+  Future<void> clearCachedProfile(String userId);
+
   Future<Result<UserProfile>> loadProfile();
 
   Future<Result<UserProfile>> createProfile({

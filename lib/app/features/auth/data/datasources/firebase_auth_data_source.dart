@@ -56,4 +56,7 @@ class FirebaseAuthDataSource {
   }
 
   User? get currentUser => _firebaseAuth.currentUser;
+
+  Stream<String?> get userIds =>
+      _firebaseAuth.authStateChanges().map((user) => user?.uid);
 }

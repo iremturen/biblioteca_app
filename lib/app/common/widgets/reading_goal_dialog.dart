@@ -1,177 +1,175 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/constants/app_border_radius.dart';
+import '../../../core/constants/app_font_weight.dart';
+import '../../../core/constants/app_loading_size.dart';
+import '../../../core/constants/app_opacity.dart';
 import '../../../core/constants/app_spacing.dart';
-import '../../../core/constants/reading_goal_constants.dart';
+import '../../../core/models/custom_container_model.dart';
+import '../../../core/models/custom_icon_model.dart';
 import '../../../core/models/custom_text_model.dart';
+import '../../../core/widgets/custom_container.dart';
+import '../../../core/widgets/custom_icon.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
+import '../cubit/reading_goal_dialog_cubit.dart';
 import 'reading_goal_editor.dart';
 
-class ReadingGoalDialog extends StatefulWidget {
-  const ReadingGoalDialog._({required this.goal});
-
-  final int goal;
+class ReadingGoalDialog extends StatelessWidget {
+  const ReadingGoalDialog._();
 
   static Future<int?> show(BuildContext context, {required int goal}) {
     return showDialog<int>(
       context: context,
-      builder: (_) => ReadingGoalDialog._(goal: goal),
+      builder: (_) => BlocProvider(
+        create: (_) => ReadingGoalDialogCubit(goal),
+        child: const ReadingGoalDialog._(),
+      ),
     );
   }
 
   @override
-  State<ReadingGoalDialog> createState() => _ReadingGoalDialogState();
-}
-
-class _ReadingGoalDialogState extends State<ReadingGoalDialog> {
-  late int _goal = widget.goal;
-  late String _input = '${widget.goal}';
-  var _revision = 0;
-
-  bool get _isValid {
-    final value = int.tryParse(_input);
-    return value != null &&
-        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
-        value <= ReadingGoalConstants.maximumAnnualBookGoal;
-  }
-
-  void _selectGoal(int value) {
-    final goal = value
-        .clamp(
-          ReadingGoalConstants.minimumAnnualBookGoal,
-          ReadingGoalConstants.maximumAnnualBookGoal,
-        )
-        .toInt();
-    setState(() {
-      _goal = goal;
-      _input = '$goal';
-      _revision++;
-    });
-  }
-
-  void _updateInput(String input) {
-    final value = int.tryParse(input);
-    final isValid =
-        value != null &&
-        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
-        value <= ReadingGoalConstants.maximumAnnualBookGoal;
-    setState(() {
-      _input = input;
-      if (isValid) _goal = value;
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
-      child: SingleChildScrollView(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 380),
-          padding: EdgeInsets.all(AppSpacing.large.value),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: AppColors.borderGray.withValues(alpha: 0.8),
+    return BlocBuilder<ReadingGoalDialogCubit, ReadingGoalDialogState>(
+      builder: (context, state) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
+        child: SingleChildScrollView(
+          child: CustomContainer(
+            model: CustomContainerModel(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.dialogMaxWidth,
+              ),
+              padding: EdgeInsets.all(AppSpacing.large.value),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(
+                  AppBorderRadius.extraLarge.value,
+                ),
+                border: Border.all(
+                  color: AppColors.borderGray.withValues(
+                    alpha: AppOpacity.strong.value,
+                  ),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.charcoal.withValues(
+                      alpha: AppOpacity.subtle.value,
+                    ),
+                    blurRadius: AppSpacing.large.value,
+                    offset: Offset(0, AppSpacing.compact.value),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      const Spacer(),
+                      CustomIcon(
+                        model: CustomIconModel(
+                          icon: Icons.close_rounded,
+                          tooltip: AppStrings.libraryProgressCancel,
+                          color: AppColors.warmGray,
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                      ),
+                    ],
+                  ),
+                  CustomText(
+                    model: CustomTextModel(
+                      text: AppStrings.profileReadingGoalDialogTitle,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: AppColors.charcoal,
+                            fontWeight: AppFontWeight.bold.value,
+                          ),
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.small.value),
+                  CustomText(
+                    model: CustomTextModel(
+                      text: AppStrings.onboardingReadingGoalDescription,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.warmGray,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.medium.value),
+                  ReadingGoalEditor(
+                    input: state.input,
+                    inputRevision: state.inputRevision,
+                    goal: state.goal,
+                    isValid: state.isValid,
+                    decorated: false,
+                    onInputChanged: context
+                        .read<ReadingGoalDialogCubit>()
+                        .updateInput,
+                    onGoalSelected: context
+                        .read<ReadingGoalDialogCubit>()
+                        .selectGoal,
+                  ),
+                  SizedBox(height: AppSpacing.large.value),
+                  Row(
+                    spacing: AppSpacing.small.value,
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: Size.fromHeight(
+                              AppLoadingSize.large.value,
+                            ),
+                            foregroundColor: AppColors.charcoal,
+                            side: const BorderSide(color: AppColors.borderGray),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppBorderRadius.large.value,
+                              ),
+                            ),
+                          ),
+                          child: const CustomText(
+                            model: CustomTextModel(
+                              text: AppStrings.libraryProgressCancel,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: state.isValid
+                              ? () => Navigator.of(context).pop(state.goal)
+                              : null,
+                          style: FilledButton.styleFrom(
+                            minimumSize: Size.fromHeight(
+                              AppLoadingSize.large.value,
+                            ),
+                            backgroundColor: AppColors.terracotta,
+                            foregroundColor: AppColors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppBorderRadius.large.value,
+                              ),
+                            ),
+                          ),
+                          child: const CustomText(
+                            model: CustomTextModel(
+                              text: AppStrings.profileSave,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.charcoal.withValues(alpha: 0.12),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  const Spacer(),
-                  IconButton(
-                    tooltip: AppStrings.libraryProgressCancel,
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                    color: AppColors.warmGray,
-                  ),
-                ],
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.profileReadingGoalDialogTitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: AppColors.charcoal,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              SizedBox(height: AppSpacing.small.value),
-              CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.onboardingReadingGoalDescription,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(color: AppColors.warmGray),
-                ),
-              ),
-              SizedBox(height: AppSpacing.medium.value),
-              ReadingGoalEditor(
-                input: _input,
-                inputRevision: _revision,
-                goal: _goal,
-                isValid: _isValid,
-                decorated: false,
-                onInputChanged: _updateInput,
-                onGoalSelected: _selectGoal,
-              ),
-              SizedBox(height: AppSpacing.large.value),
-              Row(
-                spacing: AppSpacing.small.value,
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                        foregroundColor: AppColors.charcoal,
-                        side: const BorderSide(color: AppColors.borderGray),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      child: const CustomText(
-                        model: CustomTextModel(
-                          text: AppStrings.libraryProgressCancel,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: _isValid
-                          ? () => Navigator.of(context).pop(_goal)
-                          : null,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                        backgroundColor: AppColors.terracotta,
-                        foregroundColor: AppColors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      child: const CustomText(
-                        model: CustomTextModel(text: AppStrings.profileSave),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
           ),
         ),
       ),

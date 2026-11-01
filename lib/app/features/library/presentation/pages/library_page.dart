@@ -3,13 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
+import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -36,7 +39,7 @@ class LibraryPage extends StatelessWidget {
         final cubit = context.read<LibraryCubit>();
         final errorMessage = reviewState.errorMessage ?? state.errorMessage;
         if (state.status == LibraryLoadStatus.failure && state.books.isEmpty) {
-          return Scaffold(
+          return CustomScaffold(
             backgroundColor: AppColors.background,
             appBar: const CustomAppBar(
               model: CustomAppBarModel(
@@ -54,7 +57,7 @@ class LibraryPage extends StatelessWidget {
           );
         }
 
-        return Scaffold(
+        return CustomScaffold(
           backgroundColor: AppColors.background,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(
@@ -81,7 +84,7 @@ class LibraryPage extends StatelessWidget {
                     ),
                     sliver: SliverToBoxAdapter(
                       child: Column(
-                        spacing: AppSizes.spacingMedium,
+                        spacing: AppSpacing.large.value,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           LibraryStatsOverview(
@@ -119,7 +122,11 @@ class LibraryPage extends StatelessWidget {
                               alignment: Alignment.centerLeft,
                               child: TextButton.icon(
                                 onPressed: cubit.load,
-                                icon: const Icon(Icons.refresh_rounded),
+                                icon: const CustomIcon(
+                                  model: CustomIconModel(
+                                    icon: Icons.refresh_rounded,
+                                  ),
+                                ),
                                 label: const CustomText(
                                   model: CustomTextModel(
                                     text: AppStrings.profileRetry,

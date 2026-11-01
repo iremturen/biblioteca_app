@@ -23,4 +23,7 @@ abstract class AuthRepository {
   Future<Result<Unit>> deleteCurrentUser();
 
   AuthUser? get currentUser;
+
+  /// Emits the signed-in user id, then again whenever the account changes.
+  Stream<String?> get userIds;
 }

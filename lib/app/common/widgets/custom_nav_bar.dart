@@ -4,6 +4,8 @@ import 'package:biblioteca/core/utils/device_size.dart';
 import 'package:biblioteca/core/models/custom_bottom_nav_bar_model.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final CustomBottomNavBarModel model;
@@ -13,43 +15,51 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    return LiquidGlassTabBar(
-      items: [
-        for (final item in model.items)
-          LiquidGlassTabBarItem(
-            icon: item.icon,
-            selectedIcon: item.activeIcon,
-            label: item.label,
-          ),
-      ],
-      selectedIndex: model.currentIndex,
-      onChanged: model.onTap,
-      width: DeviceSize.bottomNavWidth(context),
-      height: AppSizes.navBarHeight,
-      margin: const EdgeInsets.only(bottom: AppSizes.navBarBottomMargin),
-      itemStyle: LiquidGlassTabItemStyle(
-        selectedColor: model.activeColor ?? AppColors.primary,
-        unselectedColor:
-            model.inactiveColor ??
-            colorScheme.onSurface.withValues(
-              alpha: AppSizes.navBarInactiveOpacity,
+    // The scaffold shrinks its body and clears the keyboard inset, so a
+    // bottom-aligned bar would rise with the keyboard. Shift it back by the
+    // raw inset so it stays on the screen edge, under the keyboard.
+    final view = View.of(context);
+    final keyboardInset = view.viewInsets.bottom / view.devicePixelRatio;
+    return Transform.translate(
+      offset: Offset(0, keyboardInset),
+      child: LiquidGlassTabBar(
+        items: [
+          for (final item in model.items)
+            LiquidGlassTabBarItem(
+              icon: item.icon,
+              selectedIcon: item.activeIcon,
+              label: item.label,
             ),
-        iconSize: AppSizes.navBarIconSize,
-      ),
-      pillStyle: const LiquidGlassTabPillStyle(
-        mode: LiquidGlassPillMode.impellerOnly,
-        animated: true,
-        color: AppColors.navPill,
-        blur: 3,
-      ),
-      style: LiquidGlassTabBar.defaultStyle.copyWith(
-        color: AppColors.glassBackground,
-        blur: 14,
-        refractionIndex: 1.015,
-        shadow: const LiquidGlassShadow(
-          blur: 12,
-          opacity: 0.16,
-          insideGlass: false,
+        ],
+        selectedIndex: model.currentIndex,
+        onChanged: model.onTap,
+        width: DeviceSize.bottomNavWidth(context),
+        height: AppSizes.navBarHeight,
+        margin: EdgeInsets.only(bottom: AppSpacing.compact.value),
+        itemStyle: LiquidGlassTabItemStyle(
+          selectedColor: model.activeColor ?? AppColors.primary,
+          unselectedColor:
+              model.inactiveColor ??
+              colorScheme.onSurface.withValues(
+                alpha: AppSizes.navBarInactiveOpacity,
+              ),
+          iconSize: AppSpacing.large.value,
+        ),
+        pillStyle: const LiquidGlassTabPillStyle(
+          mode: LiquidGlassPillMode.impellerOnly,
+          animated: true,
+          color: AppColors.navPill,
+          blur: AppSizes.navBarPillBlur,
+        ),
+        style: LiquidGlassTabBar.defaultStyle.copyWith(
+          color: AppColors.glassBackground,
+          blur: AppSpacing.medium.value,
+          refractionIndex: AppSizes.navBarRefractionIndex,
+          shadow: LiquidGlassShadow(
+            blur: AppSpacing.compact.value,
+            opacity: AppOpacity.light.value,
+            insideGlass: false,
+          ),
         ),
       ),
     );

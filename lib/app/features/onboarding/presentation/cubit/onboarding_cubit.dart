@@ -1,19 +1,35 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/errors/result.dart';
 import '../../../../../core/services/preferences_service.dart';
 import '../../../../../core/constants/reading_goal_constants.dart';
+import '../../../auth/domain/repositories/auth_repository.dart';
+import '../../../profile/domain/repositories/profile_repository.dart';
 import 'onboarding_state.dart';
 
 class OnboardingCubit extends Cubit<OnboardingState> {
-  OnboardingCubit(this._preferencesService)
-    : super(
-        OnboardingInitial(
-          annualReadingGoal: _preferencesService.annualReadingGoal,
-          annualReadingGoalInput: '${_preferencesService.annualReadingGoal}',
-        ),
-      );
+  OnboardingCubit(
+    PreferencesService preferencesService, {
+    AuthRepository? authRepository,
+    ProfileRepository? profileRepository,
+    bool rememberDeviceGoal = true,
+  }) : _preferencesService = preferencesService,
+       _authRepository = authRepository,
+       _profileRepository = profileRepository,
+       super(
+         OnboardingInitial(
+           annualReadingGoal: rememberDeviceGoal
+               ? preferencesService.annualReadingGoal
+               : ReadingGoalConstants.defaultAnnualBookGoal,
+           annualReadingGoalInput: rememberDeviceGoal
+               ? '${preferencesService.annualReadingGoal}'
+               : '${ReadingGoalConstants.defaultAnnualBookGoal}',
+         ),
+       );
 
   final PreferencesService _preferencesService;
+  final AuthRepository? _authRepository;
+  final ProfileRepository? _profileRepository;
 
   Future<void> checkOnboardingStatus() async {
     emit(
@@ -127,6 +143,23 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
     try {
       await _preferencesService.setAnnualReadingGoal(goal);
+      final user = _authRepository?.currentUser;
+      final profileRepository = _profileRepository;
+      if (user != null && profileRepository != null) {
+        final saved = await profileRepository.updateAnnualReadingGoal(goal);
+        if (saved case Error(:final failure)) {
+          emit(
+            OnboardingError(
+              failure,
+              annualReadingGoal: goal,
+              annualReadingGoalInput: '$goal',
+              annualGoalInputRevision: state.annualGoalInputRevision,
+            ),
+          );
+          return;
+        }
+        await _preferencesService.setReadingGoalForUser(user.id, goal);
+      }
       await _preferencesService.setOnboardingCompleted(true);
       emit(
         OnboardingCompleted(

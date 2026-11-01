@@ -132,6 +132,45 @@ void main() {
   );
 
   blocTest<SignUpCubit, SignUpState>(
+    'deletes the fresh account when the profile cannot be saved',
+    setUp: () {
+      when(
+        () => profileRepository.createProfile(
+          firstName: any(named: 'firstName'),
+          lastName: any(named: 'lastName'),
+          username: any(named: 'username'),
+        ),
+      ).thenAnswer((_) async => const Error(PermissionDeniedFailure()));
+    },
+    build: () => SignUpCubit(authRepository, profileRepository),
+    act: (cubit) => cubit.submit(
+      firstName: 'Ada',
+      lastName: 'Lovelace',
+      username: 'ada',
+      email: 'ada@mail.com',
+      password: 'secret',
+    ),
+    expect: () => [
+      isA<SignUpState>().having(
+        (state) => state.status,
+        'status',
+        SignUpStatus.loading,
+      ),
+      isA<SignUpState>()
+          .having((state) => state.status, 'status', SignUpStatus.failure)
+          .having(
+            (state) => state.errorMessage,
+            'errorMessage',
+            AppStrings.profilePermissionDenied,
+          ),
+    ],
+    verify: (_) {
+      verify(() => authRepository.deleteCurrentUser()).called(1);
+      verifyNever(() => authRepository.sendEmailVerification());
+    },
+  );
+
+  blocTest<SignUpCubit, SignUpState>(
     'deletes the fresh account when the username is taken',
     setUp: () {
       when(

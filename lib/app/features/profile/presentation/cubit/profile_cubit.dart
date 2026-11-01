@@ -13,50 +13,68 @@ import 'profile_state.dart';
 export 'profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(ProfileRepository repository, PreferencesService preferences)
-    : _repository = repository,
-      _preferences = preferences,
-      super(
-        ProfileState(
-          status: ProfileStatus.loading,
-          annualReadingGoal: preferences.annualReadingGoal,
-          annualGoalDraft: preferences.annualReadingGoal,
-        ),
-      ) {
+  ProfileCubit(
+    ProfileRepository repository,
+    PreferencesService preferences, {
+    String? userId,
+  }) : _repository = repository,
+       _preferences = preferences,
+       _userId = userId,
+       super(_initialState(repository, preferences, userId)) {
     load();
   }
 
   final ProfileRepository _repository;
   final PreferencesService _preferences;
+  final String? _userId;
+
+  static ProfileState _initialState(
+    ProfileRepository repository,
+    PreferencesService preferences,
+    String? userId,
+  ) {
+    final cached = userId == null ? null : repository.cachedProfile(userId);
+    if (cached != null) return ProfileState.fromProfile(cached);
+
+    final goal = _cachedGoal(preferences, userId);
+    return ProfileState(
+      status: ProfileStatus.loading,
+      annualReadingGoal: goal,
+      annualGoalDraft: goal,
+    );
+  }
+
+  static int _cachedGoal(PreferencesService preferences, String? userId) {
+    if (userId == null) return ReadingGoalConstants.defaultAnnualBookGoal;
+    return preferences.readingGoalForUser(userId) ??
+        ReadingGoalConstants.defaultAnnualBookGoal;
+  }
 
   Future<void> load() async {
-    emit(state.copyWith(status: ProfileStatus.loading, errorMessage: null));
+    final showingProfile = _hasProfile(state);
+    if (!showingProfile) {
+      emit(state.copyWith(status: ProfileStatus.loading, errorMessage: null));
+    }
 
     final result = await _repository.loadProfile();
     switch (result) {
       case Success(:final value):
-        final initialGoal =
-            value.annualReadingGoal ?? _preferences.annualReadingGoal;
-        emit(
-          ProfileState.fromProfile(
-            value,
-            fallbackAnnualReadingGoal: initialGoal,
-          ),
-        );
-        await _preferences.setAnnualReadingGoal(initialGoal);
+        final goal =
+            value.annualReadingGoal ??
+            ReadingGoalConstants.defaultAnnualBookGoal;
+        emit(ProfileState.fromProfile(value, fallbackAnnualReadingGoal: goal));
+        await _rememberGoal(goal);
         if (value.annualReadingGoal == null) {
-          final saved = await _repository.updateAnnualReadingGoal(initialGoal);
+          final saved = await _repository.updateAnnualReadingGoal(goal);
           if (isClosed) return;
           if (saved case Success(:final value)) {
             emit(
-              ProfileState.fromProfile(
-                value,
-                fallbackAnnualReadingGoal: initialGoal,
-              ),
+              ProfileState.fromProfile(value, fallbackAnnualReadingGoal: goal),
             );
           }
         }
       case Error(:final failure):
+        if (showingProfile) return;
         emit(
           state.copyWith(
             status: ProfileStatus.failure,
@@ -64,6 +82,13 @@ class ProfileCubit extends Cubit<ProfileState> {
           ),
         );
     }
+  }
+
+  bool _hasProfile(ProfileState value) {
+    return value.email.isNotEmpty ||
+        value.username.isNotEmpty ||
+        value.firstName.isNotEmpty ||
+        value.lastName.isNotEmpty;
   }
 
   Future<void> saveProfile({
@@ -137,7 +162,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await _repository.updateAnnualReadingGoal(nextGoal);
     switch (result) {
       case Success(:final value):
-        await _preferences.setAnnualReadingGoal(nextGoal);
+        await _rememberGoal(nextGoal);
         emit(
           ProfileState.fromProfile(
             value,
@@ -160,8 +185,13 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<bool> uploadPhoto(Uint8List bytes) async {
     if (bytes.isEmpty || state.isSaving || state.isUploadingPhoto) return false;
 
+    final previousPhotoBytes = state.photoBytes;
     emit(
-      state.copyWith(status: ProfileStatus.uploadingPhoto, errorMessage: null),
+      state.copyWith(
+        status: ProfileStatus.uploadingPhoto,
+        photoBytes: bytes,
+        errorMessage: null,
+      ),
     );
 
     final result = await _repository.updatePhoto(bytes);
@@ -173,11 +203,18 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(
           state.copyWith(
             status: ProfileStatus.failure,
+            photoBytes: previousPhotoBytes,
             errorMessage: _photoMessage(failure),
           ),
         );
         return false;
     }
+  }
+
+  Future<void> _rememberGoal(int goal) async {
+    final userId = _userId;
+    if (userId == null) return;
+    await _preferences.setReadingGoalForUser(userId, goal);
   }
 
   String _photoMessage(Failure failure) {

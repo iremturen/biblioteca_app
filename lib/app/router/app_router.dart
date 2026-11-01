@@ -21,6 +21,7 @@ import '../features/author_detail/presentation/pages/author_detail_page.dart';
 import '../common/domain/models/book_summary.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
+import '../features/profile/domain/repositories/profile_repository.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
@@ -161,7 +162,12 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.readingGoalSetup,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<OnboardingCubit>(),
+          create: (_) => OnboardingCubit(
+            getIt<PreferencesService>(),
+            authRepository: getIt<AuthRepository>(),
+            profileRepository: getIt<ProfileRepository>(),
+            rememberDeviceGoal: false,
+          ),
           child: ReadingGoalSetupPage(
             onCompleted: () => context.go(AppRoutes.home),
           ),

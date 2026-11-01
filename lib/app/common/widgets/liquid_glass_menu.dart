@@ -8,6 +8,9 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 typedef LiquidGlassMenuTriggerBuilder =
     Widget Function(BuildContext context, MenuController controller);
@@ -44,8 +47,10 @@ class LiquidGlassMenu extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
           border: Border.all(
-            color: AppColors.borderGray.withValues(alpha: 0.8),
-            width: 0.8,
+            color: AppColors.borderGray.withValues(
+              alpha: AppOpacity.strong.value,
+            ),
+            width: AppBorderWidth.normal.value,
           ),
         ),
         child: LiquidGlassLite(
@@ -53,18 +58,18 @@ class LiquidGlassMenu extends StatelessWidget {
             cornerRadius: AppBorderRadius.extraLarge.value,
           ),
           specular: const LiquidGlassLight.specular(
-            thickness: 6,
-            intensity: 1.35,
+            thickness: AppSizes.menuSpecularThickness,
+            intensity: AppSizes.menuSpecularIntensity,
             color: Colors.white,
           ),
-          glow: const LiquidGlassLight.glow(
-            thickness: 12,
-            intensity: 0.7,
+          glow: LiquidGlassLight.glow(
+            thickness: AppSpacing.compact.value,
+            intensity: AppOpacity.muted.value,
             color: Colors.white,
           ),
-          borderAlpha: 0.9,
-          blur: 18,
-          magnification: 1.04,
+          borderAlpha: AppOpacity.high.value,
+          blur: AppSpacing.medium.value,
+          magnification: AppSizes.menuMagnification,
           color: AppColors.menuGlass,
           child: SizedBox(
             width: menuWidth,
@@ -103,7 +108,9 @@ class LiquidGlassMenuItem extends StatelessWidget {
   Widget build(BuildContext context) => MenuItemButton(
     onPressed: onPressed,
     style: ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(Size.fromHeight(38)),
+      minimumSize: const WidgetStatePropertyAll(
+        Size.fromHeight(AppSizes.menuItemHeight),
+      ),
       padding: WidgetStatePropertyAll(
         EdgeInsets.symmetric(horizontal: AppSpacing.small.value),
       ),
@@ -123,7 +130,7 @@ class LiquidGlassMenuItem extends StatelessWidget {
     child: Row(
       spacing: AppSpacing.small.value,
       children: [
-        if (icon != null) Icon(icon, size: 18),
+        if (icon != null) Icon(icon, size: AppFontSize.medium.value),
         Expanded(
           child: CustomText(
             model: CustomTextModel(

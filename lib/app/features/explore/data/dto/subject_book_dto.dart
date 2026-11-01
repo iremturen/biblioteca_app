@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/utils/json_values.dart';
+import '../../../../common/utils/open_library_ids.dart';
 import '../../../../common/utils/open_library_cover_url.dart';
 
 part 'subject_book_dto.freezed.dart';
@@ -24,9 +25,7 @@ Map<String, dynamic> _normalizeSubjectBook(Map<String, dynamic> json) {
         final key = author['key'];
         if (key is String) {
           keys.add(
-            key.startsWith('/authors/')
-                ? key.substring('/authors/'.length)
-                : key,
+            OpenLibraryIds.withoutPrefix(key, OpenLibraryIds.authorPrefix),
           );
         }
       }
@@ -58,9 +57,7 @@ abstract class SubjectBookDto with _$SubjectBookDto {
       _$SubjectBookDtoFromJson(_normalizeSubjectBook(json));
 
   BookSummary toEntity() {
-    final id = key.startsWith('/works/')
-        ? key.substring('/works/'.length)
-        : key;
+    final id = OpenLibraryIds.withoutPrefix(key, OpenLibraryIds.workPrefix);
     return BookSummary(
       workId: id,
       title: title,

@@ -10,7 +10,9 @@ import '../../../core/models/custom_text_field_model.dart';
 import '../../../core/widgets/custom_icon.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class CustomSearchBar extends StatefulWidget {
   const CustomSearchBar({
@@ -29,14 +31,6 @@ class CustomSearchBar extends StatefulWidget {
 }
 
 class _CustomSearchBarState extends State<CustomSearchBar> {
-  static const _focusShadowOpacity = 0.12;
-  static const _glassRefractionIndex = 1.015;
-  static const _focusAnimationDuration = Duration(milliseconds: 180);
-  static const _focusShadowBlurRadius = 8.0;
-  static const _glassBlur = 14.0;
-  static const _glassShadowBlur = 10.0;
-  static const _glassShadowOpacity = 0.12;
-
   final _focusNode = FocusNode();
   final _controller = TextEditingController();
 
@@ -53,7 +47,9 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
     return ListenableBuilder(
       listenable: _focusNode,
       builder: (context, _) => AnimatedContainer(
-        duration: _focusAnimationDuration,
+        duration: const Duration(
+          milliseconds: AppSizes.searchFocusAnimationMilliseconds,
+        ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(
@@ -68,9 +64,9 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
               ? [
                   BoxShadow(
                     color: AppColors.primary.withValues(
-                      alpha: _focusShadowOpacity,
+                      alpha: AppOpacity.subtle.value,
                     ),
-                    blurRadius: _focusShadowBlurRadius,
+                    blurRadius: AppSpacing.small.value,
                   ),
                 ]
               : const [],
@@ -85,11 +81,11 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                   cornerRadius: radius - AppBorderWidth.normal.value,
                 ),
                 color: AppColors.glassBackground,
-                blur: _glassBlur,
-                refractionIndex: _glassRefractionIndex,
-                shadow: const LiquidGlassShadow(
-                  blur: _glassShadowBlur,
-                  opacity: _glassShadowOpacity,
+                blur: AppSpacing.medium.value,
+                refractionIndex: AppSizes.searchGlassRefractionIndex,
+                shadow: LiquidGlassShadow(
+                  blur: AppSpacing.compact.value,
+                  opacity: AppOpacity.subtle.value,
                   insideGlass: false,
                 ),
               ),

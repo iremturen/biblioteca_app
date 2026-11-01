@@ -3,6 +3,7 @@ import 'package:biblioteca/core/constants/app_font_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
@@ -28,7 +29,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return CustomScaffold(
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           backgroundColor: theme.colorScheme.primary,
@@ -61,16 +62,17 @@ class HomePage extends StatelessWidget {
                     )
                     .length;
 
-                return ListView(
+                return SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(
-                    AppSizes.pagePadding,
-                    AppSizes.pagePadding,
-                    AppSizes.pagePadding,
+                    AppSpacing.large.value,
+                    AppSpacing.large.value,
+                    AppSpacing.large.value,
                     AppSizes.navBarContentClearance +
                         MediaQuery.viewPaddingOf(context).bottom,
                   ),
-                  children: [
-                    Column(
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: AppSpacing.large.value,
                       children: [
@@ -159,7 +161,7 @@ class HomePage extends StatelessWidget {
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 );
               },
             );

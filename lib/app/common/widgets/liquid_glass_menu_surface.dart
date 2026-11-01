@@ -3,6 +3,10 @@ import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../core/constants/app_border_radius.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class LiquidGlassMenuSurface extends StatelessWidget {
   const LiquidGlassMenuSurface({super.key, required this.child});
@@ -15,12 +19,17 @@ class LiquidGlassMenuSurface extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: AppColors.white, width: 1.5),
+        border: Border.all(
+          color: AppColors.white,
+          width: AppBorderWidth.normal.value,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.18),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
+            color: Colors.black.withValues(
+              alpha: AppOpacity.light.value,
+            ),
+            blurRadius: AppSpacing.medium.value,
+            offset: Offset(0, AppSpacing.small.value),
           ),
         ],
       ),
@@ -30,23 +39,23 @@ class LiquidGlassMenuSurface extends StatelessWidget {
             cornerRadius: radius,
           ),
           specular: const LiquidGlassLight.specular(
-            thickness: 7,
-            intensity: 1.7,
+            thickness: AppSizes.menuSurfaceSpecularThickness,
+            intensity: AppSizes.menuSurfaceSpecularIntensity,
             color: Colors.white,
           ),
-          glow: const LiquidGlassLight.glow(
-            thickness: 14,
-            intensity: 0.9,
+          glow: LiquidGlassLight.glow(
+            thickness: AppSpacing.medium.value,
+            intensity: AppOpacity.high.value,
             color: Colors.white,
           ),
-          refractionIndex: 1.12,
-          refractionWidth: 16,
-          magnification: 1.05,
-          blur: 20,
+          refractionIndex: AppSizes.menuSurfaceRefractionIndex,
+          refractionWidth: AppSpacing.medium.value,
+          magnification: AppSizes.menuSurfaceMagnification,
+          blur: AppSizes.menuSurfaceBlur,
           color: AppColors.menuSurface,
           shadow: LiquidGlassShadow(
-            blur: 14,
-            opacity: 0.2,
+            blur: AppSpacing.medium.value,
+            opacity: AppOpacity.light.value,
             cornerRadius: radius,
             insideGlass: false,
           ),

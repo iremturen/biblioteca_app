@@ -6,11 +6,15 @@ import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_container_model.dart';
+import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_container.dart';
+import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class AnnualReadingGoalCard extends StatelessWidget {
   const AnnualReadingGoalCard({
@@ -52,7 +56,9 @@ class AnnualReadingGoalCard extends StatelessWidget {
                 ),
                 fontSize: AppFontSize.medium.value,
                 fontWeight: AppFontWeight.medium.value,
-                color: AppColors.white.withValues(alpha: 0.82),
+                color: AppColors.white.withValues(
+                  alpha: AppOpacity.strong.value,
+                ),
               ),
             ),
             CustomText(
@@ -99,7 +105,10 @@ class AnnualReadingGoalCard extends StatelessWidget {
                 ),
                 CustomText(
                   model: CustomTextModel(
-                    text: '$percent%',
+                    text: AppStrings.percentValue.replaceAll(
+                      '{value}',
+                      '$percent',
+                    ),
                     fontSize: AppFontSize.large.value,
                     fontWeight: AppFontWeight.bold.value,
                     color: AppColors.white,
@@ -115,7 +124,9 @@ class AnnualReadingGoalCard extends StatelessWidget {
                 value: progress,
                 minHeight: AppSpacing.small.value,
                 color: AppColors.mustardGold,
-                backgroundColor: AppColors.white.withValues(alpha: 0.28),
+                backgroundColor: AppColors.white.withValues(
+                  alpha: AppSizes.homeGoalTrackOpacity,
+                ),
               ),
             ),
             Row(
@@ -128,7 +139,9 @@ class AnnualReadingGoalCard extends StatelessWidget {
                       text:
                           '$booksCompleted ${AppStrings.homeReadingGoalCompleted}',
                       fontSize: AppFontSize.small.value,
-                      color: AppColors.white.withValues(alpha: 0.88),
+                      color: AppColors.white.withValues(
+                        alpha: AppOpacity.high.value,
+                      ),
                     ),
                   ),
                 ),
@@ -139,7 +152,9 @@ class AnnualReadingGoalCard extends StatelessWidget {
                           ? AppStrings.homeReadingGoalReached
                           : '$booksRemaining ${AppStrings.homeReadingGoalRemaining}',
                       fontSize: AppFontSize.small.value,
-                      color: AppColors.white.withValues(alpha: 0.88),
+                      color: AppColors.white.withValues(
+                        alpha: AppOpacity.high.value,
+                      ),
                       textAlign: TextAlign.end,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -152,10 +167,12 @@ class AnnualReadingGoalCard extends StatelessWidget {
               Row(
                 spacing: AppSpacing.small.value,
                 children: [
-                  Icon(
-                    CupertinoIcons.scope,
-                    size: AppFontSize.medium.value,
-                    color: AppColors.mustardGold,
+                  CustomIcon(
+                    model: CustomIconModel(
+                      icon: CupertinoIcons.scope,
+                      size: AppFontSize.medium.value,
+                      color: AppColors.mustardGold,
+                    ),
                   ),
                   CustomText(
                     model: CustomTextModel(

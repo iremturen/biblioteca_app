@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
@@ -47,7 +46,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       username: username,
     );
     if (created case Error(:final failure)) {
-      if (failure is UsernameTakenFailure) await _deleteFreshAccount();
+      await _deleteFreshAccount();
       emit(
         SignUpState(
           status: SignUpStatus.failure,

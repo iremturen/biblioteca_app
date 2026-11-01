@@ -94,9 +94,8 @@ abstract class LibraryBookDto with _$LibraryBookDto {
     Map<String, dynamic> data,
   ) {
     final shelfName = data['shelf'] as String?;
-    final shelf = LibraryShelfStatus.values.any(
-      (status) => status.name == shelfName,
-    )
+    final shelf =
+        LibraryShelfStatus.values.any((status) => status.name == shelfName)
         ? shelfName
         : LibraryShelfStatus.wantToRead.name;
     final currentPage = intOrNull(data['currentPage']) ?? 0;

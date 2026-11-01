@@ -10,6 +10,7 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/custom_chip.dart';
 import 'book_detail_section.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class BookDetailSubjects extends StatelessWidget {
   const BookDetailSubjects({super.key, required this.subjects});
@@ -34,8 +35,8 @@ class BookDetailSubjects extends StatelessWidget {
     return BookDetailSection(
       title: AppStrings.bookDetailSubjects,
       child: Wrap(
-        spacing: AppSizes.bookDetailSubjectChipSpacing,
-        runSpacing: AppSizes.bookDetailSubjectChipSpacing,
+        spacing: AppSpacing.extraSmall.value,
+        runSpacing: AppSpacing.extraSmall.value,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (final subject in subjects.take(
@@ -43,7 +44,9 @@ class BookDetailSubjects extends StatelessWidget {
           ))
             CustomChip(
               label: subject,
-              backgroundColor: AppColors.terracotta.withValues(alpha: 0.12),
+              backgroundColor: AppColors.terracotta.withValues(
+                alpha: AppOpacity.subtle.value,
+              ),
               textColor: AppColors.terracotta,
               borderColor: AppColors.terracotta,
               fontSize: AppFontSize.tiny,
@@ -85,9 +88,10 @@ class BookDetailSubjects extends StatelessWidget {
       builder: (context) => SafeArea(
         child: Padding(
           padding: EdgeInsets.all(AppSpacing.large.value),
-          child: ListView(
-            children: [
-              Column(
+          child: SingleChildScrollView(
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppSpacing.medium.value,
                 children: [
@@ -99,13 +103,13 @@ class BookDetailSubjects extends StatelessWidget {
                     ),
                   ),
                   Wrap(
-                    spacing: AppSizes.bookDetailSubjectChipSpacing,
-                    runSpacing: AppSizes.bookDetailSubjectChipSpacing,
+                    spacing: AppSpacing.extraSmall.value,
+                    runSpacing: AppSpacing.extraSmall.value,
                     children: subjects.map((value) {
                       return CustomChip(
                         label: value,
                         backgroundColor: AppColors.terracotta.withValues(
-                          alpha: 0.12,
+                          alpha: AppOpacity.subtle.value,
                         ),
                         textColor: AppColors.terracotta,
                         borderColor: AppColors.terracotta,
@@ -115,7 +119,7 @@ class BookDetailSubjects extends StatelessWidget {
                   ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
       ),

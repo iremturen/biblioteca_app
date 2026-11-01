@@ -55,17 +55,9 @@ class CustomChip extends StatelessWidget {
                 horizontal: AppSpacing.small.value,
                 vertical: AppSpacing.tiny.value,
               ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: AppSpacing.small.value,
-            children: [
-              if (leadingIcon != null)
-                Icon(
-                  leadingIcon,
-                  size: AppFontSize.small.value,
-                  color: textColor,
-                ),
-              CustomText(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final labelText = CustomText(
                 model: CustomTextModel(
                   text: label,
                   fontSize: fontSize.value,
@@ -74,14 +66,30 @@ class CustomChip extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              if (trailingIcon != null)
-                Icon(
-                  trailingIcon,
-                  size: AppFontSize.small.value,
-                  color: textColor,
-                ),
-            ],
+              );
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSpacing.small.value,
+                children: [
+                  if (leadingIcon != null)
+                    Icon(
+                      leadingIcon,
+                      size: AppFontSize.small.value,
+                      color: textColor,
+                    ),
+                  if (constraints.maxWidth.isFinite)
+                    Flexible(child: labelText)
+                  else
+                    labelText,
+                  if (trailingIcon != null)
+                    Icon(
+                      trailingIcon,
+                      size: AppFontSize.small.value,
+                      color: textColor,
+                    ),
+                ],
+              );
+            },
           ),
         ),
       ),
