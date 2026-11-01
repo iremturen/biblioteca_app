@@ -16,6 +16,12 @@ typedef LiquidGlassMenuTriggerBuilder =
     Widget Function(BuildContext context, MenuController controller);
 
 class LiquidGlassMenu extends StatelessWidget {
+  final double menuWidth;
+  final AlignmentGeometry? alignment;
+  final Offset alignmentOffset;
+  final List<Widget> menuChildren;
+  final LiquidGlassMenuTriggerBuilder triggerBuilder;
+
   const LiquidGlassMenu({
     super.key,
     required this.menuWidth,
@@ -25,19 +31,13 @@ class LiquidGlassMenu extends StatelessWidget {
     this.alignmentOffset = Offset.zero,
   });
 
-  final double menuWidth;
-  final AlignmentGeometry? alignment;
-  final Offset alignmentOffset;
-  final List<Widget> menuChildren;
-  final LiquidGlassMenuTriggerBuilder triggerBuilder;
-
   @override
   Widget build(BuildContext context) => MenuAnchor(
     alignmentOffset: alignmentOffset,
     style: MenuStyle(
       alignment: alignment,
-      backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-      shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+      backgroundColor: const WidgetStatePropertyAll(AppColors.transparent),
+      shadowColor: const WidgetStatePropertyAll(AppColors.transparent),
       elevation: const WidgetStatePropertyAll(0),
       padding: const WidgetStatePropertyAll(EdgeInsets.zero),
     ),
@@ -91,6 +91,11 @@ class LiquidGlassMenu extends StatelessWidget {
 }
 
 class LiquidGlassMenuItem extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final Color color;
+
   const LiquidGlassMenuItem({
     super.key,
     required this.label,
@@ -98,11 +103,6 @@ class LiquidGlassMenuItem extends StatelessWidget {
     this.icon,
     this.color = AppColors.charcoal,
   });
-
-  final String label;
-  final VoidCallback? onPressed;
-  final IconData? icon;
-  final Color color;
 
   @override
   Widget build(BuildContext context) => MenuItemButton(

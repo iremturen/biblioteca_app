@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 abstract final class AppColors {
   AppColors._();
 
+  static const Color transparent = Colors.transparent;
   static const Color background = Color(0xFFFCFBF7);
   static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color(0xFF000000);
 
   // Primary
   static const Color primary = Color(0xFF176B58);

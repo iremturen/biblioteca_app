@@ -1,31 +1,35 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/result.dart';
-import '../../../../../core/services/preferences_service.dart';
-import '../../../../../core/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/features/onboarding/data/services/onboarding_preferences_service.dart';
+import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
+import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
 import 'onboarding_state.dart';
 
 class OnboardingCubit extends Cubit<OnboardingState> {
   OnboardingCubit(
-    PreferencesService preferencesService, {
+    OnboardingPreferencesService onboardingPreferences,
+    ReadingGoalPreferencesService readingGoalPreferences, {
     this.authRepository,
     this.profileRepository,
     bool rememberDeviceGoal = true,
-  }) : _preferencesService = preferencesService,
+  }) : _onboardingPreferences = onboardingPreferences,
+       _readingGoalPreferences = readingGoalPreferences,
        super(
          OnboardingInitial(
            annualReadingGoal: rememberDeviceGoal
-               ? preferencesService.annualReadingGoal
+               ? readingGoalPreferences.annualReadingGoal
                : ReadingGoalConstants.defaultAnnualBookGoal,
            annualReadingGoalInput: rememberDeviceGoal
-               ? '${preferencesService.annualReadingGoal}'
+               ? '${readingGoalPreferences.annualReadingGoal}'
                : '${ReadingGoalConstants.defaultAnnualBookGoal}',
          ),
        );
 
-  final PreferencesService _preferencesService;
+  final OnboardingPreferencesService _onboardingPreferences;
+  final ReadingGoalPreferencesService _readingGoalPreferences;
   final AuthRepository? authRepository;
   final ProfileRepository? profileRepository;
 
@@ -39,7 +43,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     );
 
     try {
-      if (_preferencesService.onboardingCompleted) {
+      if (_onboardingPreferences.onboardingCompleted) {
         emit(
           OnboardingCompleted(
             annualReadingGoal: state.annualReadingGoal,
@@ -50,8 +54,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       } else {
         emit(
           OnboardingRequired(
-            annualReadingGoal: _preferencesService.annualReadingGoal,
-            annualReadingGoalInput: '${_preferencesService.annualReadingGoal}',
+            annualReadingGoal: _readingGoalPreferences.annualReadingGoal,
+            annualReadingGoalInput: '${_readingGoalPreferences.annualReadingGoal}',
           ),
         );
       }
@@ -82,7 +86,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       ),
     );
     try {
-      await _preferencesService.setAnnualReadingGoal(goal);
+      await _readingGoalPreferences.setAnnualReadingGoal(goal);
     } catch (error) {
       if (!isClosed) {
         emit(
@@ -113,7 +117,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     if (!isValid) return;
 
     try {
-      await _preferencesService.setAnnualReadingGoal(value);
+      await _readingGoalPreferences.setAnnualReadingGoal(value);
     } catch (error) {
       if (!isClosed) {
         emit(
@@ -140,7 +144,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     );
 
     try {
-      await _preferencesService.setAnnualReadingGoal(goal);
+      await _readingGoalPreferences.setAnnualReadingGoal(goal);
       final user = authRepository?.currentUser;
       final profileRepository = this.profileRepository;
       if (user != null && profileRepository != null) {
@@ -156,9 +160,9 @@ class OnboardingCubit extends Cubit<OnboardingState> {
           );
           return;
         }
-        await _preferencesService.setReadingGoalForUser(user.id, goal);
+        await _readingGoalPreferences.setReadingGoalForUser(user.id, goal);
       }
-      await _preferencesService.setOnboardingCompleted(true);
+      await _onboardingPreferences.setOnboardingCompleted(true);
       emit(
         OnboardingCompleted(
           annualReadingGoal: goal,

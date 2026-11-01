@@ -3,7 +3,7 @@ import 'package:biblioteca/app/features/settings/data/datasources/settings_data_
 import 'package:biblioteca/app/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
-import 'package:biblioteca/core/services/preferences_service.dart';
+import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -11,7 +11,7 @@ class MockSettingsDataSource extends Mock implements SettingsDataSource {}
 
 class MockProfileRepository extends Mock implements ProfileRepository {}
 
-class MockPreferencesService extends Mock implements PreferencesService {}
+class MockPreferencesService extends Mock implements ReadingGoalPreferencesService {}
 
 void main() {
   late MockSettingsDataSource dataSource;

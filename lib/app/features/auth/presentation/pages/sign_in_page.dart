@@ -9,7 +9,7 @@ import '../../../../../core/models/custom_button_model.dart';
 import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_field_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/utils/app_validators.dart';
+import '../../../../../core/utils/form_validators.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
@@ -135,14 +135,14 @@ class _SignInPageState extends State<SignInPage> {
                                     icon: CupertinoIcons.mail,
                                   ),
                                 ),
-                                validator: AppValidators.validateEmail,
+                                validator: FormValidators.validateEmail,
                               ),
                             ),
                             AuthPasswordField(
                               controller: _passwordController,
                               label: AppStrings.password,
                               hint: AppStrings.passwordHint,
-                              validator: AppValidators.validateSignInPassword,
+                              validator: FormValidators.validateSignInPassword,
                               textInputAction: TextInputAction.done,
                               onSubmitted: (_) => _submit(),
                             ),

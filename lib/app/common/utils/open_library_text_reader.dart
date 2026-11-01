@@ -1,4 +1,3 @@
-/// Reads Open Library text values returned as a string or `{value: ...}` map.
 String? readOpenLibraryText(Object? raw) {
   final String value;
   if (raw is String) {

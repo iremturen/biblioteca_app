@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
-import '../../../../../core/services/preferences_service.dart';
+import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../domain/repositories/profile_repository.dart';
 import 'profile_state.dart';
@@ -15,7 +15,7 @@ export 'profile_state.dart';
 class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit(
     ProfileRepository repository,
-    PreferencesService preferences, {
+    ReadingGoalPreferencesService preferences, {
     String? userId,
   }) : _repository = repository,
        _preferences = preferences,
@@ -25,12 +25,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   final ProfileRepository _repository;
-  final PreferencesService _preferences;
+  final ReadingGoalPreferencesService _preferences;
   final String? _userId;
 
   static ProfileState _initialState(
     ProfileRepository repository,
-    PreferencesService preferences,
+    ReadingGoalPreferencesService preferences,
     String? userId,
   ) {
     final cached = userId == null ? null : repository.cachedProfile(userId);
@@ -44,7 +44,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  static int _cachedGoal(PreferencesService preferences, String? userId) {
+  static int _cachedGoal(ReadingGoalPreferencesService preferences, String? userId) {
     if (userId == null) return ReadingGoalConstants.defaultAnnualBookGoal;
     return preferences.readingGoalForUser(userId) ??
         ReadingGoalConstants.defaultAnnualBookGoal;

@@ -1,6 +1,3 @@
-/// Text used by core validation and error mapping.
-///
-/// Keep these messages here so core does not depend on app presentation code.
 abstract final class CoreStrings {
   CoreStrings._();
 

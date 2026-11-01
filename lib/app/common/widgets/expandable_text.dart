@@ -12,6 +12,14 @@ import '../constants/app_strings.dart';
 import '../cubit/expandable_text_cubit.dart';
 
 class ExpandableText extends StatelessWidget {
+  final String text;
+  final int maxLines;
+  final AppFontSize fontSize;
+  final double lineHeight;
+  final Color? textColor;
+  final bool? expanded;
+  final ValueChanged<bool>? onExpandedChanged;
+
   const ExpandableText({
     super.key,
     required this.text,
@@ -22,14 +30,6 @@ class ExpandableText extends StatelessWidget {
     this.expanded,
     this.onExpandedChanged,
   });
-
-  final String text;
-  final int maxLines;
-  final AppFontSize fontSize;
-  final double lineHeight;
-  final Color? textColor;
-  final bool? expanded;
-  final ValueChanged<bool>? onExpandedChanged;
 
   @override
   Widget build(BuildContext context) {

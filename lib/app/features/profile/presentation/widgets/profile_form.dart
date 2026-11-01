@@ -4,7 +4,7 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_button_model.dart';
 import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/utils/app_validators.dart';
+import '../../../../../core/utils/form_validators.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text_field.dart';
@@ -61,7 +61,7 @@ class ProfileForm extends StatelessWidget {
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.person),
               ),
-              validator: AppValidators.validateFirstName,
+              validator: FormValidators.validateFirstName,
               onChanged: onFirstNameChanged,
             ),
           ),
@@ -77,7 +77,7 @@ class ProfileForm extends StatelessWidget {
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.person),
               ),
-              validator: AppValidators.validateLastName,
+              validator: FormValidators.validateLastName,
               onChanged: onLastNameChanged,
             ),
           ),
@@ -93,7 +93,7 @@ class ProfileForm extends StatelessWidget {
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.person),
               ),
-              validator: AppValidators.validateUsername,
+              validator: FormValidators.validateUsername,
               onChanged: onUsernameChanged,
               onSubmitted: (_) => onSave(),
             ),

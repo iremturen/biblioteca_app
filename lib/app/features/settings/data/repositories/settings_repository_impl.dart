@@ -1,5 +1,5 @@
 import '../../../../../core/errors/result.dart';
-import '../../../../../core/services/preferences_service.dart';
+import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../datasources/settings_data_source.dart';
@@ -13,7 +13,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   final SettingsDataSource _dataSource;
   final ProfileRepository _profileRepository;
-  final PreferencesService _preferences;
+  final ReadingGoalPreferencesService _preferences;
 
   @override
   Future<void> signOut() async {

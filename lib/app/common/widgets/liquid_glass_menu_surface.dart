@@ -25,7 +25,7 @@ class LiquidGlassMenuSurface extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(
+            color: AppColors.black.withValues(
               alpha: AppOpacity.light.value,
             ),
             blurRadius: AppSpacing.medium.value,

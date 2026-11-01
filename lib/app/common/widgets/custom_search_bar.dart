@@ -17,16 +17,16 @@ import '../constants/app_strings.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class CustomSearchBar extends StatefulWidget {
+  final ValueChanged<String> onChanged;
+  final String hintText;
+  final double? verticalPadding;
+
   const CustomSearchBar({
     super.key,
     required this.onChanged,
     this.hintText = AppStrings.exploreSearchHint,
     this.verticalPadding,
   });
-
-  final ValueChanged<String> onChanged;
-  final String hintText;
-  final double? verticalPadding;
 
   @override
   State<CustomSearchBar> createState() => _CustomSearchBarState();

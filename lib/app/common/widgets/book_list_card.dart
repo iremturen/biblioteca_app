@@ -13,18 +13,17 @@ import '../constants/app_strings.dart';
 import '../domain/models/book_summary.dart';
 import 'book_cover.dart';
 
-/// Displays a book's cover, title, author, and publication year in a tappable row.
 class BookListCard extends StatelessWidget {
+  final BookSummary book;
+  final VoidCallback onTap;
+  final String? fallbackAuthorName;
+
   const BookListCard({
     super.key,
     required this.book,
     required this.onTap,
     this.fallbackAuthorName,
   });
-
-  final BookSummary book;
-  final VoidCallback onTap;
-  final String? fallbackAuthorName;
 
   @override
   Widget build(BuildContext context) {

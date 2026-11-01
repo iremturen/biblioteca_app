@@ -2,12 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'goal_book_illustration.dart';
+
 import '../../../core/constants/app_border_radius.dart';
 import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_loading_size.dart';
 import '../../../core/constants/app_font_weight.dart';
 import '../../../core/constants/app_spacing.dart';
-import '../../../core/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import '../../../core/models/custom_container_model.dart';
 import '../../../core/models/custom_icon_model.dart';
 import '../../../core/models/custom_text_field_model.dart';
@@ -22,6 +24,14 @@ import '../constants/app_strings.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class ReadingGoalEditor extends StatelessWidget {
+  final String input;
+  final int inputRevision;
+  final int goal;
+  final bool isValid;
+  final ValueChanged<String> onInputChanged;
+  final ValueChanged<int> onGoalSelected;
+  final bool decorated;
+
   const ReadingGoalEditor({
     super.key,
     required this.input,
@@ -33,16 +43,6 @@ class ReadingGoalEditor extends StatelessWidget {
     this.decorated = true,
   });
 
-  final String input;
-  final int inputRevision;
-  final int goal;
-  final bool isValid;
-  final ValueChanged<String> onInputChanged;
-  final ValueChanged<int> onGoalSelected;
-  final bool decorated;
-
-  static const double _bookWidth = AppSizes.readingGoalBookWidth;
-  static const double _bookHeight = AppSizes.readingGoalBookHeight;
   static final double _stepButtonSize = AppLoadingSize.large.value;
   static const double _numberFieldWidth = AppSizes.readingGoalFieldWidth;
 
@@ -58,9 +58,9 @@ class ReadingGoalEditor extends StatelessWidget {
     final canDecrease = goal > ReadingGoalConstants.minimumAnnualBookGoal;
     final canIncrease = goal < ReadingGoalConstants.maximumAnnualBookGoal;
     final content = Column(
+      spacing: AppSpacing.medium.value,
       children: [
-        const _GoalBook(),
-        SizedBox(height: AppSpacing.medium.value),
+        const GoalBookIllustration(),
         CustomText(
           model: CustomTextModel(
             text: AppStrings.readingGoalCardLabel,
@@ -69,7 +69,6 @@ class ReadingGoalEditor extends StatelessWidget {
             color: AppColors.warmGray,
           ),
         ),
-        SizedBox(height: AppSpacing.small.value),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: AppSpacing.small.value,
@@ -174,119 +173,18 @@ class ReadingGoalEditor extends StatelessWidget {
   }
 }
 
-class _GoalBook extends StatelessWidget {
-  const _GoalBook();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: ReadingGoalEditor._bookWidth + AppSpacing.medium.value,
-      height: ReadingGoalEditor._bookHeight,
-      child: Stack(
-        alignment: Alignment.bottomCenter,
-        children: [
-          Positioned(
-            left: 0,
-            bottom: AppSpacing.extraSmall.value,
-            child: Transform.rotate(
-              angle: -AppSizes.readingGoalBookTilt,
-              child: CustomContainer(
-                model: CustomContainerModel(
-                  width:
-                      ReadingGoalEditor._bookWidth -
-                      AppSpacing.small.value,
-                  height:
-                      ReadingGoalEditor._bookHeight -
-                      AppSpacing.compact.value,
-                  decoration: BoxDecoration(
-                    color: AppColors.softSage,
-                    borderRadius: BorderRadius.circular(
-                      AppBorderRadius.medium.value,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          CustomContainer(
-            model: CustomContainerModel(
-              width: ReadingGoalEditor._bookWidth,
-              height: ReadingGoalEditor._bookHeight,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(
-                  AppBorderRadius.medium.value,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(
-                      alpha: AppOpacity.light.value,
-                    ),
-                    blurRadius: AppSpacing.medium.value,
-                    offset: Offset(0, AppSpacing.small.value),
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  const Positioned(
-                    left: 0,
-                    top: 0,
-                    bottom: 0,
-                    child: CustomContainer(
-                      model: CustomContainerModel(
-                        width: AppSizes.readingGoalSpineWidth,
-                        decoration: BoxDecoration(
-                          color: AppColors.welcomeDeepGreen,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: AppSpacing.compact.value,
-                    left: 0,
-                    right: 0,
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: CustomContainer(
-                        model: CustomContainerModel(
-                          width: AppSpacing.small.value,
-                          height: AppSizes.readingGoalBookmarkHeight,
-                          decoration: BoxDecoration(
-                            color: AppColors.mustardGold,
-                            borderRadius: BorderRadius.vertical(
-                              bottom: Radius.circular(
-                                AppBorderRadius.small.value,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _GoalStepButton extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+  final bool enabled;
+  final VoidCallback onPressed;
+
   const _GoalStepButton({
     required this.icon,
     required this.tooltip,
     required this.enabled,
     required this.onPressed,
   });
-
-  final IconData icon;
-  final String tooltip;
-  final bool enabled;
-  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/services/preferences_service.dart';
+import 'package:biblioteca/app/features/onboarding/data/services/onboarding_preferences_service.dart';
+import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../di/injection_container.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
 import '../features/auth/presentation/cubit/email_verification_cubit.dart';
@@ -43,7 +44,7 @@ abstract final class AppRouter {
     initialLocation: AppRoutes.home,
     redirect: (context, state) {
       final onboardingCompleted =
-          getIt<PreferencesService>().onboardingCompleted;
+          getIt<OnboardingPreferencesService>().onboardingCompleted;
       final user = getIt<AuthRepository>().currentUser;
       final isAuthenticated = user != null && user.emailVerified;
       final location = state.matchedLocation;
@@ -163,7 +164,8 @@ abstract final class AppRouter {
         path: AppRoutes.readingGoalSetup,
         builder: (context, state) => BlocProvider(
           create: (_) => OnboardingCubit(
-            getIt<PreferencesService>(),
+            getIt<OnboardingPreferencesService>(),
+            getIt<ReadingGoalPreferencesService>(),
             authRepository: getIt<AuthRepository>(),
             profileRepository: getIt<ProfileRepository>(),
             rememberDeviceGoal: false,

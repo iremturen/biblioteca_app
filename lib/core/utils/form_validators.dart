@@ -1,7 +1,7 @@
 import '../constants/core_strings.dart';
 
-abstract final class AppValidators {
-  AppValidators._();
+abstract final class FormValidators {
+  FormValidators._();
 
   static const int minPasswordLength = 6;
   static const int minUsernameLength = 3;

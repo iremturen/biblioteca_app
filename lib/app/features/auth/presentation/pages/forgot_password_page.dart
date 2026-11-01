@@ -9,7 +9,7 @@ import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/utils/app_validators.dart';
+import '../../../../../core/utils/form_validators.dart';
 import '../../../../../core/widgets/custom_button.dart';
 import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text_field.dart';
@@ -117,7 +117,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                   icon: CupertinoIcons.mail,
                                 ),
                               ),
-                              validator: AppValidators.validateEmail,
+                              validator: FormValidators.validateEmail,
                             ),
                           ),
                           BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(

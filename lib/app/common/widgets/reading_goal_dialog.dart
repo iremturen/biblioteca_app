@@ -15,7 +15,7 @@ import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
-import '../cubit/reading_goal_dialog_cubit.dart';
+import '../../features/profile/presentation/cubit/reading_goal_dialog_cubit.dart';
 import 'reading_goal_editor.dart';
 
 class ReadingGoalDialog extends StatelessWidget {
@@ -65,6 +65,7 @@ class ReadingGoalDialog extends StatelessWidget {
                 ],
               ),
               child: Column(
+                spacing: AppSpacing.medium.value,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
@@ -91,7 +92,6 @@ class ReadingGoalDialog extends StatelessWidget {
                           ),
                     ),
                   ),
-                  SizedBox(height: AppSpacing.small.value),
                   CustomText(
                     model: CustomTextModel(
                       text: AppStrings.onboardingReadingGoalDescription,
@@ -101,7 +101,6 @@ class ReadingGoalDialog extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: AppSpacing.medium.value),
                   ReadingGoalEditor(
                     input: state.input,
                     inputRevision: state.inputRevision,
@@ -115,7 +114,6 @@ class ReadingGoalDialog extends StatelessWidget {
                         .read<ReadingGoalDialogCubit>()
                         .selectGoal,
                   ),
-                  SizedBox(height: AppSpacing.large.value),
                   Row(
                     spacing: AppSpacing.small.value,
                     children: [

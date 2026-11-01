@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../../core/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 
 part 'onboarding_state.freezed.dart';
 

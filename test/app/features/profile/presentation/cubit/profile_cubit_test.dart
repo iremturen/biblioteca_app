@@ -4,17 +4,17 @@ import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/profile/domain/models/user_profile.dart';
 import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
 import 'package:biblioteca/app/features/profile/presentation/cubit/profile_cubit.dart';
-import 'package:biblioteca/core/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
-import 'package:biblioteca/core/services/preferences_service.dart';
+import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockProfileRepository extends Mock implements ProfileRepository {}
 
-class MockPreferencesService extends Mock implements PreferencesService {}
+class MockPreferencesService extends Mock implements ReadingGoalPreferencesService {}
 
 void main() {
   late MockProfileRepository repository;

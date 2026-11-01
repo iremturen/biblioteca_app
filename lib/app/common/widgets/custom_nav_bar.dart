@@ -16,9 +16,6 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    // The scaffold shrinks its body and clears the keyboard inset, so a
-    // bottom-aligned bar would rise with the keyboard. Shift it back by the
-    // raw inset so it stays on the screen edge, under the keyboard.
     final view = View.of(context);
     final keyboardInset = view.viewInsets.bottom / view.devicePixelRatio;
     final barShape = LiquidGlassShape.continuousRoundedRectangle(

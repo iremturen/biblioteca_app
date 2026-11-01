@@ -6,7 +6,8 @@ import 'package:get_it/get_it.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/services/preferences_service.dart';
+import '../features/onboarding/data/services/onboarding_preferences_service.dart';
+import '../features/profile/data/services/reading_goal_preferences_service.dart';
 import '../../core/services/json_cache_store.dart';
 import '../features/auth/data/datasources/firebase_auth_data_source.dart';
 import '../features/auth/data/repositories/auth_repository_impl.dart';
@@ -60,9 +61,11 @@ final GetIt getIt = GetIt.instance;
 const _installationInitializedKey = 'installationInitialized';
 
 Future<void> setupDependencies() async {
+  // Yerel ayarları ve önbelleği başlat.
   final sharedPreferences = await SharedPreferences.getInstance();
-  final preferencesService = PreferencesService(sharedPreferences);
-  await _discardOrphanedAuthSession(sharedPreferences, preferencesService);
+  final onboardingPreferences = OnboardingPreferencesService(sharedPreferences);
+  final readingGoalPreferences = ReadingGoalPreferencesService(sharedPreferences);
+  await _discardOrphanedAuthSession(sharedPreferences, onboardingPreferences);
 
   await Hive.initFlutter();
   final apiCacheBox = await Hive.openBox<String>('api_cache');
@@ -70,13 +73,15 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<JsonCacheStore>(
     () => JsonCacheStore(apiCacheBox),
   );
-  getIt.registerSingleton<PreferencesService>(preferencesService);
+  getIt.registerSingleton<OnboardingPreferencesService>(onboardingPreferences);
+  getIt.registerSingleton<ReadingGoalPreferencesService>(readingGoalPreferences);
 
   getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   getIt.registerLazySingleton<FirebaseFirestore>(
     () => FirebaseFirestore.instance,
   );
 
+  // Profil ve kimlik doğrulama katmanlarını birbirine bağla.
   getIt.registerLazySingleton<ProfileDataSource>(
     () => ProfileDataSource(getIt<FirebaseAuth>(), getIt<FirebaseFirestore>()),
   );
@@ -99,16 +104,17 @@ Future<void> setupDependencies() async {
       getIt<ProfileRepository>(),
     ),
   );
+  // Ekranlarda kullanılacak Cubit'leri kaydet.
   getIt.registerFactory<ProfileCubit>(
     () => ProfileCubit(
       getIt<ProfileRepository>(),
-      getIt<PreferencesService>(),
+      getIt<ReadingGoalPreferencesService>(),
       userId: getIt<AuthRepository>().currentUser?.id,
     ),
   );
 
   getIt.registerFactory<OnboardingCubit>(
-    () => OnboardingCubit(getIt<PreferencesService>()),
+    () => OnboardingCubit(getIt<OnboardingPreferencesService>(), getIt<ReadingGoalPreferencesService>()),
   );
   getIt.registerFactory<SignInCubit>(
     () => SignInCubit(getIt<AuthRepository>()),
@@ -124,7 +130,7 @@ Future<void> setupDependencies() async {
   );
   getIt.registerFactory<MainNavigationCubit>(MainNavigationCubit.new);
 
-  // Explore
+  // Explore için HTTP istemcisini ve veri katmanlarını kaydet.
   getIt.registerLazySingleton<Dio>(() {
     final dio = Dio(
       BaseOptions(
@@ -161,7 +167,7 @@ Future<void> setupDependencies() async {
     () => ExploreCubit(getIt<ExploreRepository>()),
   );
 
-  // Book detail
+  // Kitap detayı veri katmanlarını kaydet.
   getIt.registerLazySingleton<BookDetailRemoteDataSource>(
     () => BookDetailRemoteDataSource(getIt<Dio>()),
   );
@@ -181,7 +187,7 @@ Future<void> setupDependencies() async {
     () => BookDetailCubit(getIt<BookDetailRepository>()),
   );
 
-  // Author detail
+  // Yazar detayı veri katmanlarını kaydet.
   getIt.registerLazySingleton<AuthorDetailRemoteDataSource>(
     () => AuthorDetailRemoteDataSource(getIt<Dio>()),
   );
@@ -202,7 +208,7 @@ Future<void> setupDependencies() async {
         AuthorDetailCubit(getIt<AuthorDetailRepository>(), reference),
   );
 
-  // My Library
+  // Kullanıcının kitaplığı veri katmanlarını kaydet.
   getIt.registerLazySingleton<LibraryRemoteDataSource>(
     () => LibraryRemoteDataSource(
       getIt<FirebaseAuth>(),
@@ -219,7 +225,7 @@ Future<void> setupDependencies() async {
     ),
   );
 
-  // Reviews for books in the user's library.
+  // Kitap değerlendirmeleri veri katmanlarını kaydet.
   getIt.registerLazySingleton<ReviewRemoteDataSource>(
     () => ReviewRemoteDataSource(
       getIt<FirebaseAuth>(),
@@ -233,7 +239,7 @@ Future<void> setupDependencies() async {
     () => ReviewCubit(getIt<ReviewRepository>()),
   );
 
-  // Settings
+  // Ayarlar veri katmanlarını kaydet.
   getIt.registerLazySingleton<SettingsDataSource>(
     () => SettingsDataSource(getIt<FirebaseAuth>()),
   );
@@ -241,7 +247,7 @@ Future<void> setupDependencies() async {
     () => SettingsRepositoryImpl(
       getIt<SettingsDataSource>(),
       getIt<ProfileRepository>(),
-      getIt<PreferencesService>(),
+      getIt<ReadingGoalPreferencesService>(),
     ),
   );
   getIt.registerFactory<SettingsCubit>(
@@ -251,16 +257,14 @@ Future<void> setupDependencies() async {
 
 Future<void> _discardOrphanedAuthSession(
   SharedPreferences sharedPreferences,
-  PreferencesService preferencesService,
+  OnboardingPreferencesService onboardingPreferences,
 ) async {
   final installationInitialized =
       sharedPreferences.getBool(_installationInitializedKey) ?? false;
   if (installationInitialized) return;
 
-  // Firebase Auth can survive an iOS reinstall through Keychain. When local
-  // onboarding state is gone, discard that orphaned session so the app starts
-  // as a signed-out installation again. Keep sessions during app upgrades.
-  if (!preferencesService.onboardingCompleted) {
+  // Yeniden kurulumda kalmış olabilecek eski oturumu temizle.
+  if (!onboardingPreferences.onboardingCompleted) {
     if (FirebaseAuth.instance.currentUser != null) {
       await FirebaseAuth.instance.signOut();
     }

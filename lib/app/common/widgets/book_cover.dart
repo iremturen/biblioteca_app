@@ -11,6 +11,20 @@ import '../../../core/widgets/custom_loading.dart';
 import '../constants/app_colors.dart';
 
 class BookCover extends StatelessWidget {
+  final String? imageUrl;
+  final double borderRadius;
+  final double? width;
+  final double? height;
+  final IconData icon;
+  final double? iconSize;
+  final Color? iconColor;
+  final Color? backgroundColor;
+  final Color? placeholderBorderColor;
+  final List<BoxShadow>? boxShadow;
+  final bool showLoadingIndicator;
+  final double? loadingSize;
+  final VoidCallback? onTap;
+
   const BookCover({
     super.key,
     required this.imageUrl,
@@ -27,20 +41,6 @@ class BookCover extends StatelessWidget {
     this.loadingSize,
     this.onTap,
   });
-
-  final String? imageUrl;
-  final double borderRadius;
-  final double? width;
-  final double? height;
-  final IconData icon;
-  final double? iconSize;
-  final Color? iconColor;
-  final Color? backgroundColor;
-  final Color? placeholderBorderColor;
-  final List<BoxShadow>? boxShadow;
-  final bool showLoadingIndicator;
-  final double? loadingSize;
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {

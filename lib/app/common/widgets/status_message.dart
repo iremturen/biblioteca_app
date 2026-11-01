@@ -6,8 +6,13 @@ import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_strings.dart';
 
-/// Displays a centered status message with an optional retry or custom action.
 class StatusMessage extends StatelessWidget {
+  final String message;
+  final VoidCallback? onRetry;
+  final String retryLabel;
+  final Widget? action;
+  final Color? messageColor;
+
   const StatusMessage({
     super.key,
     required this.message,
@@ -16,12 +21,6 @@ class StatusMessage extends StatelessWidget {
     this.action,
     this.messageColor,
   });
-
-  final String message;
-  final VoidCallback? onRetry;
-  final String retryLabel;
-  final Widget? action;
-  final Color? messageColor;
 
   @override
   Widget build(BuildContext context) {

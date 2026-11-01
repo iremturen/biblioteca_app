@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 
 class ReadingGoalDialogState {
   const ReadingGoalDialogState({
