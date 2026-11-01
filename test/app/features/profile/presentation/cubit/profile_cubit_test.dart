@@ -181,9 +181,10 @@ void main() {
     },
     expect: () => [
       ProfileState.fromProfile(profile),
-      ProfileState.fromProfile(
-        profile,
-      ).copyWith(status: ProfileStatus.uploadingPhoto),
+      ProfileState.fromProfile(profile).copyWith(
+        status: ProfileStatus.uploadingPhoto,
+        photoBytes: Uint8List.fromList(const [9]),
+      ),
       ProfileState.fromProfile(
         UserProfile(
           firstName: profile.firstName,
@@ -215,9 +216,10 @@ void main() {
     },
     expect: () => [
       ProfileState.fromProfile(profile),
-      ProfileState.fromProfile(
-        profile,
-      ).copyWith(status: ProfileStatus.uploadingPhoto),
+      ProfileState.fromProfile(profile).copyWith(
+        status: ProfileStatus.uploadingPhoto,
+        photoBytes: Uint8List.fromList(const [9]),
+      ),
       ProfileState.fromProfile(profile).copyWith(
         status: ProfileStatus.failure,
         errorMessage: AppStrings.profilePhotoTooLarge,

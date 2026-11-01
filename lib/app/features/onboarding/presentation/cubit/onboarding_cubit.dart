@@ -10,12 +10,10 @@ import 'onboarding_state.dart';
 class OnboardingCubit extends Cubit<OnboardingState> {
   OnboardingCubit(
     PreferencesService preferencesService, {
-    AuthRepository? authRepository,
-    ProfileRepository? profileRepository,
+    this.authRepository,
+    this.profileRepository,
     bool rememberDeviceGoal = true,
   }) : _preferencesService = preferencesService,
-       _authRepository = authRepository,
-       _profileRepository = profileRepository,
        super(
          OnboardingInitial(
            annualReadingGoal: rememberDeviceGoal
@@ -28,8 +26,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
        );
 
   final PreferencesService _preferencesService;
-  final AuthRepository? _authRepository;
-  final ProfileRepository? _profileRepository;
+  final AuthRepository? authRepository;
+  final ProfileRepository? profileRepository;
 
   Future<void> checkOnboardingStatus() async {
     emit(
@@ -143,8 +141,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
     try {
       await _preferencesService.setAnnualReadingGoal(goal);
-      final user = _authRepository?.currentUser;
-      final profileRepository = _profileRepository;
+      final user = authRepository?.currentUser;
+      final profileRepository = this.profileRepository;
       if (user != null && profileRepository != null) {
         final saved = await profileRepository.updateAnnualReadingGoal(goal);
         if (saved case Error(:final failure)) {
