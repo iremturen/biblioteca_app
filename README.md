@@ -4,18 +4,18 @@ Biblioteca, kitap keşfetme ve kişisel okuma takibini tek bir Flutter uygulamas
 
 ## Case gereksinimleri
 
-| # | Özellik |
-| --- | --- |
-| 1 | Kayıt ve giriş
-| 2 | Keşfet
-| 3 | Arama
-| 4 | Kitap detayı
-| 5 | Yazar detayı
-| 6 | Okuma rafları
-| 7 | Okuma ilerlemesi
-| 8 | Puan ve not
-| 9 | Yıllık hedef
-| 10 | Profil ve hesap
+| # | Özellik | Gereksinim |
+| --- | --- | --- |
+| 1 | Kayıt ve giriş | E-posta/şifre ile kayıt ve giriş, şifre sıfırlama; uygulama yeniden açılınca oturum korunmalı. |
+| 2 | Keşfet | Trend kitaplar ve en az üç konu bazlı kitap rafı gösterilmeli. |
+| 3 | Arama | Başlık ve yazar araması; yazarken debounce ve sonuçlarda sayfalama olmalı. |
+| 4 | Kitap detayı | Kapak, yazar, açıklama, konu etiketleri ve ilk yayın yılı gösterilmeli; yazara dokununca yazar sayfası açılmalı. |
+| 5 | Yazar detayı | Fotoğraf, biyografi ve yazarın eserleri gösterilmeli. |
+| 6 | Okuma rafları | “Okumak istiyorum”, “Okuyorum” ve “Okudum” rafları olmalı; kitap rafı değiştirilebilmeli. |
+| 7 | Okuma ilerlemesi | Sayfa veya yüzde ilerlemesi güncellenmeli; bitiş tarihi otomatik kaydedilmeli. |
+| 8 | Puan ve not | 1–5 yıldız ve kişisel not kaydedilmeli; not yalnızca kullanıcıya görünmeli. |
+| 9 | Yıllık hedef | Hedef belirlenmeli ve tamamlanan kitap sayısına göre ilerleme gösterilmeli. |
+| 10 | Profil ve hesap | Kullanıcı adı, avatar ve temel istatistikler; çıkış ve hesap silme olmalı. |
 
 
 ## Mimari
