@@ -6,6 +6,7 @@ import 'settings_state.dart';
 
 export 'settings_state.dart';
 
+/// Ayarlar ekranının işlemlerini ve state geçişlerini yönetir.
 class SettingsCubit extends Cubit<SettingsState> {
   SettingsCubit(this._settingsRepository) : super(const SettingsState());
 

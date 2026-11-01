@@ -1,6 +1,7 @@
 import '../../../../../../core/services/json_cache_store.dart';
 import '../../dto/book_detail_dto.dart';
 
+/// Kitap detayı verilerini yerel önbellekten okur ve yazar.
 class BookDetailLocalDataSource {
   const BookDetailLocalDataSource(this._cacheStore);
 

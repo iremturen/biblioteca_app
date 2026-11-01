@@ -2,6 +2,7 @@ import '../../../../common/domain/models/book_summary.dart';
 
 enum LibraryShelfStatus { wantToRead, reading, finished }
 
+/// Kitaplık alanında kullanılan temel iş modelidir.
 class LibraryBook {
   const LibraryBook({
     required this.book,

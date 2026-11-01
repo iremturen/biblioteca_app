@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/device_size_constants.dart';
 
+/// Ekran ölçülerini okuyup içerik ve menü genişliklerini hesaplar.
 abstract final class DeviceSize {
   static Size screenSize(BuildContext context) => MediaQuery.sizeOf(context);
 

@@ -1,5 +1,6 @@
 import '../value_equality.dart';
 
+/// Birden fazla feature tarafından kullanılan kitap özetini taşır.
 class BookSummary {
   final String workId;
   final String title;

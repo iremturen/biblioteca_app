@@ -1,3 +1,4 @@
+/// Yazar detayı alanında kullanılan temel iş modelidir.
 class AuthorReference {
   const AuthorReference({required this.authorId, required this.name});
 

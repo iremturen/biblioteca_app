@@ -37,6 +37,7 @@ import '../features/onboarding/presentation/pages/reading_goal_setup_page.dart';
 import '../common/constants/app_routes.dart';
 import '../common/constants/app_strings.dart';
 
+/// Uygulama rotalarını, sayfa sağlayıcılarını ve erişim yönlendirmelerini tanımlar.
 abstract final class AppRouter {
   AppRouter._();
 

@@ -8,6 +8,7 @@ import '../../domain/models/book_review.dart';
 import '../../domain/repositories/review_repository.dart';
 import '../datasources/review_remote_data_source.dart';
 
+/// Kitap değerlendirme verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class ReviewRepositoryImpl implements ReviewRepository {
   const ReviewRepositoryImpl(this._remote);
 

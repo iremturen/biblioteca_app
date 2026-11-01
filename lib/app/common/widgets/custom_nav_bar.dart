@@ -8,6 +8,7 @@ import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
+/// Uygulamanın cam efektli alt gezinme çubuğunu oluşturur.
 class CustomBottomNavBar extends StatelessWidget {
   final CustomBottomNavBarModel model;
 

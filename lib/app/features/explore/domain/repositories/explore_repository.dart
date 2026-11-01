@@ -4,6 +4,7 @@ import '../models/subject_books_page.dart';
 import '../models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
 
+/// Keşif verilerine erişim işlemlerinin sözleşmesini tanımlar.
 abstract class ExploreRepository {
   Future<Result<List<BookSummary>>> loadTrendingBooks(
     TrendingPeriod period, {

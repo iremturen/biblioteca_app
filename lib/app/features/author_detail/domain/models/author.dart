@@ -1,3 +1,4 @@
+/// Yazar detayı alanında kullanılan temel iş modelidir.
 class Author {
   const Author({
     required this.authorId,

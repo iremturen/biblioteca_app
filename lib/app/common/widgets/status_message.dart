@@ -6,6 +6,7 @@ import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_strings.dart';
 
+/// Yükleniyor, boş veya hata durumları için açıklama gösterir.
 class StatusMessage extends StatelessWidget {
   final String message;
   final VoidCallback? onRetry;

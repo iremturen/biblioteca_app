@@ -9,6 +9,7 @@ import '../../domain/models/library_book.dart';
 import '../../domain/repositories/library_repository.dart';
 import '../datasources/library_remote_data_source.dart';
 
+/// Kitaplık verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class LibraryRepositoryImpl implements LibraryRepository {
   const LibraryRepositoryImpl(this._remote);
 

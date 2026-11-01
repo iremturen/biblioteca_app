@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Onboarding tercihlerini yerel depolamada yönetir.
 class OnboardingPreferencesService {
   const OnboardingPreferencesService(this._preferences);
 

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import '../../../../../core/errors/result.dart';
 import '../models/user_profile.dart';
 
+/// Profil verilerine erişim işlemlerinin sözleşmesini tanımlar.
 abstract class ProfileRepository {
   UserProfile? cachedProfile(String userId);
 

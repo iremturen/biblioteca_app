@@ -8,6 +8,7 @@ import '../../domain/models/book_detail.dart';
 import '../../domain/repositories/book_detail_repository.dart';
 import '../datasources/book_detail_data_source.dart';
 
+/// Kitap detayı verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class BookDetailRepositoryImpl implements BookDetailRepository {
   const BookDetailRepositoryImpl(this._dataSource);
 

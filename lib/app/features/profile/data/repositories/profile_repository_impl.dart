@@ -11,6 +11,7 @@ import '../../domain/repositories/profile_repository.dart';
 import '../datasources/local/profile_local_data_source.dart';
 import '../datasources/profile_data_source.dart';
 
+/// Profil verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class ProfileRepositoryImpl implements ProfileRepository {
   ProfileRepositoryImpl(this._dataSource, this._local);
 

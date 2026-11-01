@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import '../../../../common/domain/value_equality.dart';
 
+/// Profil alanında kullanılan temel iş modelidir.
 class UserProfile {
   const UserProfile({
     required this.firstName,

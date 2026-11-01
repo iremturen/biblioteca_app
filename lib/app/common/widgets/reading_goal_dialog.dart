@@ -18,6 +18,7 @@ import '../constants/app_strings.dart';
 import '../../features/profile/presentation/cubit/reading_goal_dialog_cubit.dart';
 import 'reading_goal_editor.dart';
 
+/// Okuma hedefi düzenleme akışını diyalog içinde gösterir.
 class ReadingGoalDialog extends StatelessWidget {
   const ReadingGoalDialog._();
 

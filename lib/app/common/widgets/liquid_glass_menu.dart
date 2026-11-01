@@ -15,6 +15,7 @@ import 'package:biblioteca/core/constants/app_opacity.dart';
 typedef LiquidGlassMenuTriggerBuilder =
     Widget Function(BuildContext context, MenuController controller);
 
+/// Cam görünümlü açılır menü ve tetikleyicisini oluşturur.
 class LiquidGlassMenu extends StatelessWidget {
   final double menuWidth;
   final AlignmentGeometry? alignment;
@@ -90,6 +91,7 @@ class LiquidGlassMenu extends StatelessWidget {
   );
 }
 
+/// Cam menü içinde ikonlu veya metinli bir eylem satırı sunar.
 class LiquidGlassMenuItem extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;

@@ -2,6 +2,7 @@ import 'package:biblioteca/core/models/custom_icon_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+/// İkonu isteğe bağlı dokunma davranışıyla gösterir.
 class CustomIcon extends StatelessWidget {
   final CustomIconModel model;
 

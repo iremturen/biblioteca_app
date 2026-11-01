@@ -8,6 +8,7 @@ enum LibraryLoadStatus { initial, loading, success, empty, failure }
 
 enum LibraryFilter { all, wantToRead, reading, finished }
 
+/// Kitaplık ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class LibraryState with _$LibraryState {
   const LibraryState._();

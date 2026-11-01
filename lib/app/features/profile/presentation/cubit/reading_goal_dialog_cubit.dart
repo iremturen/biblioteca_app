@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 
+/// Profil ekranında gösterilecek verileri ve durumları taşır.
 class ReadingGoalDialogState {
   const ReadingGoalDialogState({
     required this.goal,
@@ -21,6 +22,7 @@ class ReadingGoalDialogState {
   }
 }
 
+/// Profil ekranının işlemlerini ve state geçişlerini yönetir.
 class ReadingGoalDialogCubit extends Cubit<ReadingGoalDialogState> {
   ReadingGoalDialogCubit(int goal)
     : super(ReadingGoalDialogState(goal: goal, input: '$goal'));

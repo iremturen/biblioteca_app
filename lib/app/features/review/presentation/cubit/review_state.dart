@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'review_state.freezed.dart';
 
+/// Kitap değerlendirme ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class ReviewState with _$ReviewState {
   const factory ReviewState({

@@ -1,3 +1,4 @@
+/// Open Library anahtarlarından work ve author öneklerini ayıklar.
 abstract final class OpenLibraryIds {
   OpenLibraryIds._();
 

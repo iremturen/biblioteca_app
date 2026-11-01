@@ -23,6 +23,7 @@ import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
+/// Yıllık hedef değerini yazma veya artırıp azaltma ile düzenletir.
 class ReadingGoalEditor extends StatelessWidget {
   final String input;
   final int inputRevision;

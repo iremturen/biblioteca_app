@@ -8,6 +8,7 @@ import '../../../core/widgets/custom_container.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 
+/// Okuma hedefi kartındaki kitap illüstrasyonunu çizer.
 class GoalBookIllustration extends StatelessWidget {
   const GoalBookIllustration({super.key});
 

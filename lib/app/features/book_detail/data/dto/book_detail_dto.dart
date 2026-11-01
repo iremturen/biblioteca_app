@@ -60,6 +60,7 @@ int? _firstPositiveId(Object? raw) {
   return null;
 }
 
+/// Kitap detayı verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class BookDetailDto with _$BookDetailDto {
   const BookDetailDto._();

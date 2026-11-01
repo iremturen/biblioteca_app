@@ -10,6 +10,7 @@ import 'features/review/presentation/cubit/review_cubit.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
+/// Uygulamanın kök widget ağacını, tema ve genel sağlayıcılarla kurar.
 class App extends StatelessWidget {
   const App({super.key});
 

@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 
+/// Profil tercihlerini yerel depolamada yönetir.
 class ReadingGoalPreferencesService {
   const ReadingGoalPreferencesService(this._preferences);
 

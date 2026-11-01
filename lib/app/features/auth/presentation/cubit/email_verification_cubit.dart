@@ -8,6 +8,7 @@ import 'email_verification_state.dart';
 
 export 'email_verification_state.dart';
 
+/// Kimlik doğrulama ekranının işlemlerini ve state geçişlerini yönetir.
 class EmailVerificationCubit extends Cubit<EmailVerificationState> {
   EmailVerificationCubit(this._authRepository)
     : super(const EmailVerificationState());

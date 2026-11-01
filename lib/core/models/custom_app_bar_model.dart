@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomAppBar başlık, ikon ve görünüm ayarlarını taşır.
 class CustomAppBarModel {
   final String? title;
   final Widget? titleWidget;

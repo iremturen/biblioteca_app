@@ -16,6 +16,7 @@ List<TrendingBookDto> _trendingBooks(Object? raw) {
       .toList();
 }
 
+/// Keşif verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class BookSearchPageDto with _$BookSearchPageDto {
   const BookSearchPageDto._();

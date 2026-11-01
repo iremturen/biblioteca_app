@@ -16,6 +16,7 @@ import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
+/// Arama metni girişi ve arama etkileşimlerini sağlar.
 class CustomSearchBar extends StatefulWidget {
   final ValueChanged<String> onChanged;
   final String hintText;

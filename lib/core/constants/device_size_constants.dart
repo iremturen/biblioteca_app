@@ -1,3 +1,4 @@
+/// Ekran genişliği eşiklerini ve içerik sınırlarını tutar.
 abstract final class DeviceSizeConstants {
   static const double compactWidthBreakpoint = 360;
   static const double tabletWidthBreakpoint = 560;

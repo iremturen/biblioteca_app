@@ -8,6 +8,7 @@ import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
+/// İçeriğin arkasında cam efektli yüzey oluşturur.
 class LiquidGlassMenuSurface extends StatelessWidget {
   const LiquidGlassMenuSurface({super.key, required this.child});
 

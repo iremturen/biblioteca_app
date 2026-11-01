@@ -6,6 +6,7 @@ import '../../dto/book_search_page_dto.dart';
 import '../../dto/subject_book_dto.dart';
 import '../../dto/trending_book_dto.dart';
 
+/// Keşif verilerini yerel önbellekten okur ve yazar.
 class ExploreLocalDataSource {
   ExploreLocalDataSource(this._cacheStore);
 

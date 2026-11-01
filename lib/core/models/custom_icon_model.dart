@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomIcon simge ve etkileşim ayarlarını taşır.
 class CustomIconModel {
   final IconData? icon;
   final double? size;

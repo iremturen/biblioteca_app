@@ -6,6 +6,7 @@ part 'onboarding_state.freezed.dart';
 
 const _defaultGoalInput = '${ReadingGoalConstants.defaultAnnualBookGoal}';
 
+/// Onboarding ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class OnboardingState with _$OnboardingState {
   const OnboardingState._();

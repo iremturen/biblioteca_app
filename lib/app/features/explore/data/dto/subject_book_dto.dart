@@ -41,6 +41,7 @@ Map<String, dynamic> _normalizeSubjectBook(Map<String, dynamic> json) {
   };
 }
 
+/// Keşif verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class SubjectBookDto with _$SubjectBookDto {
   const SubjectBookDto._();
@@ -68,6 +69,7 @@ abstract class SubjectBookDto with _$SubjectBookDto {
   }
 }
 
+/// Keşif verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class SubjectBooksPageDto with _$SubjectBooksPageDto {
   const SubjectBooksPageDto._();

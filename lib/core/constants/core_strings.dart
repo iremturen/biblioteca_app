@@ -1,3 +1,4 @@
+/// Core doğrulama ve hata akışlarında kullanılan metinleri tutar.
 abstract final class CoreStrings {
   CoreStrings._();
 

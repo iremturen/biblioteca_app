@@ -8,6 +8,7 @@ import '../../domain/repositories/explore_repository.dart';
 import '../datasources/explore_data_source.dart';
 import '../dto/subject_book_dto.dart';
 
+/// Keşif verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class ExploreRepositoryImpl implements ExploreRepository {
   final ExploreDataSource _dataSource;
 

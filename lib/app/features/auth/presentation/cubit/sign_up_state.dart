@@ -4,6 +4,7 @@ part 'sign_up_state.freezed.dart';
 
 enum SignUpStatus { initial, loading, success, failure }
 
+/// Kimlik doğrulama ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class SignUpState with _$SignUpState {
   const SignUpState._();

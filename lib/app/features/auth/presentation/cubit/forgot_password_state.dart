@@ -4,6 +4,7 @@ part 'forgot_password_state.freezed.dart';
 
 enum ForgotPasswordStatus { initial, loading, success, failure }
 
+/// Kimlik doğrulama ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class ForgotPasswordState with _$ForgotPasswordState {
   const ForgotPasswordState._();

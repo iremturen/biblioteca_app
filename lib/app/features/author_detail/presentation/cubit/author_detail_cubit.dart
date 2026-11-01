@@ -9,6 +9,7 @@ import '../../domain/repositories/author_detail_repository.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import 'author_detail_state.dart';
 
+/// Yazar detayı ekranının işlemlerini ve state geçişlerini yönetir.
 class AuthorDetailCubit extends Cubit<AuthorDetailState> {
   AuthorDetailCubit(this._repository, AuthorReference reference)
     : super(AuthorDetailState(reference: reference));

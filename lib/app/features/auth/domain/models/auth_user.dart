@@ -1,3 +1,4 @@
+/// Kimlik doğrulama alanında kullanılan temel iş modelidir.
 class AuthUser {
   final String id;
   final String email;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/utils/device_size.dart';
 import '../constants/app_colors.dart';
 
+/// Sayfalar için uygulama genelindeki Scaffold düzenini sağlar.
 class CustomScaffold extends StatelessWidget {
   const CustomScaffold({
     super.key,

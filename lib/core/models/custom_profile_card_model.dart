@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Profil kartındaki tek bir eylem satırının verisini taşır.
 class CustomProfileCardItemModel {
   final IconData icon;
   final String title;
@@ -16,6 +17,7 @@ class CustomProfileCardItemModel {
   });
 }
 
+/// Profil kartının başlık ve satır verilerini taşır.
 class CustomProfileCardModel {
   final String? title;
   final List<CustomProfileCardItemModel> items;

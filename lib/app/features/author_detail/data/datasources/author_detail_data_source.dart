@@ -5,6 +5,7 @@ import '../dto/author_works_page_dto.dart';
 import 'local/author_detail_local_data_source.dart';
 import 'remote/author_detail_remote_data_source.dart';
 
+/// Yazar detayı verilerine ait yerel ve uzak kaynakları bir araya getirir.
 class AuthorDetailDataSource {
   const AuthorDetailDataSource(this._remote, this._local);
 

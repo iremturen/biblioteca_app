@@ -7,6 +7,7 @@ part 'book_detail_state.freezed.dart';
 
 enum BookDetailStatus { initial, loading, success, failure }
 
+/// Kitap detayı ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class BookDetailState with _$BookDetailState {
   const factory BookDetailState({

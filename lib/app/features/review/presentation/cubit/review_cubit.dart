@@ -8,6 +8,7 @@ import 'review_state.dart';
 
 export 'review_state.dart';
 
+/// Kitap değerlendirme ekranının işlemlerini ve state geçişlerini yönetir.
 class ReviewCubit extends Cubit<ReviewState> {
   ReviewCubit(this._repository) : super(const ReviewState());
 

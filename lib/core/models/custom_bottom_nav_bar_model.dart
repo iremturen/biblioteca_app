@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Alt gezinme çubuğundaki tek bir sekmenin verisini taşır.
 class CustomBottomNavItemModel {
   final IconData icon;
   final IconData activeIcon;
@@ -14,6 +15,7 @@ class CustomBottomNavItemModel {
   });
 }
 
+/// Alt gezinme çubuğunun sekme ve seçim ayarlarını taşır.
 class CustomBottomNavBarModel {
   final List<CustomBottomNavItemModel> items;
   final int currentIndex;

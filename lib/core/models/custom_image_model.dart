@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomImage kaynak, boyut ve placeholder ayarlarını taşır.
 class CustomImageModel {
   final String? imageUrl;
   final double? width;

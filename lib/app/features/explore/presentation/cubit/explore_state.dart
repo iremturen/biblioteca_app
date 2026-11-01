@@ -12,6 +12,7 @@ enum ExploreSearchStatus { idle, waiting, loading, success, empty, failure }
 
 enum ExploreCategoryBooksStatus { initial, loading, success, empty, failure }
 
+/// Keşif ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class ExploreState with _$ExploreState {
   const factory ExploreState({

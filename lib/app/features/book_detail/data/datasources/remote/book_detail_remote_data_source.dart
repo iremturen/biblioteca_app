@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../../dto/book_detail_dto.dart';
 
+/// Kitap detayı verilerini uzak servisten alır.
 class BookDetailRemoteDataSource {
   const BookDetailRemoteDataSource(this._dio);
 

@@ -1,5 +1,6 @@
 import '../constants/core_strings.dart';
 
+/// Form alanları için ortak girdi doğrulama kurallarını uygular.
 abstract final class FormValidators {
   FormValidators._();
 

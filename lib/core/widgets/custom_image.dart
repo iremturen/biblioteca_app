@@ -2,6 +2,7 @@ import 'package:biblioteca/core/models/custom_image_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+/// Ağ görselini yükleme ve hata durumlarıyla gösterir.
 class CustomImage extends StatelessWidget {
   final CustomImageModel model;
 

@@ -8,6 +8,7 @@ import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 
+/// Seçilebilir veya bilgi amaçlı küçük etiket görünümü sunar.
 class CustomChip extends StatelessWidget {
   const CustomChip({
     super.key,

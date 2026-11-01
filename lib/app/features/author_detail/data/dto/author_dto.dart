@@ -23,6 +23,7 @@ Map<String, dynamic> _normalizeAuthor(Map<String, dynamic> json) {
   };
 }
 
+/// Yazar detayı verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class AuthorDto with _$AuthorDto {
   const AuthorDto._();

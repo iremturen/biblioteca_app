@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:hive_ce/hive.dart';
 
+/// JSON verilerini Hive kutusunda kayıt zamanıyla saklar ve okur.
 class JsonCacheStore {
   const JsonCacheStore(this._box);
 
@@ -47,6 +48,7 @@ class JsonCacheStore {
   Future<void> delete(String key) => _box.delete(key);
 }
 
+/// Önbellekten okunan değeri ve kaydedilme zamanını taşır.
 class CachedJsonEntry<T> {
   const CachedJsonEntry(this.savedAt, this.value);
 

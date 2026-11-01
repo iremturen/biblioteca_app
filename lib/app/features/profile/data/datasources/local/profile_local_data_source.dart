@@ -5,6 +5,7 @@ import '../../../../../../core/services/json_cache_store.dart';
 import '../../../../../common/utils/json_values.dart';
 import '../../../domain/models/user_profile.dart';
 
+/// Profil verilerini yerel önbellekten okur ve yazar.
 class ProfileLocalDataSource {
   const ProfileLocalDataSource(this._cacheStore);
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomText içerik ve metin stili ayarlarını taşır.
 class CustomTextModel {
   final String text;
   final List<InlineSpan>? spans;

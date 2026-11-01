@@ -4,6 +4,7 @@ import '../../../profile/domain/repositories/profile_repository.dart';
 import '../../domain/repositories/settings_repository.dart';
 import '../datasources/settings_data_source.dart';
 
+/// Ayarlar verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class SettingsRepositoryImpl implements SettingsRepository {
   SettingsRepositoryImpl(
     this._dataSource,

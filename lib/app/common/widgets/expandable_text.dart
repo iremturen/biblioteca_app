@@ -11,6 +11,7 @@ import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
 import '../cubit/expandable_text_cubit.dart';
 
+/// Uzun metni kısaltıp kullanıcı isteğiyle genişletir.
 class ExpandableText extends StatelessWidget {
   final String text;
   final int maxLines;

@@ -13,6 +13,7 @@ import 'explore_state.dart';
 
 export 'explore_state.dart';
 
+/// Keşif ekranının işlemlerini ve state geçişlerini yönetir.
 class ExploreCubit extends Cubit<ExploreState> {
   ExploreCubit(this._repository) : super(const ExploreState());
 

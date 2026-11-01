@@ -2,6 +2,7 @@ import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/models/custom_loading_model.dart';
 import 'package:flutter/material.dart';
 
+/// Ortak boyut ve görünümde yüklenme göstergesi sunar.
 class CustomLoading extends StatelessWidget {
   final CustomLoadingModel model;
 

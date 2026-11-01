@@ -10,6 +10,7 @@ import '../../../core/widgets/custom_icon.dart';
 import '../../../core/widgets/custom_loading.dart';
 import '../constants/app_colors.dart';
 
+/// Kitap kapağını placeholder ve dokunma desteğiyle gösterir.
 class BookCover extends StatelessWidget {
   final String? imageUrl;
   final double borderRadius;

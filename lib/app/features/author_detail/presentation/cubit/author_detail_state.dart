@@ -8,6 +8,7 @@ part 'author_detail_state.freezed.dart';
 
 enum AuthorDetailStatus { initial, loading, success, failure }
 
+/// Yazar detayı ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class AuthorDetailState with _$AuthorDetailState {
   const factory AuthorDetailState({

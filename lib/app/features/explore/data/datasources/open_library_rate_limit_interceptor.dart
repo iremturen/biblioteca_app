@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-//Interceptor Open Library’ye özel 350 ms sınırı uyguladığı için explore/data/datasources altında durması uygun.
+/// Open Library isteklerini sıraya alıp aralarında en az 350 ms bırakır.
 class OpenLibraryRateLimitInterceptor extends Interceptor {
   static const _minimumInterval = Duration(milliseconds: 350);
   static DateTime? _lastRequestAt;

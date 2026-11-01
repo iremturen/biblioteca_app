@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Closes the keyboard when a tap is not handled by a field or button.
+/// Metin alanı veya düğme dışında bir yere dokununca klavyeyi kapatır.
 class KeyboardDismiss extends StatelessWidget {
   const KeyboardDismiss({super.key, required this.child});
 

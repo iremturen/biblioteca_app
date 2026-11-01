@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomButton görünüm ve davranış ayarlarını taşır.
 class CustomButtonModel {
   final String text;
   final VoidCallback? onPressed;

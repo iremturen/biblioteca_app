@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
+/// Hesap ayarları için Firebase Auth işlemlerini sağlar.
 class SettingsDataSource {
   SettingsDataSource(this._firebaseAuth);
 

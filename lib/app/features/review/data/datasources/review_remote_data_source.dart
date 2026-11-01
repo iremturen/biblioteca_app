@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../domain/models/book_review.dart';
 
+/// Kitap değerlendirme işlemlerini Firestore üzerinden yürütür.
 class ReviewRemoteDataSource {
   const ReviewRemoteDataSource(this._auth, this._firestore);
 

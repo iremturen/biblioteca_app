@@ -6,6 +6,7 @@ import '../../core/constants/app_font_family.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_font_weight.dart';
 
+/// Uygulamanın Material renk, tipografi ve bileşen varsayılanlarını tanımlar.
 abstract final class AppTheme {
   AppTheme._();
 

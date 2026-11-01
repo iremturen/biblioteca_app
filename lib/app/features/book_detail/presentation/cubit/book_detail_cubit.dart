@@ -6,6 +6,7 @@ import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/repositories/book_detail_repository.dart';
 import 'book_detail_state.dart';
 
+/// Kitap detayı ekranının işlemlerini ve state geçişlerini yönetir.
 class BookDetailCubit extends Cubit<BookDetailState> {
   BookDetailCubit(this._repository) : super(const BookDetailState());
 

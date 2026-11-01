@@ -1,6 +1,7 @@
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/domain/value_equality.dart';
 
+/// Kitap detayı alanında kullanılan temel iş modelidir.
 class BookDetail {
   const BookDetail({
     required this.workId,
@@ -20,8 +21,7 @@ class BookDetail {
   final List<String> authorKeys;
   final String? firstPublishDate;
 
-  /// Fills the shelf summary from this work without turning the publish date
-  /// into a year. Names and year stay on the summary carried from search.
+  /// Bu eserden raf özeti üretir; yayın tarihini yıla dönüştürmez.
   BookSummary toSummary({BookSummary? carried}) {
     return BookSummary(
       workId: carried != null && carried.workId.isNotEmpty

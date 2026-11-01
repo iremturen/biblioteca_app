@@ -1,6 +1,7 @@
 import '../../../../../core/errors/result.dart';
 import '../models/auth_user.dart';
 
+/// Kimlik doğrulama verilerine erişim işlemlerinin sözleşmesini tanımlar.
 abstract class AuthRepository {
   Future<Result<AuthUser>> signIn({
     required String email,
@@ -24,6 +25,6 @@ abstract class AuthRepository {
 
   AuthUser? get currentUser;
 
-  /// Emits the signed-in user id, then again whenever the account changes.
+  /// Oturumdaki kullanıcı kimliğini ve hesap değiştikçe yeni kimliği yayınlar.
   Stream<String?> get userIds;
 }

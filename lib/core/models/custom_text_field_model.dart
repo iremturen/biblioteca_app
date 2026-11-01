@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// CustomTextField giriş, doğrulama ve stil ayarlarını taşır.
 class CustomTextFieldModel {
   final TextEditingController? controller;
   final FocusNode? focusNode;

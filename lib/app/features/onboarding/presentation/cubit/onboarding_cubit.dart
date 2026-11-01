@@ -8,6 +8,7 @@ import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
 import 'onboarding_state.dart';
 
+/// Onboarding ekranının işlemlerini ve state geçişlerini yönetir.
 class OnboardingCubit extends Cubit<OnboardingState> {
   OnboardingCubit(
     OnboardingPreferencesService onboardingPreferences,

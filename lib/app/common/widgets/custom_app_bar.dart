@@ -10,6 +10,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:biblioteca/core/constants/app_border_width.dart';
 
+/// Uygulamada ortak başlık çubuğu görünümünü oluşturur.
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final CustomAppBarModel model;
 

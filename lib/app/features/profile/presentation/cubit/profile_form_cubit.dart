@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'profile_state.dart';
 
+/// Profil ekranında gösterilecek verileri ve durumları taşır.
 class ProfileFormState {
   const ProfileFormState({
     this.firstName = '',
@@ -36,6 +37,7 @@ class ProfileFormState {
   );
 }
 
+/// Profil ekranının işlemlerini ve state geçişlerini yönetir.
 class ProfileFormCubit extends Cubit<ProfileFormState> {
   ProfileFormCubit(ProfileState profile)
     : super(

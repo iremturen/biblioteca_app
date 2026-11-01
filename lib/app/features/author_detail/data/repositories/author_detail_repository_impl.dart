@@ -5,6 +5,7 @@ import '../../domain/models/author_works_page.dart';
 import '../../domain/repositories/author_detail_repository.dart';
 import '../datasources/author_detail_data_source.dart';
 
+/// Yazar detayı verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class AuthorDetailRepositoryImpl implements AuthorDetailRepository {
   const AuthorDetailRepositoryImpl(this._dataSource);
 

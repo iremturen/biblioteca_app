@@ -14,6 +14,7 @@ String _trendingTitle(Object? value) {
   return AppStrings.exploreUntitledBook;
 }
 
+/// Keşif verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class TrendingBookDto with _$TrendingBookDto {
   const TrendingBookDto._();

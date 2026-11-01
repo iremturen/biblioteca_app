@@ -2,6 +2,7 @@ import '../../../../../../core/services/json_cache_store.dart';
 import '../../dto/author_dto.dart';
 import '../../dto/author_works_page_dto.dart';
 
+/// Yazar detayı verilerini yerel önbellekten okur ve yazar.
 class AuthorDetailLocalDataSource {
   const AuthorDetailLocalDataSource(this._cacheStore);
 

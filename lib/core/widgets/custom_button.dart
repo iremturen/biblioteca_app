@@ -7,6 +7,7 @@ import 'package:biblioteca/core/models/custom_loading_model.dart';
 import 'package:biblioteca/core/widgets/custom_loading.dart';
 import 'package:flutter/material.dart';
 
+/// Uygulama genelinde tekrar kullanılan düğme görünümünü oluşturur.
 class CustomButton extends StatelessWidget {
   final CustomButtonModel model;
 

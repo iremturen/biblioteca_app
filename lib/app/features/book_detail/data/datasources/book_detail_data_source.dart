@@ -4,6 +4,7 @@ import '../dto/book_detail_dto.dart';
 import 'local/book_detail_local_data_source.dart';
 import 'remote/book_detail_remote_data_source.dart';
 
+/// Kitap detayı verilerine ait yerel ve uzak kaynakları bir araya getirir.
 class BookDetailDataSource {
   const BookDetailDataSource(this._remote, this._local);
 

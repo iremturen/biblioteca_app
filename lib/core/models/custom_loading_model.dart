@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomLoading boyut ve renk ayarlarını taşır.
 class CustomLoadingModel {
   final double size;
   final double? strokeWidth;

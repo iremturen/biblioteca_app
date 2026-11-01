@@ -11,6 +11,7 @@ enum EmailVerificationStatus {
   failure,
 }
 
+/// Kimlik doğrulama ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class EmailVerificationState with _$EmailVerificationState {
   const EmailVerificationState._();

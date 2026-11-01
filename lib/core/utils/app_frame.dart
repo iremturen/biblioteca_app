@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+/// Uygulamanın ekran yönü ve metin ölçeği gibi genel görünüm ayarlarını uygular.
 abstract final class AppFrame {
   AppFrame._();
 

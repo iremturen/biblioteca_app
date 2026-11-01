@@ -12,6 +12,7 @@ import 'profile_state.dart';
 
 export 'profile_state.dart';
 
+/// Profil ekranının işlemlerini ve state geçişlerini yönetir.
 class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit(
     ProfileRepository repository,

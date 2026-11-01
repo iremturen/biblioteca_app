@@ -8,6 +8,7 @@ import '../../domain/models/library_book.dart';
 part 'library_book_dto.freezed.dart';
 part 'library_book_dto.g.dart';
 
+/// Kitaplık verisinin dış kaynaktaki biçimini temsil eder.
 class BookSummaryConverter implements JsonConverter<BookSummary, Object?> {
   const BookSummaryConverter();
 
@@ -36,6 +37,7 @@ class BookSummaryConverter implements JsonConverter<BookSummary, Object?> {
   };
 }
 
+/// Kitaplık verisinin dış kaynaktaki biçimini temsil eder.
 class NullableDateTimeConverter implements JsonConverter<DateTime?, Object?> {
   const NullableDateTimeConverter();
 
@@ -51,6 +53,7 @@ class NullableDateTimeConverter implements JsonConverter<DateTime?, Object?> {
   String? toJson(DateTime? object) => object?.toIso8601String();
 }
 
+/// Kitaplık verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class LibraryBookDto with _$LibraryBookDto {
   const LibraryBookDto._();

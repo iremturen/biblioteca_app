@@ -3,6 +3,7 @@ import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/models/custom_text_field_model.dart';
 import 'package:flutter/material.dart';
 
+/// Form alanını uygulamanın ortak giriş stili ve davranışlarıyla oluşturur.
 class CustomTextField extends StatelessWidget {
   final CustomTextFieldModel model;
 

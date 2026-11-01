@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// CustomContainer ölçü ve dekorasyon ayarlarını taşır.
 class CustomContainerModel {
   final Widget? child;
   final double? width;

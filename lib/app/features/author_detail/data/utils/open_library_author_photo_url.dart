@@ -1,3 +1,4 @@
+/// Yazar kimliğinden Open Library fotoğraf adresi üretir.
 abstract final class OpenLibraryAuthorPhotoUrl {
   OpenLibraryAuthorPhotoUrl._();
 

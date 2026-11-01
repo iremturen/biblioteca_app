@@ -1,3 +1,4 @@
+/// Kitap değerlendirme alanında kullanılan temel iş modelidir.
 class BookReview {
   BookReview({required String workId, int? rating, String? note})
     : workId = workId.trim(),

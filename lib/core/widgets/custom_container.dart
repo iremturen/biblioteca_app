@@ -1,6 +1,7 @@
 import 'package:biblioteca/core/models/custom_container_model.dart';
 import 'package:flutter/material.dart';
 
+/// Ortak boyut, boşluk ve dekorasyon ayarlarıyla kutu oluşturur.
 class CustomContainer extends StatelessWidget {
   final CustomContainerModel model;
 

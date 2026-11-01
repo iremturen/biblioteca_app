@@ -5,6 +5,7 @@ import 'failure.dart';
 import 'failure_message.dart';
 import 'username_taken_exception.dart';
 
+/// Kimlik doğrulama ve Firebase hatalarını kullanıcı mesajlarına dönüştürür.
 abstract final class AuthErrorMapper {
   AuthErrorMapper._();
 

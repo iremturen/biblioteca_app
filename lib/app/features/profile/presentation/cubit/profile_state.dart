@@ -19,6 +19,7 @@ enum ProfileStatus {
   failure,
 }
 
+/// Profil ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class ProfileState with _$ProfileState {
   const ProfileState._();

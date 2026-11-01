@@ -6,6 +6,7 @@ import '../../dto/book_search_page_dto.dart';
 import '../../dto/subject_book_dto.dart';
 import '../../dto/trending_book_dto.dart';
 
+/// Keşif verilerini uzak servisten alır.
 class ExploreRemoteDataSource {
   ExploreRemoteDataSource(this._dio);
 
@@ -32,7 +33,7 @@ class ExploreRemoteDataSource {
   /// sırasında okur. Günlük, aylık ve yıllık listeler `/trending/{period}.json`
   /// üzerinden gelir. `key` veya `title` alanı boş olan kitaplar çıkarılır.
   ///
-  /// Throws:
+  /// Olası hatalar:
   /// * [FormatException]: Beklenen kitap listesi yoksa.
   /// * [DioException]: Ağ veya HTTP hatası oluşursa.
   Future<List<TrendingBookDto>> loadTrendingBooks(TrendingPeriod period) async {
@@ -73,7 +74,7 @@ class ExploreRemoteDataSource {
   /// `lang=tr` Türkçe baskıyı öne alır, Türkçe olmayan kitapları elemez.
   /// İstek, [cancelSearch] çağrısıyla iptal edilebilir.
   ///
-  /// Throws:
+  /// Olası hatalar:
   /// * [FormatException]: Yanıt beklenen `docs` listesini içermiyorsa.
   /// * [DioException]: İstek başarısız olur veya iptal edilirse.
   Future<BookSearchPageDto> searchBooks(String query, int page) async {
@@ -100,7 +101,7 @@ class ExploreRemoteDataSource {
   /// `/subjects/{subjectKey}.json` endpoint'ini sorgular ve `works` alanını
   /// [SubjectBookDto] listesine dönüştürür.
   ///
-  /// Throws:
+  /// Olası hatalar:
   /// * [FormatException]: Yanıttaki `works` alanı liste değilse.
   /// * [DioException]: Ağ veya HTTP hatası oluşursa.
   Future<SubjectBooksPageDto> loadSubjectBooks(

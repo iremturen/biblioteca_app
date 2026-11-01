@@ -7,6 +7,7 @@ import '../../domain/models/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_data_source.dart';
 
+/// Kimlik doğrulama verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._dataSource, this._profiles);
 

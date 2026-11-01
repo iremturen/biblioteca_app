@@ -24,6 +24,7 @@ int? _positiveCoverId(Object? raw) {
   return id;
 }
 
+/// Yazar detayı verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class AuthorWorkDto with _$AuthorWorkDto {
   const AuthorWorkDto._();
@@ -66,6 +67,7 @@ abstract class AuthorWorkDto with _$AuthorWorkDto {
   );
 }
 
+/// Yazar detayı verisinin dış kaynaktaki biçimini temsil eder.
 @freezed
 abstract class AuthorWorksPageDto with _$AuthorWorksPageDto {
   const AuthorWorksPageDto._();

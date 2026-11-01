@@ -7,6 +7,7 @@ import 'sign_in_state.dart';
 
 export 'sign_in_state.dart';
 
+/// Kimlik doğrulama ekranının işlemlerini ve state geçişlerini yönetir.
 class SignInCubit extends Cubit<SignInState> {
   SignInCubit(this._authRepository) : super(const SignInState());
 

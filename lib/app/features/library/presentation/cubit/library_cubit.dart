@@ -12,6 +12,7 @@ import 'library_state.dart';
 
 export 'library_state.dart';
 
+/// Kitaplık ekranının işlemlerini ve state geçişlerini yönetir.
 class LibraryCubit extends Cubit<LibraryState> {
   LibraryCubit(this._repository, {Stream<String?>? userIds})
     : super(const LibraryState()) {

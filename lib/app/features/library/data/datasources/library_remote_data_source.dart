@@ -7,6 +7,7 @@ import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/library_book.dart';
 import '../dto/library_book_dto.dart';
 
+/// Kullanıcının kitaplık kayıtlarına Firestore üzerinden erişir.
 class LibraryRemoteDataSource {
   const LibraryRemoteDataSource(this._auth, this._firestore);
 

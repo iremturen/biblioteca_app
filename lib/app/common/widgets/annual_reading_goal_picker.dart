@@ -12,6 +12,7 @@ import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_strings.dart';
 
+/// Okuma hedefini artırıp azaltmak için kullanılan seçim kontrolüdür.
 class AnnualReadingGoalPicker extends StatelessWidget {
   const AnnualReadingGoalPicker({
     super.key,

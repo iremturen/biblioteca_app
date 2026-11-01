@@ -1,6 +1,7 @@
 import '../constants/core_strings.dart';
 import 'failure.dart';
 
+/// Failure türlerini kullanıcıya gösterilecek metinlere eşler.
 abstract final class FailureMessage {
   FailureMessage._();
 

@@ -2,6 +2,7 @@ import '../../../../../core/errors/result.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../models/library_book.dart';
 
+/// Kitaplık verilerine erişim işlemlerinin sözleşmesini tanımlar.
 abstract class LibraryRepository {
   Future<Result<List<LibraryBook>>> loadBooks();
 

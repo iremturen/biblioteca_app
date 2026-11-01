@@ -7,6 +7,7 @@ import 'forgot_password_state.dart';
 
 export 'forgot_password_state.dart';
 
+/// Kimlik doğrulama ekranının işlemlerini ve state geçişlerini yönetir.
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   ForgotPasswordCubit(this._authRepository)
     : super(const ForgotPasswordState());

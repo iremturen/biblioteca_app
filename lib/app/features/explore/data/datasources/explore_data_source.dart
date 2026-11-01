@@ -9,6 +9,7 @@ import '../../domain/models/trending_period.dart';
 import 'local/explore_local_data_source.dart';
 import 'remote/explore_remote_data_source.dart';
 
+/// Keşif verilerine ait yerel ve uzak kaynakları bir araya getirir.
 class ExploreDataSource {
   ExploreDataSource(this._remote, this._local);
 
@@ -23,7 +24,7 @@ class ExploreDataSource {
   /// Taze cache varsa doğrudan döndürür; sonuç API'den alındıysa cache'e
   /// kaydeder. API başarısız olursa mevcut eski cache'i kullanır.
   ///
-  /// Throws:
+  /// Olası hatalar:
   /// * [DioException]: İstek iptal edilir veya cache yokken API hatası oluşursa.
   /// * [FormatException]: Yanıt geçersiz ve kullanılabilir cache yoksa.
   Future<BookSearchPageDto> searchBooks(

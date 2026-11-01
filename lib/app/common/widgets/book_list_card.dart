@@ -13,6 +13,7 @@ import '../constants/app_strings.dart';
 import '../domain/models/book_summary.dart';
 import 'book_cover.dart';
 
+/// Kitap özetini listede kapak, başlık ve yazarla gösterir.
 class BookListCard extends StatelessWidget {
   final BookSummary book;
   final VoidCallback onTap;

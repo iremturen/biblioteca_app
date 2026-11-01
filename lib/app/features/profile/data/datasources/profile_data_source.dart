@@ -8,6 +8,7 @@ import '../../../../../core/errors/photo_too_large_exception.dart';
 import '../../../../../core/errors/username_taken_exception.dart';
 import '../../domain/models/user_profile.dart';
 
+/// Profil işlemlerini Firebase Auth ve Firestore üzerinden yürütür.
 class ProfileDataSource {
   ProfileDataSource(this._firebaseAuth, this._firestore);
 

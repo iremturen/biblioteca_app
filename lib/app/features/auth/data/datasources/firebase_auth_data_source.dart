@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
+/// Kimlik doğrulama işlemlerini Firebase servisinden yürütür.
 class FirebaseAuthDataSource {
   FirebaseAuthDataSource(this._firebaseAuth);
 

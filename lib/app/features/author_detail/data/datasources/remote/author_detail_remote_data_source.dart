@@ -4,6 +4,7 @@ import '../../../../../common/utils/open_library_ids.dart';
 import '../../dto/author_dto.dart';
 import '../../dto/author_works_page_dto.dart';
 
+/// Yazar detayı verilerini uzak servisten alır.
 class AuthorDetailRemoteDataSource {
   const AuthorDetailRemoteDataSource(this._dio);
 

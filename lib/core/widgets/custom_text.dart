@@ -1,6 +1,7 @@
 import 'package:biblioteca/core/models/custom_text_model.dart';
 import 'package:flutter/material.dart';
 
+/// Metni uygulamanın ortak stil ayarlarıyla gösterir.
 class CustomText extends StatelessWidget {
   final CustomTextModel model;
 
