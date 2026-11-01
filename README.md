@@ -4,8 +4,8 @@ Biblioteca, kitap keşfetme ve kişisel okuma takibini tek bir Flutter uygulamas
 
 ## Case gereksinimleri
 
-| # | Özellik | Gereksinim |
-| --- | --- | --- |
+| # | Özellik |
+| --- | --- |
 | 1 | Kayıt ve giriş
 | 2 | Keşfet
 | 3 | Arama
