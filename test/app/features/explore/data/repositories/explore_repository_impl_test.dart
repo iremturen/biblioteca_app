@@ -91,8 +91,8 @@ void main() {
   test(
     'maps a subject page and forwards only a non-empty stale page',
     () async {
-      final page = SubjectBooksPageDto(
-        books: const [subjectBook],
+      const page = SubjectBooksPageDto(
+        books: [subjectBook],
         nextOffset: 12,
         hasMore: true,
       );

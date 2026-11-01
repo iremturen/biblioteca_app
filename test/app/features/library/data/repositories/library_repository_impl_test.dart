@@ -8,7 +8,6 @@ import 'package:biblioteca/app/features/library/domain/models/library_book.dart'
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

@@ -57,9 +57,9 @@ void main() {
 
   testWidgets('debug banner stays off', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         debugShowCheckedModeBanner: AppFrame.showDebugBanner,
-        home: const SizedBox.shrink(),
+        home: SizedBox.shrink(),
       ),
     );
 
