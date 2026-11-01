@@ -58,6 +58,22 @@ class _ProfilePageState extends State<ProfilePage> {
       username: form.username,
     );
     if (!mounted) return;
+    if (profileCubit.state.status == ProfileStatus.failure &&
+        profileCubit.state.email.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: CustomText(
+              model: CustomTextModel(
+                text:
+                    profileCubit.state.errorMessage ??
+                    AppStrings.authErrorUnknown,
+              ),
+            ),
+          ),
+        );
+    }
     if (unchanged || profileCubit.state.status == ProfileStatus.saved) {
       formCubit.resetFromProfile(profileCubit.state);
     }
@@ -162,12 +178,14 @@ class _ProfilePageState extends State<ProfilePage> {
               }
               if (state.status == ProfileStatus.failure &&
                   state.email.isEmpty) {
+                final retryLoad = context.read<ProfileCubit>().load;
                 return StatusMessage(
                   message: state.errorMessage ?? AppStrings.authErrorUnknown,
+                  onRetry: retryLoad,
                   action: CustomButton(
                     model: CustomButtonModel(
                       text: AppStrings.profileRetry,
-                      onPressed: () => context.read<ProfileCubit>().load(),
+                      onPressed: retryLoad,
                       backgroundColor: AppColors.terracotta,
                       foregroundColor: AppColors.white,
                       height: AppSizes.buttonHeight,
