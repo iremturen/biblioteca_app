@@ -4,30 +4,76 @@ Biblioteca, kitap keşfetme ve kişisel okuma takibini tek bir Flutter uygulamas
 
 ## Case gereksinimleri
 
-Aşağıdaki MVP gereksinimleri `final_case.pdf` içindeki case kapsamını özetler:
-
 | # | Özellik | Gereksinim |
 | --- | --- | --- |
-| 1 | Kayıt ve giriş | E-posta/şifre ile kayıt ve giriş, şifre sıfırlama; oturum uygulama yeniden açılınca korunmalı. |
-| 2 | Keşfet | Trend kitaplar ve en az üç konu rafı gösterilmeli. |
-| 3 | Arama | Başlık ve yazar araması; yazarken debounce ve sonuçlarda sayfalama olmalı. |
-| 4 | Kitap detayı | Kapak, yazar, açıklama, konu etiketleri ve ilk yayın yılı gösterilmeli; yazar adına dokununca yazar sayfası açılmalı. |
-| 5 | Yazar detayı | Fotoğraf, biyografi ve yazarın eserleri gösterilmeli. |
-| 6 | Okuma rafları | “Okumak istiyorum”, “Okuyorum” ve “Okudum” rafları olmalı; raf durumu değiştirilebilmeli. |
-| 7 | Okuma ilerlemesi | Sayfa veya yüzde ilerlemesi güncellenmeli; bitiş tarihi otomatik kaydedilmeli. |
-| 8 | Puan ve not | 1–5 yıldız ve kişisel not kaydedilmeli; not yalnızca kullanıcıya görünmeli. |
-| 9 | Yıllık hedef | Yıllık hedef belirlenmeli ve tamamlanan kitap sayısına göre ilerleme gösterilmeli. |
-| 10 | Profil ve hesap | Kullanıcı adı, avatar ve temel istatistikler gösterilmeli; çıkış ve hesap silme sağlanmalı. |
+| 1 | Kayıt ve giriş
+| 2 | Keşfet
+| 3 | Arama
+| 4 | Kitap detayı
+| 5 | Yazar detayı
+| 6 | Okuma rafları
+| 7 | Okuma ilerlemesi
+| 8 | Puan ve not
+| 9 | Yıllık hedef
+| 10 | Profil ve hesap
 
-Her ekranda yükleniyor, boş ve hata durumları ele alınmalı; hata durumunda yeniden deneme olanağı sunulmalı. Case ayrıca sosyal akış, barkod tarama, çevrimdışı raflar, Google ile giriş, karanlık mod, çoklu dil, okuma istatistikleri ve paylaşılabilir deep linkleri bonus kapsamı olarak tanımlar. Bunlar MVP gereksinimlerinden ayrı değerlendirilir.
 
 ## Mimari
 
 Proje **feature-first** ve **Clean Architecture** yaklaşımıyla düzenlenmiştir. Her özellik kendi `presentation`, `domain` ve `data` katmanlarına ayrılır.
 
 ```text
-presentation  ->  domain repository interface  <-  data repository implementation
-                                                    -> data source -> API / Firebase / local cache
+lib/
+├── main.dart
+├── firebase_options.dart
+├── app/
+│   ├── app.dart
+│   ├── di/                         # GetIt kayıtları
+│   ├── router/                     # GoRouter yapılandırması
+│   ├── theme/                      # Uygulama teması
+│   ├── common/                     # Feature'lar arası ortak Biblioteca kodu
+│   │   ├── constants/
+│   │   ├── cubit/
+│   │   ├── domain/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── widgets/
+│   └── features/
+│       ├── auth/
+│       │   ├── data/
+│       │   │   ├── datasources/
+│       │   │   └── repositories/
+│       │   ├── domain/
+│       │   │   ├── models/
+│       │   │   └── repositories/
+│       │   └── presentation/
+│       │       ├── cubit/
+│       │       ├── pages/
+│       │       └── widgets/
+│       ├── author_detail/          # Aynı katmanlı feature yapısı
+│       ├── book_detail/
+│       ├── explore/
+│       ├── home/
+│       ├── library/
+│       ├── main/
+│       ├── onboarding/
+│       ├── profile/
+│       ├── review/
+│       └── settings/
+└── core/                           # Uygulama genelinde teknik ortaklar
+    ├── constants/
+    ├── errors/
+    ├── models/
+    ├── services/
+    ├── utils/
+    └── widgets/
+```
+
+Katmanlar arası istek akışı:
+
+```text
+Presentation -> Domain repository interface <- Data repository implementation
+                                                  -> Data source -> API / Firebase / local cache
 ```
 
 - `presentation`: Sayfalar, widget'lar ve Cubit/state ile arayüz davranışı.
@@ -42,35 +88,48 @@ Arama 400 ms debounce ile çalışır; 3 karakterden kısa sorgularda istek gön
 
 ## Kullanılan teknolojiler
 
-| Teknoloji | Kullanım |
-| --- | --- |
-| Flutter / Dart | Android öncelikli mobil uygulama ve arayüz. |
-| `flutter_bloc` | Cubit ve state ile ekran durumu yönetimi. Basit akışlarda Bloc event'leri yerine Cubit kullanılır. |
-| `get_it` | Bağımlılıkları tek noktadan kaydetme ve sağlama. |
-| `go_router` | Sayfa rotaları, yönlendirme ve route parametreleri. |
-| `dio` | Open Library HTTP istekleri, timeout ve iptal edilebilir aramalar. İstek hızı interceptor ile sınırlandırılır. |
-| `firebase_auth` | E-posta/şifre kimlik doğrulama ve oturum. |
-| `cloud_firestore` | Profil ve kullanıcıya özel kitaplık, puan ve not verileri. |
-| `hive_ce` | Open Library cevapları için yerel JSON önbelleği. |
-| `shared_preferences` | Onboarding ve okuma hedefi gibi küçük yerel tercihler. |
-| `cached_network_image` | Kitap kapakları ve yazar fotoğrafları için görsel önbelleği. |
-| `freezed`, `json_serializable` | Immutable state/DTO kodu ve JSON dönüştürme kodu üretimi. |
-| `bloc_test`, `mocktail` | Cubit ve repository testleri için araçlar. |
-| `image_picker` | Profil fotoğrafı seçimi. |
-| `lottie` | Karşılama/onboarding animasyonu. |
-| `liquid_glass_easy` | Alt gezinme ve menülerde cam görünümü. |
+### Uygulama çalışma zamanı
 
-Case'in önerdiği paketler genel olarak kullanılmıştır. Arama için ayrı Bloc ve transformer yerine Cubit içindeki debounce ve Dio `CancelToken` tercih edilmiştir; bu seçim mevcut arama akışını sade tutar.
+| Teknoloji | Projede kullanıldığı yer |
+| --- | --- |
+| Flutter / Dart | Uygulamanın Android ve iOS arayüzü ve iş kodu. |
+| `flutter_bloc` | Sayfa ve widget durumlarını Cubit/State ile yönetir. |
+| `get_it` | Servis, repository ve Cubit bağımlılıklarını kaydeder ve sağlar. |
+| `go_router` | Sayfa rotaları, yönlendirme ve route parametrelerini yönetir. |
+| `dio` | Open Library HTTP istekleri; timeout, iptal ve istek hızı kontrolü. |
+| `firebase_core` | Firebase’i uygulama açılışında başlatır. |
+| `firebase_auth` | E-posta/şifre ile kayıt, giriş, doğrulama ve oturum işlemleri. |
+| `cloud_firestore` | Profil ve kullanıcıya özel kitaplık, puan ve not verileri. |
+| `hive_ce`, `hive_ce_flutter` | Open Library JSON cevaplarını cihazda önbelleğe alır ve Hive’ı Flutter’da başlatır. |
+| `shared_preferences` | Onboarding durumu ve okuma hedefi tercihlerini yerelde saklar. |
+| `cached_network_image` | Kitap kapakları ve yazar fotoğraflarını yükler ve önbelleğe alır. |
+| `freezed_annotation` | Cubit state ve DTO tanımlarındaki Freezed anotasyonları. |
+| `lottie` | Onboarding animasyonunu gösterir. |
+| `image_picker` | Profil fotoğrafı seçer. |
+| `liquid_glass_easy` | Alt gezinme çubuğu ve menülerin cam efektini sağlar. |
+| `cupertino_icons` | Arayüzde kullanılan Cupertino ikonlarını sağlar. |
+
+### Kod üretimi ve test araçları
+
+| Araç | Kullanım |
+| --- | --- |
+| `freezed`, `json_serializable`, `json_annotation` | State/DTO ve JSON serileştirme kodunu üretmek için. |
+| `build_runner` | Freezed ve JSON kod üreticilerini çalıştırmak için. |
+| `flutter_launcher_icons` | `pubspec.yaml` yapılandırmasından Android/iOS uygulama ikonlarını üretmek için. |
+| `flutter_lints` | `analysis_options.yaml` içindeki Dart lint kuralları. |
+| `flutter_test` | Widget ve birim testlerini çalıştırmak için. |
+| `bloc_test` | Cubit state geçişlerini test etmek için. |
+| `mocktail` | Repository ve servis bağımlılıklarını testlerde taklit etmek için. |
+
+Arama için ayrı Bloc event'leri yerine Cubit kullanılır; debounce ve Dio `CancelToken` ile yeni sorguda önceki istek iptal edilir.
 
 ## Rakip uygulamalar ve konumlandırma
 
 | Uygulama | Öne çıkan yönü | Biblioteca'nın case içindeki odağı |
 | --- | --- | --- |
-| [Goodreads](https://www.goodreads.com/about/us) | Kitap rafları, öneriler, puanlar ve geniş okur topluluğu. | Goodreads markasını veya görsellerini kullanmadan keşif ve kişisel rafların temel akışını yeniden tasarlamak. |
+| [Goodreads](https://www.goodreads.com/about/us) | Kitap rafları, öneriler, puanlar ve okur topluluğu. | Markasını veya görsellerini kullanmadan keşif ve kişisel rafların temel akışını yeniden tasarlamak. |
 | [The StoryGraph](https://app.thestorygraph.com/stats) | Okuma istatistikleri; ruh hali ve okuma temposu gibi kitap nitelikleri. | Bu MVP'de istatistik derinliği yerine katalog keşfi, kitap/yazar detayları ve okuma takibi. |
-| [Hardcover](https://hardcover.app/) | Okuma takibi, kitap keşfi ve okur profili odaklı alternatif. | Open Library kataloğu ve Firebase altyapısıyla sınırlı süre içinde çalışan temel okuma takip deneyimi. |
-
-Bu karşılaştırma ürün kapsamı düzeyindedir; özellikler zamanla değişebileceğinden bağlantılar ilgili ürünlerin güncel sayfalarına yönlendirir.
+| [Hardcover](https://hardcover.app/) | Okuma takibi ve kitap keşfine odaklı alternatif. | Open Library kataloğu ve Firebase altyapısıyla temel okuma takibi sunmak. |
 
 ## Çalıştırma
 
