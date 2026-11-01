@@ -35,7 +35,7 @@ class LibraryBookProgressSection extends StatelessWidget {
     final progressPercent = book.effectiveProgressPercent;
 
     return Row(
-      spacing: AppSpacing.tiny.value,
+      spacing: AppSpacing.small.value,
       children: [
         Expanded(
           child: CustomContainer(

@@ -30,6 +30,7 @@ class CustomTextFieldModel {
   final TextAlign textAlign;
   final TextAlignVertical? textAlignVertical;
   final Color? fillColor;
+  final Color? borderColor;
   final BorderRadius? borderRadius;
 
   const CustomTextFieldModel({
@@ -61,6 +62,7 @@ class CustomTextFieldModel {
     this.textAlign = TextAlign.start,
     this.textAlignVertical,
     this.fillColor,
+    this.borderColor,
     this.borderRadius,
   });
 }

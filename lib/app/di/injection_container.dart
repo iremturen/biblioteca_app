@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -130,10 +131,11 @@ Future<void> setupDependencies() async {
         baseUrl: 'https://openlibrary.org',
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 15),
-        sendTimeout: const Duration(seconds: 10),
-        headers: const {
-          'User-Agent':
-              'Biblioteca/1.0 (72929400+iremturen@users.noreply.github.com)',
+        sendTimeout: kIsWeb ? null : const Duration(seconds: 10),
+        headers: {
+          if (!kIsWeb)
+            'User-Agent':
+                'Biblioteca/1.0 (72929400+iremturen@users.noreply.github.com)',
         },
       ),
     );

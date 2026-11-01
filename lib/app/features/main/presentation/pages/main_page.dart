@@ -1,9 +1,7 @@
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
-import '../../../../../core/utils/device_size.dart';
 import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
 import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
@@ -36,34 +34,27 @@ class MainPage extends StatelessWidget {
               }
             }
           },
-          child: CustomScaffold(
-            extendBody: true,
-            backgroundColor: AppColors.background,
-            body: Stack(
+          child: Material(
+            color: AppColors.background,
+            child: Stack(
               fit: StackFit.expand,
               children: [
-                Center(
-                  child: SizedBox(
-                    width: DeviceSize.contentWidth(context),
-                    height: double.infinity,
-                    child: IndexedStack(
-                      index: currentIndex,
-                      children: [
-                        HomePage(
-                          onSeeAllReading: () {
-                            context.read<LibraryCubit>().selectFilter(
-                              LibraryFilter.reading,
-                            );
-                            context.read<MainNavigationCubit>().selectTab(2);
-                          },
-                        ),
-                        const ExplorePage(),
-                        const LibraryPage(),
-                        const ReviewPage(),
-                        ProfilePage(onSettings: onSettings),
-                      ],
+                IndexedStack(
+                  index: currentIndex,
+                  children: [
+                    HomePage(
+                      onSeeAllReading: () {
+                        context.read<LibraryCubit>().selectFilter(
+                          LibraryFilter.reading,
+                        );
+                        context.read<MainNavigationCubit>().selectTab(2);
+                      },
                     ),
-                  ),
+                    const ExplorePage(),
+                    const LibraryPage(),
+                    const ReviewPage(),
+                    ProfilePage(onSettings: onSettings),
+                  ],
                 ),
                 CustomBottomNavBar(
                   model: CustomBottomNavBarModel(

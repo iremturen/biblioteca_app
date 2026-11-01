@@ -40,6 +40,7 @@ class LibraryPage extends StatelessWidget {
         final errorMessage = reviewState.errorMessage ?? state.errorMessage;
         if (state.status == LibraryLoadStatus.failure && state.books.isEmpty) {
           return CustomScaffold(
+            constrainBody: true,
             backgroundColor: AppColors.background,
             appBar: const CustomAppBar(
               model: CustomAppBarModel(
@@ -58,6 +59,7 @@ class LibraryPage extends StatelessWidget {
         }
 
         return CustomScaffold(
+          constrainBody: true,
           backgroundColor: AppColors.background,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(
@@ -98,7 +100,7 @@ class LibraryPage extends StatelessWidget {
                           ),
                           CustomSearchBar(
                             hintText: AppStrings.librarySearchHint,
-                            verticalPadding: AppSpacing.small.value + 4,
+                            verticalPadding: AppSpacing.compact.value,
                             onChanged: cubit.onSearchChanged,
                           ),
                           if ((state.status == LibraryLoadStatus.loading ||

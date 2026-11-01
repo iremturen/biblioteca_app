@@ -27,6 +27,7 @@ class ExplorePage extends StatelessWidget {
     final theme = Theme.of(context);
 
     return CustomScaffold(
+      constrainBody: true,
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           backgroundColor: theme.colorScheme.primary,
@@ -55,7 +56,7 @@ class ExplorePage extends StatelessWidget {
                 AppSpacing.medium.value,
               ),
               child: CustomSearchBar(
-                verticalPadding: AppSpacing.small.value + 4,
+                verticalPadding: AppSpacing.compact.value,
                 onChanged: context.read<ExploreCubit>().onSearchChanged,
               ),
             ),

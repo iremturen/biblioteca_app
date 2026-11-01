@@ -4,6 +4,7 @@ import 'package:biblioteca/core/utils/device_size.dart';
 import 'package:biblioteca/core/models/custom_bottom_nav_bar_model.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
+import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
@@ -20,6 +21,9 @@ class CustomBottomNavBar extends StatelessWidget {
     // raw inset so it stays on the screen edge, under the keyboard.
     final view = View.of(context);
     final keyboardInset = view.viewInsets.bottom / view.devicePixelRatio;
+    final barShape = LiquidGlassShape.continuousRoundedRectangle(
+      cornerRadius: AppBorderRadius.large.value,
+    );
     return Transform.translate(
       offset: Offset(0, keyboardInset),
       child: LiquidGlassTabBar(
@@ -29,6 +33,13 @@ class CustomBottomNavBar extends StatelessWidget {
               icon: item.icon,
               selectedIcon: item.activeIcon,
               label: item.label,
+              labelBuilder: (context, label) => Text(
+                label.text ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                softWrap: false,
+                style: label.textStyle,
+              ),
             ),
         ],
         selectedIndex: model.currentIndex,
@@ -45,13 +56,15 @@ class CustomBottomNavBar extends StatelessWidget {
               ),
           iconSize: AppSpacing.large.value,
         ),
-        pillStyle: const LiquidGlassTabPillStyle(
+        pillStyle: LiquidGlassTabPillStyle(
           mode: LiquidGlassPillMode.impellerOnly,
           animated: true,
           color: AppColors.navPill,
           blur: AppSizes.navBarPillBlur,
+          shape: barShape,
         ),
         style: LiquidGlassTabBar.defaultStyle.copyWith(
+          shape: barShape,
           color: AppColors.glassBackground,
           blur: AppSpacing.medium.value,
           refractionIndex: AppSizes.navBarRefractionIndex,
