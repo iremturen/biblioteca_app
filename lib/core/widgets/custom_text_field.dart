@@ -1,4 +1,5 @@
 import 'package:biblioteca/core/constants/app_border_radius.dart';
+import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/models/custom_text_field_model.dart';
 import 'package:flutter/material.dart';
 
@@ -9,6 +10,19 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final radius =
+        model.borderRadius ??
+        BorderRadius.circular(AppBorderRadius.large.value);
+    final borderColor = model.borderColor;
+    final outline = OutlineInputBorder(
+      borderRadius: radius,
+      borderSide: borderColor == null
+          ? const BorderSide()
+          : BorderSide(
+              color: borderColor,
+              width: AppBorderWidth.normal.value,
+            ),
+    );
     final defaultDecoration = InputDecoration(
       labelText: model.label,
       hintText: model.hint,
@@ -18,11 +32,9 @@ class CustomTextField extends StatelessWidget {
       suffixIcon: model.suffixIcon,
       filled: model.fillColor != null,
       fillColor: model.fillColor,
-      border: OutlineInputBorder(
-        borderRadius:
-            model.borderRadius ??
-            BorderRadius.circular(AppBorderRadius.large.value),
-      ),
+      border: outline,
+      enabledBorder: borderColor == null ? null : outline,
+      disabledBorder: borderColor == null ? null : outline,
     );
 
     return TextFormField(

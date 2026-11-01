@@ -30,6 +30,7 @@ class HomePage extends StatelessWidget {
     final theme = Theme.of(context);
 
     return CustomScaffold(
+      constrainBody: true,
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           backgroundColor: theme.colorScheme.primary,

@@ -4,6 +4,8 @@ import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../core/constants/app_border_radius.dart';
 import '../../../core/constants/app_border_width.dart';
+import '../../../core/constants/app_font_family.dart';
+import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_icon_model.dart';
 import '../../../core/models/custom_text_field_model.dart';
@@ -40,6 +42,14 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
     _controller.dispose();
     super.dispose();
   }
+
+  TextStyle get _inputStyle => TextStyle(
+    fontFamily: AppFontFamily.body,
+    fontSize: AppFontSize.regular.value,
+    height: 1,
+    leadingDistribution: TextLeadingDistribution.even,
+    color: Theme.of(context).colorScheme.onSurface,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -89,45 +99,78 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
                   insideGlass: false,
                 ),
               ),
-              child: CustomTextField(
-                model: CustomTextFieldModel(
-                  controller: _controller,
-                  focusNode: _focusNode,
-                  keyboardType: TextInputType.text,
-                  textInputAction: TextInputAction.search,
-                  textAlignVertical: TextAlignVertical.center,
-                  onChanged: widget.onChanged,
-                  decoration: InputDecoration(
-                    hintText: widget.hintText,
-                    hintStyle: const TextStyle(color: AppColors.warmGray),
-                    prefixIcon: const CustomIcon(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.compact.value,
+                  vertical: widget.verticalPadding ?? AppSpacing.compact.value,
+                ),
+                child: Row(
+                  children: [
+                    const CustomIcon(
                       model: CustomIconModel(
                         icon: CupertinoIcons.search,
                         color: AppColors.warmGray,
                       ),
                     ),
-                    suffixIcon: value.text.isEmpty
-                        ? null
-                        : CustomIcon(
-                            model: CustomIconModel(
-                              icon: CupertinoIcons.clear_circled_solid,
-                              color: AppColors.warmGray,
-                              tooltip: AppStrings.exploreSearchClear,
-                              onPressed: () {
-                                _controller.clear();
-                                widget.onChanged('');
-                              },
+                    SizedBox(width: AppSpacing.small.value),
+                    Expanded(
+                      child: Theme(
+                        data: Theme.of(
+                          context,
+                        ).copyWith(visualDensity: VisualDensity.standard),
+                        child: DefaultTextHeightBehavior(
+                          textHeightBehavior: const TextHeightBehavior(
+                            applyHeightToFirstAscent: false,
+                            applyHeightToLastDescent: false,
+                          ),
+                          child: CustomTextField(
+                            model: CustomTextFieldModel(
+                              controller: _controller,
+                              focusNode: _focusNode,
+                              keyboardType: TextInputType.text,
+                              textInputAction: TextInputAction.search,
+                              textAlignVertical: TextAlignVertical.center,
+                              textStyle: _inputStyle,
+                              onChanged: widget.onChanged,
+                              decoration: InputDecoration(
+                                isCollapsed: true,
+                                isDense: true,
+                                hintText: widget.hintText,
+                                hintStyle: _inputStyle.copyWith(
+                                  color: AppColors.warmGray,
+                                ),
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                              ),
                             ),
                           ),
-                    filled: false,
-                    contentPadding: EdgeInsets.symmetric(
-                      vertical:
-                          widget.verticalPadding ?? AppSpacing.medium.value,
+                        ),
+                      ),
                     ),
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                  ),
+                    if (value.text.isNotEmpty) ...[
+                      SizedBox(width: AppSpacing.extraSmall.value),
+                      IconButton(
+                        onPressed: () {
+                          _controller.clear();
+                          widget.onChanged('');
+                        },
+                        tooltip: AppStrings.exploreSearchClear,
+                        padding: EdgeInsets.zero,
+                        visualDensity: VisualDensity.compact,
+                        constraints: BoxConstraints.tightFor(
+                          width: AppSpacing.large.value,
+                          height: AppSpacing.large.value,
+                        ),
+                        icon: Icon(
+                          CupertinoIcons.clear_circled_solid,
+                          color: AppColors.warmGray,
+                          size: AppSpacing.large.value,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),

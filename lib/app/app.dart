@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../core/utils/app_frame.dart';
 import '../core/widgets/keyboard_dismiss.dart';
 import 'common/constants/app_strings.dart';
 import 'di/injection_container.dart';
@@ -21,10 +22,12 @@ class App extends StatelessWidget {
       ],
       child: MaterialApp.router(
         title: AppStrings.appTitle,
+        debugShowCheckedModeBanner: AppFrame.showDebugBanner,
         theme: AppTheme.lightTheme,
         routerConfig: AppRouter.router,
-        builder: (context, child) =>
-            KeyboardDismiss(child: child ?? const SizedBox.shrink()),
+        builder: (context, child) => AppFrame.lockTextScale(
+          child: KeyboardDismiss(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }

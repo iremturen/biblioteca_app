@@ -43,6 +43,7 @@ class ReviewPage extends StatelessWidget {
             reviewState.errorMessage ?? libraryState.errorMessage;
 
         return CustomScaffold(
+          constrainBody: true,
           backgroundColor: AppColors.background,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(

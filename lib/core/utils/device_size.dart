@@ -17,8 +17,10 @@ abstract final class DeviceSize {
   }
 
   static double bottomNavWidth(BuildContext context) {
+    final screenWidth = width(context);
     final availableWidth =
-        width(context) - DeviceSizeConstants.bottomNavHorizontalInset;
+        screenWidth - DeviceSizeConstants.bottomNavHorizontalInset;
+    if (availableWidth <= 0) return screenWidth;
     return availableWidth < DeviceSizeConstants.maxBottomNavWidth
         ? availableWidth
         : DeviceSizeConstants.maxBottomNavWidth;

@@ -131,6 +131,7 @@ class _ProfilePageState extends State<ProfilePage> {
           }
         },
         child: CustomScaffold(
+          constrainBody: true,
           appBar: CustomAppBar(
             model: CustomAppBarModel(
               title: AppStrings.profileTitle,
