@@ -31,6 +31,7 @@ class ExplorePage extends StatelessWidget {
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           backgroundColor: theme.colorScheme.primary,
+          centerTitle: true,
           titleWidget: CustomText(
             model: CustomTextModel(
               text: AppStrings.appTitle,
