@@ -1,9 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
+import '../constants/app_colors.dart';
+import '../cubit/app_snack_bar_cubit.dart';
 
 enum AppSnackBarType { info, success, error }
 
@@ -47,7 +47,7 @@ abstract final class AppSnackBar {
   }
 }
 
-class _CenteredAppSnackBar extends StatefulWidget {
+class _CenteredAppSnackBar extends StatelessWidget {
   const _CenteredAppSnackBar({
     required this.message,
     required this.type,
@@ -63,32 +63,8 @@ class _CenteredAppSnackBar extends StatefulWidget {
   final VoidCallback onDismiss;
 
   @override
-  State<_CenteredAppSnackBar> createState() => _CenteredAppSnackBarState();
-}
-
-class _CenteredAppSnackBarState extends State<_CenteredAppSnackBar> {
-  late final Timer _timer;
-  var _visible = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(widget.duration, () {
-      if (!mounted) return;
-      setState(() => _visible = false);
-      Timer(widget.fadeDuration, widget.onDismiss);
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final (color, icon) = switch (widget.type) {
+    final (color, icon) = switch (type) {
       AppSnackBarType.info => (AppColors.charcoal, Icons.info_outline),
       AppSnackBarType.success => (
         AppColors.primary,
@@ -97,46 +73,57 @@ class _CenteredAppSnackBarState extends State<_CenteredAppSnackBar> {
       AppSnackBarType.error => (AppColors.terracotta, Icons.error_outline),
     };
 
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
-              child: AnimatedOpacity(
-                opacity: _visible ? 1 : 0,
-                duration: widget.fadeDuration,
-                child: AnimatedScale(
-                  scale: _visible ? 1 : 0.96,
-                  duration: widget.fadeDuration,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 380),
-                    child: Material(
-                      color: color,
-                      elevation: 8,
-                      borderRadius: BorderRadius.circular(20),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppSpacing.large.value,
-                          vertical: AppSpacing.medium.value,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(icon, color: AppColors.white),
-                            SizedBox(width: AppSpacing.medium.value),
-                            Flexible(
-                              child: Text(
-                                widget.message,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: AppColors.white,
-                                  fontSize: 14,
-                                  height: 1.35,
-                                ),
-                              ),
+    return BlocProvider(
+      create: (_) => AppSnackBarCubit(
+        duration: duration,
+        fadeDuration: fadeDuration,
+        onDismiss: onDismiss,
+      )..startTimer(),
+      child: BlocBuilder<AppSnackBarCubit, bool>(
+        builder: (context, visible) => Positioned.fill(
+          child: IgnorePointer(
+            child: SafeArea(
+              child: Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.large.value,
+                  ),
+                  child: AnimatedOpacity(
+                    opacity: visible ? 1 : 0,
+                    duration: fadeDuration,
+                    child: AnimatedScale(
+                      scale: visible ? 1 : 0.96,
+                      duration: fadeDuration,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 380),
+                        child: Material(
+                          color: color,
+                          elevation: 8,
+                          borderRadius: BorderRadius.circular(20),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: AppSpacing.large.value,
+                              vertical: AppSpacing.medium.value,
                             ),
-                          ],
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(icon, color: AppColors.white),
+                                SizedBox(width: AppSpacing.medium.value),
+                                Flexible(
+                                  child: Text(
+                                    message,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: AppColors.white,
+                                      fontSize: 14,
+                                      height: 1.35,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
