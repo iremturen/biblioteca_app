@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
@@ -31,13 +32,7 @@ class EmailVerificationPage extends StatelessWidget {
   final VoidCallback onBackToSignIn;
 
   void _showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: CustomText(model: CustomTextModel(text: message)),
-        ),
-      );
+    AppSnackBar.show(context, message: message);
   }
 
   @override
@@ -48,11 +43,19 @@ class EmailVerificationPage extends StatelessWidget {
       listener: (context, state) {
         switch (state.status) {
           case EmailVerificationStatus.emailSent:
-            _showMessage(context, AppStrings.verificationEmailSent);
+            AppSnackBar.show(
+              context,
+              message: AppStrings.verificationEmailSent,
+              type: AppSnackBarType.success,
+            );
           case EmailVerificationStatus.notVerified:
             _showMessage(context, AppStrings.emailNotVerified);
           case EmailVerificationStatus.failure:
-            _showMessage(context, state.errorMessage ?? '');
+            AppSnackBar.show(
+              context,
+              message: state.errorMessage ?? '',
+              type: AppSnackBarType.error,
+            );
           case EmailVerificationStatus.verified:
             onVerified();
           case EmailVerificationStatus.initial:

@@ -13,6 +13,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../profile/presentation/widgets/custom_profile_card.dart';
 import '../cubit/settings_cubit.dart';
@@ -98,14 +99,10 @@ class SettingsPage extends StatelessWidget {
       );
       if (!context.mounted || password == null) return;
       if (password.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: CustomText(
-              model: CustomTextModel(
-                text: AppStrings.settingsDeletePasswordRequired,
-              ),
-            ),
-          ),
+        AppSnackBar.show(
+          context,
+          message: AppStrings.settingsDeletePasswordRequired,
+          type: AppSnackBarType.error,
         );
         return;
       }
@@ -124,15 +121,11 @@ class SettingsPage extends StatelessWidget {
         if (state.status == SettingsStatus.signedOut) {
           onSignedOut();
         } else if (state.status == SettingsStatus.failure) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: CustomText(
-                  model: CustomTextModel(text: state.errorMessage ?? ''),
-                ),
-              ),
-            );
+          AppSnackBar.show(
+            context,
+            message: state.errorMessage ?? '',
+            type: AppSnackBarType.error,
+          );
         }
       },
       child: CustomScaffold(

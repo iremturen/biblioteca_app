@@ -3,6 +3,7 @@ import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 import 'package:biblioteca/app/common/widgets/reading_goal_dialog.dart';
 import 'package:biblioteca/app/common/widgets/status_message.dart';
 import 'package:biblioteca/core/constants/app_loading_size.dart';
@@ -11,8 +12,6 @@ import 'package:biblioteca/core/models/custom_app_bar_model.dart';
 import 'package:biblioteca/core/models/custom_button_model.dart';
 import 'package:biblioteca/core/models/custom_icon_model.dart';
 import 'package:biblioteca/core/models/custom_loading_model.dart';
-import 'package:biblioteca/core/models/custom_text_model.dart';
-import 'package:biblioteca/core/widgets/custom_text.dart';
 import 'package:biblioteca/core/models/custom_profile_card_model.dart';
 import 'package:biblioteca/core/widgets/custom_button.dart';
 import 'package:biblioteca/core/widgets/custom_icon.dart';
@@ -40,7 +39,7 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final _formKey = GlobalKey<FormState>();
 
-  Future<void> _save() async {
+  Future<void> _save(BuildContext context) async {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     final profileCubit = context.read<ProfileCubit>();
@@ -60,19 +59,11 @@ class _ProfilePageState extends State<ProfilePage> {
     if (!mounted) return;
     if (profileCubit.state.status == ProfileStatus.failure &&
         profileCubit.state.email.isEmpty) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: CustomText(
-              model: CustomTextModel(
-                text:
-                    profileCubit.state.errorMessage ??
-                    AppStrings.authErrorUnknown,
-              ),
-            ),
-          ),
-        );
+      AppSnackBar.show(
+        context,
+        message: profileCubit.state.errorMessage ?? AppStrings.authErrorUnknown,
+        type: AppSnackBarType.error,
+      );
     }
     if (unchanged || profileCubit.state.status == ProfileStatus.saved) {
       formCubit.resetFromProfile(profileCubit.state);
@@ -107,43 +98,28 @@ class _ProfilePageState extends State<ProfilePage> {
               state.status == ProfileStatus.saved) {
             context.read<ProfileFormCubit>().syncFromProfile(state);
           }
-          final messenger = ScaffoldMessenger.of(context);
           if (state.status == ProfileStatus.saved) {
-            messenger
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                const SnackBar(
-                  content: CustomText(
-                    model: CustomTextModel(text: AppStrings.profileUpdated),
-                  ),
-                ),
-              );
+            AppSnackBar.show(
+              context,
+              message: AppStrings.profileUpdated,
+              type: AppSnackBarType.success,
+            );
             return;
           }
           if (state.status == ProfileStatus.goalSaved) {
-            messenger
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                const SnackBar(
-                  content: CustomText(
-                    model: CustomTextModel(
-                      text: AppStrings.profileReadingGoalUpdated,
-                    ),
-                  ),
-                ),
-              );
+            AppSnackBar.show(
+              context,
+              message: AppStrings.profileReadingGoalUpdated,
+              type: AppSnackBarType.success,
+            );
             return;
           }
           if (state.status == ProfileStatus.failure && state.email.isNotEmpty) {
-            messenger
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  content: CustomText(
-                    model: CustomTextModel(text: state.errorMessage ?? ''),
-                  ),
-                ),
-              );
+            AppSnackBar.show(
+              context,
+              message: state.errorMessage ?? '',
+              type: AppSnackBarType.error,
+            );
           }
         },
         child: CustomScaffold(
@@ -160,7 +136,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     size: AppFontSize.extraLarge.value,
                     color: colorScheme.onSurface,
                     tooltip: AppStrings.settingsTitle,
-                    onPressed: widget.onSettings,
+                    onPressed: () {
+                      AppSnackBar.dismiss();
+                      widget.onSettings();
+                    },
                   ),
                 ),
               ],
@@ -230,7 +209,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         onUsernameChanged: context
                             .read<ProfileFormCubit>()
                             .updateUsername,
-                        onSave: _save,
+                        onSave: () => _save(context),
                         isSaving: state.isSaving,
                         isUploadingPhoto: state.isUploadingPhoto,
                       ),

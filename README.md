@@ -2,7 +2,7 @@
 
 Biblioteca, kitap keşfetme ve kişisel okuma takibini tek bir Flutter uygulamasında birleştiren bir Goodreads yeniden tasarım case çalışmasıdır. Amaç, keşif, kitap bilgisi ve kişisel raf akışlarını sade bir arayüzde sunmaktır. Kitap kataloğu Open Library'den; kullanıcı hesabı ve kişisel raf verileri Firebase'den gelir. Goodreads adı, logosu ve görselleri kullanılmaz.
 
-## Case gereksinimleri
+## Proje gereksinimleri
 
 | # | Özellik | Gereksinim |
 | --- | --- | --- |

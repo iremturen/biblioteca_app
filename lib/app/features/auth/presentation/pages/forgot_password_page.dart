@@ -1,12 +1,10 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_field_model.dart';
 import '../../../../../core/utils/form_validators.dart';
@@ -51,14 +49,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     context.read<ForgotPasswordCubit>().submit(_emailController.text.trim());
   }
 
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: CustomText(model: CustomTextModel(text: message)),
-        ),
-      );
+  void _showMessage(String message, {required AppSnackBarType type}) {
+    AppSnackBar.show(context, message: message, type: type);
   }
 
   @override
@@ -67,10 +59,13 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       listener: (context, state) {
         switch (state.status) {
           case ForgotPasswordStatus.success:
-            _showMessage(AppStrings.resetLinkSent);
+            _showMessage(
+              AppStrings.resetLinkSent,
+              type: AppSnackBarType.success,
+            );
             widget.onResetLinkSent();
           case ForgotPasswordStatus.failure:
-            _showMessage(state.errorMessage ?? '');
+            _showMessage(state.errorMessage ?? '', type: AppSnackBarType.error);
           case ForgotPasswordStatus.initial:
           case ForgotPasswordStatus.loading:
             break;

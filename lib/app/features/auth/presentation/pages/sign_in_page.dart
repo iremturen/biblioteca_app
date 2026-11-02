@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
@@ -80,15 +81,11 @@ class _SignInPageState extends State<SignInPage> {
             case SignInStatus.emailNotVerified:
               widget.onEmailNotVerified();
             case SignInStatus.failure:
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(
-                    content: CustomText(
-                      model: CustomTextModel(text: state.errorMessage ?? ''),
-                    ),
-                  ),
-                );
+              AppSnackBar.show(
+                context,
+                message: state.errorMessage ?? '',
+                type: AppSnackBarType.error,
+              );
             case SignInStatus.initial:
             case SignInStatus.loading:
               break;

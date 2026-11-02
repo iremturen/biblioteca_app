@@ -8,9 +8,9 @@ import 'book_detail_state.dart';
 
 /// Kitap detayı ekranının işlemlerini ve state geçişlerini yönetir.
 class BookDetailCubit extends Cubit<BookDetailState> {
-  BookDetailCubit(this._repository) : super(const BookDetailState());
-
   final BookDetailRepository _repository;
+
+  BookDetailCubit(this._repository) : super(const BookDetailState());
 
   Future<void> load(String workId, {BookSummary? summary}) async {
     emit(

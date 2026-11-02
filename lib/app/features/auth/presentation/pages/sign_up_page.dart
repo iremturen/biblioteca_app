@@ -1,12 +1,10 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/models/custom_icon_model.dart';
 import '../../../../../core/models/custom_text_field_model.dart';
 import '../../../../../core/utils/form_validators.dart';
@@ -81,15 +79,11 @@ class _SignUpPageState extends State<SignUpPage> {
             widget.onSignedUp();
             return;
           }
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: CustomText(
-                  model: CustomTextModel(text: state.errorMessage ?? ''),
-                ),
-              ),
-            );
+          AppSnackBar.show(
+            context,
+            message: state.errorMessage ?? '',
+            type: AppSnackBarType.error,
+          );
         },
         child: CustomScaffold(
           appBar: const CustomAppBar(

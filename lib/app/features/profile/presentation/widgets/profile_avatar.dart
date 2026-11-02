@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/models/custom_container_model.dart';
@@ -87,15 +88,11 @@ class ProfileAvatar extends StatelessWidget {
       await cubit.uploadPhoto(bytes);
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(
-            content: CustomText(
-              model: CustomTextModel(text: AppStrings.profilePhotoPickFailed),
-            ),
-          ),
-        );
+      AppSnackBar.show(
+        context,
+        message: AppStrings.profilePhotoPickFailed,
+        type: AppSnackBarType.error,
+      );
     }
   }
 
