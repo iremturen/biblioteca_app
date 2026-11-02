@@ -45,7 +45,8 @@ class BookDetailPage extends StatelessWidget {
       appBar: const CustomAppBar(
         model: CustomAppBarModel(showBackButton: true, showDivider: true),
       ),
-      body: Center(
+      body: Align(
+        alignment: Alignment.topCenter,
         child: SizedBox(
           width: DeviceSize.contentWidth(context),
           child: BlocBuilder<BookDetailCubit, BookDetailState>(

@@ -148,6 +148,10 @@ flutter build apk --release
 
 Firebase platform ayarları `lib/firebase_options.dart` içindedir. Başka bir Firebase projesi kullanıyorsanız FlutterFire CLI ile yapılandırmayı yenileyin. Open Library anahtarı gerekmez.
 
+## Geliştirme akışı
+
+Değişiklikler için ayrı bir Git branch'i açılır. İş tamamlandığında inceleme ve birleştirme için pull request (PR) oluşturulur.
+
 ## Test ve statik analiz
 
 Tüm testleri çalıştırmak ve statik analiz yapmak için:
