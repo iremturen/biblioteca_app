@@ -101,6 +101,7 @@ class SettingsPage extends StatelessWidget {
       if (password.isEmpty) {
         AppSnackBar.show(
           context,
+          host: context.read<SettingsCubit>(),
           message: AppStrings.settingsDeletePasswordRequired,
           type: AppSnackBarType.error,
         );
@@ -123,6 +124,7 @@ class SettingsPage extends StatelessWidget {
         } else if (state.status == SettingsStatus.failure) {
           AppSnackBar.show(
             context,
+            host: context.read<SettingsCubit>(),
             message: state.errorMessage ?? '',
             type: AppSnackBarType.error,
           );

@@ -12,10 +12,7 @@ import '../../core/services/json_cache_store.dart';
 import '../features/auth/data/datasources/firebase_auth_data_source.dart';
 import '../features/auth/data/repositories/auth_repository_impl.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
-import '../features/auth/presentation/cubit/email_verification_cubit.dart';
-import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
-import '../features/auth/presentation/cubit/sign_in_cubit.dart';
-import '../features/auth/presentation/cubit/sign_up_cubit.dart';
+import '../features/auth/presentation/cubit/auth_cubit.dart';
 import '../features/explore/data/datasources/explore_data_source.dart';
 import '../features/explore/data/datasources/local/explore_local_data_source.dart';
 import '../features/explore/data/datasources/remote/explore_remote_data_source.dart';
@@ -64,7 +61,9 @@ Future<void> setupDependencies() async {
   // Yerel ayarları ve önbelleği başlat.
   final sharedPreferences = await SharedPreferences.getInstance();
   final onboardingPreferences = OnboardingPreferencesService(sharedPreferences);
-  final readingGoalPreferences = ReadingGoalPreferencesService(sharedPreferences);
+  final readingGoalPreferences = ReadingGoalPreferencesService(
+    sharedPreferences,
+  );
   await _discardOrphanedAuthSession(sharedPreferences, onboardingPreferences);
 
   await Hive.initFlutter();
@@ -74,7 +73,9 @@ Future<void> setupDependencies() async {
     () => JsonCacheStore(apiCacheBox),
   );
   getIt.registerSingleton<OnboardingPreferencesService>(onboardingPreferences);
-  getIt.registerSingleton<ReadingGoalPreferencesService>(readingGoalPreferences);
+  getIt.registerSingleton<ReadingGoalPreferencesService>(
+    readingGoalPreferences,
+  );
 
   getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   getIt.registerLazySingleton<FirebaseFirestore>(
@@ -114,19 +115,13 @@ Future<void> setupDependencies() async {
   );
 
   getIt.registerFactory<OnboardingCubit>(
-    () => OnboardingCubit(getIt<OnboardingPreferencesService>(), getIt<ReadingGoalPreferencesService>()),
+    () => OnboardingCubit(
+      getIt<OnboardingPreferencesService>(),
+      getIt<ReadingGoalPreferencesService>(),
+    ),
   );
-  getIt.registerFactory<SignInCubit>(
-    () => SignInCubit(getIt<AuthRepository>()),
-  );
-  getIt.registerFactory<SignUpCubit>(
-    () => SignUpCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
-  );
-  getIt.registerFactory<EmailVerificationCubit>(
-    () => EmailVerificationCubit(getIt<AuthRepository>()),
-  );
-  getIt.registerFactory<ForgotPasswordCubit>(
-    () => ForgotPasswordCubit(getIt<AuthRepository>()),
+  getIt.registerFactory<AuthCubit>(
+    () => AuthCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
   );
   getIt.registerFactory<MainNavigationCubit>(MainNavigationCubit.new);
 

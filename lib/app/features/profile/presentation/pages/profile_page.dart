@@ -61,6 +61,7 @@ class _ProfilePageState extends State<ProfilePage> {
         profileCubit.state.email.isEmpty) {
       AppSnackBar.show(
         context,
+        host: context.read<ProfileCubit>(),
         message: profileCubit.state.errorMessage ?? AppStrings.authErrorUnknown,
         type: AppSnackBarType.error,
       );
@@ -101,6 +102,7 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state.status == ProfileStatus.saved) {
             AppSnackBar.show(
               context,
+              host: context.read<ProfileCubit>(),
               message: AppStrings.profileUpdated,
               type: AppSnackBarType.success,
             );
@@ -109,6 +111,7 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state.status == ProfileStatus.goalSaved) {
             AppSnackBar.show(
               context,
+              host: context.read<ProfileCubit>(),
               message: AppStrings.profileReadingGoalUpdated,
               type: AppSnackBarType.success,
             );
@@ -117,6 +120,7 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state.status == ProfileStatus.failure && state.email.isNotEmpty) {
             AppSnackBar.show(
               context,
+              host: context.read<ProfileCubit>(),
               message: state.errorMessage ?? '',
               type: AppSnackBarType.error,
             );

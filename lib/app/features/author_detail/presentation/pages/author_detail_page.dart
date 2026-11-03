@@ -126,7 +126,7 @@ class _AuthorDetailContent extends StatelessWidget {
                         AuthorBioSection(
                           bio: author?.bio,
                           isExpanded: state.isBioExpanded,
-                          onExpandedChanged: cubit.setBioExpanded,
+                          onExpandedChanged: (_) => cubit.toggleBioExpanded(),
                           birthDate: author?.birthDate,
                           deathDate: author?.deathDate,
                         ),

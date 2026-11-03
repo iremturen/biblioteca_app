@@ -110,11 +110,13 @@ void main() {
     },
   );
 
-  test('expands the biography', () {
+  test('toggles the biography expansion', () {
     final cubit = AuthorDetailCubit(repository, reference);
 
-    cubit.setBioExpanded(true);
-
+    cubit.toggleBioExpanded();
     expect(cubit.state.isBioExpanded, isTrue);
+
+    cubit.toggleBioExpanded();
+    expect(cubit.state.isBioExpanded, isFalse);
   });
 }

@@ -17,9 +17,8 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
   final AuthorDetailRepository _repository;
   int _generation = 0;
 
-  void setBioExpanded(bool isExpanded) {
-    emit(state.copyWith(isBioExpanded: isExpanded));
-  }
+  void toggleBioExpanded() =>
+      emit(state.copyWith(isBioExpanded: !state.isBioExpanded));
 
   Future<void> load() async {
     final generation = ++_generation;

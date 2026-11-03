@@ -267,6 +267,9 @@ class _BookDetailContent extends StatelessWidget {
                       text:
                           detail?.description ??
                           AppStrings.bookDetailNoDescription,
+                      expanded: state.isDescriptionExpanded,
+                      onExpandedChanged: (_) =>
+                          context.read<BookDetailCubit>().toggleDescription(),
                     ),
                   ),
                   BookDetailSubjects(subjects: subjects),

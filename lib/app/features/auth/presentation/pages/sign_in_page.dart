@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
@@ -20,8 +19,8 @@ import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../cubit/password_visibility_cubit.dart';
-import '../cubit/sign_in_cubit.dart';
+import '../cubit/auth_cubit.dart';
+import '../widgets/auth_status_listener.dart';
 import '../widgets/auth_widgets.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 
@@ -58,7 +57,7 @@ class _SignInPageState extends State<SignInPage> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
-    context.read<SignInCubit>().submit(
+    context.read<AuthCubit>().signIn(
       email: _emailController.text.trim(),
       password: _passwordController.text,
     );
@@ -68,118 +67,98 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return BlocProvider(
-      create: (_) => PasswordVisibilityCubit(),
-      child: BlocListener<SignInCubit, SignInState>(
-        listenWhen: (_, current) =>
-            current.status != SignInStatus.initial &&
-            current.status != SignInStatus.loading,
-        listener: (context, state) {
-          switch (state.status) {
-            case SignInStatus.success:
-              widget.onSignedIn();
-            case SignInStatus.emailNotVerified:
-              widget.onEmailNotVerified();
-            case SignInStatus.failure:
-              AppSnackBar.show(
-                context,
-                message: state.errorMessage ?? '',
-                type: AppSnackBarType.error,
-              );
-            case SignInStatus.initial:
-            case SignInStatus.loading:
-              break;
-          }
-        },
-        child: CustomScaffold(
-          appBar: const CustomAppBar(
-            model: CustomAppBarModel(showBackButton: true),
-          ),
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) => SingleChildScrollView(
-                padding: EdgeInsets.all(AppSpacing.large.value),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight:
-                        constraints.maxHeight - AppSpacing.large.value * 2,
-                  ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: AppSizes.authFormMaxWidth,
-                      ),
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          spacing: AppSpacing.large.value,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const AuthHeader(
-                              title: AppStrings.signInTitle,
-                              subtitle: AppStrings.signInSubtitle,
-                            ),
-                            CustomTextField(
-                              model: CustomTextFieldModel(
-                                controller: _emailController,
-                                label: AppStrings.email,
-                                hint: AppStrings.emailHint,
-                                keyboardType: TextInputType.emailAddress,
-                                textInputAction: TextInputAction.next,
-                                fillColor: AppColors.white,
-                                prefixIcon: const CustomIcon(
-                                  model: CustomIconModel(
-                                    icon: CupertinoIcons.mail,
-                                  ),
+    return AuthStatusListener(
+      onStatus: {
+        AuthStatus.signInSuccess: widget.onSignedIn,
+        AuthStatus.signInEmailNotVerified: widget.onEmailNotVerified,
+      },
+      child: CustomScaffold(
+        appBar: const CustomAppBar(
+          model: CustomAppBarModel(showBackButton: true),
+        ),
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: EdgeInsets.all(AppSpacing.large.value),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - AppSpacing.large.value * 2,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppSizes.authFormMaxWidth,
+                    ),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        spacing: AppSpacing.large.value,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const AuthHeader(
+                            title: AppStrings.signInTitle,
+                            subtitle: AppStrings.signInSubtitle,
+                          ),
+                          CustomTextField(
+                            model: CustomTextFieldModel(
+                              controller: _emailController,
+                              label: AppStrings.email,
+                              hint: AppStrings.emailHint,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              fillColor: AppColors.white,
+                              prefixIcon: const CustomIcon(
+                                model: CustomIconModel(
+                                  icon: CupertinoIcons.mail,
                                 ),
-                                validator: FormValidators.validateEmail,
                               ),
+                              validator: FormValidators.validateEmail,
                             ),
-                            AuthPasswordField(
-                              controller: _passwordController,
-                              label: AppStrings.password,
-                              hint: AppStrings.passwordHint,
-                              validator: FormValidators.validateSignInPassword,
-                              textInputAction: TextInputAction.done,
-                              onSubmitted: (_) => _submit(),
-                            ),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: TextButton(
-                                onPressed: widget.onForgotPassword,
-                                child: CustomText(
-                                  model: CustomTextModel(
-                                    text: AppStrings.forgotPassword,
-                                    fontSize: AppFontSize.small.value,
-                                    fontWeight: AppFontWeight.medium.value,
-                                    color: colorScheme.primary,
-                                    style: const TextStyle(
-                                      decoration: TextDecoration.underline,
-                                    ),
+                          ),
+                          AuthPasswordField(
+                            controller: _passwordController,
+                            label: AppStrings.password,
+                            hint: AppStrings.passwordHint,
+                            validator: FormValidators.validateSignInPassword,
+                            textInputAction: TextInputAction.done,
+                            onSubmitted: (_) => _submit(),
+                          ),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: widget.onForgotPassword,
+                              child: CustomText(
+                                model: CustomTextModel(
+                                  text: AppStrings.forgotPassword,
+                                  fontSize: AppFontSize.small.value,
+                                  fontWeight: AppFontWeight.medium.value,
+                                  color: colorScheme.primary,
+                                  style: const TextStyle(
+                                    decoration: TextDecoration.underline,
                                   ),
                                 ),
                               ),
                             ),
-                            BlocBuilder<SignInCubit, SignInState>(
-                              builder: (context, state) => CustomButton(
-                                model: CustomButtonModel(
-                                  text: AppStrings.signIn,
-                                  onPressed: _submit,
-                                  backgroundColor: AppColors.terracotta,
-                                  foregroundColor: AppColors.white,
-                                  height: AppSizes.buttonHeight,
-                                  isExpanded: true,
-                                  isLoading: state.isLoading,
-                                ),
+                          ),
+                          BlocBuilder<AuthCubit, AuthState>(
+                            builder: (context, state) => CustomButton(
+                              model: CustomButtonModel(
+                                text: AppStrings.signIn,
+                                onPressed: _submit,
+                                backgroundColor: AppColors.terracotta,
+                                foregroundColor: AppColors.white,
+                                height: AppSizes.buttonHeight,
+                                isExpanded: true,
+                                isLoading: state.isLoading,
                               ),
                             ),
-                            AuthFooter(
-                              question: AppStrings.dontHaveAccount,
-                              actionText: AppStrings.signUp,
-                              onPressed: widget.onSignUp,
-                            ),
-                          ],
-                        ),
+                          ),
+                          AuthFooter(
+                            question: AppStrings.dontHaveAccount,
+                            actionText: AppStrings.signUp,
+                            onPressed: widget.onSignUp,
+                          ),
+                        ],
                       ),
                     ),
                   ),

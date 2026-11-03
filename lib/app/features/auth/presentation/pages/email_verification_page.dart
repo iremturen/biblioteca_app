@@ -15,11 +15,16 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../cubit/email_verification_cubit.dart';
+import '../cubit/auth_cubit.dart';
+import '../widgets/auth_status_listener.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
 class EmailVerificationPage extends StatelessWidget {
+  final String email;
+  final VoidCallback onVerified;
+  final VoidCallback onBackToSignIn;
+
   const EmailVerificationPage({
     super.key,
     required this.email,
@@ -27,131 +32,125 @@ class EmailVerificationPage extends StatelessWidget {
     required this.onBackToSignIn,
   });
 
-  final String email;
-  final VoidCallback onVerified;
-  final VoidCallback onBackToSignIn;
-
-  void _showMessage(BuildContext context, String message) {
-    AppSnackBar.show(context, message: message);
+  void _showMessage(
+    BuildContext context,
+    String message, {
+    AppSnackBarType type = AppSnackBarType.info,
+  }) {
+    AppSnackBar.show(
+      context,
+      host: context.read<AuthCubit>(),
+      message: message,
+      type: type,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return BlocConsumer<EmailVerificationCubit, EmailVerificationState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case EmailVerificationStatus.emailSent:
-            AppSnackBar.show(
-              context,
-              message: AppStrings.verificationEmailSent,
-              type: AppSnackBarType.success,
-            );
-          case EmailVerificationStatus.notVerified:
-            _showMessage(context, AppStrings.emailNotVerified);
-          case EmailVerificationStatus.failure:
-            AppSnackBar.show(
-              context,
-              message: state.errorMessage ?? '',
-              type: AppSnackBarType.error,
-            );
-          case EmailVerificationStatus.verified:
-            onVerified();
-          case EmailVerificationStatus.initial:
-          case EmailVerificationStatus.loading:
-            break;
-        }
+    return AuthStatusListener(
+      onStatus: {
+        AuthStatus.verificationEmailSent: () => _showMessage(
+          context,
+          AppStrings.verificationEmailSent,
+          type: AppSnackBarType.success,
+        ),
+        AuthStatus.notVerified: () =>
+            _showMessage(context, AppStrings.emailNotVerified),
+        AuthStatus.verified: onVerified,
       },
-      builder: (context, state) {
-        final cubit = context.read<EmailVerificationCubit>();
+      child: BlocBuilder<AuthCubit, AuthState>(
+        builder: (context, state) {
+          final cubit = context.read<AuthCubit>();
 
-        return CustomScaffold(
-          body: SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(AppSpacing.large.value),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppSizes.authFormMaxWidth,
-                  ),
-                  child: Column(
-                    spacing: AppSpacing.large.value,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const CustomIcon(
-                        model: CustomIconModel(
-                          icon: CupertinoIcons.envelope_badge,
-                          size: AppSizes.emailVerificationIconSize,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                      CustomText(
-                        model: CustomTextModel(
-                          text: AppStrings.verifyEmailTitle,
-                          fontSize: AppFontSize.extraLarge.value,
-                          fontWeight: AppFontWeight.bold.value,
-                          textAlign: TextAlign.center,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                      CustomText(
-                        model: CustomTextModel(
-                          text:
-                              '${AppStrings.verifyEmailInstructions}\n\n$email',
-                          fontSize: AppFontSize.medium.value,
-                          textAlign: TextAlign.center,
-                          color: colorScheme.onSurface.withValues(
-                            alpha: AppOpacity.muted.value,
+          return CustomScaffold(
+            body: SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.all(AppSpacing.large.value),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppSizes.authFormMaxWidth,
+                    ),
+                    child: Column(
+                      spacing: AppSpacing.large.value,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const CustomIcon(
+                          model: CustomIconModel(
+                            icon: CupertinoIcons.envelope_badge,
+                            size: AppSizes.emailVerificationIconSize,
+                            color: AppColors.primary,
                           ),
                         ),
-                      ),
-                      CustomButton(
-                        model: CustomButtonModel(
-                          text: AppStrings.checkVerification,
-                          onPressed: cubit.checkEmailVerified,
-                          backgroundColor: AppColors.terracotta,
-                          foregroundColor: AppColors.white,
-                          height: AppSizes.buttonHeight,
-                          isExpanded: true,
-                          isLoading: state.isLoading,
-                        ),
-                      ),
-                      CustomButton(
-                        model: CustomButtonModel(
-                          text: AppStrings.sendVerificationEmail,
-                          onPressed: state.isLoading
-                              ? null
-                              : cubit.sendVerificationEmail,
-                          backgroundColor: AppColors.background,
-                          foregroundColor: AppColors.primary,
-                          side: const BorderSide(color: AppColors.primary),
-                          height: AppSizes.buttonHeight,
-                          isExpanded: true,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () async {
-                          await cubit.signOut();
-                          onBackToSignIn();
-                        },
-                        child: CustomText(
+                        CustomText(
                           model: CustomTextModel(
-                            text: AppStrings.backToSignIn,
-                            fontSize: AppFontSize.small.value,
+                            text: AppStrings.verifyEmailTitle,
+                            fontSize: AppFontSize.extraLarge.value,
                             fontWeight: AppFontWeight.bold.value,
-                            color: colorScheme.primary,
+                            textAlign: TextAlign.center,
+                            color: colorScheme.onSurface,
                           ),
                         ),
-                      ),
-                    ],
+                        CustomText(
+                          model: CustomTextModel(
+                            text:
+                                '${AppStrings.verifyEmailInstructions}\n\n$email',
+                            fontSize: AppFontSize.medium.value,
+                            textAlign: TextAlign.center,
+                            color: colorScheme.onSurface.withValues(
+                              alpha: AppOpacity.muted.value,
+                            ),
+                          ),
+                        ),
+                        CustomButton(
+                          model: CustomButtonModel(
+                            text: AppStrings.checkVerification,
+                            onPressed: cubit.checkEmailVerified,
+                            backgroundColor: AppColors.terracotta,
+                            foregroundColor: AppColors.white,
+                            height: AppSizes.buttonHeight,
+                            isExpanded: true,
+                            isLoading: state.isLoading,
+                          ),
+                        ),
+                        CustomButton(
+                          model: CustomButtonModel(
+                            text: AppStrings.sendVerificationEmail,
+                            onPressed: state.isLoading
+                                ? null
+                                : cubit.sendVerificationEmail,
+                            backgroundColor: AppColors.background,
+                            foregroundColor: AppColors.primary,
+                            side: const BorderSide(color: AppColors.primary),
+                            height: AppSizes.buttonHeight,
+                            isExpanded: true,
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            await cubit.signOut();
+                            onBackToSignIn();
+                          },
+                          child: CustomText(
+                            model: CustomTextModel(
+                              text: AppStrings.backToSignIn,
+                              fontSize: AppFontSize.small.value,
+                              fontWeight: AppFontWeight.bold.value,
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

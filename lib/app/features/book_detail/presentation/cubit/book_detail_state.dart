@@ -15,5 +15,6 @@ abstract class BookDetailState with _$BookDetailState {
     BookSummary? summary,
     BookDetail? detail,
     String? errorMessage,
+    @Default(false) bool isDescriptionExpanded,
   }) = _BookDetailState;
 }

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/models/app_snack_bar_notice.dart';
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
@@ -13,7 +16,45 @@ import 'profile_state.dart';
 export 'profile_state.dart';
 
 /// Profil ekranının işlemlerini ve state geçişlerini yönetir.
-class ProfileCubit extends Cubit<ProfileState> {
+class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
+  final StreamController<AppSnackBarNotice?> _snackBarController =
+      StreamController<AppSnackBarNotice?>.broadcast();
+  Timer? _snackBarTimer;
+  AppSnackBarNotice? _currentSnackBar;
+
+  @override
+  Stream<AppSnackBarNotice?> get snackBarStream => _snackBarController.stream;
+
+  @override
+  AppSnackBarNotice? get currentSnackBar => _currentSnackBar;
+
+  @override
+  void showSnackBar(
+    String message, {
+    AppSnackBarType type = AppSnackBarType.info,
+  }) {
+    _snackBarTimer?.cancel();
+    final notice = AppSnackBarNotice(message: message, type: type);
+    _currentSnackBar = notice;
+    _snackBarController.add(notice);
+    _snackBarTimer = Timer(const Duration(seconds: 2), dismissSnackBar);
+  }
+
+  @override
+  void dismissSnackBar() {
+    _snackBarTimer?.cancel();
+    _snackBarTimer = null;
+    _currentSnackBar = null;
+    if (!_snackBarController.isClosed) _snackBarController.add(null);
+  }
+
+  @override
+  Future<void> close() async {
+    dismissSnackBar();
+    await _snackBarController.close();
+    await super.close();
+  }
+
   ProfileCubit(
     ProfileRepository repository,
     ReadingGoalPreferencesService preferences, {
@@ -45,7 +86,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  static int _cachedGoal(ReadingGoalPreferencesService preferences, String? userId) {
+  static int _cachedGoal(
+    ReadingGoalPreferencesService preferences,
+    String? userId,
+  ) {
     if (userId == null) return ReadingGoalConstants.defaultAnnualBookGoal;
     return preferences.readingGoalForUser(userId) ??
         ReadingGoalConstants.defaultAnnualBookGoal;

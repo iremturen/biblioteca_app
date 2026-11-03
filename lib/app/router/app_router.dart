@@ -5,8 +5,7 @@ import 'package:biblioteca/app/features/onboarding/data/services/onboarding_pref
 import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../di/injection_container.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
-import '../features/auth/presentation/cubit/email_verification_cubit.dart';
-import '../features/auth/presentation/cubit/forgot_password_cubit.dart';
+import '../features/auth/presentation/cubit/auth_cubit.dart';
 import '../features/auth/presentation/pages/email_verification_page.dart';
 import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
@@ -27,8 +26,6 @@ import '../features/profile/presentation/cubit/profile_cubit.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/auth/presentation/pages/welcome_page.dart';
-import '../features/auth/presentation/cubit/sign_in_cubit.dart';
-import '../features/auth/presentation/cubit/sign_up_cubit.dart';
 import '../features/auth/presentation/pages/sign_in_page.dart';
 import '../features/auth/presentation/pages/sign_up_page.dart';
 import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -179,7 +176,7 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.signIn,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<SignInCubit>(),
+          create: (_) => getIt<AuthCubit>(),
           child: SignInPage(
             onSignUp: () => context.pushReplacement(AppRoutes.signUp),
             onForgotPassword: () => context.push(AppRoutes.forgotPassword),
@@ -191,7 +188,7 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.signUp,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<SignUpCubit>(),
+          create: (_) => getIt<AuthCubit>(),
           child: SignUpPage(
             onSignIn: () => context.pushReplacement(AppRoutes.signIn),
             onSignedUp: () =>
@@ -202,7 +199,7 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.emailVerification,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<EmailVerificationCubit>(),
+          create: (_) => getIt<AuthCubit>(),
           child: EmailVerificationPage(
             email: getIt<AuthRepository>().currentUser?.email ?? '',
             onVerified: () => context.go(
@@ -217,7 +214,7 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.forgotPassword,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<ForgotPasswordCubit>(),
+          create: (_) => getIt<AuthCubit>(),
           child: ForgotPasswordPage(
             onResetLinkSent: () => context.pop(),
             onBackToSignIn: () => context.pop(),

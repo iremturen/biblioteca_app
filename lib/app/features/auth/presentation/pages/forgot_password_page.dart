@@ -15,7 +15,8 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../cubit/forgot_password_cubit.dart';
+import '../cubit/auth_cubit.dart';
+import '../widgets/auth_status_listener.dart';
 import '../widgets/auth_widgets.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 
@@ -46,30 +47,28 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   void _submit() {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
-    context.read<ForgotPasswordCubit>().submit(_emailController.text.trim());
+    context.read<AuthCubit>().sendPasswordResetEmail(
+      _emailController.text.trim(),
+    );
   }
 
   void _showMessage(String message, {required AppSnackBarType type}) {
-    AppSnackBar.show(context, message: message, type: type);
+    AppSnackBar.show(
+      context,
+      host: context.read<AuthCubit>(),
+      message: message,
+      type: type,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ForgotPasswordCubit, ForgotPasswordState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case ForgotPasswordStatus.success:
-            _showMessage(
-              AppStrings.resetLinkSent,
-              type: AppSnackBarType.success,
-            );
-            widget.onResetLinkSent();
-          case ForgotPasswordStatus.failure:
-            _showMessage(state.errorMessage ?? '', type: AppSnackBarType.error);
-          case ForgotPasswordStatus.initial:
-          case ForgotPasswordStatus.loading:
-            break;
-        }
+    return AuthStatusListener(
+      onStatus: {
+        AuthStatus.passwordResetSuccess: () {
+          _showMessage(AppStrings.resetLinkSent, type: AppSnackBarType.success);
+          widget.onResetLinkSent();
+        },
       },
       child: CustomScaffold(
         appBar: const CustomAppBar(
@@ -115,7 +114,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                               validator: FormValidators.validateEmail,
                             ),
                           ),
-                          BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
+                          BlocBuilder<AuthCubit, AuthState>(
                             builder: (context, state) => CustomButton(
                               model: CustomButtonModel(
                                 text: AppStrings.sendResetLink,

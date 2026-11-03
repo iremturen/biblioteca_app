@@ -10,7 +10,7 @@ import '../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../cubit/password_visibility_cubit.dart';
+import '../cubit/auth_cubit.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
@@ -73,9 +73,9 @@ class AuthPasswordField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<PasswordVisibilityCubit>();
+    final cubit = context.read<AuthCubit>();
 
-    return BlocBuilder<PasswordVisibilityCubit, PasswordVisibilityState>(
+    return BlocBuilder<AuthCubit, AuthState>(
       builder: (context, state) {
         final visible = isConfirm
             ? state.confirmPasswordVisible
