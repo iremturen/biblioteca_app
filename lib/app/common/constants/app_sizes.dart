@@ -64,6 +64,7 @@ abstract final class AppSizes {
 
   static const double searchGlassRefractionIndex = 1.015;
   static const int searchFocusAnimationMilliseconds = 180;
+  static const int scrollToTopAnimationMilliseconds = 350;
 
   static const double bookDetailCoverWidth = 140;
   static const double bookDetailCoverHeight = 210;

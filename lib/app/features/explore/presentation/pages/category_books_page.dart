@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:biblioteca/app/features/explore/presentation/constants/explore_layout_constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
@@ -18,10 +17,10 @@ import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/navigation/book_navigation.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../../common/widgets/book_cover.dart';
@@ -151,11 +150,7 @@ class CategoryBooksPage extends StatelessWidget {
   }
 
   void _openBookDetail(BuildContext context, BookSummary book) {
-    context.pushNamed<void>(
-      AppRoutes.bookDetailName,
-      pathParameters: {'workId': book.workId},
-      extra: book,
-    );
+    context.openBookDetail(book);
   }
 }
 

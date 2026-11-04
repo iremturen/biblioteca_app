@@ -2,7 +2,6 @@ import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
@@ -14,7 +13,7 @@ import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_routes.dart';
+import '../../../../common/navigation/book_navigation.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../library/presentation/widgets/library_book_card.dart';
@@ -132,13 +131,8 @@ class HomePage extends StatelessWidget {
                                 LibraryBookCard(
                                   book: book,
                                   isBusy: state.isMutating,
-                                  onBookSelected: () => context.pushNamed<void>(
-                                    AppRoutes.bookDetailName,
-                                    pathParameters: {
-                                      'workId': book.book.workId,
-                                    },
-                                    extra: book.book,
-                                  ),
+                                  onBookSelected: () =>
+                                      context.openBookDetail(book.book),
                                   onShelfSelected: (shelf) => context
                                       .read<LibraryCubit>()
                                       .updateShelf(book.book.workId, shelf),

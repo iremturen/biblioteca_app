@@ -14,6 +14,7 @@ import '../../../../common/constants/app_routes.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/navigation/book_navigation.dart';
 import '../../domain/models/explore_category.dart';
 import '../cubit/explore_cubit.dart';
 import '../widgets/explore_discovery_content.dart';
@@ -89,11 +90,7 @@ class ExplorePage extends StatelessWidget {
   }
 
   void _openBookDetail(BuildContext context, BookSummary book) {
-    context.pushNamed<void>(
-      AppRoutes.bookDetailName,
-      pathParameters: {'workId': book.workId},
-      extra: book,
-    );
+    context.openBookDetail(book);
   }
 
   void _openAuthorDetail(BuildContext context, AuthorReference author) {

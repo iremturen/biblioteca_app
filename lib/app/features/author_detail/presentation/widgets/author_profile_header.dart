@@ -17,14 +17,14 @@ import '../../domain/models/author_reference.dart';
 import 'package:biblioteca/core/constants/app_loading_size.dart';
 
 class AuthorProfileHeader extends StatelessWidget {
+  final AuthorReference reference;
+  final Author? author;
+
   const AuthorProfileHeader({
     super.key,
     required this.reference,
     required this.author,
   });
-
-  final AuthorReference reference;
-  final Author? author;
 
   @override
   Widget build(BuildContext context) {
