@@ -16,6 +16,8 @@ class CustomHeader extends StatelessWidget {
     this.titleFontSize,
     this.subtitleFontSize,
     this.titleFontWeight,
+    this.subtitleFontWeight,
+    this.spacing,
     this.titleColor,
     this.subtitleColor,
   });
@@ -26,6 +28,8 @@ class CustomHeader extends StatelessWidget {
   final double? titleFontSize;
   final double? subtitleFontSize;
   final FontWeight? titleFontWeight;
+  final FontWeight? subtitleFontWeight;
+  final double? spacing;
   final Color? titleColor;
   final Color? subtitleColor;
 
@@ -34,7 +38,7 @@ class CustomHeader extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Column(
-      spacing: AppSpacing.tiny.value,
+      spacing: spacing ?? AppSpacing.tiny.value,
       crossAxisAlignment: alignment == TextAlign.center
           ? CrossAxisAlignment.center
           : alignment == TextAlign.right || alignment == TextAlign.end
@@ -55,6 +59,7 @@ class CustomHeader extends StatelessWidget {
             text: subtitle,
             textAlign: alignment,
             fontSize: subtitleFontSize ?? AppFontSize.medium.value,
+            fontWeight: subtitleFontWeight,
             color:
                 subtitleColor ??
                 colorScheme.onSurface.withValues(alpha: AppOpacity.muted.value),

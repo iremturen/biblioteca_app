@@ -87,7 +87,7 @@ abstract final class AppSizes {
   static const double libraryOptionsMenuWidth = 208;
   static const double libraryMenuButtonSize = 36;
 
-  static const double libraryProgressButtonSize = 36;
+  static const double libraryProgressButtonSize = 44;
 
   static const double reviewCoverWidth = 52;
   static const double reviewCoverHeight = 74;
