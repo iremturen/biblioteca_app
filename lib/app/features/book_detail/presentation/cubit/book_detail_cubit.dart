@@ -12,6 +12,9 @@ class BookDetailCubit extends Cubit<BookDetailState> {
 
   BookDetailCubit(this._repository) : super(const BookDetailState());
 
+  void toggleDescription() =>
+      emit(state.copyWith(isDescriptionExpanded: !state.isDescriptionExpanded));
+
   Future<void> load(String workId, {BookSummary? summary}) async {
     emit(
       BookDetailState(

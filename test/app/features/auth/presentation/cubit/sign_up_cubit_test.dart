@@ -1,7 +1,7 @@
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/auth/domain/models/auth_user.dart';
 import 'package:biblioteca/app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:biblioteca/app/features/auth/presentation/cubit/sign_up_cubit.dart';
+import 'package:biblioteca/app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:biblioteca/app/features/profile/domain/models/user_profile.dart';
 import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
 import 'package:biblioteca/core/errors/failure.dart';
@@ -51,10 +51,10 @@ void main() {
     ).thenAnswer((_) async => const Success(Unit()));
   });
 
-  blocTest<SignUpCubit, SignUpState>(
+  blocTest<AuthCubit, AuthState>(
     'creates the profile and sends a verification email',
-    build: () => SignUpCubit(authRepository, profileRepository),
-    act: (cubit) => cubit.submit(
+    build: () => AuthCubit(authRepository, profileRepository),
+    act: (cubit) => cubit.signUp(
       firstName: 'Ada',
       lastName: 'Lovelace',
       username: 'ada',
@@ -62,15 +62,15 @@ void main() {
       password: 'secret',
     ),
     expect: () => [
-      isA<SignUpState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignUpStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignUpState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignUpStatus.success,
+        AuthStatus.signUpSuccess,
       ),
     ],
     verify: (_) {
@@ -86,7 +86,7 @@ void main() {
     },
   );
 
-  blocTest<SignUpCubit, SignUpState>(
+  blocTest<AuthCubit, AuthState>(
     'stops when the account cannot be created',
     setUp: () {
       when(
@@ -98,8 +98,8 @@ void main() {
         (_) async => const Error(AuthFailure(AuthFailureReason.emailInUse)),
       );
     },
-    build: () => SignUpCubit(authRepository, profileRepository),
-    act: (cubit) => cubit.submit(
+    build: () => AuthCubit(authRepository, profileRepository),
+    act: (cubit) => cubit.signUp(
       firstName: 'Ada',
       lastName: 'Lovelace',
       username: 'ada',
@@ -107,13 +107,13 @@ void main() {
       password: 'secret',
     ),
     expect: () => [
-      isA<SignUpState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignUpStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignUpState>()
-          .having((state) => state.status, 'status', SignUpStatus.failure)
+      isA<AuthState>()
+          .having((state) => state.status, 'status', AuthStatus.signUpFailure)
           .having(
             (state) => state.errorMessage,
             'errorMessage',
@@ -131,7 +131,7 @@ void main() {
     },
   );
 
-  blocTest<SignUpCubit, SignUpState>(
+  blocTest<AuthCubit, AuthState>(
     'deletes the fresh account when the profile cannot be saved',
     setUp: () {
       when(
@@ -142,8 +142,8 @@ void main() {
         ),
       ).thenAnswer((_) async => const Error(PermissionDeniedFailure()));
     },
-    build: () => SignUpCubit(authRepository, profileRepository),
-    act: (cubit) => cubit.submit(
+    build: () => AuthCubit(authRepository, profileRepository),
+    act: (cubit) => cubit.signUp(
       firstName: 'Ada',
       lastName: 'Lovelace',
       username: 'ada',
@@ -151,13 +151,13 @@ void main() {
       password: 'secret',
     ),
     expect: () => [
-      isA<SignUpState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignUpStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignUpState>()
-          .having((state) => state.status, 'status', SignUpStatus.failure)
+      isA<AuthState>()
+          .having((state) => state.status, 'status', AuthStatus.signUpFailure)
           .having(
             (state) => state.errorMessage,
             'errorMessage',
@@ -170,7 +170,7 @@ void main() {
     },
   );
 
-  blocTest<SignUpCubit, SignUpState>(
+  blocTest<AuthCubit, AuthState>(
     'deletes the fresh account when the username is taken',
     setUp: () {
       when(
@@ -181,8 +181,8 @@ void main() {
         ),
       ).thenAnswer((_) async => const Error(UsernameTakenFailure()));
     },
-    build: () => SignUpCubit(authRepository, profileRepository),
-    act: (cubit) => cubit.submit(
+    build: () => AuthCubit(authRepository, profileRepository),
+    act: (cubit) => cubit.signUp(
       firstName: 'Ada',
       lastName: 'Lovelace',
       username: 'ada',
@@ -190,13 +190,13 @@ void main() {
       password: 'secret',
     ),
     expect: () => [
-      isA<SignUpState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignUpStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignUpState>()
-          .having((state) => state.status, 'status', SignUpStatus.failure)
+      isA<AuthState>()
+          .having((state) => state.status, 'status', AuthStatus.signUpFailure)
           .having(
             (state) => state.errorMessage,
             'errorMessage',

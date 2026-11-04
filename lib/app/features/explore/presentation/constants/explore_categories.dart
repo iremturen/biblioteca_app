@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../../../../common/constants/app_strings.dart';
 import '../../domain/models/explore_category.dart';
 
@@ -28,4 +30,17 @@ String exploreCategoryTitle(String id) => switch (id) {
   'children' => AppStrings.exploreCategoryChildren,
   'young_adult' => AppStrings.exploreCategoryYoungAdult,
   _ => AppStrings.exploreCategoryUnknown,
+};
+
+IconData exploreCategoryIcon(String id) => _categoryIcons[id] ?? Icons.category;
+
+const _categoryIcons = <String, IconData>{
+  'fiction': Icons.auto_stories,
+  'nonfiction': Icons.menu_book,
+  'self_help': Icons.psychology_alt,
+  'classics': Icons.account_balance,
+  'mystery': Icons.search,
+  'science_fantasy': Icons.rocket_launch,
+  'children': Icons.toys,
+  'young_adult': Icons.school,
 };

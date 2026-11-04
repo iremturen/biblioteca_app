@@ -1,4 +1,3 @@
-import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,9 +33,20 @@ class MainPage extends StatelessWidget {
               }
             }
           },
-          child: Material(
-            color: AppColors.background,
-            child: Stack(
+          child: Scaffold(
+            //notum:
+            //color: AppColors.background,
+            resizeToAvoidBottomInset: true,
+            floatingActionButton: CustomBottomNavBar(
+              model: CustomBottomNavBarModel(
+                items: items,
+                currentIndex: currentIndex,
+                onTap: context.read<MainNavigationCubit>().selectTab,
+              ),
+            ),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.centerDocked,
+            body: Stack(
               fit: StackFit.expand,
               children: [
                 IndexedStack(
@@ -55,13 +65,6 @@ class MainPage extends StatelessWidget {
                     const ReviewPage(),
                     ProfilePage(onSettings: onSettings),
                   ],
-                ),
-                CustomBottomNavBar(
-                  model: CustomBottomNavBarModel(
-                    items: items,
-                    currentIndex: currentIndex,
-                    onTap: context.read<MainNavigationCubit>().selectTab,
-                  ),
                 ),
               ],
             ),

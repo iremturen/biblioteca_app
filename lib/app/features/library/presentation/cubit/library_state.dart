@@ -59,6 +59,14 @@ abstract class LibraryState with _$LibraryState {
       .where((book) => book.shelf == LibraryShelfStatus.reading)
       .toList(growable: false);
 
+  int finishedBooksInYear(int year) => books
+      .where(
+        (book) =>
+            book.shelf == LibraryShelfStatus.finished &&
+            book.finishedAt?.year == year,
+      )
+      .length;
+
   int get readingCount =>
       books.where((book) => book.shelf == LibraryShelfStatus.reading).length;
 

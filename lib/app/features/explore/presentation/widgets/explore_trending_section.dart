@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_loading_size.dart';
@@ -15,12 +14,12 @@ import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/book_cover.dart';
 import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/widgets/custom_chip.dart';
+import '../../../../common/widgets/horizontal_filter_chips.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../domain/models/trending_period.dart';
 import '../cubit/explore_cubit.dart';
+import 'explore_trending_books.dart';
 
 class ExploreTrendingSection extends StatelessWidget {
   const ExploreTrendingSection({super.key, required this.onBookSelected});
@@ -33,31 +32,22 @@ class ExploreTrendingSection extends StatelessWidget {
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
-            child: Row(
-              spacing: AppSpacing.small.value,
-              children: [
-                for (final period in TrendingPeriod.values)
-                  CustomChip(
-                    label: _trendingFilterLabel(period),
-                    fontSize: AppFontSize.medium,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: AppSpacing.medium.value,
-                      vertical: AppSpacing.small.value,
-                    ),
-                    backgroundColor: period == state.trendingPeriod
-                        ? AppColors.primary
-                        : AppColors.softSage,
-                    textColor: period == state.trendingPeriod
-                        ? AppColors.white
-                        : AppColors.primary,
-                    onTap: () => context
-                        .read<ExploreCubit>()
-                        .selectTrendingPeriod(period),
-                  ),
-              ],
+          HorizontalFilterChips<TrendingPeriod>(
+            options: TrendingPeriod.values,
+            selectedOption: state.trendingPeriod,
+            labelBuilder: _trendingFilterLabel,
+            onSelected: context.read<ExploreCubit>().selectTrendingPeriod,
+            selectedBackgroundColor: AppColors.primary,
+            unselectedBackgroundColor: AppColors.softSage,
+            selectedTextColor: AppColors.white,
+            unselectedTextColor: AppColors.primary,
+            fontSize: AppFontSize.medium,
+            chipPadding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.medium.value,
+              vertical: AppSpacing.small.value,
+            ),
+            scrollPadding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.large.value,
             ),
           ),
           Padding(
@@ -77,7 +67,17 @@ class ExploreTrendingSection extends StatelessWidget {
           ),
           switch (state.status) {
             ExploreStatus.initial ||
-            ExploreStatus.loading => const ExploreTrendingLoading(),
+            ExploreStatus.loading => SizedBox(
+              height: AppSizes.exploreTrendingCoverHeight,
+              child: Center(
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.medium.value,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
             ExploreStatus.success => ExploreTrendingBooks(
               books: state.trendingBooks,
               onBookSelected: onBookSelected,
@@ -96,117 +96,6 @@ class ExploreTrendingSection extends StatelessWidget {
       ),
     );
   }
-}
-
-class ExploreTrendingBooks extends StatelessWidget {
-  const ExploreTrendingBooks({
-    super.key,
-    required this.books,
-    required this.onBookSelected,
-  });
-
-  final List<BookSummary> books;
-  final ValueChanged<BookSummary> onBookSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: AppSizes.exploreTrendingSectionHeight,
-      child: ListView.separated(
-        padding: EdgeInsets.symmetric(horizontal: AppSpacing.large.value),
-        scrollDirection: Axis.horizontal,
-        itemCount: books.length,
-        separatorBuilder: (_, _) => SizedBox(width: AppSpacing.medium.value),
-        itemBuilder: (context, index) => ExploreTrendingBookCard(
-          book: books[index],
-          onTap: () => onBookSelected(books[index]),
-        ),
-      ),
-    );
-  }
-}
-
-class ExploreTrendingBookCard extends StatelessWidget {
-  const ExploreTrendingBookCard({
-    super.key,
-    required this.book,
-    required this.onTap,
-  });
-
-  final BookSummary book;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: AppSizes.exploreTrendingCardWidth,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
-        child: Column(
-          spacing: AppSpacing.tiny.value,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BookCover(
-              imageUrl: book.coverUrl,
-              width: AppSizes.exploreTrendingCardWidth,
-              height: AppSizes.exploreTrendingCoverHeight,
-              borderRadius: AppBorderRadius.medium.value,
-              icon: Icons.menu_book,
-              iconSize: AppSizes.bookCoverPlaceholderIconSize,
-              showLoadingIndicator: true,
-              loadingSize: AppLoadingSize.medium.value,
-            ),
-            CustomText(
-              model: CustomTextModel(
-                text: book.title,
-                maxLines: AppSizes.exploreBookTitleMaxLines,
-                overflow: TextOverflow.ellipsis,
-                fontSize: AppFontSize.small.value,
-                fontWeight: AppFontWeight.bold.value,
-              ),
-            ),
-            CustomText(
-              model: CustomTextModel(
-                text: book.authorNames.isEmpty
-                    ? AppStrings.exploreUnknownAuthor
-                    : book.authorNames.join(', '),
-                maxLines: AppSizes.exploreBookTitleMaxLines,
-                overflow: TextOverflow.ellipsis,
-                fontSize: AppFontSize.tiny.value,
-                color: AppColors.warmGray,
-              ),
-            ),
-            if (book.firstPublishYear != null)
-              CustomText(
-                model: CustomTextModel(
-                  text: '${book.firstPublishYear}',
-                  fontSize: AppFontSize.tiny.value,
-                  color: AppColors.warmGray,
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class ExploreTrendingLoading extends StatelessWidget {
-  const ExploreTrendingLoading({super.key});
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: AppSizes.exploreTrendingCoverHeight,
-    child: Center(
-      child: CustomLoading(
-        model: CustomLoadingModel(
-          size: AppLoadingSize.medium.value,
-          color: AppColors.primary,
-        ),
-      ),
-    ),
-  );
 }
 
 String _trendingTitle(TrendingPeriod period) => switch (period) {

@@ -16,7 +16,7 @@ abstract final class AppSizes {
   static const double welcomeIllustrationMaxHeight = 340;
   static const double welcomeIllustrationCircleFactor = 0.84;
   static const double welcomeTransparentLogoScale = 1.22;
-  static const double welcomeIllustrationVisibleFactor = 0.82;
+  static const double welcomeIllustrationVisibleFactor = 0.73;
 
   static const double welcomeBrandDisplayFontSize = 38;
 
@@ -36,6 +36,7 @@ abstract final class AppSizes {
   static const double navBarRefractionIndex = 1.015;
 
   static const double homeGoalTrackOpacity = 0.28;
+  static const int homeCurrentlyReadingBookLimit = 2;
 
   static const double bookCoverPlaceholderIconSize = 36;
 
@@ -64,6 +65,7 @@ abstract final class AppSizes {
 
   static const double searchGlassRefractionIndex = 1.015;
   static const int searchFocusAnimationMilliseconds = 180;
+  static const int scrollToTopAnimationMilliseconds = 350;
 
   static const double bookDetailCoverWidth = 140;
   static const double bookDetailCoverHeight = 210;
@@ -85,7 +87,7 @@ abstract final class AppSizes {
   static const double libraryOptionsMenuWidth = 208;
   static const double libraryMenuButtonSize = 36;
 
-  static const double libraryProgressButtonSize = 36;
+  static const double libraryProgressButtonSize = 44;
 
   static const double reviewCoverWidth = 52;
   static const double reviewCoverHeight = 74;

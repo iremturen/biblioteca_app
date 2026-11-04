@@ -56,8 +56,6 @@ class ProfileForm extends StatelessWidget {
               label: AppStrings.firstName,
               hint: AppStrings.firstNameHint,
               textInputAction: TextInputAction.next,
-              fillColor: AppColors.white,
-              borderColor: AppColors.borderGray,
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.person),
               ),
@@ -72,8 +70,6 @@ class ProfileForm extends StatelessWidget {
               label: AppStrings.lastName,
               hint: AppStrings.lastNameHint,
               textInputAction: TextInputAction.next,
-              fillColor: AppColors.white,
-              borderColor: AppColors.borderGray,
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.person),
               ),
@@ -88,8 +84,6 @@ class ProfileForm extends StatelessWidget {
               label: AppStrings.profileUsername,
               hint: AppStrings.profileUsernameHint,
               textInputAction: TextInputAction.done,
-              fillColor: AppColors.white,
-              borderColor: AppColors.borderGray,
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.person),
               ),
@@ -108,8 +102,6 @@ class ProfileForm extends StatelessWidget {
               keyboardType: TextInputType.emailAddress,
               readOnly: true,
               enabled: false,
-              fillColor: AppColors.white,
-              borderColor: AppColors.borderGray,
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.mail),
               ),

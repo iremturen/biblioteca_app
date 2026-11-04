@@ -14,7 +14,7 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_cover.dart';
 import '../../../../common/widgets/custom_chip.dart';
 import '../../../author_detail/domain/models/author_reference.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+import 'book_detail_authors.dart';
 
 class BookDetailHeader extends StatelessWidget {
   const BookDetailHeader({
@@ -79,62 +79,10 @@ class BookDetailHeader extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    if (authors.isEmpty)
-                      CustomText(
-                        model: CustomTextModel(
-                          text: AppStrings.exploreUnknownAuthor,
-                          fontSize: AppFontSize.medium.value,
-                          color: AppColors.warmGray,
-                        ),
-                      )
-                    else
-                      Wrap(
-                        spacing: AppSpacing.small.value,
-                        runSpacing: AppSpacing.small.value,
-                        children: [
-                          for (final author in authors.take(1))
-                            author.authorId.isEmpty
-                                ? CustomText(
-                                    model: CustomTextModel(
-                                      text: author.name,
-                                      fontSize: AppFontSize.medium.value,
-                                      color: AppColors.warmGray,
-                                    ),
-                                  )
-                                : CustomChip(
-                                    label: author.name,
-                                    backgroundColor: AppColors.mustardGold
-                                        .withValues(
-                                          alpha: AppOpacity.light.value,
-                                        ),
-                                    textColor: AppColors.mustardGold,
-                                    borderColor: AppColors.mustardGold,
-                                    onTap: () => onAuthorSelected(author),
-                                  ),
-                          if (authors.length > 1)
-                            TextButton(
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppColors.mustardGold,
-                                textStyle: const TextStyle(
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: AppColors.mustardGold,
-                                ),
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: AppSpacing.small.value,
-                                ),
-                                visualDensity: VisualDensity.compact,
-                              ),
-                              onPressed: () => _showAllAuthors(context),
-                              child: const CustomText(
-                                model: CustomTextModel(
-                                  text: AppStrings.bookDetailShowAllAuthors,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
+                    BookDetailAuthors(
+                      authors: authors,
+                      onAuthorSelected: onAuthorSelected,
+                    ),
                     if (firstPublishDate != null)
                       CustomChip(
                         label:
@@ -150,66 +98,6 @@ class BookDetailHeader extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-
-  void _showAllAuthors(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(AppSpacing.large.value),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.medium.value,
-                children: [
-                  CustomText(
-                    model: CustomTextModel(
-                      text: AppStrings.bookDetailAuthors,
-                      fontSize: AppFontSize.large.value,
-                      fontWeight: AppFontWeight.bold.value,
-                    ),
-                  ),
-                  Wrap(
-                    spacing: AppSpacing.small.value,
-                    runSpacing: AppSpacing.small.value,
-                    children: [
-                      for (final author in authors)
-                        if (author.authorId.isEmpty)
-                          CustomChip(
-                            label: author.name,
-                            backgroundColor: AppColors.mustardGold.withValues(
-                              alpha: AppOpacity.light.value,
-                            ),
-                            textColor: AppColors.mustardGold,
-                            borderColor: AppColors.mustardGold,
-                          )
-                        else
-                          CustomChip(
-                            label: author.name,
-                            backgroundColor: AppColors.mustardGold.withValues(
-                              alpha: AppOpacity.light.value,
-                            ),
-                            textColor: AppColors.mustardGold,
-                            borderColor: AppColors.mustardGold,
-                            onTap: () {
-                              Navigator.of(sheetContext).pop();
-                              onAuthorSelected(author);
-                            },
-                          ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

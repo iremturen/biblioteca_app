@@ -13,6 +13,7 @@ class CustomButtonModel {
   final BorderSide? side;
   final TextStyle? textStyle;
   final IconData? icon;
+  final double? iconSize;
   final bool isLoading;
   final bool isExpanded;
 
@@ -28,6 +29,7 @@ class CustomButtonModel {
     this.side,
     this.textStyle,
     this.icon,
+    this.iconSize,
     this.isLoading = false,
     this.isExpanded = false,
   });

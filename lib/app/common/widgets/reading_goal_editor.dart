@@ -21,7 +21,6 @@ import '../../../core/widgets/custom_text_field.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
 
 /// Yıllık hedef değerini yazma veya artırıp azaltma ile düzenletir.
 class ReadingGoalEditor extends StatelessWidget {
@@ -31,7 +30,6 @@ class ReadingGoalEditor extends StatelessWidget {
   final bool isValid;
   final ValueChanged<String> onInputChanged;
   final ValueChanged<int> onGoalSelected;
-  final bool decorated;
 
   const ReadingGoalEditor({
     super.key,
@@ -41,7 +39,6 @@ class ReadingGoalEditor extends StatelessWidget {
     required this.isValid,
     required this.onInputChanged,
     required this.onGoalSelected,
-    this.decorated = true,
   });
 
   static final double _stepButtonSize = AppLoadingSize.large.value;
@@ -144,33 +141,7 @@ class ReadingGoalEditor extends StatelessWidget {
       ],
     );
 
-    if (!decorated) return content;
-
-    return CustomContainer(
-      model: CustomContainerModel(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.medium.value,
-          AppSpacing.large.value,
-          AppSpacing.medium.value,
-          AppSpacing.medium.value,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
-          border: Border.all(color: AppColors.borderGray),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(
-                alpha: AppOpacity.subtle.value,
-              ),
-              blurRadius: AppSpacing.large.value,
-              offset: Offset(0, AppSpacing.compact.value),
-            ),
-          ],
-        ),
-        child: content,
-      ),
-    );
+    return content;
   }
 }
 

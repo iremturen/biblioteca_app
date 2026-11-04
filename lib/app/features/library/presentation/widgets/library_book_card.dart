@@ -4,8 +4,8 @@ import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
 import '../../domain/models/library_book.dart';
+import '../library_shelf_presentation.dart';
 import 'library_book_card_actions.dart';
 import 'library_book_card_header.dart';
 import 'library_book_progress_section.dart';
@@ -55,8 +55,8 @@ class LibraryBookCard extends StatelessWidget {
         children: [
           LibraryBookCardHeader(
             book: book,
-            shelfLabel: _shelfLabel(book.shelf),
-            shelfColor: _shelfColor(book.shelf),
+            shelfLabel: book.shelf.displayName,
+            shelfColor: book.shelf.displayColor,
             onBookSelected: onBookSelected,
           ),
           if (book.shelf == LibraryShelfStatus.reading)
@@ -78,16 +78,4 @@ class LibraryBookCard extends StatelessWidget {
       ),
     ),
   );
-
-  String _shelfLabel(LibraryShelfStatus shelf) => switch (shelf) {
-    LibraryShelfStatus.wantToRead => AppStrings.libraryShelfWantToRead,
-    LibraryShelfStatus.reading => AppStrings.libraryShelfReading,
-    LibraryShelfStatus.finished => AppStrings.libraryShelfFinished,
-  };
-
-  Color _shelfColor(LibraryShelfStatus shelf) => switch (shelf) {
-    LibraryShelfStatus.wantToRead => AppColors.terracotta,
-    LibraryShelfStatus.reading => AppColors.primary,
-    LibraryShelfStatus.finished => AppColors.mustardGold,
-  };
 }

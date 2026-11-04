@@ -11,6 +11,7 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_cover.dart';
 import '../../../../common/widgets/custom_chip.dart';
+import 'library_book_finished_details.dart';
 import '../../domain/models/library_book.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
@@ -82,44 +83,8 @@ class LibraryBookCardHeader extends StatelessWidget {
                   fontSize: AppFontSize.tiny,
                 ),
               ),
-              if (book.shelf == LibraryShelfStatus.finished &&
-                  book.finishedAt != null)
-                CustomText(
-                  model: CustomTextModel(
-                    text:
-                        '${AppStrings.libraryFinishedOn} ${_formatDate(book.finishedAt!)}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    fontSize: AppFontSize.tiny.value,
-                    color: AppColors.terracotta,
-                  ),
-                ),
-              if (book.shelf == LibraryShelfStatus.finished &&
-                  book.rating != null)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: AppSpacing.tiny.value,
-                  children: [
-                    CustomText(
-                      model: CustomTextModel(
-                        text: AppStrings.ratingStar * book.rating!,
-                        color: AppColors.mustardGold,
-                      ),
-                    ),
-                    CustomText(
-                      model: CustomTextModel(
-                        text: AppStrings.ratingOutOfFive.replaceAll(
-                          '{rating}',
-                          '${book.rating}',
-                        ),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.warmGray,
-                          fontWeight: AppFontWeight.medium.value,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              if (book.shelf == LibraryShelfStatus.finished)
+                LibraryBookFinishedDetails(book: book),
             ],
           ),
         ),
@@ -127,9 +92,4 @@ class LibraryBookCardHeader extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    return '$day.$month.${date.year}';
-  }
 }

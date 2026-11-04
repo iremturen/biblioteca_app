@@ -1,6 +1,7 @@
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:biblioteca/app/features/auth/presentation/cubit/email_verification_cubit.dart';
+import 'package:biblioteca/app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
 import 'package:bloc_test/bloc_test.dart';
@@ -9,11 +10,15 @@ import 'package:mocktail/mocktail.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
+class MockProfileRepository extends Mock implements ProfileRepository {}
+
 void main() {
   late MockAuthRepository repository;
+  late MockProfileRepository profileRepository;
 
   setUp(() {
     repository = MockAuthRepository();
+    profileRepository = MockProfileRepository();
     when(
       () => repository.sendEmailVerification(),
     ).thenAnswer((_) async => const Success(Unit()));
@@ -25,85 +30,85 @@ void main() {
     ).thenAnswer((_) async => const Success(Unit()));
   });
 
-  blocTest<EmailVerificationCubit, EmailVerificationState>(
+  blocTest<AuthCubit, AuthState>(
     'sends the verification email',
-    build: () => EmailVerificationCubit(repository),
+    build: () => AuthCubit(repository, profileRepository),
     act: (cubit) => cubit.sendVerificationEmail(),
     expect: () => [
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.emailSent,
+        AuthStatus.verificationEmailSent,
       ),
     ],
   );
 
-  blocTest<EmailVerificationCubit, EmailVerificationState>(
+  blocTest<AuthCubit, AuthState>(
     'reports that the email is still unverified',
-    build: () => EmailVerificationCubit(repository),
+    build: () => AuthCubit(repository, profileRepository),
     act: (cubit) => cubit.checkEmailVerified(),
     expect: () => [
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.notVerified,
+        AuthStatus.notVerified,
       ),
     ],
   );
 
-  blocTest<EmailVerificationCubit, EmailVerificationState>(
+  blocTest<AuthCubit, AuthState>(
     'reports a verified email',
     setUp: () {
       when(
         () => repository.checkEmailVerified(),
       ).thenAnswer((_) async => const Success(true));
     },
-    build: () => EmailVerificationCubit(repository),
+    build: () => AuthCubit(repository, profileRepository),
     act: (cubit) => cubit.checkEmailVerified(),
     expect: () => [
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.verified,
+        AuthStatus.verified,
       ),
     ],
   );
 
-  blocTest<EmailVerificationCubit, EmailVerificationState>(
+  blocTest<AuthCubit, AuthState>(
     'shows a failure when the email cannot be sent',
     setUp: () {
       when(
         () => repository.sendEmailVerification(),
       ).thenAnswer((_) async => const Error(NetworkFailure()));
     },
-    build: () => EmailVerificationCubit(repository),
+    build: () => AuthCubit(repository, profileRepository),
     act: (cubit) => cubit.sendVerificationEmail(),
     expect: () => [
-      isA<EmailVerificationState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        EmailVerificationStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<EmailVerificationState>()
+      isA<AuthState>()
           .having(
             (state) => state.status,
             'status',
-            EmailVerificationStatus.failure,
+            AuthStatus.verificationFailure,
           )
           .having(
             (state) => state.errorMessage,
@@ -114,7 +119,7 @@ void main() {
   );
 
   test('signs out', () async {
-    final cubit = EmailVerificationCubit(repository);
+    final cubit = AuthCubit(repository, profileRepository);
 
     await cubit.signOut();
 

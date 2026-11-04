@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/models/app_snack_bar_notice.dart';
 import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../domain/repositories/settings_repository.dart';
 import 'settings_state.dart';
@@ -7,7 +10,45 @@ import 'settings_state.dart';
 export 'settings_state.dart';
 
 /// Ayarlar ekranının işlemlerini ve state geçişlerini yönetir.
-class SettingsCubit extends Cubit<SettingsState> {
+class SettingsCubit extends Cubit<SettingsState> implements AppSnackBarHost {
+  final StreamController<AppSnackBarNotice?> _snackBarController =
+      StreamController<AppSnackBarNotice?>.broadcast();
+  Timer? _snackBarTimer;
+  AppSnackBarNotice? _currentSnackBar;
+
+  @override
+  Stream<AppSnackBarNotice?> get snackBarStream => _snackBarController.stream;
+
+  @override
+  AppSnackBarNotice? get currentSnackBar => _currentSnackBar;
+
+  @override
+  void showSnackBar(
+    String message, {
+    AppSnackBarType type = AppSnackBarType.info,
+  }) {
+    _snackBarTimer?.cancel();
+    final notice = AppSnackBarNotice(message: message, type: type);
+    _currentSnackBar = notice;
+    _snackBarController.add(notice);
+    _snackBarTimer = Timer(const Duration(seconds: 2), dismissSnackBar);
+  }
+
+  @override
+  void dismissSnackBar() {
+    _snackBarTimer?.cancel();
+    _snackBarTimer = null;
+    _currentSnackBar = null;
+    if (!_snackBarController.isClosed) _snackBarController.add(null);
+  }
+
+  @override
+  Future<void> close() async {
+    dismissSnackBar();
+    await _snackBarController.close();
+    await super.close();
+  }
+
   SettingsCubit(this._settingsRepository) : super(const SettingsState());
 
   final SettingsRepository _settingsRepository;

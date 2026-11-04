@@ -1,33 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_list_card.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../../common/domain/models/book_summary.dart';
-import '../cubit/explore_cubit.dart';
+import '../cubit/explore_state.dart';
 
 class ExploreSearchResults extends StatelessWidget {
   const ExploreSearchResults({
     super.key,
     required this.state,
     required this.onRetry,
-    required this.onRetryNextPage,
+    required this.onLoadMore,
     required this.onBookSelected,
   });
 
   final ExploreState state;
   final VoidCallback onRetry;
-  final VoidCallback onRetryNextPage;
+  final VoidCallback onLoadMore;
   final ValueChanged<BookSummary> onBookSelected;
 
   @override
@@ -55,7 +54,7 @@ class ExploreSearchResults extends StatelessWidget {
             notification.metrics.axis == Axis.vertical &&
             notification.metrics.extentAfter <
                 AppSizes.exploreSearchPaginationThreshold) {
-          context.read<ExploreCubit>().loadNextSearchPage();
+            onLoadMore();
         }
         return false;
       },
@@ -72,13 +71,11 @@ class ExploreSearchResults extends StatelessWidget {
           if (index >= state.searchBooks.length) {
             if (state.isLoadingMore) return _loading(context, compact: true);
             return Center(
-              child: TextButton(
-                onPressed: onRetryNextPage,
-                child: CustomText(
-                  model: CustomTextModel(
-                    text: AppStrings.profileRetry,
-                    fontSize: AppFontSize.small.value,
-                  ),
+              child: CustomTextButton(
+                model: CustomTextButtonModel(
+                  text: AppStrings.profileRetry,
+                  onPressed: onLoadMore,
+                  fontSize: AppFontSize.small.value,
                 ),
               ),
             );

@@ -1,6 +1,7 @@
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
+import 'package:biblioteca/app/common/utils/format_date.dart';
 import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
@@ -61,6 +62,7 @@ class _ProfilePageState extends State<ProfilePage> {
         profileCubit.state.email.isEmpty) {
       AppSnackBar.show(
         context,
+        host: context.read<ProfileCubit>(),
         message: profileCubit.state.errorMessage ?? AppStrings.authErrorUnknown,
         type: AppSnackBarType.error,
       );
@@ -101,6 +103,7 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state.status == ProfileStatus.saved) {
             AppSnackBar.show(
               context,
+              host: context.read<ProfileCubit>(),
               message: AppStrings.profileUpdated,
               type: AppSnackBarType.success,
             );
@@ -109,6 +112,7 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state.status == ProfileStatus.goalSaved) {
             AppSnackBar.show(
               context,
+              host: context.read<ProfileCubit>(),
               message: AppStrings.profileReadingGoalUpdated,
               type: AppSnackBarType.success,
             );
@@ -117,6 +121,7 @@ class _ProfilePageState extends State<ProfilePage> {
           if (state.status == ProfileStatus.failure && state.email.isNotEmpty) {
             AppSnackBar.show(
               context,
+              host: context.read<ProfileCubit>(),
               message: state.errorMessage ?? '',
               type: AppSnackBarType.error,
             );
@@ -246,7 +251,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             CustomProfileCardItemModel(
                               icon: CupertinoIcons.calendar,
                               title:
-                                  '${AppStrings.profileMemberSince}: ${_formatDate(state.memberSince!)}',
+                                  '${AppStrings.profileMemberSince}: ${formatDate(state.memberSince!)}',
                               showChevron: false,
                             ),
                         ],
@@ -262,9 +267,4 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  String _formatDate(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    return '$day.$month.${date.year}';
-  }
 }

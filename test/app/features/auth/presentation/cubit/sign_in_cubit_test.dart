@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/auth/domain/models/auth_user.dart';
 import 'package:biblioteca/app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:biblioteca/app/features/auth/presentation/cubit/sign_in_cubit.dart';
+import 'package:biblioteca/app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:biblioteca/app/features/profile/domain/repositories/profile_repository.dart';
 import 'package:biblioteca/core/errors/failure.dart';
 import 'package:biblioteca/core/errors/result.dart';
 import 'package:bloc_test/bloc_test.dart';
@@ -12,14 +13,18 @@ import 'package:mocktail/mocktail.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
+class MockProfileRepository extends Mock implements ProfileRepository {}
+
 void main() {
   late MockAuthRepository repository;
+  late MockProfileRepository profileRepository;
 
   setUp(() {
     repository = MockAuthRepository();
+    profileRepository = MockProfileRepository();
   });
 
-  blocTest<SignInCubit, SignInState>(
+  blocTest<AuthCubit, AuthState>(
     'signs in a verified user',
     setUp: () {
       when(
@@ -30,23 +35,23 @@ void main() {
         ),
       );
     },
-    build: () => SignInCubit(repository),
-    act: (cubit) => cubit.submit(email: 'ada@mail.com', password: 'secret'),
+    build: () => AuthCubit(repository, profileRepository),
+    act: (cubit) => cubit.signIn(email: 'ada@mail.com', password: 'secret'),
     expect: () => [
-      isA<SignInState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignInStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignInState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignInStatus.success,
+        AuthStatus.signInSuccess,
       ),
     ],
   );
 
-  blocTest<SignInCubit, SignInState>(
+  blocTest<AuthCubit, AuthState>(
     'asks an unverified user to confirm the email',
     setUp: () {
       when(
@@ -60,23 +65,23 @@ void main() {
         ),
       );
     },
-    build: () => SignInCubit(repository),
-    act: (cubit) => cubit.submit(email: 'ada@mail.com', password: 'secret'),
+    build: () => AuthCubit(repository, profileRepository),
+    act: (cubit) => cubit.signIn(email: 'ada@mail.com', password: 'secret'),
     expect: () => [
-      isA<SignInState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignInStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignInState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignInStatus.emailNotVerified,
+        AuthStatus.signInEmailNotVerified,
       ),
     ],
   );
 
-  blocTest<SignInCubit, SignInState>(
+  blocTest<AuthCubit, AuthState>(
     'shows the auth failure message',
     setUp: () {
       when(
@@ -89,16 +94,16 @@ void main() {
             const Error(AuthFailure(AuthFailureReason.invalidCredential)),
       );
     },
-    build: () => SignInCubit(repository),
-    act: (cubit) => cubit.submit(email: 'ada@mail.com', password: 'secret'),
+    build: () => AuthCubit(repository, profileRepository),
+    act: (cubit) => cubit.signIn(email: 'ada@mail.com', password: 'secret'),
     expect: () => [
-      isA<SignInState>().having(
+      isA<AuthState>().having(
         (state) => state.status,
         'status',
-        SignInStatus.loading,
+        AuthStatus.loading,
       ),
-      isA<SignInState>()
-          .having((state) => state.status, 'status', SignInStatus.failure)
+      isA<AuthState>()
+          .having((state) => state.status, 'status', AuthStatus.signInFailure)
           .having(
             (state) => state.errorMessage,
             'errorMessage',
@@ -115,10 +120,10 @@ void main() {
         password: any(named: 'password'),
       ),
     ).thenAnswer((_) => gate.future);
-    final cubit = SignInCubit(repository);
+    final cubit = AuthCubit(repository, profileRepository);
 
-    final first = cubit.submit(email: 'ada@mail.com', password: 'secret');
-    await cubit.submit(email: 'ada@mail.com', password: 'secret');
+    final first = cubit.signIn(email: 'ada@mail.com', password: 'secret');
+    await cubit.signIn(email: 'ada@mail.com', password: 'secret');
     gate.complete(
       const Success(
         AuthUser(id: '1', email: 'ada@mail.com', emailVerified: true),

@@ -90,6 +90,7 @@ class ProfileAvatar extends StatelessWidget {
       if (!context.mounted) return;
       AppSnackBar.show(
         context,
+        host: context.read<ProfileCubit>(),
         message: AppStrings.profilePhotoPickFailed,
         type: AppSnackBarType.error,
       );

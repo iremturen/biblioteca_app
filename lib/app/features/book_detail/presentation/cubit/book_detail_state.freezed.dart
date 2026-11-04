@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookDetailState {
 
- BookDetailStatus get status; BookSummary? get summary; BookDetail? get detail; String? get errorMessage;
+ BookDetailStatus get status; BookSummary? get summary; BookDetail? get detail; String? get errorMessage; bool get isDescriptionExpanded;
 /// Create a copy of BookDetailState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $BookDetailStateCopyWith<BookDetailState> get copyWith => _$BookDetailStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isDescriptionExpanded, isDescriptionExpanded) || other.isDescriptionExpanded == isDescriptionExpanded));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,summary,detail,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,summary,detail,errorMessage,isDescriptionExpanded);
 
 @override
 String toString() {
-  return 'BookDetailState(status: $status, summary: $summary, detail: $detail, errorMessage: $errorMessage)';
+  return 'BookDetailState(status: $status, summary: $summary, detail: $detail, errorMessage: $errorMessage, isDescriptionExpanded: $isDescriptionExpanded)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $BookDetailStateCopyWith<$Res>  {
   factory $BookDetailStateCopyWith(BookDetailState value, $Res Function(BookDetailState) _then) = _$BookDetailStateCopyWithImpl;
 @useResult
 $Res call({
- BookDetailStatus status, BookSummary? summary, BookDetail? detail, String? errorMessage
+ BookDetailStatus status, BookSummary? summary, BookDetail? detail, String? errorMessage, bool isDescriptionExpanded
 });
 
 
@@ -62,13 +62,14 @@ class _$BookDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of BookDetailState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? summary = freezed,Object? detail = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? summary = freezed,Object? detail = freezed,Object? errorMessage = freezed,Object? isDescriptionExpanded = null,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BookDetailStatus,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as BookSummary?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as BookDetail?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isDescriptionExpanded: null == isDescriptionExpanded ? _self.isDescriptionExpanded : isDescriptionExpanded // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -153,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BookDetailStatus status,  BookSummary? summary,  BookDetail? detail,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BookDetailStatus status,  BookSummary? summary,  BookDetail? detail,  String? errorMessage, bool isDescriptionExpanded)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookDetailState() when $default != null:
-return $default(_that.status,_that.summary,_that.detail,_that.errorMessage);case _:
+return $default(_that.status,_that.summary,_that.detail,_that.errorMessage,_that.isDescriptionExpanded);case _:
   return orElse();
 
 }
@@ -174,10 +175,10 @@ return $default(_that.status,_that.summary,_that.detail,_that.errorMessage);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BookDetailStatus status,  BookSummary? summary,  BookDetail? detail,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BookDetailStatus status,  BookSummary? summary,  BookDetail? detail,  String? errorMessage, bool isDescriptionExpanded)  $default,) {final _that = this;
 switch (_that) {
 case _BookDetailState():
-return $default(_that.status,_that.summary,_that.detail,_that.errorMessage);case _:
+return $default(_that.status,_that.summary,_that.detail,_that.errorMessage,_that.isDescriptionExpanded);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +195,10 @@ return $default(_that.status,_that.summary,_that.detail,_that.errorMessage);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BookDetailStatus status,  BookSummary? summary,  BookDetail? detail,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BookDetailStatus status,  BookSummary? summary,  BookDetail? detail,  String? errorMessage, bool isDescriptionExpanded)?  $default,) {final _that = this;
 switch (_that) {
 case _BookDetailState() when $default != null:
-return $default(_that.status,_that.summary,_that.detail,_that.errorMessage);case _:
+return $default(_that.status,_that.summary,_that.detail,_that.errorMessage,_that.isDescriptionExpanded);case _:
   return null;
 
 }
@@ -209,13 +210,14 @@ return $default(_that.status,_that.summary,_that.detail,_that.errorMessage);case
 
 
 class _BookDetailState implements BookDetailState {
-  const _BookDetailState({this.status = BookDetailStatus.initial, this.summary, this.detail, this.errorMessage});
+  const _BookDetailState({this.status = BookDetailStatus.initial, this.summary, this.detail, this.errorMessage, this.isDescriptionExpanded = false});
   
 
 @override@JsonKey() final  BookDetailStatus status;
 @override final  BookSummary? summary;
 @override final  BookDetail? detail;
 @override final  String? errorMessage;
+@override@JsonKey() final bool isDescriptionExpanded;
 
 /// Create a copy of BookDetailState
 /// with the given fields replaced by the non-null parameter values.
@@ -227,16 +229,16 @@ _$BookDetailStateCopyWith<_BookDetailState> get copyWith => __$BookDetailStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isDescriptionExpanded, isDescriptionExpanded) || other.isDescriptionExpanded == isDescriptionExpanded));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,summary,detail,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,summary,detail,errorMessage,isDescriptionExpanded);
 
 @override
 String toString() {
-  return 'BookDetailState(status: $status, summary: $summary, detail: $detail, errorMessage: $errorMessage)';
+  return 'BookDetailState(status: $status, summary: $summary, detail: $detail, errorMessage: $errorMessage, isDescriptionExpanded: $isDescriptionExpanded)';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class _$BookDetailStateCopyWith<$Res> implements $BookDetailState
   factory _$BookDetailStateCopyWith(_BookDetailState value, $Res Function(_BookDetailState) _then) = __$BookDetailStateCopyWithImpl;
 @override @useResult
 $Res call({
- BookDetailStatus status, BookSummary? summary, BookDetail? detail, String? errorMessage
+ BookDetailStatus status, BookSummary? summary, BookDetail? detail, String? errorMessage, bool isDescriptionExpanded
 });
 
 
@@ -264,13 +266,14 @@ class __$BookDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of BookDetailState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? summary = freezed,Object? detail = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? summary = freezed,Object? detail = freezed,Object? errorMessage = freezed,Object? isDescriptionExpanded = null,}) {
   return _then(_BookDetailState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BookDetailStatus,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as BookSummary?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as BookDetail?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,isDescriptionExpanded: null == isDescriptionExpanded ? _self.isDescriptionExpanded : isDescriptionExpanded // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
