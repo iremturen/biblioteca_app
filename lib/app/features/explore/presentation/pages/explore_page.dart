@@ -8,13 +8,13 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
-import '../../../author_detail/domain/models/author_reference.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/navigation/book_navigation.dart';
+import '../../../../common/navigation/author_navigation.dart';
 import '../../domain/models/explore_category.dart';
 import '../cubit/explore_cubit.dart';
 import '../widgets/explore_discovery_content.dart';
@@ -78,8 +78,7 @@ class ExplorePage extends StatelessWidget {
                   onCategorySelected: (category) =>
                       _openCategory(context, category),
                   onBookSelected: (book) => _openBookDetail(context, book),
-                  onAuthorSelected: (author) =>
-                      _openAuthorDetail(context, author),
+                  onAuthorSelected: context.openAuthorDetail,
                 );
               },
             ),
@@ -91,14 +90,6 @@ class ExplorePage extends StatelessWidget {
 
   void _openBookDetail(BuildContext context, BookSummary book) {
     context.openBookDetail(book);
-  }
-
-  void _openAuthorDetail(BuildContext context, AuthorReference author) {
-    context.pushNamed<void>(
-      AppRoutes.authorDetailName,
-      pathParameters: {'authorId': author.authorId},
-      extra: author,
-    );
   }
 
   void _openCategory(BuildContext context, ExploreCategory category) {
