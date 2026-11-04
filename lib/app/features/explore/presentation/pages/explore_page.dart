@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
@@ -9,13 +8,11 @@ import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../../../../common/constants/app_routes.dart';
+import '../../../../common/navigation/author_navigation.dart';
+import '../../../../common/navigation/book_navigation.dart';
+import '../../../../common/navigation/explore_navigation.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import '../../../../common/navigation/author_navigation.dart';
-import '../../domain/models/explore_category.dart';
 import '../cubit/explore_cubit.dart';
 import '../widgets/explore_discovery_content.dart';
 import '../widgets/explore_search_results.dart';
@@ -68,16 +65,15 @@ class ExplorePage extends StatelessWidget {
                     key: ValueKey(state.searchQuery),
                     state: state,
                     onRetry: context.read<ExploreCubit>().retrySearch,
-                    onRetryNextPage: context
+                    onLoadMore: context
                         .read<ExploreCubit>()
                         .loadNextSearchPage,
-                    onBookSelected: (book) => _openBookDetail(context, book),
+                    onBookSelected: context.openBookDetail,
                   );
                 }
                 return ExploreDiscoveryContent(
-                  onCategorySelected: (category) =>
-                      _openCategory(context, category),
-                  onBookSelected: (book) => _openBookDetail(context, book),
+                  onCategorySelected: context.openExploreCategory,
+                  onBookSelected: context.openBookDetail,
                   onAuthorSelected: context.openAuthorDetail,
                 );
               },
@@ -85,17 +81,6 @@ class ExplorePage extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  void _openBookDetail(BuildContext context, BookSummary book) {
-    context.openBookDetail(book);
-  }
-
-  void _openCategory(BuildContext context, ExploreCategory category) {
-    context.pushNamed<void>(
-      AppRoutes.exploreCategoryBooksName,
-      pathParameters: {'categoryId': category.id},
     );
   }
 }
