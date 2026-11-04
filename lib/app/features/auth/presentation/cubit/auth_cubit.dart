@@ -92,7 +92,7 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
     _setStatus(AuthStatus.loading);
 
     final signedUp = await _authRepository.signUp(
-      email: email,
+      email: email.trim(),
       password: password,
     );
     if (isClosed) return;
@@ -102,9 +102,9 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
     }
 
     final created = await _profileRepository.createProfile(
-      firstName: firstName,
-      lastName: lastName,
-      username: username,
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      username: username.trim(),
     );
     if (isClosed) return;
     if (created case Error(:final failure)) {
@@ -169,7 +169,7 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
   }
 
   void _setStatus(AuthStatus status) {
-    emit(state.copyWith(status: status, clearErrorMessage: true));
+    emit(state.copyWith(status: status, errorMessage: null));
   }
 
   void _setFailure(AuthStatus status, Failure failure) {

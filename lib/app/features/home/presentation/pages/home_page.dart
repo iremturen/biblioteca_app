@@ -7,8 +7,10 @@ import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -97,15 +99,10 @@ class HomePage extends StatelessWidget {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                TextButton(
-                                  onPressed: onSeeAllReading,
-                                  child: const CustomText(
-                                    model: CustomTextModel(
-                                      text: AppStrings.librarySeeAll,
-                                      style: TextStyle(
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
+                                CustomTextButton(
+                                  model: CustomTextButtonModel(
+                                    text: AppStrings.librarySeeAll,
+                                    onPressed: onSeeAllReading,
                                   ),
                                 ),
                               ],

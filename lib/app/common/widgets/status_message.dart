@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_text_model.dart';
+import '../../../core/models/custom_text_button_model.dart';
 import '../../../core/widgets/custom_text.dart';
+import '../../../core/widgets/custom_text_button.dart';
 import '../constants/app_strings.dart';
 
 /// Yükleniyor, boş veya hata durumları için açıklama gösterir.
@@ -89,17 +91,15 @@ class _StatusMessageState extends State<StatusMessage> {
             if (widget.action != null)
               widget.action!
             else if (widget.onRetry != null) ...[
-              TextButton(
-                onPressed: () {
-                  _retryTimer?.cancel();
-                  widget.onRetry?.call();
-                  _scheduleNetworkRetry();
-                },
-                child: CustomText(
-                  model: CustomTextModel(
-                    text: widget.retryLabel,
-                    fontSize: AppFontSize.small.value,
-                  ),
+              CustomTextButton(
+                model: CustomTextButtonModel(
+                  text: widget.retryLabel,
+                  onPressed: () {
+                    _retryTimer?.cancel();
+                    widget.onRetry?.call();
+                    _scheduleNetworkRetry();
+                  },
+                  fontSize: AppFontSize.small.value,
                 ),
               ),
             ],

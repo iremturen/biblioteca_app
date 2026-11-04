@@ -7,7 +7,9 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/constants/device_size_constants.dart';
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
@@ -112,25 +114,15 @@ class BookDetailHeader extends StatelessWidget {
                                     onTap: () => onAuthorSelected(author),
                                   ),
                           if (authors.length > 1)
-                            TextButton(
-                              style: TextButton.styleFrom(
-                                foregroundColor: AppColors.mustardGold,
-                                textStyle: const TextStyle(
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: AppColors.mustardGold,
-                                ),
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            CustomTextButton(
+                              model: CustomTextButtonModel(
+                                text: AppStrings.bookDetailShowAllAuthors,
+                                onPressed: () => _showAllAuthors(context),
+                                color: AppColors.mustardGold,
                                 padding: EdgeInsets.symmetric(
                                   horizontal: AppSpacing.small.value,
                                 ),
-                                visualDensity: VisualDensity.compact,
-                              ),
-                              onPressed: () => _showAllAuthors(context),
-                              child: const CustomText(
-                                model: CustomTextModel(
-                                  text: AppStrings.bookDetailShowAllAuthors,
-                                ),
+                                isCompact: true,
                               ),
                             ),
                         ],
@@ -153,6 +145,7 @@ class BookDetailHeader extends StatelessWidget {
     );
   }
 
+//notu:neden neden listview var
   void _showAllAuthors(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,

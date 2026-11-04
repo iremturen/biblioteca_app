@@ -4,7 +4,9 @@ import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
@@ -52,28 +54,17 @@ class BookDetailSubjects extends StatelessWidget {
               fontSize: AppFontSize.tiny,
             ),
           if (subjects.length > AppSizes.bookDetailVisibleSubjects)
-            TextButton(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.terracotta,
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            CustomTextButton(
+              model: CustomTextButtonModel(
+                text: AppStrings.bookDetailShowAllSubjects,
+                onPressed: () => _showAllSubjects(context),
+                color: AppColors.terracotta,
+                fontSize: AppFontSize.small.value,
+                fontWeight: AppFontWeight.bold.value,
                 padding: EdgeInsets.symmetric(
                   horizontal: AppSpacing.small.value,
                 ),
-                visualDensity: VisualDensity.compact,
-              ),
-              onPressed: () => _showAllSubjects(context),
-              child: CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.bookDetailShowAllSubjects,
-                  style: const TextStyle(
-                    decoration: TextDecoration.underline,
-                    decorationColor: AppColors.terracotta,
-                  ),
-                  fontSize: AppFontSize.small.value,
-                  fontWeight: AppFontWeight.bold.value,
-                  color: AppColors.terracotta,
-                ),
+                isCompact: true,
               ),
             ),
         ],

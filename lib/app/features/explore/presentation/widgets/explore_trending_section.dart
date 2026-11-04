@@ -108,6 +108,7 @@ class ExploreTrendingBooks extends StatelessWidget {
   final List<BookSummary> books;
   final ValueChanged<BookSummary> onBookSelected;
 
+//notum:neden listview ve seperator
   @override
   Widget build(BuildContext context) {
     return SizedBox(

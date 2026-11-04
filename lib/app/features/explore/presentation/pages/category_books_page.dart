@@ -14,7 +14,9 @@ import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/utils/device_size.dart';
 import '../../../../../core/widgets/custom_loading.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_sizes.dart';
@@ -209,10 +211,10 @@ class _CategoryBooksGrid extends StatelessWidget {
             backgroundColor: AppColors.softSage,
           )
         else if (loadMoreError)
-          TextButton(
-            onPressed: onLoadMore,
-            child: const CustomText(
-              model: CustomTextModel(text: AppStrings.profileRetry),
+          CustomTextButton(
+            model: CustomTextButtonModel(
+              text: AppStrings.profileRetry,
+              onPressed: onLoadMore,
             ),
           ),
       ],

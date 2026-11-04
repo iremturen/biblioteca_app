@@ -7,7 +7,9 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
@@ -72,13 +74,11 @@ class ExploreSearchResults extends StatelessWidget {
           if (index >= state.searchBooks.length) {
             if (state.isLoadingMore) return _loading(context, compact: true);
             return Center(
-              child: TextButton(
-                onPressed: onRetryNextPage,
-                child: CustomText(
-                  model: CustomTextModel(
-                    text: AppStrings.profileRetry,
-                    fontSize: AppFontSize.small.value,
-                  ),
+              child: CustomTextButton(
+                model: CustomTextButtonModel(
+                  text: AppStrings.profileRetry,
+                  onPressed: onRetryNextPage,
+                  fontSize: AppFontSize.small.value,
                 ),
               ),
             );

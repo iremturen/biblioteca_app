@@ -20,6 +20,7 @@ class ExplorePopularAuthors extends StatelessWidget {
 
   final ValueChanged<AuthorReference> onAuthorSelected;
 
+//notum:nedne listview ve separeted ne
   @override
   Widget build(BuildContext context) {
     return SizedBox(

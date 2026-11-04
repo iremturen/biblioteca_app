@@ -6,7 +6,9 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_list_card.dart';
@@ -97,14 +99,12 @@ class AuthorWorksList {
       else if (errorMessage != null)
         SliverToBoxAdapter(
           child: Center(
-            child: TextButton(
-              onPressed: onRetryMore,
-              child: CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.profileRetry,
-                  fontSize: AppFontSize.small.value,
-                  color: AppColors.primary,
-                ),
+            child: CustomTextButton(
+              model: CustomTextButtonModel(
+                text: AppStrings.profileRetry,
+                onPressed: onRetryMore,
+                fontSize: AppFontSize.small.value,
+                color: AppColors.primary,
               ),
             ),
           ),

@@ -91,7 +91,7 @@ class BookCover extends StatelessWidget {
       ),
     );
   }
-
+//notum: bunun csutomı olması gerkti onu kullan
   Widget _loading() {
     return Center(
       child: CustomLoading(

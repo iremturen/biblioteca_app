@@ -1,26 +1,20 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
 
+import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/utils/form_validators.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_app_bar.dart';
+import '../../../../common/widgets/custom_header.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/auth_status_listener.dart';
-import '../widgets/auth_widgets.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
+import '../widgets/auth_footer.dart';
+import '../widgets/forgot_password_form.dart';
 
-class ForgotPasswordPage extends StatefulWidget {
+class ForgotPasswordPage extends StatelessWidget {
   const ForgotPasswordPage({
     super.key,
     required this.onResetLinkSent,
@@ -31,43 +25,17 @@ class ForgotPasswordPage extends StatefulWidget {
   final VoidCallback onBackToSignIn;
 
   @override
-  State<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
-}
-
-class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
-    context.read<AuthCubit>().sendPasswordResetEmail(
-      _emailController.text.trim(),
-    );
-  }
-
-  void _showMessage(String message, {required AppSnackBarType type}) {
-    AppSnackBar.show(
-      context,
-      host: context.read<AuthCubit>(),
-      message: message,
-      type: type,
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
     return AuthStatusListener(
       onStatus: {
         AuthStatus.passwordResetSuccess: () {
-          _showMessage(AppStrings.resetLinkSent, type: AppSnackBarType.success);
-          widget.onResetLinkSent();
+          AppSnackBar.show(
+            context,
+            host: context.read<AuthCubit>(),
+            message: AppStrings.resetLinkSent,
+            type: AppSnackBarType.success,
+          );
+          onResetLinkSent();
         },
       },
       child: CustomScaffold(
@@ -87,53 +55,22 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     constraints: const BoxConstraints(
                       maxWidth: AppSizes.authFormMaxWidth,
                     ),
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        spacing: AppSpacing.large.value,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const AuthHeader(
-                            title: AppStrings.forgotPasswordTitle,
-                            subtitle: AppStrings.forgotPasswordSubtitle,
-                          ),
-                          CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _emailController,
-                              label: AppStrings.email,
-                              hint: AppStrings.emailHint,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.done,
-                              onSubmitted: (_) => _submit(),
-                              fillColor: AppColors.white,
-                              prefixIcon: const CustomIcon(
-                                model: CustomIconModel(
-                                  icon: CupertinoIcons.mail,
-                                ),
-                              ),
-                              validator: FormValidators.validateEmail,
-                            ),
-                          ),
-                          BlocBuilder<AuthCubit, AuthState>(
-                            builder: (context, state) => CustomButton(
-                              model: CustomButtonModel(
-                                text: AppStrings.sendResetLink,
-                                onPressed: _submit,
-                                backgroundColor: AppColors.terracotta,
-                                foregroundColor: AppColors.white,
-                                height: AppSizes.buttonHeight,
-                                isExpanded: true,
-                                isLoading: state.isLoading,
-                              ),
-                            ),
-                          ),
-                          AuthFooter(
-                            question: AppStrings.alreadyHaveAccount,
-                            actionText: AppStrings.signIn,
-                            onPressed: widget.onBackToSignIn,
-                          ),
-                        ],
-                      ),
+                    child: Column(
+                      spacing: AppSpacing.large.value,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const CustomHeader(
+                          title: AppStrings.forgotPasswordTitle,
+                          subtitle: AppStrings.forgotPasswordSubtitle,
+                          alignment: TextAlign.center,
+                        ),
+                        const ForgotPasswordForm(),
+                        AuthFooter(
+                          question: AppStrings.alreadyHaveAccount,
+                          actionText: AppStrings.signIn,
+                          onPressed: onBackToSignIn,
+                        ),
+                      ],
                     ),
                   ),
                 ),

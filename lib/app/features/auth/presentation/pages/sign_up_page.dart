@@ -1,23 +1,15 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
+import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/utils/form_validators.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_app_bar.dart';
+import '../../../../common/widgets/custom_header.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/auth_status_listener.dart';
-import '../widgets/auth_widgets.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
+import '../widgets/sign_up_form.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({
@@ -57,10 +49,10 @@ class _SignUpPageState extends State<SignUpPage> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     context.read<AuthCubit>().signUp(
-      firstName: _firstNameController.text.trim(),
-      lastName: _lastNameController.text.trim(),
-      username: _usernameController.text.trim(),
-      email: _emailController.text.trim(),
+      firstName: _firstNameController.text,
+      lastName: _lastNameController.text,
+      username: _usernameController.text,
+      email: _emailController.text,
       password: _passwordController.text,
     );
   }
@@ -74,132 +66,35 @@ class _SignUpPageState extends State<SignUpPage> {
           model: CustomAppBarModel(showBackButton: true),
         ),
         body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              padding: EdgeInsets.all(AppSpacing.large.value),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight - AppSpacing.large.value * 2,
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.large.value,
+                  AppSpacing.large.value,
+                  AppSpacing.large.value,
+                  0,
                 ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppSizes.authFormMaxWidth,
-                    ),
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        spacing: AppSpacing.large.value,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const AuthHeader(
-                            title: AppStrings.signUpTitle,
-                            subtitle: AppStrings.signUpSubtitle,
-                          ),
-                          CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _firstNameController,
-                              label: AppStrings.firstName,
-                              hint: AppStrings.firstNameHint,
-                              textInputAction: TextInputAction.next,
-                              fillColor: AppColors.white,
-                              prefixIcon: const CustomIcon(
-                                model: CustomIconModel(
-                                  icon: CupertinoIcons.person,
-                                ),
-                              ),
-                              validator: FormValidators.validateFirstName,
-                            ),
-                          ),
-                          CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _lastNameController,
-                              label: AppStrings.lastName,
-                              hint: AppStrings.lastNameHint,
-                              textInputAction: TextInputAction.next,
-                              fillColor: AppColors.white,
-                              prefixIcon: const CustomIcon(
-                                model: CustomIconModel(
-                                  icon: CupertinoIcons.person,
-                                ),
-                              ),
-                              validator: FormValidators.validateLastName,
-                            ),
-                          ),
-                          CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _usernameController,
-                              label: AppStrings.profileUsername,
-                              hint: AppStrings.profileUsernameHint,
-                              textInputAction: TextInputAction.next,
-                              fillColor: AppColors.white,
-                              prefixIcon: const CustomIcon(
-                                model: CustomIconModel(icon: CupertinoIcons.at),
-                              ),
-                              validator: FormValidators.validateUsername,
-                            ),
-                          ),
-                          CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _emailController,
-                              label: AppStrings.email,
-                              hint: AppStrings.emailHint,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.next,
-                              fillColor: AppColors.white,
-                              prefixIcon: const CustomIcon(
-                                model: CustomIconModel(
-                                  icon: CupertinoIcons.mail,
-                                ),
-                              ),
-                              validator: FormValidators.validateEmail,
-                            ),
-                          ),
-                          AuthPasswordField(
-                            controller: _passwordController,
-                            label: AppStrings.password,
-                            hint: AppStrings.passwordHint,
-                            validator: FormValidators.validatePassword,
-                            textInputAction: TextInputAction.next,
-                          ),
-                          AuthPasswordField(
-                            controller: _confirmController,
-                            label: AppStrings.confirmPassword,
-                            hint: AppStrings.confirmPasswordHint,
-                            isConfirm: true,
-                            validator: (value) =>
-                                FormValidators.validateConfirmPassword(
-                                  value,
-                                  _passwordController.text,
-                                ),
-                            textInputAction: TextInputAction.done,
-                            onSubmitted: (_) => _submit(),
-                          ),
-                          BlocBuilder<AuthCubit, AuthState>(
-                            builder: (context, state) => CustomButton(
-                              model: CustomButtonModel(
-                                text: AppStrings.signUp,
-                                onPressed: _submit,
-                                backgroundColor: AppColors.terracotta,
-                                foregroundColor: AppColors.white,
-                                height: AppSizes.buttonHeight,
-                                isExpanded: true,
-                                isLoading: state.isLoading,
-                              ),
-                            ),
-                          ),
-                          AuthFooter(
-                            question: AppStrings.alreadyHaveAccount,
-                            actionText: AppStrings.signIn,
-                            onPressed: widget.onSignIn,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                child: const CustomHeader(
+                  title: AppStrings.signUpTitle,
+                  subtitle: AppStrings.signUpSubtitle,
+                  alignment: TextAlign.center,
                 ),
               ),
-            ),
+              Expanded(
+                child: SignUpForm(
+                  formKey: _formKey,
+                  firstNameController: _firstNameController,
+                  lastNameController: _lastNameController,
+                  usernameController: _usernameController,
+                  emailController: _emailController,
+                  passwordController: _passwordController,
+                  confirmPasswordController: _confirmController,
+                  onSubmit: _submit,
+                  onSignIn: widget.onSignIn,
+                ),
+              ),
+            ],
           ),
         ),
       ),

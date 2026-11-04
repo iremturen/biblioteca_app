@@ -16,7 +16,7 @@ abstract final class AppSizes {
   static const double welcomeIllustrationMaxHeight = 340;
   static const double welcomeIllustrationCircleFactor = 0.84;
   static const double welcomeTransparentLogoScale = 1.22;
-  static const double welcomeIllustrationVisibleFactor = 0.82;
+  static const double welcomeIllustrationVisibleFactor = 0.73;
 
   static const double welcomeBrandDisplayFontSize = 38;
 

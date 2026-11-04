@@ -14,7 +14,9 @@ import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_loading.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_sizes.dart';
@@ -122,17 +124,11 @@ class LibraryPage extends StatelessWidget {
                               state.books.isNotEmpty)
                             Align(
                               alignment: Alignment.centerLeft,
-                              child: TextButton.icon(
-                                onPressed: cubit.load,
-                                icon: const CustomIcon(
-                                  model: CustomIconModel(
-                                    icon: Icons.refresh_rounded,
-                                  ),
-                                ),
-                                label: const CustomText(
-                                  model: CustomTextModel(
-                                    text: AppStrings.profileRetry,
-                                  ),
+                              child: CustomTextButton(
+                                model: CustomTextButtonModel(
+                                  text: AppStrings.profileRetry,
+                                  onPressed: cubit.load,
+                                  icon: Icons.refresh_rounded,
                                 ),
                               ),
                             ),

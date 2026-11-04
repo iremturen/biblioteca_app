@@ -1,32 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:biblioteca/core/constants/app_font_size.dart';
+import 'package:biblioteca/core/constants/app_opacity.dart';
+import 'package:biblioteca/core/constants/app_spacing.dart';
 
+import '../../../../../core/constants/app_font_family.dart';
+import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/models/custom_container_model.dart';
+import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/widgets/custom_container.dart';
+import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_assets.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
-import 'package:biblioteca/core/constants/app_font_size.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+import '../../../../common/constants/app_strings.dart';
 
 class WelcomeIllustration extends StatelessWidget {
-  const WelcomeIllustration({super.key, required this.height});
-
   final double height;
+
+  const WelcomeIllustration({super.key, required this.height});
 
   @override
   Widget build(BuildContext context) {
     final circleSize = height * AppSizes.welcomeIllustrationCircleFactor;
     final logoSize = height * AppSizes.welcomeTransparentLogoScale;
 
-    return Align(
-      alignment: Alignment.topCenter,
-      heightFactor: AppSizes.welcomeIllustrationVisibleFactor,
-      child: SizedBox(
-        height: height,
-        child: Stack(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: AppSpacing.tiny.value,
+      children: [
+        Stack(
           alignment: Alignment.center,
-          clipBehavior: Clip.none,
           children: [
             CustomContainer(
               model: CustomContainerModel(
@@ -51,15 +55,32 @@ class WelcomeIllustration extends StatelessWidget {
                 ),
               ),
             ),
-            Image.asset(
-              AppAssets.appIcon,
-              width: logoSize,
-              height: logoSize,
-              fit: BoxFit.contain,
+            Align(
+              alignment: Alignment.topCenter,
+              heightFactor: AppSizes.welcomeIllustrationVisibleFactor,
+              child: Image.asset(
+                AppAssets.appIcon,
+                width: logoSize,
+                height: logoSize,
+                fit: BoxFit.contain,
+              ),
             ),
           ],
         ),
-      ),
+        CustomText(
+          model: CustomTextModel(
+            text: AppStrings.welcomeTitle,
+            textAlign: TextAlign.center,
+            fontSize: AppSizes.welcomeBrandDisplayFontSize,
+            fontWeight: AppFontWeight.bold.value,
+            style: const TextStyle(
+              fontFamily: AppFontFamily.heading,
+              fontStyle: FontStyle.italic,
+            ),
+            color: AppColors.primary,
+          ),
+        ),
+      ],
     );
   }
 }

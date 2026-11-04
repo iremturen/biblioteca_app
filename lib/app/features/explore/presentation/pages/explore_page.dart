@@ -45,48 +45,45 @@ class ExplorePage extends StatelessWidget {
           ),
         ),
       ),
-      body: SafeArea(
-        top: false,
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.large.value,
-                AppSpacing.medium.value,
-                AppSpacing.large.value,
-                AppSpacing.medium.value,
-              ),
-              child: CustomSearchBar(
-                verticalPadding: AppSpacing.compact.value,
-                onChanged: context.read<ExploreCubit>().onSearchChanged,
-              ),
+      body: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.large.value,
+              AppSpacing.medium.value,
+              AppSpacing.large.value,
+              AppSpacing.medium.value,
             ),
-            Expanded(
-              child: BlocBuilder<ExploreCubit, ExploreState>(
-                builder: (context, state) {
-                  if (state.searchQuery.isNotEmpty) {
-                    return ExploreSearchResults(
-                      key: ValueKey(state.searchQuery),
-                      state: state,
-                      onRetry: context.read<ExploreCubit>().retrySearch,
-                      onRetryNextPage: context
-                          .read<ExploreCubit>()
-                          .loadNextSearchPage,
-                      onBookSelected: (book) => _openBookDetail(context, book),
-                    );
-                  }
-                  return ExploreDiscoveryContent(
-                    onCategorySelected: (category) =>
-                        _openCategory(context, category),
+            child: CustomSearchBar(
+              verticalPadding: AppSpacing.compact.value,
+              onChanged: context.read<ExploreCubit>().onSearchChanged,
+            ),
+          ),
+          Expanded(
+            child: BlocBuilder<ExploreCubit, ExploreState>(
+              builder: (context, state) {
+                if (state.searchQuery.isNotEmpty) {
+                  return ExploreSearchResults(
+                    key: ValueKey(state.searchQuery),
+                    state: state,
+                    onRetry: context.read<ExploreCubit>().retrySearch,
+                    onRetryNextPage: context
+                        .read<ExploreCubit>()
+                        .loadNextSearchPage,
                     onBookSelected: (book) => _openBookDetail(context, book),
-                    onAuthorSelected: (author) =>
-                        _openAuthorDetail(context, author),
                   );
-                },
-              ),
+                }
+                return ExploreDiscoveryContent(
+                  onCategorySelected: (category) =>
+                      _openCategory(context, category),
+                  onBookSelected: (book) => _openBookDetail(context, book),
+                  onAuthorSelected: (author) =>
+                      _openAuthorDetail(context, author),
+                );
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

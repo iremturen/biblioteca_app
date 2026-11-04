@@ -32,6 +32,27 @@ abstract final class AppTheme {
       textTheme: _textTheme,
       scaffoldBackgroundColor: AppColors.background,
 
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
+          borderSide: const BorderSide(color: AppColors.borderGray),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
+          borderSide: const BorderSide(color: AppColors.borderGray),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
+          borderSide: const BorderSide(color: AppColors.borderGray),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
+          borderSide: const BorderSide(color: AppColors.borderGray),
+        ),
+      ),
+
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         onPrimary: AppColors.white,

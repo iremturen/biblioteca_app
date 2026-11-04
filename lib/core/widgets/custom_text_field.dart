@@ -15,6 +15,7 @@ class CustomTextField extends StatelessWidget {
         model.borderRadius ??
         BorderRadius.circular(AppBorderRadius.large.value);
     final borderColor = model.borderColor;
+    final hasCustomBorder = borderColor != null || model.borderRadius != null;
     final outline = OutlineInputBorder(
       borderRadius: radius,
       borderSide: borderColor == null
@@ -31,11 +32,11 @@ class CustomTextField extends StatelessWidget {
       helperText: model.helperText,
       prefixIcon: model.prefixIcon,
       suffixIcon: model.suffixIcon,
-      filled: model.fillColor != null,
+      filled: model.fillColor == null ? null : true,
       fillColor: model.fillColor,
-      border: outline,
-      enabledBorder: borderColor == null ? null : outline,
-      disabledBorder: borderColor == null ? null : outline,
+      border: hasCustomBorder ? outline : null,
+      enabledBorder: hasCustomBorder ? outline : null,
+      disabledBorder: hasCustomBorder ? outline : null,
     );
 
     return TextFormField(

@@ -1,28 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/utils/form_validators.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
+import '../../../../common/widgets/custom_app_bar.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/auth_status_listener.dart';
-import '../widgets/auth_widgets.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
+import '../widgets/sign_in_form.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({
@@ -65,8 +49,6 @@ class _SignInPageState extends State<SignInPage> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return AuthStatusListener(
       onStatus: {
         AuthStatus.signInSuccess: widget.onSignedIn,
@@ -77,94 +59,13 @@ class _SignInPageState extends State<SignInPage> {
           model: CustomAppBarModel(showBackButton: true),
         ),
         body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              padding: EdgeInsets.all(AppSpacing.large.value),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight - AppSpacing.large.value * 2,
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppSizes.authFormMaxWidth,
-                    ),
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        spacing: AppSpacing.large.value,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const AuthHeader(
-                            title: AppStrings.signInTitle,
-                            subtitle: AppStrings.signInSubtitle,
-                          ),
-                          CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _emailController,
-                              label: AppStrings.email,
-                              hint: AppStrings.emailHint,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.next,
-                              fillColor: AppColors.white,
-                              prefixIcon: const CustomIcon(
-                                model: CustomIconModel(
-                                  icon: CupertinoIcons.mail,
-                                ),
-                              ),
-                              validator: FormValidators.validateEmail,
-                            ),
-                          ),
-                          AuthPasswordField(
-                            controller: _passwordController,
-                            label: AppStrings.password,
-                            hint: AppStrings.passwordHint,
-                            validator: FormValidators.validateSignInPassword,
-                            textInputAction: TextInputAction.done,
-                            onSubmitted: (_) => _submit(),
-                          ),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: TextButton(
-                              onPressed: widget.onForgotPassword,
-                              child: CustomText(
-                                model: CustomTextModel(
-                                  text: AppStrings.forgotPassword,
-                                  fontSize: AppFontSize.small.value,
-                                  fontWeight: AppFontWeight.medium.value,
-                                  color: colorScheme.primary,
-                                  style: const TextStyle(
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          BlocBuilder<AuthCubit, AuthState>(
-                            builder: (context, state) => CustomButton(
-                              model: CustomButtonModel(
-                                text: AppStrings.signIn,
-                                onPressed: _submit,
-                                backgroundColor: AppColors.terracotta,
-                                foregroundColor: AppColors.white,
-                                height: AppSizes.buttonHeight,
-                                isExpanded: true,
-                                isLoading: state.isLoading,
-                              ),
-                            ),
-                          ),
-                          AuthFooter(
-                            question: AppStrings.dontHaveAccount,
-                            actionText: AppStrings.signUp,
-                            onPressed: widget.onSignUp,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+          child: SignInForm(
+            formKey: _formKey,
+            emailController: _emailController,
+            passwordController: _passwordController,
+            onSubmit: _submit,
+            onForgotPassword: widget.onForgotPassword,
+            onSignUp: widget.onSignUp,
           ),
         ),
       ),

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/widgets/custom_text.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/custom_chip.dart';
@@ -44,29 +46,20 @@ class MoreBooksByAuthorButton extends StatelessWidget {
             onTap: () => onAuthorSelected(author),
           ),
         if (linkedAuthors.length > 2)
-          TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.mustardGold,
-              textStyle: const TextStyle(
-                decoration: TextDecoration.underline,
-                decorationColor: AppColors.mustardGold,
-              ),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          CustomTextButton(
+            model: CustomTextButtonModel(
+              text: AppStrings.bookDetailShowAllMoreByAuthors,
+              onPressed: () => _showAllAuthors(context, linkedAuthors),
+              color: AppColors.mustardGold,
               padding: EdgeInsets.symmetric(horizontal: AppSpacing.small.value),
-              visualDensity: VisualDensity.compact,
-            ),
-            onPressed: () => _showAllAuthors(context, linkedAuthors),
-            child: const CustomText(
-              model: CustomTextModel(
-                text: AppStrings.bookDetailShowAllMoreByAuthors,
-              ),
+              isCompact: true,
             ),
           ),
       ],
     );
   }
 
+//notum:neden listview
   void _showAllAuthors(
     BuildContext context,
     List<AuthorReference> linkedAuthors,

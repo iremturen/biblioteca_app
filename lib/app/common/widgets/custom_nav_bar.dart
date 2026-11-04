@@ -17,62 +17,58 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final view = View.of(context);
-    final keyboardInset = view.viewInsets.bottom / view.devicePixelRatio;
     final barShape = LiquidGlassShape.continuousRoundedRectangle(
       cornerRadius: AppBorderRadius.large.value,
     );
-    return Transform.translate(
-      offset: Offset(0, keyboardInset),
-      child: LiquidGlassTabBar(
-        items: [
-          for (final item in model.items)
-            LiquidGlassTabBarItem(
-              icon: item.icon,
-              selectedIcon: item.activeIcon,
-              label: item.label,
-              labelBuilder: (context, label) => Text(
-                label.text ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                softWrap: false,
-                style: label.textStyle,
-              ),
+    return LiquidGlassTabBar(
+      items: [
+        for (final item in model.items)
+          LiquidGlassTabBarItem(
+            icon: item.icon,
+            selectedIcon: item.activeIcon,
+            label: item.label,
+            labelBuilder: (context, label) => Text(
+              label.text ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              softWrap: false,
+              style: label.textStyle,
             ),
-        ],
-        selectedIndex: model.currentIndex,
-        onChanged: model.onTap,
-        width: DeviceSize.bottomNavWidth(context),
-        height: AppSizes.navBarHeight,
-        margin: EdgeInsets.only(bottom: AppSpacing.compact.value),
-        itemStyle: LiquidGlassTabItemStyle(
-          selectedColor: model.activeColor ?? AppColors.primary,
-          unselectedColor:
-              model.inactiveColor ??
-              colorScheme.onSurface.withValues(
-                alpha: AppSizes.navBarInactiveOpacity,
-              ),
-          iconSize: AppSpacing.large.value,
-        ),
-        pillStyle: LiquidGlassTabPillStyle(
-          mode: LiquidGlassPillMode.impellerOnly,
-          animated: true,
-          color: AppColors.navPill,
-          blur: AppSizes.navBarPillBlur,
-          shape: barShape,
-        ),
-        style: LiquidGlassTabBar.defaultStyle.copyWith(
-          shape: barShape,
-          color: AppColors.glassBackground,
-          blur: AppSpacing.medium.value,
-          refractionIndex: AppSizes.navBarRefractionIndex,
-          shadow: LiquidGlassShadow(
-            blur: AppSpacing.compact.value,
-            opacity: AppOpacity.light.value,
-            insideGlass: false,
           ),
+      ],
+      selectedIndex: model.currentIndex,
+      onChanged: model.onTap,
+      width: DeviceSize.bottomNavWidth(context),
+      height: AppSizes.navBarHeight,
+      margin: EdgeInsets.only(bottom: AppSpacing.compact.value),
+      itemStyle: LiquidGlassTabItemStyle(
+        selectedColor: model.activeColor ?? AppColors.primary,
+        unselectedColor:
+            model.inactiveColor ??
+            colorScheme.onSurface.withValues(
+              alpha: AppSizes.navBarInactiveOpacity,
+            ),
+        iconSize: AppSpacing.large.value,
+      ),
+      pillStyle: LiquidGlassTabPillStyle(
+        mode: LiquidGlassPillMode.impellerOnly,
+        animated: true,
+        color: AppColors.navPill,
+        blur: AppSizes.navBarPillBlur,
+        shape: barShape,
+      ),
+      style: LiquidGlassTabBar.defaultStyle.copyWith(
+        shape: barShape,
+        color: AppColors.glassBackground,
+        blur: AppSpacing.medium.value,
+        refractionIndex: AppSizes.navBarRefractionIndex,
+        shadow: LiquidGlassShadow(
+          blur: AppSpacing.compact.value,
+          opacity: AppOpacity.light.value,
+          insideGlass: false,
         ),
       ),
     );
   }
 }
+//safe area kullan 

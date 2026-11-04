@@ -4,7 +4,9 @@ import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_font_weight.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_text_model.dart';
+import '../../../core/models/custom_text_button_model.dart';
 import '../../../core/widgets/custom_text.dart';
+import '../../../core/widgets/custom_text_button.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
@@ -66,29 +68,14 @@ class ExpandableText extends StatelessWidget {
               ),
             ),
             if (isLongText)
-              TextButton(
-                onPressed: () {
-                  final nextValue = !isExpanded;
-                  onExpandedChanged(nextValue);
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  padding: EdgeInsets.zero,
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  visualDensity: VisualDensity.compact,
-                ),
-                child: CustomText(
-                  model: CustomTextModel(
-                    text: isExpanded ? AppStrings.showLess : AppStrings.readAll,
-                    style: const TextStyle(
-                      decoration: TextDecoration.underline,
-                      decorationColor: AppColors.primary,
-                    ),
-                    fontSize: AppFontSize.small.value,
-                    fontWeight: AppFontWeight.bold.value,
-                    color: AppColors.primary,
-                  ),
+              CustomTextButton(
+                model: CustomTextButtonModel(
+                  text: isExpanded ? AppStrings.showLess : AppStrings.readAll,
+                  onPressed: () => onExpandedChanged(!isExpanded),
+                  color: AppColors.primary,
+                  fontSize: AppFontSize.small.value,
+                  fontWeight: AppFontWeight.bold.value,
+                  isCompact: true,
                 ),
               ),
           ],
