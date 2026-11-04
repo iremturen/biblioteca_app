@@ -40,7 +40,6 @@ class ReadingGoalDialog extends StatelessWidget {
               inputRevision: state.inputRevision,
               goal: state.goal,
               isValid: state.isValid,
-              decorated: false,
               onInputChanged: cubit.updateInput,
               onGoalSelected: cubit.selectGoal,
             ),

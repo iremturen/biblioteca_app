@@ -12,24 +12,30 @@ class CustomHeader extends StatelessWidget {
     super.key,
     required this.title,
     required this.subtitle,
+    this.titleSpans,
     this.alignment = TextAlign.center,
     this.titleFontSize,
     this.subtitleFontSize,
     this.titleFontWeight,
     this.subtitleFontWeight,
     this.spacing,
+    this.titleStyle,
+    this.subtitleHeight,
     this.titleColor,
     this.subtitleColor,
   });
 
   final String title;
   final String subtitle;
+  final List<InlineSpan>? titleSpans;
   final TextAlign alignment;
   final double? titleFontSize;
   final double? subtitleFontSize;
   final FontWeight? titleFontWeight;
   final FontWeight? subtitleFontWeight;
   final double? spacing;
+  final TextStyle? titleStyle;
+  final double? subtitleHeight;
   final Color? titleColor;
   final Color? subtitleColor;
 
@@ -48,10 +54,12 @@ class CustomHeader extends StatelessWidget {
         CustomText(
           model: CustomTextModel(
             text: title,
+            spans: titleSpans,
             textAlign: alignment,
             fontSize: titleFontSize ?? AppFontSize.extraLarge.value,
             fontWeight: titleFontWeight ?? AppFontWeight.bold.value,
             color: titleColor ?? colorScheme.onSurface,
+            style: titleStyle,
           ),
         ),
         CustomText(
@@ -60,6 +68,7 @@ class CustomHeader extends StatelessWidget {
             textAlign: alignment,
             fontSize: subtitleFontSize ?? AppFontSize.medium.value,
             fontWeight: subtitleFontWeight,
+            height: subtitleHeight,
             color:
                 subtitleColor ??
                 colorScheme.onSurface.withValues(alpha: AppOpacity.muted.value),
