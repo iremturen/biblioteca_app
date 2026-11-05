@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/utils/format_date.dart';
-import '../../domain/models/library_book.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookFinishedDetails extends StatelessWidget {
   const LibraryBookFinishedDetails({super.key, required this.book});

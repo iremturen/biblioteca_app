@@ -11,11 +11,12 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/book_list_card.dart';
+import '../../../../common/widgets/scroll_to_top_button.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../cubit/explore_state.dart';
 
-class ExploreSearchResults extends StatelessWidget {
+class ExploreSearchResults extends StatefulWidget {
   const ExploreSearchResults({
     super.key,
     required this.state,
@@ -30,8 +31,21 @@ class ExploreSearchResults extends StatelessWidget {
   final ValueChanged<BookSummary> onBookSelected;
 
   @override
+  State<ExploreSearchResults> createState() => _ExploreSearchResultsState();
+}
+
+class _ExploreSearchResultsState extends State<ExploreSearchResults> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return switch (state.searchStatus) {
+    return switch (widget.state.searchStatus) {
       ExploreSearchStatus.idle => _message(
         AppStrings.exploreSearchMinCharacters,
       ),
@@ -39,51 +53,80 @@ class ExploreSearchResults extends StatelessWidget {
       ExploreSearchStatus.loading => _loading(context),
       ExploreSearchStatus.empty => _message(AppStrings.exploreSearchEmpty),
       ExploreSearchStatus.failure => _message(
-        state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
-        onRetry: onRetry,
+        widget.state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
+        onRetry: widget.onRetry,
       ),
       ExploreSearchStatus.success => _results(context),
     };
   }
 
   Widget _results(BuildContext context) {
+    final state = widget.state;
     final hasFooter = state.isLoadingMore || state.loadMoreError;
-    return NotificationListener<ScrollNotification>(
-      onNotification: (notification) {
-        if (notification is ScrollUpdateNotification &&
-            notification.metrics.axis == Axis.vertical &&
-            notification.metrics.extentAfter <
-                AppSizes.exploreSearchPaginationThreshold) {
-            onLoadMore();
-        }
-        return false;
-      },
-      child: ListView.builder(
-        padding: EdgeInsets.only(
-          left: AppSpacing.medium.value,
-          right: AppSpacing.medium.value,
+    return Stack(
+      children: [
+        NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            if (notification is ScrollUpdateNotification &&
+                notification.metrics.axis == Axis.vertical &&
+                notification.metrics.extentAfter <
+                    AppSizes.exploreSearchPaginationThreshold) {
+              widget.onLoadMore();
+            }
+            return false;
+          },
+          child: ListView.builder(
+            controller: _scrollController,
+            padding: EdgeInsets.only(
+              left: AppSpacing.medium.value,
+              right: AppSpacing.medium.value,
+              bottom:
+                  AppSizes.navBarContentClearance +
+                  MediaQuery.viewPaddingOf(context).bottom,
+            ),
+            itemCount: state.searchBooks.length + (hasFooter ? 1 : 0),
+            itemBuilder: (context, index) {
+              if (index >= state.searchBooks.length) {
+                if (state.isLoadingMore) {
+                  return _loading(context, compact: true);
+                }
+                return Center(
+                  child: CustomTextButton(
+                    model: CustomTextButtonModel(
+                      text: AppStrings.profileRetry,
+                      onPressed: widget.onLoadMore,
+                      fontSize: AppFontSize.small.value,
+                    ),
+                  ),
+                );
+              }
+              final book = state.searchBooks[index];
+              return BookListCard(
+                book: book,
+                onTap: () => widget.onBookSelected(book),
+              );
+            },
+          ),
+        ),
+        Positioned(
+          right: AppSpacing.large.value,
           bottom:
               AppSizes.navBarContentClearance +
               MediaQuery.viewPaddingOf(context).bottom,
-        ),
-        itemCount: state.searchBooks.length + (hasFooter ? 1 : 0),
-        itemBuilder: (context, index) {
-          if (index >= state.searchBooks.length) {
-            if (state.isLoadingMore) return _loading(context, compact: true);
-            return Center(
-              child: CustomTextButton(
-                model: CustomTextButtonModel(
-                  text: AppStrings.profileRetry,
-                  onPressed: onLoadMore,
-                  fontSize: AppFontSize.small.value,
+          child: ScrollToTopButton(
+            onPressed: () {
+              if (!_scrollController.hasClients) return;
+              _scrollController.animateTo(
+                0,
+                duration: const Duration(
+                  milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
                 ),
-              ),
-            );
-          }
-          final book = state.searchBooks[index];
-          return BookListCard(book: book, onTap: () => onBookSelected(book));
-        },
-      ),
+                curve: Curves.easeOutCubic,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 

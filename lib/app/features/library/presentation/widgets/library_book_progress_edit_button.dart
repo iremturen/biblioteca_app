@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../domain/models/library_book.dart';
-import 'library_book_dialog.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookProgressEditButton extends StatelessWidget {
   const LibraryBookProgressEditButton({

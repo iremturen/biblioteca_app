@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_border_width.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../cubit/library_cubit.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookProgressDialogFields extends StatelessWidget {
   const LibraryBookProgressDialogFields({

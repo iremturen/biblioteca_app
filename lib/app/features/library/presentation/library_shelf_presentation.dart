@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../common/constants/app_colors.dart';
-import '../../../common/constants/app_strings.dart';
-import '../domain/models/library_book.dart';
+part of 'library_presentation_imports.dart';
 
 extension LibraryShelfPresentation on LibraryShelfStatus {
   String get displayName => switch (this) {

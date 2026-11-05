@@ -1,13 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_search_bar.dart';
-import '../../../../common/widgets/horizontal_filter_chips.dart';
-import '../cubit/library_cubit.dart';
-import 'library_stats_overview.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryOverviewSection extends StatelessWidget {
   const LibraryOverviewSection({

@@ -1,17 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
+part of '../home_presentation_imports.dart';
 
 class AnnualReadingGoalProgress extends StatelessWidget {
   const AnnualReadingGoalProgress({
@@ -68,10 +55,7 @@ class AnnualReadingGoalProgress extends StatelessWidget {
             ),
             CustomText(
               model: CustomTextModel(
-                text: AppStrings.percentValue.replaceAll(
-                  '{value}',
-                  '$percent',
-                ),
+                text: AppStrings.percentValue.replaceAll('{value}', '$percent'),
                 fontSize: AppFontSize.large.value,
                 fontWeight: AppFontWeight.bold.value,
                 color: AppColors.white,
@@ -90,7 +74,7 @@ class AnnualReadingGoalProgress extends StatelessWidget {
             ),
           ),
         ),
-        if (hasReachedGoal || progress >= 0.5) 
+        if (hasReachedGoal || progress >= 0.5)
           Row(
             spacing: AppSpacing.small.value,
             children: [

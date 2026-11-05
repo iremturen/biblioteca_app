@@ -1,10 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class BookDetailSection extends StatelessWidget {
   const BookDetailSection({

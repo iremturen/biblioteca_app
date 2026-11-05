@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../cubit/author_detail_state.dart';
-import 'author_bio_section.dart';
-import 'author_profile_header.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorSummary extends StatelessWidget {
   final AuthorDetailState state;
@@ -29,7 +22,10 @@ class AuthorSummary extends StatelessWidget {
       children: [
         Align(
           alignment: Alignment.topCenter,
-          child: AuthorProfileHeader(reference: state.reference, author: author),
+          child: AuthorProfileHeader(
+            reference: state.reference,
+            author: author,
+          ),
         ),
         if (state.status == AuthorDetailStatus.failure)
           StatusMessage(

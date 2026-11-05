@@ -1,29 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../../../library/domain/models/library_book.dart';
-import '../../../library/presentation/cubit/library_cubit.dart';
-import '../cubit/review_cubit.dart';
-import '../widgets/book_note_dialog.dart';
-import '../widgets/book_rating_dialog.dart';
-import '../widgets/review_book_card.dart';
+part of '../review_presentation_imports.dart';
 
 class ReviewPage extends StatelessWidget {
   const ReviewPage({super.key});

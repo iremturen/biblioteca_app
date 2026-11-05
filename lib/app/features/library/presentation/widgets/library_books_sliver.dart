@@ -1,18 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../cubit/library_cubit.dart';
-import '../../domain/models/library_book.dart';
-import 'library_book_card.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBooksSliver extends StatelessWidget {
   const LibraryBooksSliver({
@@ -89,20 +75,14 @@ class LibraryBooksSliver extends StatelessWidget {
                   .updateShelf(libraryBook.book.workId, shelf),
               onProgressSelected: (pages) => context
                   .read<LibraryCubit>()
-                  .updateProgress(
-                    libraryBook.book.workId,
-                    pages.$1,
-                    pages.$2,
-                  ),
-              onRatingSelected: (rating) => onRatingSelected(
-                (book: libraryBook, rating: rating),
+                  .updateProgress(libraryBook.book.workId, pages.$1, pages.$2),
+              onRatingSelected: (rating) =>
+                  onRatingSelected((book: libraryBook, rating: rating)),
+              onNoteSelected: (note) =>
+                  onNoteSelected((book: libraryBook, note: note)),
+              onRemove: () => context.read<LibraryCubit>().removeBook(
+                libraryBook.book.workId,
               ),
-              onNoteSelected: (note) => onNoteSelected(
-                (book: libraryBook, note: note),
-              ),
-              onRemove: () => context
-                  .read<LibraryCubit>()
-                  .removeBook(libraryBook.book.workId),
             ),
           );
         },

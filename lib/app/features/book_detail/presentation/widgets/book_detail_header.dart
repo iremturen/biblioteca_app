@@ -1,20 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:biblioteca/app/features/book_detail/presentation/constants/book_detail_layout_constants.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/constants/device_size_constants.dart';
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/book_cover.dart';
-import '../../../../common/widgets/custom_chip.dart';
-import '../../../author_detail/domain/models/author_reference.dart';
-import 'book_detail_authors.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class BookDetailHeader extends StatelessWidget {
   const BookDetailHeader({

@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_button_model.dart';
-import '../../../../../core/widgets/custom_text_button.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/models/app_bottom_sheet_item.dart';
-import '../../../../common/widgets/app_bottom_sheet.dart';
-import '../../../../common/widgets/custom_chip.dart';
-import '../../../author_detail/domain/models/author_reference.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class MoreBooksByAuthorButton extends StatelessWidget {
   const MoreBooksByAuthorButton({

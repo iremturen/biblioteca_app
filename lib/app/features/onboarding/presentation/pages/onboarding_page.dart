@@ -1,19 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:lottie/lottie.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../common/constants/app_assets.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../cubit/onboarding_cubit.dart';
-import '../cubit/onboarding_state.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../onboarding_presentation_imports.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key, required this.onCompleted});

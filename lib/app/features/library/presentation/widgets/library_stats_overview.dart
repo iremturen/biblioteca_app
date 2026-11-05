@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import 'library_stats_card.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryStatsOverview extends StatelessWidget {
   const LibraryStatsOverview({

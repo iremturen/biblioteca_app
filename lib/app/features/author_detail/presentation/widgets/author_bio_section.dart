@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/expandable_text.dart';
-import 'author_life_dates.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorBioSection extends StatelessWidget {
   const AuthorBioSection({
@@ -39,10 +29,7 @@ class AuthorBioSection extends StatelessWidget {
         ),
       ),
       if (birthDate != null || deathDate != null)
-        AuthorLifeDates(
-          birthDate: birthDate,
-          deathDate: deathDate,
-        ),
+        AuthorLifeDates(birthDate: birthDate, deathDate: deathDate),
       ExpandableText(
         text: bio ?? AppStrings.authorNoBiography,
         maxLines: AppSizes.expandableTextPreviewMaxLines,

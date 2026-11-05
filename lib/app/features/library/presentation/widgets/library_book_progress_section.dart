@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../domain/models/library_book.dart';
-import 'library_book_progress_display.dart';
-import 'library_book_progress_edit_button.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookProgressSection extends StatelessWidget {
   const LibraryBookProgressSection({

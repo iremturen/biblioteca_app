@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/models/custom_container_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_container.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
-import 'package:biblioteca/core/constants/app_border_radius.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryStatsCard extends StatelessWidget {
   const LibraryStatsCard({
@@ -33,9 +21,7 @@ class LibraryStatsCard extends StatelessWidget {
           color: accentColor,
           borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
           border: Border.all(
-            color: AppColors.white.withValues(
-              alpha: AppOpacity.light.value,
-            ),
+            color: AppColors.white.withValues(alpha: AppOpacity.light.value),
           ),
         ),
         child: Column(

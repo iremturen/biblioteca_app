@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_opacity.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_container_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_container.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../domain/models/library_book.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookProgressDisplay extends StatelessWidget {
   const LibraryBookProgressDisplay({super.key, required this.book});
@@ -47,7 +35,7 @@ class LibraryBookProgressDisplay extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.warmGray,
-                        fontWeight: AppFontWeight.bold.value
+                        fontWeight: AppFontWeight.bold.value,
                       ),
                     ),
                   ),
@@ -68,7 +56,9 @@ class LibraryBookProgressDisplay extends StatelessWidget {
               ],
             ),
             ClipRRect(
-              borderRadius: BorderRadius.circular(AppBorderRadius.circular.value),
+              borderRadius: BorderRadius.circular(
+                AppBorderRadius.circular.value,
+              ),
               child: LinearProgressIndicator(
                 value: progressPercent / 100,
                 minHeight: AppSpacing.compact.value,

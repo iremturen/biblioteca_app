@@ -1,5 +1,4 @@
-import '../../review/presentation/cubit/review_cubit.dart';
-import 'cubit/library_cubit.dart';
+part of 'library_presentation_imports.dart';
 
 class LibraryReviewActions {
   const LibraryReviewActions({
