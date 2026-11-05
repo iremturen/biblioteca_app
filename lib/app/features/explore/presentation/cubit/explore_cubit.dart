@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/failure_message.dart';
@@ -25,6 +26,7 @@ class ExploreCubit extends Cubit<ExploreState> {
   ];
 
   final ExploreRepository _repository;
+  final ScrollController searchResultsScrollController = ScrollController();
   final Map<TrendingPeriod, List<BookSummary>> _shelves = {};
   final Map<TrendingPeriod, Future<void>> _inFlight = {};
   final Map<TrendingPeriod, int> _trendingGeneration = {};
@@ -416,6 +418,7 @@ class ExploreCubit extends Cubit<ExploreState> {
   Future<void> close() {
     _searchDebounce?.cancel();
     _repository.cancelSearch();
+    searchResultsScrollController.dispose();
     return super.close();
   }
 }

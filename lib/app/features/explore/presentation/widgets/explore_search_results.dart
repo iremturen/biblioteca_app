@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_loading_size.dart';
@@ -14,9 +15,9 @@ import '../../../../common/widgets/book_list_card.dart';
 import '../../../../common/widgets/scroll_to_top_button.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../../../common/domain/models/book_summary.dart';
-import '../cubit/explore_state.dart';
+import '../cubit/explore_cubit.dart';
 
-class ExploreSearchResults extends StatefulWidget {
+class ExploreSearchResults extends StatelessWidget {
   const ExploreSearchResults({
     super.key,
     required this.state,
@@ -31,21 +32,8 @@ class ExploreSearchResults extends StatefulWidget {
   final ValueChanged<BookSummary> onBookSelected;
 
   @override
-  State<ExploreSearchResults> createState() => _ExploreSearchResultsState();
-}
-
-class _ExploreSearchResultsState extends State<ExploreSearchResults> {
-  final _scrollController = ScrollController();
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return switch (widget.state.searchStatus) {
+    return switch (state.searchStatus) {
       ExploreSearchStatus.idle => _message(
         AppStrings.exploreSearchMinCharacters,
       ),
@@ -53,15 +41,17 @@ class _ExploreSearchResultsState extends State<ExploreSearchResults> {
       ExploreSearchStatus.loading => _loading(context),
       ExploreSearchStatus.empty => _message(AppStrings.exploreSearchEmpty),
       ExploreSearchStatus.failure => _message(
-        widget.state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
-        onRetry: widget.onRetry,
+        state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
+        onRetry: onRetry,
       ),
       ExploreSearchStatus.success => _results(context),
     };
   }
 
   Widget _results(BuildContext context) {
-    final state = widget.state;
+    final scrollController = context
+        .read<ExploreCubit>()
+        .searchResultsScrollController;
     final hasFooter = state.isLoadingMore || state.loadMoreError;
     return Stack(
       children: [
@@ -71,12 +61,12 @@ class _ExploreSearchResultsState extends State<ExploreSearchResults> {
                 notification.metrics.axis == Axis.vertical &&
                 notification.metrics.extentAfter <
                     AppSizes.exploreSearchPaginationThreshold) {
-              widget.onLoadMore();
+              onLoadMore();
             }
             return false;
           },
           child: ListView.builder(
-            controller: _scrollController,
+            controller: scrollController,
             padding: EdgeInsets.only(
               left: AppSpacing.medium.value,
               right: AppSpacing.medium.value,
@@ -94,7 +84,7 @@ class _ExploreSearchResultsState extends State<ExploreSearchResults> {
                   child: CustomTextButton(
                     model: CustomTextButtonModel(
                       text: AppStrings.profileRetry,
-                      onPressed: widget.onLoadMore,
+                      onPressed: onLoadMore,
                       fontSize: AppFontSize.small.value,
                     ),
                   ),
@@ -103,7 +93,7 @@ class _ExploreSearchResultsState extends State<ExploreSearchResults> {
               final book = state.searchBooks[index];
               return BookListCard(
                 book: book,
-                onTap: () => widget.onBookSelected(book),
+                onTap: () => onBookSelected(book),
               );
             },
           ),
@@ -115,8 +105,8 @@ class _ExploreSearchResultsState extends State<ExploreSearchResults> {
               MediaQuery.viewPaddingOf(context).bottom,
           child: ScrollToTopButton(
             onPressed: () {
-              if (!_scrollController.hasClients) return;
-              _scrollController.animateTo(
+              if (!scrollController.hasClients) return;
+              scrollController.animateTo(
                 0,
                 duration: const Duration(
                   milliseconds: AppSizes.scrollToTopAnimationMilliseconds,

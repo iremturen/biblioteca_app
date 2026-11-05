@@ -19,23 +19,26 @@ import 'sign_in_fields.dart';
 class SignInForm extends StatelessWidget {
   const SignInForm({
     super.key,
-    required this.formKey,
-    required this.emailController,
-    required this.passwordController,
-    required this.onSubmit,
     required this.onForgotPassword,
     required this.onSignUp,
   });
 
-  final GlobalKey<FormState> formKey;
-  final TextEditingController emailController;
-  final TextEditingController passwordController;
-  final VoidCallback onSubmit;
   final VoidCallback onForgotPassword;
   final VoidCallback onSignUp;
 
+  void _submit(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
+    FocusScope.of(context).unfocus();
+    if (!cubit.signInFormKey.currentState!.validate()) return;
+    cubit.signIn(
+      email: cubit.signInEmailController.text.trim(),
+      password: cubit.signInPasswordController.text,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
@@ -54,7 +57,7 @@ class SignInForm extends StatelessWidget {
                 maxWidth: AppSizes.authFormMaxWidth,
               ),
               child: Form(
-                key: formKey,
+                key: cubit.signInFormKey,
                 child: Column(
                   spacing: AppSpacing.large.value,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,9 +68,9 @@ class SignInForm extends StatelessWidget {
                       alignment: TextAlign.center,
                     ),
                     SignInFields(
-                      emailController: emailController,
-                      passwordController: passwordController,
-                      onPasswordSubmitted: (_) => onSubmit(),
+                      emailController: cubit.signInEmailController,
+                      passwordController: cubit.signInPasswordController,
+                      onPasswordSubmitted: (_) => _submit(context),
                     ),
                     Align(
                       alignment: Alignment.centerRight,
@@ -84,7 +87,7 @@ class SignInForm extends StatelessWidget {
                       builder: (context, state) => CustomButton(
                         model: CustomButtonModel(
                           text: AppStrings.signIn,
-                          onPressed: onSubmit,
+                          onPressed: () => _submit(context),
                           backgroundColor: AppColors.terracotta,
                           foregroundColor: AppColors.white,
                           height: AppSizes.buttonHeight,

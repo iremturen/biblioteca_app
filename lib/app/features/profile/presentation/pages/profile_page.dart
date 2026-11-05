@@ -22,63 +22,51 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubit/profile_cubit.dart';
-import '../cubit/profile_form_cubit.dart';
 import '../widgets/custom_profile_card.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/profile_form.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
 
-class ProfilePage extends StatefulWidget {
+class ProfilePage extends StatelessWidget {
   final VoidCallback onSettings;
 
   const ProfilePage({super.key, required this.onSettings});
 
-  @override
-  State<ProfilePage> createState() => _ProfilePageState();
-}
-
-class _ProfilePageState extends State<ProfilePage> {
-  final _formKey = GlobalKey<FormState>();
-
   Future<void> _save(BuildContext context) async {
     FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
-    final profileCubit = context.read<ProfileCubit>();
-    final formCubit = context.read<ProfileFormCubit>();
-    final form = formCubit.state;
-    final currentProfile = profileCubit.state;
+    final cubit = context.read<ProfileCubit>();
+    if (!cubit.formKey.currentState!.validate()) return;
+    final form = cubit.state;
     final unchanged =
-        form.firstName.trim() == currentProfile.firstName &&
-        form.lastName.trim() == currentProfile.lastName &&
-        form.username.trim() == currentProfile.username &&
-        currentProfile.hasDisplayName;
-    await profileCubit.saveProfile(
-      firstName: form.firstName,
-      lastName: form.lastName,
-      username: form.username,
+        form.formFirstName.trim() == form.firstName &&
+        form.formLastName.trim() == form.lastName &&
+        form.formUsername.trim() == form.username &&
+        form.hasDisplayName;
+    await cubit.saveProfile(
+      firstName: form.formFirstName,
+      lastName: form.formLastName,
+      username: form.formUsername,
     );
-    if (!mounted) return;
-    if (profileCubit.state.status == ProfileStatus.failure &&
-        profileCubit.state.email.isEmpty) {
+    if (!context.mounted) return;
+    if (cubit.state.status == ProfileStatus.failure &&
+        cubit.state.email.isEmpty) {
       AppSnackBar.show(
         context,
-        host: context.read<ProfileCubit>(),
-        message: profileCubit.state.errorMessage ?? AppStrings.authErrorUnknown,
+        host: cubit,
+        message: cubit.state.errorMessage ?? AppStrings.authErrorUnknown,
         type: AppSnackBarType.error,
       );
     }
-    if (unchanged || profileCubit.state.status == ProfileStatus.saved) {
-      formCubit.resetFromProfile(profileCubit.state);
+    if (unchanged || cubit.state.status == ProfileStatus.saved) {
+      cubit.resetFormFromProfile();
     }
   }
 
-  Future<void> _editAnnualReadingGoal() async {
+  Future<void> _editAnnualReadingGoal(BuildContext context) async {
     final cubit = context.read<ProfileCubit>();
-    final goal = await ReadingGoalDialog.show(
-      context,
-      goal: cubit.state.annualReadingGoal,
-    );
-    if (goal == null || !mounted) return;
+    cubit.beginAnnualGoalEdit();
+    final goal = await ReadingGoalDialog.show(context, cubit: cubit);
+    if (goal == null || !context.mounted) return;
     await cubit.saveAnnualReadingGoal(goal: goal);
   }
 
@@ -86,185 +74,169 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return BlocProvider<ProfileFormCubit>(
-      create: (_) => ProfileFormCubit(context.read<ProfileCubit>().state),
-      child: BlocListener<ProfileCubit, ProfileState>(
-        listenWhen: (previous, current) =>
-            previous.status != current.status ||
-            previous.firstName != current.firstName ||
-            previous.lastName != current.lastName ||
-            previous.username != current.username ||
-            previous.email != current.email,
-        listener: (context, state) {
-          if (state.status == ProfileStatus.ready ||
-              state.status == ProfileStatus.saved) {
-            context.read<ProfileFormCubit>().syncFromProfile(state);
-          }
-          if (state.status == ProfileStatus.saved) {
-            AppSnackBar.show(
-              context,
-              host: context.read<ProfileCubit>(),
-              message: AppStrings.profileUpdated,
-              type: AppSnackBarType.success,
-            );
-            return;
-          }
-          if (state.status == ProfileStatus.goalSaved) {
-            AppSnackBar.show(
-              context,
-              host: context.read<ProfileCubit>(),
-              message: AppStrings.profileReadingGoalUpdated,
-              type: AppSnackBarType.success,
-            );
-            return;
-          }
-          if (state.status == ProfileStatus.failure && state.email.isNotEmpty) {
-            AppSnackBar.show(
-              context,
-              host: context.read<ProfileCubit>(),
-              message: state.errorMessage ?? '',
-              type: AppSnackBarType.error,
-            );
-          }
-        },
-        child: CustomScaffold(
-          constrainBody: true,
-          appBar: CustomAppBar(
-            model: CustomAppBarModel(
-              title: AppStrings.profileTitle,
-              centerTitle: true,
-              showDivider: true,
-              actions: [
-                CustomIcon(
-                  model: CustomIconModel(
-                    icon: CupertinoIcons.settings,
-                    size: AppFontSize.extraLarge.value,
-                    color: colorScheme.onSurface,
-                    tooltip: AppStrings.settingsTitle,
-                    onPressed: () {
-                      AppSnackBar.dismiss();
-                      widget.onSettings();
-                    },
-                  ),
+    return BlocListener<ProfileCubit, ProfileState>(
+      listenWhen: (previous, current) =>
+          previous.status != current.status ||
+          previous.firstName != current.firstName ||
+          previous.lastName != current.lastName ||
+          previous.username != current.username ||
+          previous.email != current.email,
+      listener: (context, state) {
+        final cubit = context.read<ProfileCubit>();
+        if (state.status == ProfileStatus.saved) {
+          AppSnackBar.show(
+            context,
+            host: cubit,
+            message: AppStrings.profileUpdated,
+            type: AppSnackBarType.success,
+          );
+          return;
+        }
+        if (state.status == ProfileStatus.goalSaved) {
+          AppSnackBar.show(
+            context,
+            host: cubit,
+            message: AppStrings.profileReadingGoalUpdated,
+            type: AppSnackBarType.success,
+          );
+          return;
+        }
+        if (state.status == ProfileStatus.failure && state.email.isNotEmpty) {
+          AppSnackBar.show(
+            context,
+            host: cubit,
+            message: state.errorMessage ?? '',
+            type: AppSnackBarType.error,
+          );
+        }
+      },
+      child: CustomScaffold(
+        constrainBody: true,
+        appBar: CustomAppBar(
+          model: CustomAppBarModel(
+            title: AppStrings.profileTitle,
+            centerTitle: true,
+            showDivider: true,
+            actions: [
+              CustomIcon(
+                model: CustomIconModel(
+                  icon: CupertinoIcons.settings,
+                  size: AppFontSize.extraLarge.value,
+                  color: colorScheme.onSurface,
+                  tooltip: AppStrings.settingsTitle,
+                  onPressed: () {
+                    AppSnackBar.dismiss();
+                    onSettings();
+                  },
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          body: BlocBuilder<ProfileCubit, ProfileState>(
-            builder: (context, state) {
-              if (state.status == ProfileStatus.loading &&
-                  state.email.isEmpty) {
-                return Center(
-                  child: CustomLoading(
-                    model: CustomLoadingModel(size: AppLoadingSize.large.value),
-                  ),
-                );
-              }
-              if (state.status == ProfileStatus.failure &&
-                  state.email.isEmpty) {
-                final retryLoad = context.read<ProfileCubit>().load;
-                return StatusMessage(
-                  message: state.errorMessage ?? AppStrings.authErrorUnknown,
-                  onRetry: retryLoad,
-                  action: CustomButton(
-                    model: CustomButtonModel(
-                      text: AppStrings.profileRetry,
-                      onPressed: retryLoad,
-                      backgroundColor: AppColors.terracotta,
-                      foregroundColor: AppColors.white,
-                      height: AppSizes.buttonHeight,
-                    ),
-                  ),
-                );
-              }
-
-              return SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.medium.value,
-                  AppSpacing.medium.value,
-                  AppSpacing.medium.value,
-                  AppSizes.navBarContentClearance +
-                      AppSizes.navBarHeight +
-                      MediaQuery.viewPaddingOf(context).bottom,
-                ),
-                child: Column(
-                  spacing: AppSpacing.large.value,
-                  children: [
-                    ProfileAvatar(
-                      photoBytes: state.photoBytes,
-                      isUploading: state.isUploadingPhoto,
-                      isSaving: state.isSaving,
-                    ),
-                    BlocBuilder<ProfileFormCubit, ProfileFormState>(
-                      builder: (context, formState) => ProfileForm(
-                        key: ValueKey(formState.revision),
-                        formKey: _formKey,
-                        firstName: formState.firstName,
-                        lastName: formState.lastName,
-                        username: formState.username,
-                        email: formState.email,
-                        revision: formState.revision,
-                        onFirstNameChanged: context
-                            .read<ProfileFormCubit>()
-                            .updateFirstName,
-                        onLastNameChanged: context
-                            .read<ProfileFormCubit>()
-                            .updateLastName,
-                        onUsernameChanged: context
-                            .read<ProfileFormCubit>()
-                            .updateUsername,
-                        onSave: () => _save(context),
-                        isSaving: state.isSaving,
-                        isUploadingPhoto: state.isUploadingPhoto,
-                      ),
-                    ),
-                    CustomProfileCard(
-                      model: CustomProfileCardModel(
-                        title: AppStrings.profileAnnualReadingGoal,
-                        items: [
-                          CustomProfileCardItemModel(
-                            icon: CupertinoIcons.book,
-                            title: AppStrings.profileAnnualReadingGoalValue
-                                .replaceAll(
-                                  '{count}',
-                                  '${state.annualReadingGoal}',
-                                ),
-                            onTap: _editAnnualReadingGoal,
-                          ),
-                        ],
-                      ),
-                    ),
-                    CustomProfileCard(
-                      model: CustomProfileCardModel(
-                        items: [
-                          CustomProfileCardItemModel(
-                            icon: state.emailVerified
-                                ? CupertinoIcons.checkmark_seal
-                                : CupertinoIcons.exclamationmark_circle,
-                            title: state.emailVerified
-                                ? AppStrings.profileEmailVerified
-                                : AppStrings.profileEmailNotVerified,
-                            showChevron: false,
-                          ),
-                          if (state.memberSince != null)
-                            CustomProfileCardItemModel(
-                              icon: CupertinoIcons.calendar,
-                              title:
-                                  '${AppStrings.profileMemberSince}: ${formatDate(state.memberSince!)}',
-                              showChevron: false,
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
+        ),
+        body: BlocBuilder<ProfileCubit, ProfileState>(
+          builder: (context, state) {
+            if (state.status == ProfileStatus.loading && state.email.isEmpty) {
+              return Center(
+                child: CustomLoading(
+                  model: CustomLoadingModel(size: AppLoadingSize.large.value),
                 ),
               );
-            },
-          ),
+            }
+            if (state.status == ProfileStatus.failure && state.email.isEmpty) {
+              final retryLoad = context.read<ProfileCubit>().load;
+              return StatusMessage(
+                message: state.errorMessage ?? AppStrings.authErrorUnknown,
+                onRetry: retryLoad,
+                action: CustomButton(
+                  model: CustomButtonModel(
+                    text: AppStrings.profileRetry,
+                    onPressed: retryLoad,
+                    backgroundColor: AppColors.terracotta,
+                    foregroundColor: AppColors.white,
+                    height: AppSizes.buttonHeight,
+                  ),
+                ),
+              );
+            }
+
+            final cubit = context.read<ProfileCubit>();
+            return SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.medium.value,
+                AppSpacing.medium.value,
+                AppSpacing.medium.value,
+                AppSizes.navBarContentClearance +
+                    AppSizes.navBarHeight +
+                    MediaQuery.viewPaddingOf(context).bottom,
+              ),
+              child: Column(
+                spacing: AppSpacing.large.value,
+                children: [
+                  ProfileAvatar(
+                    photoBytes: state.photoBytes,
+                    isUploading: state.isUploadingPhoto,
+                    isSaving: state.isSaving,
+                  ),
+                  ProfileForm(
+                    key: ValueKey(state.formRevision),
+                    formKey: cubit.formKey,
+                    firstName: state.formFirstName,
+                    lastName: state.formLastName,
+                    username: state.formUsername,
+                    email: state.email,
+                    revision: state.formRevision,
+                    onFirstNameChanged: cubit.updateFirstName,
+                    onLastNameChanged: cubit.updateLastName,
+                    onUsernameChanged: cubit.updateUsername,
+                    onSave: () => _save(context),
+                    isSaving: state.isSaving,
+                    isUploadingPhoto: state.isUploadingPhoto,
+                  ),
+                  CustomProfileCard(
+                    model: CustomProfileCardModel(
+                      title: AppStrings.profileAnnualReadingGoal,
+                      items: [
+                        CustomProfileCardItemModel(
+                          icon: CupertinoIcons.book,
+                          title: AppStrings.profileAnnualReadingGoalValue
+                              .replaceAll(
+                                '{count}',
+                                '${state.annualReadingGoal}',
+                              ),
+                          onTap: () => _editAnnualReadingGoal(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                  CustomProfileCard(
+                    model: CustomProfileCardModel(
+                      items: [
+                        CustomProfileCardItemModel(
+                          icon: state.emailVerified
+                              ? CupertinoIcons.checkmark_seal
+                              : CupertinoIcons.exclamationmark_circle,
+                          title: state.emailVerified
+                              ? AppStrings.profileEmailVerified
+                              : AppStrings.profileEmailNotVerified,
+                          showChevron: false,
+                        ),
+                        if (state.memberSince != null)
+                          CustomProfileCardItemModel(
+                            icon: CupertinoIcons.calendar,
+                            title:
+                                '${AppStrings.profileMemberSince}: ${formatDate(state.memberSince!)}',
+                            showChevron: false,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
   }
-
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/failure_message.dart';
@@ -16,6 +17,14 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
 
   final AuthorDetailRepository _repository;
   int _generation = 0;
+
+  final ScrollController scrollController = ScrollController();
+
+  @override
+  Future<void> close() async {
+    scrollController.dispose();
+    await super.close();
+  }
 
   void toggleBioExpanded() =>
       emit(state.copyWith(isBioExpanded: !state.isBioExpanded));

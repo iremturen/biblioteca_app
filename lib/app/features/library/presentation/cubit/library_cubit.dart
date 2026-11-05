@@ -277,7 +277,8 @@ class LibraryCubit extends Cubit<LibraryState> {
       state.copyWith(
         books: [
           for (final item in state.books)
-            if (item.book.workId == workId) item.copyWith(rating: rating)
+            if (item.book.workId == workId)
+              item.copyWith(rating: rating)
             else
               item,
         ],

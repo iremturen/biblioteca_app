@@ -14,47 +14,35 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../cubit/auth_cubit.dart';
 
-class ForgotPasswordForm extends StatefulWidget {
+class ForgotPasswordForm extends StatelessWidget {
   const ForgotPasswordForm({super.key});
 
-  @override
-  State<ForgotPasswordForm> createState() => _ForgotPasswordFormState();
-}
-
-class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
+  void _submit(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
     FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
-    context.read<AuthCubit>().sendPasswordResetEmail(
-      _emailController.text.trim(),
+    if (!cubit.forgotPasswordFormKey.currentState!.validate()) return;
+    cubit.sendPasswordResetEmail(
+      cubit.forgotPasswordEmailController.text.trim(),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
     return Form(
-      key: _formKey,
+      key: cubit.forgotPasswordFormKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.large.value,
         children: [
           CustomTextField(
             model: CustomTextFieldModel(
-              controller: _emailController,
+              controller: cubit.forgotPasswordEmailController,
               label: AppStrings.email,
               hint: AppStrings.emailHint,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _submit(),
+              onSubmitted: (_) => _submit(context),
               fillColor: AppColors.white,
               prefixIcon: const CustomIcon(
                 model: CustomIconModel(icon: CupertinoIcons.mail),
@@ -66,7 +54,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             builder: (context, state) => CustomButton(
               model: CustomButtonModel(
                 text: AppStrings.sendResetLink,
-                onPressed: _submit,
+                onPressed: () => _submit(context),
                 backgroundColor: AppColors.terracotta,
                 foregroundColor: AppColors.white,
                 height: AppSizes.buttonHeight,

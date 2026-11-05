@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
@@ -11,7 +10,7 @@ import '../cubit/auth_cubit.dart';
 import '../widgets/auth_status_listener.dart';
 import '../widgets/sign_up_form.dart';
 
-class SignUpPage extends StatefulWidget {
+class SignUpPage extends StatelessWidget {
   const SignUpPage({
     super.key,
     required this.onSignIn,
@@ -22,45 +21,9 @@ class SignUpPage extends StatefulWidget {
   final VoidCallback onSignedUp;
 
   @override
-  State<SignUpPage> createState() => _SignUpPageState();
-}
-
-class _SignUpPageState extends State<SignUpPage> {
-  final _formKey = GlobalKey<FormState>();
-  final _firstNameController = TextEditingController();
-  final _lastNameController = TextEditingController();
-  final _usernameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _confirmController = TextEditingController();
-
-  @override
-  void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    _usernameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _confirmController.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
-    context.read<AuthCubit>().signUp(
-      firstName: _firstNameController.text,
-      lastName: _lastNameController.text,
-      username: _usernameController.text,
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
     return AuthStatusListener(
-      onStatus: {AuthStatus.signUpSuccess: widget.onSignedUp},
+      onStatus: {AuthStatus.signUpSuccess: onSignedUp},
       child: CustomScaffold(
         appBar: const CustomAppBar(
           model: CustomAppBarModel(showBackButton: true),
@@ -81,19 +44,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   alignment: TextAlign.center,
                 ),
               ),
-              Expanded(
-                child: SignUpForm(
-                  formKey: _formKey,
-                  firstNameController: _firstNameController,
-                  lastNameController: _lastNameController,
-                  usernameController: _usernameController,
-                  emailController: _emailController,
-                  passwordController: _passwordController,
-                  confirmPasswordController: _confirmController,
-                  onSubmit: _submit,
-                  onSignIn: widget.onSignIn,
-                ),
-              ),
+              Expanded(child: SignUpForm(onSignIn: onSignIn)),
             ],
           ),
         ),

@@ -36,6 +36,13 @@ abstract class ProfileState with _$ProfileState {
     DateTime? memberSince,
     @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualReadingGoal,
     @Default(ReadingGoalConstants.defaultAnnualBookGoal) int annualGoalDraft,
+    @Default('') String goalInput,
+    @Default(0) int goalInputRevision,
+    @Default('') String formFirstName,
+    @Default('') String formLastName,
+    @Default('') String formUsername,
+    @Default(false) bool isFormDirty,
+    @Default(0) int formRevision,
     String? errorMessage,
   }) = _ProfileState;
 
@@ -61,6 +68,9 @@ abstract class ProfileState with _$ProfileState {
       memberSince: profile.memberSince,
       annualReadingGoal: profile.annualReadingGoal ?? fallbackAnnualReadingGoal,
       annualGoalDraft: profile.annualReadingGoal ?? fallbackAnnualReadingGoal,
+      formFirstName: profile.firstName,
+      formLastName: profile.lastName,
+      formUsername: profile.username,
       errorMessage: errorMessage,
     );
   }
@@ -68,4 +78,11 @@ abstract class ProfileState with _$ProfileState {
   bool get isSaving =>
       status == ProfileStatus.saving || status == ProfileStatus.savingGoal;
   bool get isUploadingPhoto => status == ProfileStatus.uploadingPhoto;
+
+  bool get isGoalInputValid {
+    final value = int.tryParse(goalInput);
+    return value != null &&
+        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
+        value <= ReadingGoalConstants.maximumAnnualBookGoal;
+  }
 }

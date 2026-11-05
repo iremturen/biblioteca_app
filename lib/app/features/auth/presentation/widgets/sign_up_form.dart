@@ -13,31 +13,26 @@ import 'sign_up_password_fields.dart';
 import 'sign_up_text_fields.dart';
 
 class SignUpForm extends StatelessWidget {
-  const SignUpForm({
-    super.key,
-    required this.formKey,
-    required this.firstNameController,
-    required this.lastNameController,
-    required this.usernameController,
-    required this.emailController,
-    required this.passwordController,
-    required this.confirmPasswordController,
-    required this.onSubmit,
-    required this.onSignIn,
-  });
+  const SignUpForm({super.key, required this.onSignIn});
 
-  final GlobalKey<FormState> formKey;
-  final TextEditingController firstNameController;
-  final TextEditingController lastNameController;
-  final TextEditingController usernameController;
-  final TextEditingController emailController;
-  final TextEditingController passwordController;
-  final TextEditingController confirmPasswordController;
-  final VoidCallback onSubmit;
   final VoidCallback onSignIn;
+
+  void _submit(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
+    FocusScope.of(context).unfocus();
+    if (!cubit.signUpFormKey.currentState!.validate()) return;
+    cubit.signUp(
+      firstName: cubit.signUpFirstNameController.text,
+      lastName: cubit.signUpLastNameController.text,
+      username: cubit.signUpUsernameController.text,
+      email: cubit.signUpEmailController.text,
+      password: cubit.signUpPasswordController.text,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
@@ -56,27 +51,28 @@ class SignUpForm extends StatelessWidget {
                 maxWidth: AppSizes.authFormMaxWidth,
               ),
               child: Form(
-                key: formKey,
+                key: cubit.signUpFormKey,
                 child: Column(
                   spacing: AppSpacing.medium.value,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     SignUpTextFields(
-                      firstNameController: firstNameController,
-                      lastNameController: lastNameController,
-                      usernameController: usernameController,
-                      emailController: emailController,
+                      firstNameController: cubit.signUpFirstNameController,
+                      lastNameController: cubit.signUpLastNameController,
+                      usernameController: cubit.signUpUsernameController,
+                      emailController: cubit.signUpEmailController,
                     ),
                     SignUpPasswordFields(
-                      passwordController: passwordController,
-                      confirmPasswordController: confirmPasswordController,
-                      onSubmitted: onSubmit,
+                      passwordController: cubit.signUpPasswordController,
+                      confirmPasswordController:
+                          cubit.signUpConfirmPasswordController,
+                      onSubmitted: () => _submit(context),
                     ),
                     BlocBuilder<AuthCubit, AuthState>(
                       builder: (context, state) => CustomButton(
                         model: CustomButtonModel(
                           text: AppStrings.signUp,
-                          onPressed: onSubmit,
+                          onPressed: () => _submit(context),
                           backgroundColor: AppColors.terracotta,
                           foregroundColor: AppColors.white,
                           height: AppSizes.buttonHeight,

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/constants/app_spacing.dart';
+import '../../features/profile/presentation/cubit/profile_cubit.dart';
 import '../constants/app_strings.dart';
-import '../../features/profile/presentation/cubit/reading_goal_dialog_cubit.dart';
 import 'app_dialog_actions.dart';
 import 'app_dialog_shell.dart';
 import 'custom_header.dart';
@@ -13,21 +13,22 @@ import 'reading_goal_editor.dart';
 class ReadingGoalDialog extends StatelessWidget {
   const ReadingGoalDialog._();
 
-  static Future<int?> show(BuildContext context, {required int goal}) {
+  static Future<int?> show(
+    BuildContext context, {
+    required ProfileCubit cubit,
+  }) {
     return showDialog<int>(
       context: context,
-      builder: (_) => BlocProvider(
-        create: (_) => ReadingGoalDialogCubit(goal),
-        child: const ReadingGoalDialog._(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: cubit, child: const ReadingGoalDialog._()),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ReadingGoalDialogCubit, ReadingGoalDialogState>(
+    return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
-        final cubit = context.read<ReadingGoalDialogCubit>();
+        final cubit = context.read<ProfileCubit>();
         return AppDialogShell(
           children: [
             const CustomHeader(
@@ -36,20 +37,20 @@ class ReadingGoalDialog extends StatelessWidget {
             ),
             SizedBox(height: AppSpacing.medium.value),
             ReadingGoalEditor(
-              input: state.input,
-              inputRevision: state.inputRevision,
-              goal: state.goal,
-              isValid: state.isValid,
-              onInputChanged: cubit.updateInput,
-              onGoalSelected: cubit.selectGoal,
+              input: state.goalInput,
+              inputRevision: state.goalInputRevision,
+              goal: state.annualGoalDraft,
+              isValid: state.isGoalInputValid,
+              onInputChanged: cubit.updateAnnualGoalInput,
+              onGoalSelected: cubit.selectAnnualGoalDraft,
             ),
             SizedBox(height: AppSpacing.medium.value),
             AppDialogActions(
               cancelLabel: AppStrings.libraryProgressCancel,
               confirmLabel: AppStrings.profileSave,
-              confirmEnabled: state.isValid,
+              confirmEnabled: state.isGoalInputValid,
               onCancel: () => Navigator.of(context).pop(),
-              onConfirm: () => Navigator.of(context).pop(state.goal),
+              onConfirm: () => Navigator.of(context).pop(state.annualGoalDraft),
             ),
           ],
         );

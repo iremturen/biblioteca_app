@@ -1,23 +1,11 @@
 part of '../author_detail_presentation_imports.dart';
 
-class AuthorDetailBody extends StatefulWidget {
+class AuthorDetailBody extends StatelessWidget {
   const AuthorDetailBody({super.key});
 
   @override
-  State<AuthorDetailBody> createState() => _AuthorDetailBodyState();
-}
-
-class _AuthorDetailBodyState extends State<AuthorDetailBody> {
-  final _scrollController = ScrollController();
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AuthorDetailCubit>();
     return Stack(
       children: [
         Center(
@@ -47,7 +35,7 @@ class _AuthorDetailBodyState extends State<AuthorDetailBody> {
                 }
                 return AuthorDetailContent(
                   state: state,
-                  scrollController: _scrollController,
+                  scrollController: cubit.scrollController,
                 );
               },
             ),
@@ -58,8 +46,9 @@ class _AuthorDetailBodyState extends State<AuthorDetailBody> {
           bottom: AppSpacing.large.value,
           child: ScrollToTopButton(
             onPressed: () {
-              if (!_scrollController.hasClients) return;
-              _scrollController.animateTo(
+              final scrollController = cubit.scrollController;
+              if (!scrollController.hasClients) return;
+              scrollController.animateTo(
                 0,
                 duration: const Duration(
                   milliseconds: AppSizes.scrollToTopAnimationMilliseconds,

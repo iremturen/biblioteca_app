@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/models/app_snack_bar_notice.dart';
@@ -19,6 +20,28 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
 
   final AuthRepository _authRepository;
   final ProfileRepository _profileRepository;
+
+  final GlobalKey<FormState> signInFormKey = GlobalKey<FormState>();
+  final TextEditingController signInEmailController = TextEditingController();
+  final TextEditingController signInPasswordController =
+      TextEditingController();
+
+  final GlobalKey<FormState> forgotPasswordFormKey = GlobalKey<FormState>();
+  final TextEditingController forgotPasswordEmailController =
+      TextEditingController();
+
+  final GlobalKey<FormState> signUpFormKey = GlobalKey<FormState>();
+  final TextEditingController signUpFirstNameController =
+      TextEditingController();
+  final TextEditingController signUpLastNameController =
+      TextEditingController();
+  final TextEditingController signUpUsernameController =
+      TextEditingController();
+  final TextEditingController signUpEmailController = TextEditingController();
+  final TextEditingController signUpPasswordController =
+      TextEditingController();
+  final TextEditingController signUpConfirmPasswordController =
+      TextEditingController();
 
   final StreamController<AppSnackBarNotice?> _snackBarController =
       StreamController<AppSnackBarNotice?>.broadcast();
@@ -181,6 +204,15 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
   @override
   Future<void> close() async {
     dismissSnackBar();
+    signInEmailController.dispose();
+    signInPasswordController.dispose();
+    forgotPasswordEmailController.dispose();
+    signUpFirstNameController.dispose();
+    signUpLastNameController.dispose();
+    signUpUsernameController.dispose();
+    signUpEmailController.dispose();
+    signUpPasswordController.dispose();
+    signUpConfirmPasswordController.dispose();
     await _snackBarController.close();
     await super.close();
   }

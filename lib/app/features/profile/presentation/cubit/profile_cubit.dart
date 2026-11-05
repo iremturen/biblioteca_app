@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/models/app_snack_bar_notice.dart';
@@ -10,6 +11,7 @@ import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../domain/models/user_profile.dart';
 import '../../domain/repositories/profile_repository.dart';
 import 'profile_state.dart';
 
@@ -70,6 +72,8 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
   final ReadingGoalPreferencesService _preferences;
   final String? _userId;
 
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   static ProfileState _initialState(
     ProfileRepository repository,
     ReadingGoalPreferencesService preferences,
@@ -107,15 +111,13 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
         final goal =
             value.annualReadingGoal ??
             ReadingGoalConstants.defaultAnnualBookGoal;
-        emit(ProfileState.fromProfile(value, fallbackAnnualReadingGoal: goal));
+        emit(_profileState(value, fallbackAnnualReadingGoal: goal));
         await _rememberGoal(goal);
         if (value.annualReadingGoal == null) {
           final saved = await _repository.updateAnnualReadingGoal(goal);
           if (isClosed) return;
           if (saved case Success(:final value)) {
-            emit(
-              ProfileState.fromProfile(value, fallbackAnnualReadingGoal: goal),
-            );
+            emit(_profileState(value, fallbackAnnualReadingGoal: goal));
           }
         }
       case Error(:final failure):
@@ -162,7 +164,7 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
     );
     switch (result) {
       case Success(:final value):
-        emit(ProfileState.fromProfile(value, status: ProfileStatus.saved));
+        emit(_profileState(value, status: ProfileStatus.saved));
       case Error(:final failure):
         emit(
           state.copyWith(
@@ -173,18 +175,68 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
     }
   }
 
-  void beginAnnualGoalEdit() {
-    emit(state.copyWith(annualGoalDraft: state.annualReadingGoal));
+  void updateFirstName(String value) =>
+      emit(state.copyWith(formFirstName: value, isFormDirty: true));
+
+  void updateLastName(String value) =>
+      emit(state.copyWith(formLastName: value, isFormDirty: true));
+
+  void updateUsername(String value) =>
+      emit(state.copyWith(formUsername: value, isFormDirty: true));
+
+  void resetFormFromProfile() {
+    emit(
+      state.copyWith(
+        formFirstName: state.firstName,
+        formLastName: state.lastName,
+        formUsername: state.username,
+        isFormDirty: false,
+        formRevision: state.formRevision + 1,
+      ),
+    );
   }
 
-  void adjustAnnualGoalDraft(int change) {
-    final goal = (state.annualGoalDraft + change)
+  void beginAnnualGoalEdit() {
+    final goal = state.annualReadingGoal;
+    emit(
+      state.copyWith(
+        annualGoalDraft: goal,
+        goalInput: '$goal',
+        goalInputRevision: state.goalInputRevision + 1,
+      ),
+    );
+  }
+
+  void selectAnnualGoalDraft(int value) {
+    final goal = value
         .clamp(
           ReadingGoalConstants.minimumAnnualBookGoal,
           ReadingGoalConstants.maximumAnnualBookGoal,
         )
         .toInt();
-    emit(state.copyWith(annualGoalDraft: goal));
+    emit(
+      state.copyWith(
+        annualGoalDraft: goal,
+        goalInput: '$goal',
+        goalInputRevision: state.goalInputRevision + 1,
+      ),
+    );
+  }
+
+  void updateAnnualGoalInput(String input) {
+    final value = int.tryParse(input);
+    final validValue =
+        value != null &&
+            value >= ReadingGoalConstants.minimumAnnualBookGoal &&
+            value <= ReadingGoalConstants.maximumAnnualBookGoal
+        ? value
+        : null;
+    emit(
+      state.copyWith(
+        annualGoalDraft: validValue ?? state.annualGoalDraft,
+        goalInput: input,
+      ),
+    );
   }
 
   Future<bool> saveAnnualReadingGoal({int? goal}) async {
@@ -209,7 +261,7 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
       case Success(:final value):
         await _rememberGoal(nextGoal);
         emit(
-          ProfileState.fromProfile(
+          _profileState(
             value,
             status: ProfileStatus.goalSaved,
             fallbackAnnualReadingGoal: nextGoal,
@@ -242,7 +294,7 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
     final result = await _repository.updatePhoto(bytes);
     switch (result) {
       case Success(:final value):
-        emit(ProfileState.fromProfile(value, status: ProfileStatus.saved));
+        emit(_profileState(value, status: ProfileStatus.saved));
         return true;
       case Error(:final failure):
         emit(
@@ -260,6 +312,40 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
     final userId = _userId;
     if (userId == null) return;
     await _preferences.setReadingGoalForUser(userId, goal);
+  }
+
+  ProfileState _profileState(
+    UserProfile profile, {
+    ProfileStatus status = ProfileStatus.ready,
+    int? fallbackAnnualReadingGoal,
+  }) {
+    final next = ProfileState.fromProfile(
+      profile,
+      status: status,
+      fallbackAnnualReadingGoal:
+          fallbackAnnualReadingGoal ??
+          ReadingGoalConstants.defaultAnnualBookGoal,
+    );
+    final goalInput = state.goalInput;
+    final goalInputRevision = state.goalInputRevision;
+    if (state.isFormDirty) {
+      return next.copyWith(
+        formFirstName: state.formFirstName,
+        formLastName: state.formLastName,
+        formUsername: state.formUsername,
+        isFormDirty: true,
+        formRevision: state.formRevision,
+        goalInput: goalInput,
+        goalInputRevision: goalInputRevision,
+      );
+    }
+    final synced =
+        status == ProfileStatus.ready || status == ProfileStatus.saved;
+    return next.copyWith(
+      formRevision: synced ? state.formRevision + 1 : state.formRevision,
+      goalInput: goalInput,
+      goalInputRevision: goalInputRevision,
+    );
   }
 
   String _photoMessage(Failure failure) {

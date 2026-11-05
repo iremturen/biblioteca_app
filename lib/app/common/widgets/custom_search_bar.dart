@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 
 import '../../../core/constants/app_border_radius.dart';
@@ -14,10 +15,11 @@ import '../../../core/widgets/custom_text_field.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 import '../constants/app_strings.dart';
+import '../presentation/cubit/custom_search_bar_cubit.dart';
 import 'package:biblioteca/core/constants/app_opacity.dart';
 
 /// Arama metni girişi ve arama etkileşimlerini sağlar.
-class CustomSearchBar extends StatefulWidget {
+class CustomSearchBar extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final String hintText;
   final double? verticalPadding;
@@ -29,22 +31,7 @@ class CustomSearchBar extends StatefulWidget {
     this.verticalPadding,
   });
 
-  @override
-  State<CustomSearchBar> createState() => _CustomSearchBarState();
-}
-
-class _CustomSearchBarState extends State<CustomSearchBar> {
-  final _focusNode = FocusNode();
-  final _controller = TextEditingController();
-
-  @override
-  void dispose() {
-    _focusNode.dispose();
-    _controller.dispose();
-    super.dispose();
-  }
-
-  TextStyle get _inputStyle => TextStyle(
+  TextStyle _inputStyle(BuildContext context) => TextStyle(
     fontFamily: AppFontFamily.body,
     fontSize: AppFontSize.regular.value,
     height: 1,
@@ -55,128 +42,131 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
   @override
   Widget build(BuildContext context) {
     final radius = AppBorderRadius.extraLarge.value;
-    return ListenableBuilder(
-      listenable: _focusNode,
-      builder: (context, _) => AnimatedContainer(
-        duration: const Duration(
-          milliseconds: AppSizes.searchFocusAnimationMilliseconds,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius),
-          border: Border.all(
-            color: _focusNode.hasFocus
-                ? AppColors.primary
-                : AppColors.borderGray,
-            width: _focusNode.hasFocus
-                ? AppBorderWidth.thick.value
-                : AppBorderWidth.normal.value,
-          ),
-          boxShadow: _focusNode.hasFocus
-              ? [
-                  BoxShadow(
-                    color: AppColors.primary.withValues(
-                      alpha: AppOpacity.subtle.value,
-                    ),
-                    blurRadius: AppSpacing.small.value,
-                  ),
-                ]
-              : const [],
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(AppBorderWidth.normal.value),
-          child: ValueListenableBuilder<TextEditingValue>(
-            valueListenable: _controller,
-            builder: (context, value, _) => LiquidGlassLens(
-              style: LiquidGlassStyle(
-                shape: LiquidGlassShape.continuousRoundedRectangle(
-                  cornerRadius: radius - AppBorderWidth.normal.value,
-                ),
-                color: AppColors.glassBackground,
-                blur: AppSpacing.medium.value,
-                refractionIndex: AppSizes.searchGlassRefractionIndex,
-                shadow: LiquidGlassShadow(
-                  blur: AppSpacing.compact.value,
-                  opacity: AppOpacity.subtle.value,
-                  insideGlass: false,
-                ),
+    return BlocProvider(
+      create: (_) => CustomSearchBarCubit(),
+      child: BlocBuilder<CustomSearchBarCubit, CustomSearchBarState>(
+        builder: (context, state) {
+          final cubit = context.read<CustomSearchBarCubit>();
+          final inputStyle = _inputStyle(context);
+          return AnimatedContainer(
+            duration: const Duration(
+              milliseconds: AppSizes.searchFocusAnimationMilliseconds,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(
+                color: state.hasFocus
+                    ? AppColors.primary
+                    : AppColors.borderGray,
+                width: state.hasFocus
+                    ? AppBorderWidth.thick.value
+                    : AppBorderWidth.normal.value,
               ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.compact.value,
-                  vertical: widget.verticalPadding ?? AppSpacing.compact.value,
-                ),
-                child: Row(
-                  children: [
-                    const CustomIcon(
-                      model: CustomIconModel(
-                        icon: CupertinoIcons.search,
-                        color: AppColors.warmGray,
+              boxShadow: state.hasFocus
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(
+                          alpha: AppOpacity.subtle.value,
+                        ),
+                        blurRadius: AppSpacing.small.value,
                       ),
-                    ),
-                    SizedBox(width: AppSpacing.small.value),
-                    Expanded(
-                      child: Theme(
-                        data: Theme.of(
-                          context,
-                        ).copyWith(visualDensity: VisualDensity.standard),
-                        child: DefaultTextHeightBehavior(
-                          textHeightBehavior: const TextHeightBehavior(
-                            applyHeightToFirstAscent: false,
-                            applyHeightToLastDescent: false,
-                          ),
-                          child: CustomTextField(
-                            model: CustomTextFieldModel(
-                              controller: _controller,
-                              focusNode: _focusNode,
-                              keyboardType: TextInputType.text,
-                              textInputAction: TextInputAction.search,
-                              textAlignVertical: TextAlignVertical.center,
-                              textStyle: _inputStyle,
-                              onChanged: widget.onChanged,
-                              decoration: InputDecoration(
-                                isCollapsed: true,
-                                isDense: true,
-                                hintText: widget.hintText,
-                                hintStyle: _inputStyle.copyWith(
-                                  color: AppColors.warmGray,
+                    ]
+                  : const [],
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(AppBorderWidth.normal.value),
+              child: LiquidGlassLens(
+                style: LiquidGlassStyle(
+                  shape: LiquidGlassShape.continuousRoundedRectangle(
+                    cornerRadius: radius - AppBorderWidth.normal.value,
+                  ),
+                  color: AppColors.glassBackground,
+                  blur: AppSpacing.medium.value,
+                  refractionIndex: AppSizes.searchGlassRefractionIndex,
+                  shadow: LiquidGlassShadow(
+                    blur: AppSpacing.compact.value,
+                    opacity: AppOpacity.subtle.value,
+                    insideGlass: false,
+                  ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.compact.value,
+                    vertical: verticalPadding ?? AppSpacing.compact.value,
+                  ),
+                  child: Row(
+                    children: [
+                      const CustomIcon(
+                        model: CustomIconModel(
+                          icon: CupertinoIcons.search,
+                          color: AppColors.warmGray,
+                        ),
+                      ),
+                      SizedBox(width: AppSpacing.small.value),
+                      Expanded(
+                        child: Theme(
+                          data: Theme.of(
+                            context,
+                          ).copyWith(visualDensity: VisualDensity.standard),
+                          child: DefaultTextHeightBehavior(
+                            textHeightBehavior: const TextHeightBehavior(
+                              applyHeightToFirstAscent: false,
+                              applyHeightToLastDescent: false,
+                            ),
+                            child: CustomTextField(
+                              model: CustomTextFieldModel(
+                                controller: cubit.controller,
+                                focusNode: cubit.focusNode,
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.search,
+                                textAlignVertical: TextAlignVertical.center,
+                                textStyle: inputStyle,
+                                onChanged: onChanged,
+                                decoration: InputDecoration(
+                                  isCollapsed: true,
+                                  isDense: true,
+                                  hintText: hintText,
+                                  hintStyle: inputStyle.copyWith(
+                                    color: AppColors.warmGray,
+                                  ),
+                                  contentPadding: EdgeInsets.zero,
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
                                 ),
-                                contentPadding: EdgeInsets.zero,
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    if (value.text.isNotEmpty) ...[
-                      SizedBox(width: AppSpacing.extraSmall.value),
-                      IconButton(
-                        onPressed: () {
-                          _controller.clear();
-                          widget.onChanged('');
-                        },
-                        tooltip: AppStrings.exploreSearchClear,
-                        padding: EdgeInsets.zero,
-                        visualDensity: VisualDensity.compact,
-                        constraints: BoxConstraints.tightFor(
-                          width: AppSpacing.large.value,
-                          height: AppSpacing.large.value,
+                      if (state.hasText) ...[
+                        SizedBox(width: AppSpacing.extraSmall.value),
+                        IconButton(
+                          onPressed: () {
+                            cubit.clear();
+                            onChanged('');
+                          },
+                          tooltip: AppStrings.exploreSearchClear,
+                          padding: EdgeInsets.zero,
+                          visualDensity: VisualDensity.compact,
+                          constraints: BoxConstraints.tightFor(
+                            width: AppSpacing.large.value,
+                            height: AppSpacing.large.value,
+                          ),
+                          icon: Icon(
+                            CupertinoIcons.clear_circled_solid,
+                            color: AppColors.warmGray,
+                            size: AppSpacing.large.value,
+                          ),
                         ),
-                        icon: Icon(
-                          CupertinoIcons.clear_circled_solid,
-                          color: AppColors.warmGray,
-                          size: AppSpacing.large.value,
-                        ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

@@ -16,6 +16,16 @@ class MockProfileRepository extends Mock implements ProfileRepository {}
 
 class MockPreferencesService extends Mock implements ReadingGoalPreferencesService {}
 
+ProfileState _readyState(
+  UserProfile value, {
+  ProfileStatus status = ProfileStatus.ready,
+  int formRevision = 1,
+}) {
+  return ProfileState.fromProfile(value, status: status).copyWith(
+    formRevision: formRevision,
+  );
+}
+
 void main() {
   late MockProfileRepository repository;
   late MockPreferencesService preferences;
@@ -54,7 +64,7 @@ void main() {
   blocTest<ProfileCubit, ProfileState>(
     'emits ready when the profile loads',
     build: () => ProfileCubit(repository, preferences),
-    expect: () => [ProfileState.fromProfile(profile)],
+    expect: () => [_readyState(profile)],
   );
 
   blocTest<ProfileCubit, ProfileState>(
@@ -84,7 +94,7 @@ void main() {
         username: profile.username,
       );
     },
-    expect: () => [ProfileState.fromProfile(profile)],
+    expect: () => [_readyState(profile)],
     verify: (_) {
       verifyNever(
         () => repository.updateProfile(
@@ -117,11 +127,12 @@ void main() {
       );
     },
     expect: () => [
-      ProfileState.fromProfile(profile),
-      ProfileState.fromProfile(profile).copyWith(status: ProfileStatus.saving),
-      ProfileState.fromProfile(
+      _readyState(profile),
+      _readyState(profile).copyWith(status: ProfileStatus.saving),
+      _readyState(
         profile.copyWithUsername('yeniad'),
         status: ProfileStatus.saved,
+        formRevision: 2,
       ),
     ],
   );
@@ -147,9 +158,9 @@ void main() {
       );
     },
     expect: () => [
-      ProfileState.fromProfile(profile),
-      ProfileState.fromProfile(profile).copyWith(status: ProfileStatus.saving),
-      ProfileState.fromProfile(profile).copyWith(
+      _readyState(profile),
+      _readyState(profile).copyWith(status: ProfileStatus.saving),
+      _readyState(profile).copyWith(
         status: ProfileStatus.failure,
         errorMessage: AppStrings.usernameTaken,
       ),
@@ -180,12 +191,12 @@ void main() {
       await cubit.uploadPhoto(Uint8List.fromList(const [9]));
     },
     expect: () => [
-      ProfileState.fromProfile(profile),
-      ProfileState.fromProfile(profile).copyWith(
+      _readyState(profile),
+      _readyState(profile).copyWith(
         status: ProfileStatus.uploadingPhoto,
         photoBytes: Uint8List.fromList(const [9]),
       ),
-      ProfileState.fromProfile(
+      _readyState(
         UserProfile(
           firstName: profile.firstName,
           lastName: profile.lastName,
@@ -197,6 +208,7 @@ void main() {
           memberSince: profile.memberSince,
         ),
         status: ProfileStatus.saved,
+        formRevision: 2,
       ),
     ],
   );
@@ -215,12 +227,12 @@ void main() {
       expect(saved, isFalse);
     },
     expect: () => [
-      ProfileState.fromProfile(profile),
-      ProfileState.fromProfile(profile).copyWith(
+      _readyState(profile),
+      _readyState(profile).copyWith(
         status: ProfileStatus.uploadingPhoto,
         photoBytes: Uint8List.fromList(const [9]),
       ),
-      ProfileState.fromProfile(profile).copyWith(
+      _readyState(profile).copyWith(
         status: ProfileStatus.failure,
         errorMessage: AppStrings.profilePhotoTooLarge,
       ),
@@ -249,7 +261,7 @@ void main() {
     },
     build: () => ProfileCubit(repository, preferences, userId: 'user-b'),
     expect: () => [
-      ProfileState.fromProfile(
+      _readyState(
         UserProfile(
           firstName: profile.firstName,
           lastName: profile.lastName,
@@ -303,7 +315,7 @@ void main() {
     },
     build: () => ProfileCubit(repository, preferences, userId: 'user-b'),
     expect: () => [
-      ProfileState.fromProfile(
+      _readyState(
         UserProfile(
           firstName: profile.firstName,
           lastName: profile.lastName,
@@ -311,7 +323,17 @@ void main() {
           email: profile.email,
           hasDisplayName: profile.hasDisplayName,
         ),
-        fallbackAnnualReadingGoal: ReadingGoalConstants.defaultAnnualBookGoal,
+      ),
+      _readyState(
+        UserProfile(
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          username: profile.username,
+          email: profile.email,
+          hasDisplayName: profile.hasDisplayName,
+          annualReadingGoal: ReadingGoalConstants.defaultAnnualBookGoal,
+        ),
+        formRevision: 2,
       ),
     ],
     verify: (_) {
@@ -355,7 +377,7 @@ void main() {
     final saved = await cubit.uploadPhoto(Uint8List(0));
 
     expect(saved, isFalse);
-    expect(cubit.state, ProfileState.fromProfile(profile));
+    expect(cubit.state, _readyState(profile));
     verifyNever(() => repository.updatePhoto(any()));
     await cubit.close();
   });
