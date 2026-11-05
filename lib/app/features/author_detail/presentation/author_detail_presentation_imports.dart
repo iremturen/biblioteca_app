@@ -36,6 +36,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'pages/author_detail_page.dart';
 part 'widgets/author_bio_section.dart';
+part 'widgets/author_detail_body.dart';
 part 'widgets/author_detail_content.dart';
 part 'widgets/author_life_dates.dart';
 part 'widgets/author_profile_header.dart';
