@@ -1,19 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_button_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../../core/widgets/custom_text_button.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../../../library/presentation/cubit/library_cubit.dart';
-import '../../../library/presentation/widgets/library_book_card.dart';
+part of '../home_presentation_imports.dart';
 
 class HomeCurrentlyReadingSection extends StatelessWidget {
   const HomeCurrentlyReadingSection({
@@ -83,9 +68,8 @@ class HomeCurrentlyReadingSection extends StatelessWidget {
                   .updateProgress(book.book.workId, pages.$1, pages.$2),
               onRatingSelected: (_) {},
               onNoteSelected: (_) {},
-              onRemove: () => context
-                  .read<LibraryCubit>()
-                  .removeBook(book.book.workId),
+              onRemove: () =>
+                  context.read<LibraryCubit>().removeBook(book.book.workId),
               showShelfActions: false,
             ),
       ],

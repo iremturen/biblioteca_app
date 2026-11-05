@@ -1,19 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_scaffold.dart';
-import '../../../library/presentation/cubit/library_cubit.dart';
-import '../../../profile/presentation/cubit/profile_cubit.dart';
-import '../widgets/annual_reading_goal_card.dart';
-import '../widgets/home_currently_reading_section.dart';
+part of '../home_presentation_imports.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.onSeeAllReading});

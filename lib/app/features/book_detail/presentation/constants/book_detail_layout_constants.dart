@@ -1,3 +1,5 @@
+part of '../book_detail_presentation_imports.dart';
+
 abstract final class BookDetailLayoutConstants {
   BookDetailLayoutConstants._();
 

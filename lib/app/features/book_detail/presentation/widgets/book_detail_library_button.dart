@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/widgets/liquid_glass_menu.dart';
-import '../../../library/domain/models/library_book.dart';
-import '../../../library/presentation/cubit/library_cubit.dart';
-import '../../domain/models/book_detail.dart';
-import 'book_detail_library_button_trigger.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class BookDetailLibraryButton extends StatelessWidget {
   const BookDetailLibraryButton({
@@ -39,15 +29,14 @@ class BookDetailLibraryButton extends StatelessWidget {
                     : () => cubit.saveBook(book, shelf),
               ),
           ],
-          triggerBuilder: (context, controller) =>
-              BookDetailLibraryButtonTrigger(
-                controller: controller,
-                isMutating: state.isMutating,
-                isSaved: savedBook != null,
-                label: savedBook == null
-                    ? AppStrings.libraryAddToLibrary
-                    : '${AppStrings.libraryInMyLibrary} · ${_shelfLabel(savedBook.shelf)}',
-              ),
+          triggerBuilder: (context, controller) => BookDetailLibraryButtonTrigger(
+            controller: controller,
+            isMutating: state.isMutating,
+            isSaved: savedBook != null,
+            label: savedBook == null
+                ? AppStrings.libraryAddToLibrary
+                : '${AppStrings.libraryInMyLibrary} · ${_shelfLabel(savedBook.shelf)}',
+          ),
         );
       },
     );

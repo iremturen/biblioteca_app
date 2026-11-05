@@ -1,18 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/models/custom_text_button_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/widgets/custom_text_button.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/widgets/book_list_card.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../models/author_works_list_model.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorWorksContent {
   const AuthorWorksContent({

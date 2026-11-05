@@ -1,23 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/utils/device_size.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/scroll_to_top_button.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../../domain/models/author_reference.dart';
-import '../cubit/author_detail_cubit.dart';
-import '../cubit/author_detail_state.dart';
-import '../widgets/author_detail_content.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorDetailPage extends StatefulWidget {
   const AuthorDetailPage({super.key, required this.reference});

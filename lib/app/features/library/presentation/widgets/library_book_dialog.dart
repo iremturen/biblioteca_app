@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/app_dialog_actions.dart';
-import '../../../../common/widgets/app_dialog_shell.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../cubit/library_cubit.dart';
-import 'library_book_progress_dialog_fields.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookDialog extends StatelessWidget {
   const LibraryBookDialog._({required this.bookTitle});

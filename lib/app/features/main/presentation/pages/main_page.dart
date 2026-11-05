@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
 import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
-import '../../../home/presentation/pages/home_page.dart';
-import '../../../library/presentation/pages/library_page.dart';
+import '../../../home/presentation/home_presentation_imports.dart';
+import '../../../library/presentation/library_presentation_imports.dart';
 import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
-import '../../../review/presentation/pages/review_page.dart';
+import '../../../review/presentation/review_presentation_imports.dart';
 import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
 

@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../domain/models/library_book.dart';
-import '../library_shelf_presentation.dart';
-import 'library_book_card_actions.dart';
-import 'library_book_card_header.dart';
-import 'library_book_progress_section.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookCard extends StatelessWidget {
   const LibraryBookCard({

@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import '../models/author_works_list_model.dart';
-import '../cubit/author_detail_cubit.dart';
-import '../cubit/author_detail_state.dart';
-import 'author_summary.dart';
-import 'author_works_list.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorDetailContent extends StatelessWidget {
   final AuthorDetailState state;
@@ -60,9 +49,7 @@ class AuthorDetailContent extends StatelessWidget {
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.only(
-                    top: AppSpacing.extraLarge.value,
-                  ),
+                  padding: EdgeInsets.only(top: AppSpacing.extraLarge.value),
                   sliver: SliverMainAxisGroup(
                     slivers: AuthorWorksList(
                       model: AuthorWorksListModel(
@@ -94,5 +81,5 @@ class AuthorDetailContent extends StatelessWidget {
         ],
       ),
     );
-}
+  }
 }

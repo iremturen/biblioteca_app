@@ -1,13 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/liquid_glass_menu.dart';
-import '../../domain/models/library_book.dart';
-import '../library_shelf_presentation.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookOptionsMenu extends StatelessWidget {
   const LibraryBookOptionsMenu({

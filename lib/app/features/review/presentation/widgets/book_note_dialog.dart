@@ -1,22 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_border_width.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/app_dialog_actions.dart';
-import '../../../../common/widgets/app_dialog_shell.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../../domain/models/book_review.dart';
-import '../cubit/review_cubit.dart';
+part of '../review_presentation_imports.dart';
 
 class BookNoteDialog extends StatelessWidget {
   const BookNoteDialog._({required this.bookTitle});

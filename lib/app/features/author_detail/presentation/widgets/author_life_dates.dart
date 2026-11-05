@@ -1,10 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_chip.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorLifeDates extends StatelessWidget {
   final String? birthDate;

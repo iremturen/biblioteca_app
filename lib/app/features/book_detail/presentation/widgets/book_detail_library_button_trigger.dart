@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class BookDetailLibraryButtonTrigger extends StatelessWidget {
   const BookDetailLibraryButtonTrigger({
@@ -54,10 +46,7 @@ class BookDetailLibraryButtonTrigger extends StatelessWidget {
                   ),
                 ),
                 CustomText(
-                  model: CustomTextModel(
-                    text: label,
-                    color: AppColors.white,
-                  ),
+                  model: CustomTextModel(text: label, color: AppColors.white),
                 ),
                 const CustomIcon(
                   model: CustomIconModel(

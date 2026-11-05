@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_opacity.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_container_model.dart';
-import '../../../../../core/widgets/custom_container.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/widgets/reading_goal_editor.dart';
+part of '../onboarding_presentation_imports.dart';
 
 class OnboardingReadingGoalCard extends StatelessWidget {
   const OnboardingReadingGoalCard({

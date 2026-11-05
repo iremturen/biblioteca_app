@@ -1,17 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_scaffold.dart';
-import '../../../review/presentation/cubit/review_cubit.dart';
-import '../library_review_actions.dart';
-import '../cubit/library_cubit.dart';
-import '../widgets/library_page_body.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryPage extends StatelessWidget {
   const LibraryPage({super.key});

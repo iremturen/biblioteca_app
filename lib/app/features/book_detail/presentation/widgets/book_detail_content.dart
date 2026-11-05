@@ -1,23 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/expandable_text.dart';
-import '../../../../common/widgets/status_message.dart';
-import '../../../author_detail/domain/models/author_reference.dart';
-import '../cubit/book_detail_cubit.dart';
-import '../cubit/book_detail_state.dart';
-import 'book_detail_header.dart';
-import 'book_detail_library_button.dart';
-import 'book_detail_section.dart';
-import 'book_detail_subjects.dart';
-import 'more_books_by_author.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class BookDetailContent extends StatelessWidget {
   const BookDetailContent({
@@ -86,7 +67,7 @@ class BookDetailContent extends StatelessWidget {
               message: state.errorMessage ?? AppStrings.bookDetailFailed,
               onRetry: onRetry,
             ),
-          
+
           if (state.status == BookDetailStatus.success) ...[
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,13 +76,13 @@ class BookDetailContent extends StatelessWidget {
                 BookDetailSection(
                   title: AppStrings.bookDetailAbout,
                   child: ExpandableText(
-                    text: detail?.description ??
+                    text:
+                        detail?.description ??
                         AppStrings.bookDetailNoDescription,
                     maxLines: AppSizes.expandableTextPreviewMaxLines,
                     expanded: state.isDescriptionExpanded,
-                    onExpandedChanged: (_) => context
-                        .read<BookDetailCubit>()
-                        .toggleDescription(),
+                    onExpandedChanged: (_) =>
+                        context.read<BookDetailCubit>().toggleDescription(),
                   ),
                 ),
                 BookDetailSubjects(subjects: detail?.subjects ?? const []),

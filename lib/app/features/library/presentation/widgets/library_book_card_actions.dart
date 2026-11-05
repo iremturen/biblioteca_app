@@ -1,17 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../domain/models/library_book.dart';
-import '../../../review/presentation/widgets/book_note_dialog.dart';
-import '../../../review/presentation/widgets/book_rating_dialog.dart';
-import 'library_book_options_menu.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookCardActions extends StatelessWidget {
   const LibraryBookCardActions({
@@ -76,9 +63,7 @@ class LibraryBookCardActions extends StatelessWidget {
   Widget _noteButton(BuildContext context) => _action(
     context,
     label: _noteActionLabel,
-    icon: _hasNote
-        ? CupertinoIcons.pencil
-        : CupertinoIcons.doc_text,
+    icon: _hasNote ? CupertinoIcons.pencil : CupertinoIcons.doc_text,
     onPressed: () => _editNote(context),
   );
 
@@ -115,9 +100,8 @@ class LibraryBookCardActions extends StatelessWidget {
 
   bool get _hasNote => book.note?.trim().isNotEmpty == true;
 
-  String get _noteActionLabel => _hasNote
-      ? AppStrings.libraryEditNote
-      : AppStrings.libraryAddNote;
+  String get _noteActionLabel =>
+      _hasNote ? AppStrings.libraryEditNote : AppStrings.libraryAddNote;
 
   Future<void> _editNote(BuildContext context) async {
     final note = await BookNoteDialog.show(

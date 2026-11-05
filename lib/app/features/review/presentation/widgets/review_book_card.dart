@@ -1,21 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/book_cover.dart';
-import '../../../../common/widgets/liquid_glass_menu.dart';
-import '../../../library/domain/models/library_book.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
-import 'package:biblioteca/core/constants/app_font_size.dart';
-import 'package:biblioteca/core/constants/app_font_weight.dart';
+part of '../review_presentation_imports.dart';
 
 class ReviewBookCard extends StatelessWidget {
   const ReviewBookCard({
@@ -39,9 +22,7 @@ class ReviewBookCard extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: AppColors.white,
     elevation: AppSizes.reviewCardElevation,
-    shadowColor: AppColors.charcoal.withValues(
-      alpha: AppOpacity.subtle.value,
-    ),
+    shadowColor: AppColors.charcoal.withValues(alpha: AppOpacity.subtle.value),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
       side: BorderSide(

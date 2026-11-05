@@ -1,19 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/book_cover.dart';
-import '../../../../common/widgets/custom_chip.dart';
-import 'library_book_finished_details.dart';
-import '../../domain/models/library_book.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryBookCardHeader extends StatelessWidget {
   const LibraryBookCardHeader({
@@ -91,5 +76,4 @@ class LibraryBookCardHeader extends StatelessWidget {
       ],
     );
   }
-
 }

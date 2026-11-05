@@ -1,4 +1,4 @@
-import '../../../../common/domain/models/book_summary.dart';
+part of '../author_detail_presentation_imports.dart';
 
 class AuthorWorksListModel {
   const AuthorWorksListModel({
