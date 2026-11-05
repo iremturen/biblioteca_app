@@ -29,10 +29,7 @@ void main() {
       ).thenAnswer((_) async => const Success(Unit()));
     },
     build: () => AuthCubit(repository, profileRepository),
-    act: (cubit) {
-      cubit.onForgotPasswordEmailChanged('ada@mail.com');
-      return cubit.sendPasswordResetEmail();
-    },
+    act: (cubit) => cubit.sendPasswordResetEmail('ada@mail.com'),
     expect: () => [
       isA<AuthState>().having(
         (state) => state.status,
@@ -55,10 +52,7 @@ void main() {
       );
     },
     build: () => AuthCubit(repository, profileRepository),
-    act: (cubit) {
-      cubit.onForgotPasswordEmailChanged('ada');
-      return cubit.sendPasswordResetEmail();
-    },
+    act: (cubit) => cubit.sendPasswordResetEmail('ada'),
     expect: () => [
       isA<AuthState>().having(
         (state) => state.status,

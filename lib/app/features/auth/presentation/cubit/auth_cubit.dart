@@ -24,7 +24,6 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
       StreamController<AppSnackBarNotice?>.broadcast();
   Timer? _snackBarTimer;
   AppSnackBarNotice? _currentSnackBar;
-  String _forgotPasswordEmail = '';
 
   @override
   Stream<AppSnackBarNotice?> get snackBarStream => _snackBarController.stream;
@@ -120,17 +119,11 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
     _setStatus(AuthStatus.signUpSuccess);
   }
 
-  void onForgotPasswordEmailChanged(String email) {
-    _forgotPasswordEmail = email;
-  }
-
-  Future<void> sendPasswordResetEmail() async {
+  Future<void> sendPasswordResetEmail(String email) async {
     if (state.isLoading) return;
     _setStatus(AuthStatus.loading);
 
-    final result = await _authRepository.sendPasswordResetEmail(
-      _forgotPasswordEmail.trim(),
-    );
+    final result = await _authRepository.sendPasswordResetEmail(email);
     if (isClosed) return;
 
     switch (result) {

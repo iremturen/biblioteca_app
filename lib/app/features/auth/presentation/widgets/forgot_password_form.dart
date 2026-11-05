@@ -14,55 +14,68 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../cubit/auth_cubit.dart';
 
-class ForgotPasswordForm extends StatelessWidget {
+class ForgotPasswordForm extends StatefulWidget {
   const ForgotPasswordForm({super.key});
 
-  void _submit(BuildContext context) {
+  @override
+  State<ForgotPasswordForm> createState() => _ForgotPasswordFormState();
+}
+
+class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
     FocusScope.of(context).unfocus();
-    if (!Form.of(context).validate()) return;
-    context.read<AuthCubit>().sendPasswordResetEmail();
+    if (!_formKey.currentState!.validate()) return;
+    context.read<AuthCubit>().sendPasswordResetEmail(
+      _emailController.text.trim(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Form(
-      child: Builder(
-        builder: (formContext) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.large.value,
-          children: [
-            CustomTextField(
-              model: CustomTextFieldModel(
-                label: AppStrings.email,
-                hint: AppStrings.emailHint,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.done,
-                onChanged: context
-                    .read<AuthCubit>()
-                    .onForgotPasswordEmailChanged,
-                onSubmitted: (_) => _submit(formContext),
-                fillColor: AppColors.white,
-                prefixIcon: const CustomIcon(
-                  model: CustomIconModel(icon: CupertinoIcons.mail),
-                ),
-                validator: FormValidators.validateEmail,
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.large.value,
+        children: [
+          CustomTextField(
+            model: CustomTextFieldModel(
+              controller: _emailController,
+              label: AppStrings.email,
+              hint: AppStrings.emailHint,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _submit(),
+              fillColor: AppColors.white,
+              prefixIcon: const CustomIcon(
+                model: CustomIconModel(icon: CupertinoIcons.mail),
+              ),
+              validator: FormValidators.validateEmail,
+            ),
+          ),
+          BlocBuilder<AuthCubit, AuthState>(
+            builder: (context, state) => CustomButton(
+              model: CustomButtonModel(
+                text: AppStrings.sendResetLink,
+                onPressed: _submit,
+                backgroundColor: AppColors.terracotta,
+                foregroundColor: AppColors.white,
+                height: AppSizes.buttonHeight,
+                isExpanded: true,
+                isLoading: state.isLoading,
               ),
             ),
-            BlocBuilder<AuthCubit, AuthState>(
-              builder: (context, state) => CustomButton(
-                model: CustomButtonModel(
-                  text: AppStrings.sendResetLink,
-                  onPressed: () => _submit(context),
-                  backgroundColor: AppColors.terracotta,
-                  foregroundColor: AppColors.white,
-                  height: AppSizes.buttonHeight,
-                  isExpanded: true,
-                  isLoading: state.isLoading,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
