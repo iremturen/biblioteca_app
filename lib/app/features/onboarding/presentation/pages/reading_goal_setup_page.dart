@@ -9,11 +9,9 @@ class ReadingGoalSetupPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<OnboardingCubit, OnboardingState>(
       listener: (context, state) {
-        if (state is OnboardingCompleted) onCompleted();
+        state.notifyCompletion(onCompleted);
       },
       builder: (context, state) {
-        final isGoalValid = state.hasValidAnnualGoalInput;
-        final isLoading = state is OnboardingLoading;
         final cubit = context.read<OnboardingCubit>();
 
         return CustomScaffold(
@@ -70,13 +68,13 @@ class ReadingGoalSetupPage extends StatelessWidget {
                         input: state.annualReadingGoalInput,
                         inputRevision: state.annualGoalInputRevision,
                         goal: state.annualReadingGoal,
-                        isValid: isGoalValid,
+                        isValid: state.hasValidAnnualGoalInput,
                         onInputChanged: cubit.updateAnnualReadingGoalInput,
                         onGoalSelected: cubit.chooseAnnualReadingGoal,
                       ),
                       ReadingGoalSetupFooter(
-                        isLoading: isLoading,
-                        onContinue: isGoalValid ? cubit.getStarted : null,
+                        isLoading: state.isLoading,
+                        onContinue: cubit.continueAction,
                       ),
                     ],
                   ),

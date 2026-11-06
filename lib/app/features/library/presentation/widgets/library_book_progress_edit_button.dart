@@ -16,7 +16,7 @@ class LibraryBookProgressEditButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: AppStrings.libraryProgressUpdate,
-      onPressed: isBusy ? null : () => _editProgress(context),
+      onPressed: libraryActionCallback(isBusy, () => _editProgress(context)),
       visualDensity: VisualDensity.compact,
       constraints: const BoxConstraints.tightFor(
         width: AppSizes.libraryProgressButtonSize,
@@ -39,8 +39,6 @@ class LibraryBookProgressEditButton extends StatelessWidget {
       totalPages: book.totalPages,
       bookTitle: book.book.title,
     );
-    if (pages == null) return;
-
-    await onProgressSelected(pages);
+    await saveProgressIfSelected(pages, onProgressSelected);
   }
 }

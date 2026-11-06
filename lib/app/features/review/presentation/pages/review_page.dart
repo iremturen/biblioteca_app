@@ -7,12 +7,7 @@ class ReviewPage extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<LibraryCubit, LibraryState>(
     builder: (context, libraryState) => BlocBuilder<ReviewCubit, ReviewState>(
       builder: (context, reviewState) {
-        final books = libraryState.books
-            .where(
-              (book) =>
-                  book.rating != null || book.note?.trim().isNotEmpty == true,
-            )
-            .toList(growable: false);
+        final books = libraryState.reviewBooks;
         final errorMessage =
             reviewState.errorMessage ?? libraryState.errorMessage;
 
@@ -52,9 +47,8 @@ class ReviewPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                  if (libraryState.status == LibraryLoadStatus.loading &&
-                      libraryState.books.isEmpty)
-                    SliverFillRemaining(
+                  <ReviewListView, Widget>{
+                    ReviewListView.loading: SliverFillRemaining(
                       hasScrollBody: false,
                       child: Center(
                         child: CustomLoading(
@@ -64,10 +58,8 @@ class ReviewPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                    )
-                  else if (libraryState.status == LibraryLoadStatus.failure &&
-                      libraryState.books.isEmpty)
-                    SliverFillRemaining(
+                    ),
+                    ReviewListView.failure: SliverFillRemaining(
                       hasScrollBody: false,
                       child: StatusMessage(
                         message:
@@ -75,17 +67,15 @@ class ReviewPage extends StatelessWidget {
                             AppStrings.libraryLoadFailed,
                         onRetry: context.read<LibraryCubit>().load,
                       ),
-                    )
-                  else if (books.isEmpty)
-                    const SliverFillRemaining(
+                    ),
+                    ReviewListView.empty: const SliverFillRemaining(
                       hasScrollBody: false,
                       child: StatusMessage(
                         message: AppStrings.reviewEmpty,
                         messageColor: AppColors.warmGray,
                       ),
-                    )
-                  else
-                    SliverPadding(
+                    ),
+                    ReviewListView.content: SliverPadding(
                       padding: EdgeInsets.fromLTRB(
                         AppSpacing.large.value,
                         AppSpacing.medium.value,
@@ -113,6 +103,7 @@ class ReviewPage extends StatelessWidget {
                         },
                       ),
                     ),
+                  }[libraryState.reviewView]!,
                 ],
               ),
             ),
@@ -150,10 +141,7 @@ class ReviewPage extends StatelessWidget {
       note,
     );
     if (saved && context.mounted) {
-      context.read<LibraryCubit>().updateBookNote(
-        book.book.workId,
-        note.trim().isEmpty ? null : note.trim(),
-      );
+      context.read<LibraryCubit>().updateBookNote(book.book.workId, note);
     }
   }
 

@@ -42,7 +42,10 @@ class CustomCategoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: radius,
-          border: borderColor == null ? null : Border.all(color: borderColor!),
+          border: <bool, Border?>{
+            true: null,
+            false: Border.all(color: borderColor ?? Colors.transparent),
+          }[borderColor == null],
         ),
         child: Material(
           color: Colors.transparent,

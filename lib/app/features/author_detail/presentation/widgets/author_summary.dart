@@ -14,8 +14,6 @@ class AuthorSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final author = state.author;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.extraLarge.value,
@@ -23,23 +21,23 @@ class AuthorSummary extends StatelessWidget {
         Align(
           alignment: Alignment.topCenter,
           child: AuthorProfileHeader(
-            reference: state.reference,
-            author: author,
+            displayName: state.displayName,
+            photoUrl: state.photoUrl,
           ),
         ),
-        if (state.status == AuthorDetailStatus.failure)
-          StatusMessage(
+        <AuthorDetailView, Widget>{
+          AuthorDetailView.loading: const SizedBox.shrink(),
+          AuthorDetailView.failure: StatusMessage(
             message: state.errorMessage ?? AppStrings.authorDetailFailed,
             onRetry: onRetry,
-          )
-        else
-          AuthorBioSection(
-            bio: author?.bio,
+          ),
+          AuthorDetailView.content: AuthorBioSection(
+            bio: state.author?.bio,
             isExpanded: state.isBioExpanded,
             onExpandedChanged: (_) => onBioExpanded(),
-            birthDate: author?.birthDate,
-            deathDate: author?.deathDate,
+            lifeDates: state.lifeDates,
           ),
+        }[state.summaryView]!,
       ],
     );
   }

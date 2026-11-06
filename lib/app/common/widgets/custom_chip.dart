@@ -41,9 +41,10 @@ class CustomChip extends StatelessWidget {
     return Material(
       color: backgroundColor,
       shape: StadiumBorder(
-        side: borderColor == null
-            ? BorderSide.none
-            : BorderSide(color: borderColor!),
+        side: <bool, BorderSide>{
+          true: BorderSide.none,
+          false: BorderSide(color: borderColor ?? Colors.transparent),
+        }[borderColor == null]!,
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -78,10 +79,10 @@ class CustomChip extends StatelessWidget {
                       size: AppFontSize.small.value,
                       color: textColor,
                     ),
-                  if (constraints.maxWidth.isFinite)
-                    Flexible(child: labelText)
-                  else
-                    labelText,
+                  <bool, Widget>{
+                    true: Flexible(child: labelText),
+                    false: labelText,
+                  }[constraints.maxWidth.isFinite]!,
                   if (trailingIcon != null)
                     Icon(
                       trailingIcon,

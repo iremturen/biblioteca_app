@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/constants/app_strings.dart';
 import '../../../../common/models/app_snack_bar_notice.dart';
 import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../domain/repositories/settings_repository.dart';
@@ -72,6 +73,15 @@ class SettingsCubit extends Cubit<SettingsState> implements AppSnackBarHost {
 
   Future<void> deleteAccount({required String password}) async {
     if (state.isSigningOut || state.isDeletingAccount) return;
+    if (password.isEmpty) {
+      emit(
+        const SettingsState(
+          status: SettingsStatus.failure,
+          errorMessage: AppStrings.settingsDeletePasswordRequired,
+        ),
+      );
+      return;
+    }
     emit(const SettingsState(status: SettingsStatus.deletingAccount));
 
     try {

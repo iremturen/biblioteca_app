@@ -49,15 +49,14 @@ class ExplorePopularAuthorItem extends StatelessWidget {
                 ),
               ),
               child: ClipOval(
-                child: photoUrl == null
-                    ? const _AuthorPlaceholder()
-                    : CachedNetworkImage(
-                        imageUrl: photoUrl,
-                        width: AppSizes.explorePopularAuthorAvatarSize,
-                        height: AppSizes.explorePopularAuthorAvatarSize,
-                        fit: BoxFit.cover,
-                        errorWidget: (_, _, _) => const _AuthorPlaceholder(),
-                      ),
+                child: CachedNetworkImage(
+                  imageUrl: photoUrl ?? '',
+                  width: AppSizes.explorePopularAuthorAvatarSize,
+                  height: AppSizes.explorePopularAuthorAvatarSize,
+                  fit: BoxFit.cover,
+                  placeholder: (_, _) => const _AuthorPlaceholder(),
+                  errorWidget: (_, _, _) => const _AuthorPlaceholder(),
+                ),
               ),
             ),
             CustomText(

@@ -2,20 +2,22 @@ part of '../author_detail_presentation_imports.dart';
 
 class AuthorWorksContent {
   const AuthorWorksContent({
-    required this.model,
+    required this.state,
+    required this.authorName,
     required this.onRetry,
     required this.onRetryMore,
     required this.onBookSelected,
   });
 
-  final AuthorWorksListModel model;
+  final AuthorDetailState state;
+  final String authorName;
   final VoidCallback onRetry;
   final VoidCallback onRetryMore;
   final ValueChanged<BookSummary> onBookSelected;
 
-  List<Widget> slivers() {
-    if (model.isLoading && model.books.isEmpty) {
-      return [
+  List<Widget> slivers() => [
+    ...<AuthorWorksView, List<Widget>>{
+      AuthorWorksView.loading: [
         SliverToBoxAdapter(
           child: Center(
             child: CustomLoading(
@@ -26,40 +28,36 @@ class AuthorWorksContent {
             ),
           ),
         ),
-      ];
-    }
-    if (model.errorMessage != null && model.books.isEmpty) {
-      return [
+      ],
+      AuthorWorksView.failure: [
         SliverToBoxAdapter(
-          child: StatusMessage(message: model.errorMessage!, onRetry: onRetry),
+          child: StatusMessage(
+            message: state.worksErrorMessage ?? AppStrings.authorDetailFailed,
+            onRetry: onRetry,
+          ),
         ),
-      ];
-    }
-    if (model.books.isEmpty) {
-      return const [
+      ],
+      AuthorWorksView.empty: const [
         SliverToBoxAdapter(
           child: StatusMessage(message: AppStrings.authorWorksEmpty),
         ),
-      ];
-    }
-
-    return [
-      SliverList.builder(
-        itemCount: model.books.length,
-        itemBuilder: (context, index) => Padding(
-          padding: EdgeInsets.only(
-            bottom: index == model.books.length - 1
-                ? 0
-                : AppSpacing.small.value,
-          ),
-          child: BookListCard(
-            book: model.books[index],
-            fallbackAuthorName: model.authorName,
-            onTap: () => onBookSelected(model.books[index]),
+      ],
+      AuthorWorksView.content: [
+        SliverList.builder(
+          itemCount: state.works.length,
+          itemBuilder: (context, index) => Padding(
+            padding: EdgeInsets.only(bottom: AppSpacing.small.value),
+            child: BookListCard(
+              book: state.works[index],
+              fallbackAuthorName: authorName,
+              onTap: () => onBookSelected(state.works[index]),
+            ),
           ),
         ),
-      ),
-      if (model.isLoadingMore)
+      ],
+    }[state.worksView]!,
+    ...<AuthorWorksTailView, List<Widget>>{
+      AuthorWorksTailView.loading: [
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.all(AppSpacing.medium.value),
@@ -72,8 +70,9 @@ class AuthorWorksContent {
               ),
             ),
           ),
-        )
-      else if (model.errorMessage != null)
+        ),
+      ],
+      AuthorWorksTailView.failure: [
         SliverToBoxAdapter(
           child: Center(
             child: CustomTextButton(
@@ -85,9 +84,12 @@ class AuthorWorksContent {
               ),
             ),
           ),
-        )
-      else if (!model.hasReachedEnd)
+        ),
+      ],
+      AuthorWorksTailView.more: [
         SliverToBoxAdapter(child: SizedBox(height: AppSpacing.medium.value)),
-    ];
-  }
+      ],
+      AuthorWorksTailView.end: const [],
+    }[state.worksTailView]!,
+  ];
 }

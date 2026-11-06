@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/constants/explore_search_config.dart';
@@ -263,6 +264,40 @@ class ExploreCubit extends Cubit<ExploreState> {
       case Error():
         emit(state.copyWith(isLoadingMore: false, loadMoreError: true));
     }
+  }
+
+  bool onSearchScroll(ScrollNotification notification) {
+    if (notification is ScrollUpdateNotification &&
+        notification.metrics.axis == Axis.vertical &&
+        notification.metrics.extentAfter <
+            AppSizes.exploreSearchPaginationThreshold) {
+      loadNextSearchPage();
+    }
+    return false;
+  }
+
+  bool onCategoryScroll(
+    ScrollNotification notification,
+    List<String> subjectKeys,
+  ) {
+    if (notification is ScrollUpdateNotification &&
+        notification.metrics.axis == Axis.vertical &&
+        notification.metrics.extentAfter <
+            AppSizes.exploreSearchPaginationThreshold) {
+      loadNextCategoryBooks(subjectKeys);
+    }
+    return false;
+  }
+
+  void scrollSearchToTop() {
+    if (!searchResultsScrollController.hasClients) return;
+    searchResultsScrollController.animateTo(
+      0,
+      duration: const Duration(
+        milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
+      ),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   Future<void> loadCategoryBooks(List<String> subjectKeys) async {

@@ -18,29 +18,25 @@ class BookDetailPage extends StatelessWidget {
           width: DeviceSize.contentWidth(context),
           child: BlocBuilder<BookDetailCubit, BookDetailState>(
             builder: (context, state) {
-              if (state.summary == null &&
-                  state.status == BookDetailStatus.loading) {
-                return Center(
+              return <BookDetailPageView, Widget>{
+                BookDetailPageView.loading: Center(
                   child: CustomLoading(
                     model: CustomLoadingModel(
                       size: AppLoadingSize.large.value,
                       color: AppColors.primary,
                     ),
                   ),
-                );
-              }
-              if (state.summary == null &&
-                  state.status == BookDetailStatus.failure) {
-                return StatusMessage(
-                  message: state.errorMessage ?? AppStrings.bookDetailFailed,
+                ),
+                BookDetailPageView.failure: StatusMessage(
+                  message: state.failureText,
                   onRetry: () => _load(context),
-                );
-              }
-              return BookDetailContent(
-                state: state,
-                onRetry: () => _load(context),
-                onAuthorSelected: context.openAuthorDetail,
-              );
+                ),
+                BookDetailPageView.content: BookDetailContent(
+                  state: state,
+                  onRetry: () => _load(context),
+                  onAuthorSelected: context.openAuthorDetail,
+                ),
+              }[state.pageView]!;
             },
           ),
         ),

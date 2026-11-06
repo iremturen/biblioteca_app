@@ -15,44 +15,40 @@ class LibraryBooksSliver extends StatelessWidget {
   final bool isReviewSaving;
 
   @override
-  Widget build(BuildContext context) {
-    if (state.status == LibraryLoadStatus.loading && state.books.isEmpty) {
-      return SliverFillRemaining(
-        hasScrollBody: false,
-        child: Center(
-          child: CustomLoading(
-            model: CustomLoadingModel(
-              size: AppLoadingSize.large.value,
-              color: AppColors.primary,
-            ),
+  Widget build(BuildContext context) => <LibraryBooksView, Widget>{
+    LibraryBooksView.loading: SliverFillRemaining(
+      hasScrollBody: false,
+      child: Center(
+        child: CustomLoading(
+          model: CustomLoadingModel(
+            size: AppLoadingSize.large.value,
+            color: AppColors.primary,
           ),
         ),
-      );
-    }
-
-    if (state.status == LibraryLoadStatus.empty) {
-      return const SliverFillRemaining(
-        hasScrollBody: false,
-        child: StatusMessage(
-          message: AppStrings.libraryEmpty,
-          messageColor: AppColors.warmGray,
-        ),
-      );
-    }
-
-    if (state.filteredBooks.isEmpty) {
-      return SliverFillRemaining(
-        hasScrollBody: false,
-        child: StatusMessage(
-          message: state.searchQuery.trim().isNotEmpty
-              ? AppStrings.librarySearchEmpty
-              : AppStrings.libraryFilterEmpty,
-          messageColor: AppColors.warmGray,
-        ),
-      );
-    }
-
-    return SliverPadding(
+      ),
+    ),
+    LibraryBooksView.empty: const SliverFillRemaining(
+      hasScrollBody: false,
+      child: StatusMessage(
+        message: AppStrings.libraryEmpty,
+        messageColor: AppColors.warmGray,
+      ),
+    ),
+    LibraryBooksView.searchEmpty: const SliverFillRemaining(
+      hasScrollBody: false,
+      child: StatusMessage(
+        message: AppStrings.librarySearchEmpty,
+        messageColor: AppColors.warmGray,
+      ),
+    ),
+    LibraryBooksView.filterEmpty: const SliverFillRemaining(
+      hasScrollBody: false,
+      child: StatusMessage(
+        message: AppStrings.libraryFilterEmpty,
+        messageColor: AppColors.warmGray,
+      ),
+    ),
+    LibraryBooksView.content: SliverPadding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.large.value,
         0,
@@ -87,6 +83,6 @@ class LibraryBooksSliver extends StatelessWidget {
           );
         },
       ),
-    );
-  }
+    ),
+  }[state.booksView]!;
 }

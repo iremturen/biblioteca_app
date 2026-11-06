@@ -80,15 +80,6 @@ class SettingsPage extends StatelessWidget {
         ),
       );
       if (!context.mounted || password == null) return;
-      if (password.isEmpty) {
-        AppSnackBar.show(
-          context,
-          host: context.read<SettingsCubit>(),
-          message: AppStrings.settingsDeletePasswordRequired,
-          type: AppSnackBarType.error,
-        );
-        return;
-      }
       await cubit.deleteAccount(password: password);
     } finally {
       passwordController.dispose();
@@ -99,19 +90,22 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return BlocListener<SettingsCubit, SettingsState>(
-      listener: (context, state) {
-        if (state.status == SettingsStatus.signedOut) {
-          onSignedOut();
-        } else if (state.status == SettingsStatus.failure) {
-          AppSnackBar.show(
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<SettingsCubit, SettingsState>(
+          listenWhen: (_, state) => state.isSignedOut,
+          listener: (_, _) => onSignedOut(),
+        ),
+        BlocListener<SettingsCubit, SettingsState>(
+          listenWhen: (_, state) => state.isFailure,
+          listener: (context, state) => AppSnackBar.show(
             context,
             host: context.read<SettingsCubit>(),
             message: state.errorMessage ?? '',
             type: AppSnackBarType.error,
-          );
-        }
-      },
+          ),
+        ),
+      ],
       child: CustomScaffold(
         appBar: const CustomAppBar(
           model: CustomAppBarModel(

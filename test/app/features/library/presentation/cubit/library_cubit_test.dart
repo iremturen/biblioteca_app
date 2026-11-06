@@ -280,4 +280,27 @@ void main() {
     expect(cubit.validateProgressInput(), (4, 10));
     expect(cubit.state.progressInputError, isNull);
   });
+
+  blocTest<LibraryCubit, LibraryState>(
+    'stores a trimmed note and clears a blank one',
+    build: () => LibraryCubit(repository),
+    seed: () =>
+        const LibraryState(status: LibraryLoadStatus.success, books: [reading]),
+    act: (cubit) {
+      cubit.updateBookNote('OL1W', '  Great read  ');
+      cubit.updateBookNote('OL1W', '   ');
+    },
+    expect: () => [
+      isA<LibraryState>().having(
+        (state) => state.books.single.note,
+        'note',
+        'Great read',
+      ),
+      isA<LibraryState>().having(
+        (state) => state.books.single.note,
+        'note',
+        isNull,
+      ),
+    ],
+  );
 }

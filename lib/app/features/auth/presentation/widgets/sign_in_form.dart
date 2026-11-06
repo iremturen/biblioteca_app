@@ -29,11 +29,7 @@ class SignInForm extends StatelessWidget {
   void _submit(BuildContext context) {
     final cubit = context.read<AuthCubit>();
     FocusScope.of(context).unfocus();
-    if (!cubit.signInFormKey.currentState!.validate()) return;
-    cubit.signIn(
-      email: cubit.signInEmailController.text.trim(),
-      password: cubit.signInPasswordController.text,
-    );
+    cubit.submitSignIn();
   }
 
   @override

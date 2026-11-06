@@ -8,6 +8,8 @@ enum LibraryLoadStatus { initial, loading, success, empty, failure }
 
 enum LibraryFilter { all, wantToRead, reading, finished }
 
+enum ReviewListView { loading, failure, empty, content }
+
 /// Kitaplık ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class LibraryState with _$LibraryState {
@@ -72,4 +74,18 @@ abstract class LibraryState with _$LibraryState {
 
   int get finishedCount =>
       books.where((book) => book.shelf == LibraryShelfStatus.finished).length;
+
+  List<LibraryBook> get reviewBooks => books
+      .where(
+        (book) => book.rating != null || book.note?.trim().isNotEmpty == true,
+      )
+      .toList(growable: false);
+
+  ReviewListView get reviewView =>
+      switch ((status, books.isEmpty, reviewBooks.isEmpty)) {
+        (LibraryLoadStatus.loading, true, _) => ReviewListView.loading,
+        (LibraryLoadStatus.failure, true, _) => ReviewListView.failure,
+        (_, _, true) => ReviewListView.empty,
+        _ => ReviewListView.content,
+      };
 }

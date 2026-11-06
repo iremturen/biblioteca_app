@@ -13,21 +13,10 @@ class AuthorDetailContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthorDetailCubit>();
-    final author = state.author;
-    final authorName = author?.name.isNotEmpty == true
-        ? author!.name
-        : state.reference.name;
+    final authorName = state.displayName;
 
     return NotificationListener<ScrollNotification>(
-      onNotification: (notification) {
-        if (notification is ScrollUpdateNotification &&
-            notification.metrics.axis == Axis.vertical &&
-            notification.metrics.extentAfter <
-                AppSizes.authorWorksPaginationThreshold) {
-          cubit.loadMoreWorks();
-        }
-        return false;
-      },
+      onNotification: cubit.onScrollNotification,
       child: CustomScrollView(
         controller: scrollController,
         slivers: [
@@ -52,14 +41,7 @@ class AuthorDetailContent extends StatelessWidget {
                   padding: EdgeInsets.only(top: AppSpacing.extraLarge.value),
                   sliver: SliverMainAxisGroup(
                     slivers: AuthorWorksList(
-                      model: AuthorWorksListModel(
-                        books: state.works,
-                        authorName: authorName,
-                        isLoading: state.isLoadingWorks,
-                        isLoadingMore: state.isLoadingMore,
-                        hasReachedEnd: state.hasReachedEnd,
-                        errorMessage: state.worksErrorMessage,
-                      ),
+                      state: state,
                       onRetry: cubit.retryWorks,
                       onRetryMore: cubit.loadMoreWorks,
                       onBookSelected: (book) => context.openBookDetail(

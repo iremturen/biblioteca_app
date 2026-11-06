@@ -1,7 +1,6 @@
 import 'package:biblioteca/app/common/domain/models/book_summary.dart';
 import 'package:biblioteca/app/features/library/domain/models/library_book.dart';
-import 'package:biblioteca/app/features/library/presentation/widgets/library_book_card.dart';
-import 'package:biblioteca/app/features/library/presentation/widgets/library_book_card_header.dart';
+import 'package:biblioteca/app/features/library/presentation/library_presentation_imports.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

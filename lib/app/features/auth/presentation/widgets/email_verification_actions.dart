@@ -22,9 +22,10 @@ class EmailVerificationActions extends StatelessWidget {
   final VoidCallback onBackToSignIn;
 
   Future<void> _backToSignIn(BuildContext context) async {
-    await context.read<AuthCubit>().signOut();
-    if (!context.mounted) return;
-    onBackToSignIn();
+    await context.read<AuthCubit>().signOutAndReturn(
+      isMounted: () => context.mounted,
+      onReturn: onBackToSignIn,
+    );
   }
 
   @override
@@ -51,9 +52,7 @@ class EmailVerificationActions extends StatelessWidget {
             CustomButton(
               model: CustomButtonModel(
                 text: AppStrings.sendVerificationEmail,
-                onPressed: state.isLoading
-                    ? null
-                    : cubit.sendVerificationEmail,
+                onPressed: cubit.sendVerificationEmailAction,
                 backgroundColor: AppColors.background,
                 foregroundColor: AppColors.primary,
                 side: const BorderSide(color: AppColors.primary),

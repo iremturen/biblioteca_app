@@ -4,7 +4,6 @@ import 'package:biblioteca/app/features/explore/presentation/constants/explore_l
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_font_weight.dart';
 import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/constants/device_size_constants.dart';
 import '../../../../../core/models/custom_text_model.dart';
 import '../../../../../core/utils/device_size.dart';
 import '../../../../../core/widgets/custom_text.dart';
@@ -46,14 +45,10 @@ class ExploreCategoryGrid extends StatelessWidget {
           sliver: SliverLayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.crossAxisExtent;
-              final columns = width >= DeviceSizeConstants.wideLayoutBreakpoint
-                  ? ExploreLayoutConstants.wideGridColumnCount
-                  : width >= DeviceSizeConstants.tabletWidthBreakpoint
-                  ? ExploreLayoutConstants.tabletGridColumnCount
-                  : DeviceSize.width(context) <
-                        DeviceSizeConstants.compactWidthBreakpoint
-                  ? ExploreLayoutConstants.compactGridColumnCount
-                  : ExploreLayoutConstants.phoneGridColumnCount;
+              final columns = ExploreLayoutConstants.categoryColumnCount(
+                crossAxisExtent: width,
+                viewportWidth: DeviceSize.width(context),
+              );
 
               return SliverGrid(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

@@ -48,9 +48,7 @@ class LibraryBookCardHeader extends StatelessWidget {
               ),
               CustomText(
                 model: CustomTextModel(
-                  text: summary.authorNames.isEmpty
-                      ? AppStrings.exploreUnknownAuthor
-                      : summary.authorNames.join(', '),
+                  text: book.displayAuthorNames,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   fontSize: AppFontSize.regular.value,
@@ -68,8 +66,10 @@ class LibraryBookCardHeader extends StatelessWidget {
                   fontSize: AppFontSize.tiny,
                 ),
               ),
-              if (book.shelf == LibraryShelfStatus.finished)
-                LibraryBookFinishedDetails(book: book),
+              <bool, Widget>{
+                true: LibraryBookFinishedDetails(book: book),
+                false: const SizedBox.shrink(),
+              }[book.isFinished]!,
             ],
           ),
         ),

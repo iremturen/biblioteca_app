@@ -20,9 +20,13 @@ class BookDetailLibraryButtonTrigger extends StatelessWidget {
       width: double.infinity,
       child: InkWell(
         borderRadius: BorderRadius.circular(AppBorderRadius.large.value),
-        onTap: isMutating
-            ? null
-            : () => controller.isOpen ? controller.close() : controller.open(),
+        onTap: <bool, VoidCallback?>{
+          true: null,
+          false: <bool, VoidCallback>{
+            true: controller.close,
+            false: controller.open,
+          }[controller.isOpen]!,
+        }[isMutating],
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: AppColors.primary,
@@ -39,9 +43,10 @@ class BookDetailLibraryButtonTrigger extends StatelessWidget {
               children: [
                 CustomIcon(
                   model: CustomIconModel(
-                    icon: isSaved
-                        ? Icons.bookmark_added_outlined
-                        : Icons.bookmark_add_outlined,
+                    icon: <bool, IconData>{
+                      true: Icons.bookmark_added_outlined,
+                      false: Icons.bookmark_add_outlined,
+                    }[isSaved]!,
                     color: AppColors.white,
                   ),
                 ),

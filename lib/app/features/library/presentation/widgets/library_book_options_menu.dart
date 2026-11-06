@@ -23,13 +23,16 @@ class LibraryBookOptionsMenu extends StatelessWidget {
       for (final shelf in LibraryShelfStatus.values)
         LiquidGlassMenuItem(
           label: shelf.displayName,
-          onPressed: isBusy ? null : () => onShelfSelected(shelf),
+          onPressed: libraryActionCallback(
+            isBusy,
+            () => onShelfSelected(shelf),
+          ),
         ),
       Divider(height: AppSpacing.small.value, color: AppColors.borderGray),
       LiquidGlassMenuItem(
         label: AppStrings.libraryRemoveBook,
         color: AppColors.terracotta,
-        onPressed: isBusy ? null : onRemove,
+        onPressed: libraryActionCallback(isBusy, onRemove),
       ),
     ],
     triggerBuilder: (context, controller) => IconButton(
@@ -38,9 +41,13 @@ class LibraryBookOptionsMenu extends StatelessWidget {
         minWidth: AppSizes.libraryMenuButtonSize,
         minHeight: AppSizes.libraryMenuButtonSize,
       ),
-      onPressed: isBusy
-          ? null
-          : () => controller.isOpen ? controller.close() : controller.open(),
+      onPressed: libraryActionCallback(
+        isBusy,
+        <bool, VoidCallback>{
+          true: controller.close,
+          false: controller.open,
+        }[controller.isOpen]!,
+      ),
       icon: Icon(
         CupertinoIcons.ellipsis_vertical,
         color: AppColors.charcoal,

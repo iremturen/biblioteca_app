@@ -286,13 +286,15 @@ class LibraryCubit extends Cubit<LibraryState> {
     );
   }
 
-  void updateBookNote(String workId, String? note) {
+  void updateBookNote(String workId, String note) {
+    final normalizedNote = note.trim();
+    final updatedNote = normalizedNote.isEmpty ? null : normalizedNote;
     emit(
       state.copyWith(
         books: [
           for (final item in state.books)
             if (item.book.workId == workId)
-              item.copyWith(note: note, clearNote: note == null)
+              item.copyWith(note: updatedNote, clearNote: updatedNote == null)
             else
               item,
         ],

@@ -11,7 +11,7 @@ class OnboardingPage extends StatelessWidget {
 
     return BlocConsumer<OnboardingCubit, OnboardingState>(
       listener: (context, state) {
-        if (state is OnboardingCompleted) onCompleted();
+        state.notifyCompletion(onCompleted);
       },
       builder: (context, state) => CustomScaffold(
         body: SafeArea(
@@ -81,7 +81,7 @@ class OnboardingPage extends StatelessWidget {
                           text: AppStrings.getStarted,
                           height: AppSizes.buttonHeight,
                           isExpanded: true,
-                          isLoading: state is OnboardingLoading,
+                          isLoading: state.isLoading,
                           backgroundColor: colorScheme.primary,
                           foregroundColor: colorScheme.onPrimary,
                           textStyle: TextStyle(

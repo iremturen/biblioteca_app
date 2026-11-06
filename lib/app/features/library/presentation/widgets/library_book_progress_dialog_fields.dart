@@ -38,15 +38,17 @@ class LibraryBookProgressDialogFields extends StatelessWidget {
           ),
         ),
       ),
-      if (state.progressInputError case final error?)
-        CustomText(
+      <bool, Widget>{
+        true: CustomText(
           model: CustomTextModel(
-            text: error,
+            text: state.progressInputError ?? '',
             style: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: AppColors.terracotta),
           ),
         ),
+        false: const SizedBox.shrink(),
+      }[state.progressInputError != null]!,
     ],
   );
 

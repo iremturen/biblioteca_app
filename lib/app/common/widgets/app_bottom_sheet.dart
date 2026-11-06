@@ -46,6 +46,11 @@ class AppBottomSheet extends StatelessWidget {
     );
   }
 
+  void _select(BuildContext context, AppBottomSheetItem item) {
+    Navigator.of(context).pop();
+    item.onSelected?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -69,28 +74,26 @@ class AppBottomSheet extends StatelessWidget {
                 runSpacing: AppSpacing.small.value,
                 children: [
                   for (final item in items)
-                    if (item.isChip)
-                      CustomChip(
+                    <bool, Widget>{
+                      true: CustomChip(
                         label: item.label,
                         backgroundColor: color.withValues(alpha: opacity),
                         textColor: color,
                         borderColor: color,
                         trailingIcon: item.trailingIcon,
-                        onTap: item.onSelected == null
-                            ? null
-                            : () {
-                                Navigator.of(context).pop();
-                                item.onSelected!();
-                              },
-                      )
-                    else
-                      CustomText(
+                        onTap: <bool, VoidCallback?>{
+                          true: null,
+                          false: () => _select(context, item),
+                        }[item.onSelected == null],
+                      ),
+                      false: CustomText(
                         model: CustomTextModel(
                           text: item.label,
                           fontSize: AppFontSize.medium.value,
                           color: item.textColor,
                         ),
                       ),
+                    }[item.isChip]!,
                 ],
               ),
             ],

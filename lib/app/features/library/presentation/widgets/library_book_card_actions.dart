@@ -31,39 +31,43 @@ class LibraryBookCardActions extends StatelessWidget {
     ],
   );
 
-  List<Widget> _shelfActions(BuildContext context) => switch (book.shelf) {
-    LibraryShelfStatus.wantToRead => [
-      _action(
-        context,
-        label: AppStrings.libraryStartReading,
-        icon: CupertinoIcons.book,
-        onPressed: () => onShelfSelected(LibraryShelfStatus.reading),
-      ),
-    ],
-    LibraryShelfStatus.reading => [
-      _action(
-        context,
-        label: AppStrings.libraryFinishBook,
-        icon: CupertinoIcons.checkmark_seal,
-        onPressed: () => onShelfSelected(LibraryShelfStatus.finished),
-      ),
-      _noteButton(context),
-    ],
-    LibraryShelfStatus.finished => [
-      _action(
-        context,
-        label: AppStrings.libraryRateBook,
-        icon: CupertinoIcons.star,
-        onPressed: () => _rateBook(context),
-      ),
-      _noteButton(context),
-    ],
-  };
+  List<Widget> _shelfActions(BuildContext context) =>
+      <LibraryShelfStatus, List<Widget>>{
+        LibraryShelfStatus.wantToRead: [
+          _action(
+            context,
+            label: AppStrings.libraryStartReading,
+            icon: CupertinoIcons.book,
+            onPressed: () => onShelfSelected(LibraryShelfStatus.reading),
+          ),
+        ],
+        LibraryShelfStatus.reading: [
+          _action(
+            context,
+            label: AppStrings.libraryFinishBook,
+            icon: CupertinoIcons.checkmark_seal,
+            onPressed: () => onShelfSelected(LibraryShelfStatus.finished),
+          ),
+          _noteButton(context),
+        ],
+        LibraryShelfStatus.finished: [
+          _action(
+            context,
+            label: AppStrings.libraryRateBook,
+            icon: CupertinoIcons.star,
+            onPressed: () => _rateBook(context),
+          ),
+          _noteButton(context),
+        ],
+      }[book.shelf]!;
 
   Widget _noteButton(BuildContext context) => _action(
     context,
     label: _noteActionLabel,
-    icon: _hasNote ? CupertinoIcons.pencil : CupertinoIcons.doc_text,
+    icon: <bool, IconData>{
+      true: CupertinoIcons.pencil,
+      false: CupertinoIcons.doc_text,
+    }[book.hasNote]!,
     onPressed: () => _editNote(context),
   );
 
@@ -78,7 +82,7 @@ class LibraryBookCardActions extends StatelessWidget {
         text: label,
         icon: icon,
         iconSize: AppFontSize.medium.value,
-        onPressed: isBusy ? null : onPressed,
+        onPressed: libraryActionCallback(isBusy, onPressed),
         height: AppSizes.libraryActionButtonHeight,
         padding: EdgeInsets.symmetric(horizontal: AppSpacing.small.value),
         backgroundColor: AppColors.primary,
@@ -95,13 +99,13 @@ class LibraryBookCardActions extends StatelessWidget {
       rating: book.rating,
       bookTitle: book.book.title,
     );
-    if (rating != null) onRatingSelected(rating);
+    invokeIfPresent(rating, onRatingSelected);
   }
 
-  bool get _hasNote => book.note?.trim().isNotEmpty == true;
-
-  String get _noteActionLabel =>
-      _hasNote ? AppStrings.libraryEditNote : AppStrings.libraryAddNote;
+  String get _noteActionLabel => <bool, String>{
+    true: AppStrings.libraryEditNote,
+    false: AppStrings.libraryAddNote,
+  }[book.hasNote]!;
 
   Future<void> _editNote(BuildContext context) async {
     final note = await BookNoteDialog.show(
@@ -109,6 +113,6 @@ class LibraryBookCardActions extends StatelessWidget {
       bookTitle: book.book.title,
       note: book.note,
     );
-    if (note != null) onNoteSelected(note);
+    invokeIfPresent(note, onNoteSelected);
   }
 }

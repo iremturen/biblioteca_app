@@ -10,21 +10,22 @@ import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/widgets/book_grid_card.dart';
 import '../../../../../core/widgets/custom_text_button.dart';
 import '../constants/explore_layout_constants.dart';
+import '../cubit/explore_state.dart';
 
 class CategoryBooksGrid extends StatelessWidget {
   const CategoryBooksGrid({
     super.key,
     required this.books,
-    required this.isLoadingMore,
-    required this.loadMoreError,
+    required this.tailView,
     required this.onLoadMore,
+    required this.onScroll,
     required this.onBookSelected,
   });
 
   final List<BookSummary> books;
-  final bool isLoadingMore;
-  final bool loadMoreError;
+  final ExploreCategoryTailView tailView;
   final VoidCallback onLoadMore;
+  final bool Function(ScrollNotification) onScroll;
   final ValueChanged<BookSummary> onBookSelected;
 
   @override
@@ -33,15 +34,7 @@ class CategoryBooksGrid extends StatelessWidget {
       children: [
         Expanded(
           child: NotificationListener<ScrollNotification>(
-            onNotification: (notification) {
-              if (notification is ScrollUpdateNotification &&
-                  notification.metrics.axis == Axis.vertical &&
-                  notification.metrics.extentAfter <
-                      AppSizes.exploreSearchPaginationThreshold) {
-                onLoadMore();
-              }
-              return false;
-            },
+            onNotification: onScroll,
             child: GridView.builder(
               padding: EdgeInsets.all(AppSpacing.medium.value),
               itemCount: books.length,
@@ -66,18 +59,19 @@ class CategoryBooksGrid extends StatelessWidget {
             ),
           ),
         ),
-        if (isLoadingMore)
-          const LinearProgressIndicator(
+        <ExploreCategoryTailView, Widget>{
+          ExploreCategoryTailView.loading: const LinearProgressIndicator(
             color: AppColors.primary,
             backgroundColor: AppColors.softSage,
-          )
-        else if (loadMoreError)
-          CustomTextButton(
+          ),
+          ExploreCategoryTailView.failure: CustomTextButton(
             model: CustomTextButtonModel(
               text: AppStrings.profileRetry,
               onPressed: onLoadMore,
             ),
           ),
+          ExploreCategoryTailView.none: const SizedBox.shrink(),
+        }[tailView]!,
       ],
     );
   }

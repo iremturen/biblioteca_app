@@ -20,14 +20,7 @@ class SignUpForm extends StatelessWidget {
   void _submit(BuildContext context) {
     final cubit = context.read<AuthCubit>();
     FocusScope.of(context).unfocus();
-    if (!cubit.signUpFormKey.currentState!.validate()) return;
-    cubit.signUp(
-      firstName: cubit.signUpFirstNameController.text,
-      lastName: cubit.signUpLastNameController.text,
-      username: cubit.signUpUsernameController.text,
-      email: cubit.signUpEmailController.text,
-      password: cubit.signUpPasswordController.text,
-    );
+    cubit.submitSignUp();
   }
 
   @override

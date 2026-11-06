@@ -13,7 +13,6 @@ import 'package:biblioteca/app/common/widgets/expandable_text.dart';
 import 'package:biblioteca/app/common/widgets/liquid_glass_menu.dart';
 import 'package:biblioteca/app/common/widgets/status_message.dart';
 import 'package:biblioteca/app/features/author_detail/domain/models/author_reference.dart';
-import 'package:biblioteca/app/features/book_detail/domain/models/book_detail.dart';
 import 'package:biblioteca/app/features/book_detail/presentation/cubit/book_detail_cubit.dart';
 import 'package:biblioteca/app/features/book_detail/presentation/cubit/book_detail_state.dart';
 import 'package:biblioteca/app/features/library/domain/models/library_book.dart';

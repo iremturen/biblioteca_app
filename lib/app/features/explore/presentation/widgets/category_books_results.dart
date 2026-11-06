@@ -29,14 +29,12 @@ class CategoryBooksResults extends StatelessWidget {
     return BlocBuilder<CategoryBooksSearchCubit, String>(
       builder: (context, query) => BlocBuilder<ExploreCubit, ExploreState>(
         builder: (context, state) {
-          final books = _filterBooks(state.categoryBooks, query);
-          void loadMore() => context
-              .read<ExploreCubit>()
-              .loadNextCategoryBooks(category.subjectKeys);
+          final cubit = context.read<ExploreCubit>();
+          final books = state.filteredCategoryBooks(query);
+          void loadMore() => cubit.loadNextCategoryBooks(category.subjectKeys);
 
-          return switch (state.categoryBooksStatus) {
-            ExploreCategoryBooksStatus.initial ||
-            ExploreCategoryBooksStatus.loading => Center(
+          return <ExploreCategoryResultsView, Widget>{
+            ExploreCategoryResultsView.loading: Center(
               child: CustomLoading(
                 model: CustomLoadingModel(
                   size: AppLoadingSize.large.value,
@@ -44,49 +42,32 @@ class CategoryBooksResults extends StatelessWidget {
                 ),
               ),
             ),
-            ExploreCategoryBooksStatus.success => books.isEmpty
-                ? EmptyCategorySearchResults(
-                    query: query,
-                    isLoadingMore: state.isLoadingMoreCategoryBooks,
-                    hasReachedEnd: state.hasReachedCategoryBooksEnd,
-                    loadMoreError: state.categoryBooksLoadMoreError,
-                    onLoadMore: loadMore,
-                  )
-                : CategoryBooksGrid(
-                    books: books,
-                    isLoadingMore: state.isLoadingMoreCategoryBooks,
-                    loadMoreError: state.categoryBooksLoadMoreError,
-                    onLoadMore: loadMore,
-                    onBookSelected: onBookSelected,
-                  ),
-            ExploreCategoryBooksStatus.empty => const StatusMessage(
+            ExploreCategoryResultsView.noMatches: EmptyCategorySearchResults(
+              view: state.emptyCategorySearchView(query),
+              onLoadMore: loadMore,
+            ),
+            ExploreCategoryResultsView.grid: CategoryBooksGrid(
+              books: books,
+              tailView: state.categoryTailView,
+              onLoadMore: loadMore,
+              onScroll: (notification) =>
+                  cubit.onCategoryScroll(notification, category.subjectKeys),
+              onBookSelected: onBookSelected,
+            ),
+            ExploreCategoryResultsView.empty: const StatusMessage(
               message: AppStrings.exploreCategoryBooksEmpty,
             ),
-            ExploreCategoryBooksStatus.failure => StatusMessage(
+            ExploreCategoryResultsView.failure: StatusMessage(
               message:
                   state.categoryBooksErrorMessage ??
                   AppStrings.exploreCategoryBooksFailed,
-              onRetry: () => context
-                  .read<ExploreCubit>()
-                  .loadCategoryBooks(category.subjectKeys),
+              onRetry: () => context.read<ExploreCubit>().loadCategoryBooks(
+                category.subjectKeys,
+              ),
             ),
-          };
+          }[state.categoryResultsView(query)]!;
         },
       ),
     );
-  }
-
-  List<BookSummary> _filterBooks(List<BookSummary> books, String query) {
-    final normalizedQuery = query.toLowerCase();
-    return books
-        .where(
-          (book) =>
-              normalizedQuery.isEmpty ||
-              book.title.toLowerCase().contains(normalizedQuery) ||
-              book.authorNames.any(
-                (author) => author.toLowerCase().contains(normalizedQuery),
-              ),
-        )
-        .toList(growable: false);
   }
 }

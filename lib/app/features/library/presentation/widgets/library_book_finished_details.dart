@@ -11,25 +11,27 @@ class LibraryBookFinishedDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.tiny.value,
       children: [
-        if (book.finishedAt != null)
-          CustomText(
+        <bool, Widget>{
+          true: CustomText(
             model: CustomTextModel(
               text:
-                  '${AppStrings.libraryFinishedOn} ${formatDate(book.finishedAt!)}',
+                  '${AppStrings.libraryFinishedOn} ${formatDate(book.finishedAt ?? DateTime.fromMillisecondsSinceEpoch(0))}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               fontSize: AppFontSize.tiny.value,
               color: AppColors.terracotta,
             ),
           ),
-        if (book.rating != null)
-          Row(
+          false: const SizedBox.shrink(),
+        }[book.finishedAt != null]!,
+        <bool, Widget>{
+          true: Row(
             mainAxisSize: MainAxisSize.min,
             spacing: AppSpacing.tiny.value,
             children: [
               CustomText(
                 model: CustomTextModel(
-                  text: AppStrings.ratingStar * book.rating!,
+                  text: AppStrings.ratingStar * (book.rating ?? 0),
                   color: AppColors.mustardGold,
                 ),
               ),
@@ -37,7 +39,7 @@ class LibraryBookFinishedDetails extends StatelessWidget {
                 model: CustomTextModel(
                   text: AppStrings.ratingOutOfFive.replaceAll(
                     '{rating}',
-                    '${book.rating}',
+                    '${book.rating ?? 0}',
                   ),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.warmGray,
@@ -47,6 +49,8 @@ class LibraryBookFinishedDetails extends StatelessWidget {
               ),
             ],
           ),
+          false: const SizedBox.shrink(),
+        }[book.rating != null]!,
       ],
     );
   }

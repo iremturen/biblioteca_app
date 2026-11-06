@@ -1,10 +1,9 @@
 part of '../author_detail_presentation_imports.dart';
 
 class AuthorLifeDates extends StatelessWidget {
-  final String? birthDate;
-  final String? deathDate;
+  final List<String> dates;
 
-  const AuthorLifeDates({super.key, this.birthDate, this.deathDate});
+  const AuthorLifeDates({super.key, required this.dates});
 
   @override
   Widget build(BuildContext context) {
@@ -12,17 +11,9 @@ class AuthorLifeDates extends StatelessWidget {
       spacing: AppSpacing.small.value,
       runSpacing: AppSpacing.small.value,
       children: [
-        if (birthDate != null)
+        for (final date in dates)
           CustomChip(
-            label: '${AppStrings.authorBorn} $birthDate',
-            backgroundColor: AppColors.background,
-            textColor: AppColors.warmGray,
-            borderColor: AppColors.borderGray,
-            fontSize: AppFontSize.tiny,
-          ),
-        if (deathDate != null)
-          CustomChip(
-            label: '${AppStrings.authorDied} $deathDate',
+            label: date,
             backgroundColor: AppColors.background,
             textColor: AppColors.warmGray,
             borderColor: AppColors.borderGray,

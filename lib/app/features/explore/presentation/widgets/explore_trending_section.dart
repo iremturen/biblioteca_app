@@ -35,7 +35,7 @@ class ExploreTrendingSection extends StatelessWidget {
           HorizontalFilterChips<TrendingPeriod>(
             options: TrendingPeriod.values,
             selectedOption: state.trendingPeriod,
-            labelBuilder: _trendingFilterLabel,
+            labelBuilder: state.trendingFilterLabel,
             onSelected: context.read<ExploreCubit>().selectTrendingPeriod,
             selectedBackgroundColor: AppColors.primary,
             unselectedBackgroundColor: AppColors.softSage,
@@ -59,15 +59,14 @@ class ExploreTrendingSection extends StatelessWidget {
             ),
             child: CustomText(
               model: CustomTextModel(
-                text: _trendingTitle(state.trendingPeriod),
+                text: state.trendingTitle,
                 fontSize: AppFontSize.large.value,
                 fontWeight: AppFontWeight.bold.value,
               ),
             ),
           ),
-          switch (state.status) {
-            ExploreStatus.initial ||
-            ExploreStatus.loading => SizedBox(
+          <ExploreTrendingView, Widget>{
+            ExploreTrendingView.loading: SizedBox(
               height: AppSizes.exploreTrendingCoverHeight,
               child: Center(
                 child: CustomLoading(
@@ -78,36 +77,22 @@ class ExploreTrendingSection extends StatelessWidget {
                 ),
               ),
             ),
-            ExploreStatus.success => ExploreTrendingBooks(
+            ExploreTrendingView.success: ExploreTrendingBooks(
               books: state.trendingBooks,
               onBookSelected: onBookSelected,
             ),
-            ExploreStatus.empty => const StatusMessage(
+            ExploreTrendingView.empty: const StatusMessage(
               message: AppStrings.exploreTrendingEmpty,
             ),
-            ExploreStatus.failure => StatusMessage(
+            ExploreTrendingView.failure: StatusMessage(
               message:
                   state.errorMessage ??
                   FailureMessage.of(const NetworkFailure()),
               onRetry: context.read<ExploreCubit>().load,
             ),
-          },
+          }[state.trendingView]!,
         ],
       ),
     );
   }
 }
-
-String _trendingTitle(TrendingPeriod period) => switch (period) {
-  TrendingPeriod.trend => AppStrings.exploreTrendingTitle,
-  TrendingPeriod.daily => AppStrings.exploreTrendingDailyTitle,
-  TrendingPeriod.monthly => AppStrings.exploreTrendingMonthlyTitle,
-  TrendingPeriod.yearly => AppStrings.exploreTrendingYearlyTitle,
-};
-
-String _trendingFilterLabel(TrendingPeriod period) => switch (period) {
-  TrendingPeriod.trend => AppStrings.exploreTrendingFilterTrend,
-  TrendingPeriod.daily => AppStrings.exploreTrendingFilterDaily,
-  TrendingPeriod.monthly => AppStrings.exploreTrendingFilterMonthly,
-  TrendingPeriod.yearly => AppStrings.exploreTrendingFilterYearly,
-};

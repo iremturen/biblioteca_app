@@ -65,6 +65,23 @@ void main() {
   );
 
   blocTest<SettingsCubit, SettingsState>(
+    'asks for a password before deleting the account',
+    build: () => SettingsCubit(repository),
+    act: (cubit) => cubit.deleteAccount(password: ''),
+    expect: () => const [
+      SettingsState(
+        status: SettingsStatus.failure,
+        errorMessage: AppStrings.settingsDeletePasswordRequired,
+      ),
+    ],
+    verify: (_) {
+      verifyNever(
+        () => repository.deleteAccount(password: any(named: 'password')),
+      );
+    },
+  );
+
+  blocTest<SettingsCubit, SettingsState>(
     'shows a permission error when deletion fails',
     setUp: () {
       when(

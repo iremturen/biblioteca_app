@@ -22,8 +22,7 @@ class ExploreRemoteDataSource {
 
   /// Devam eden kitap arama isteğini iptal eder ve token'ı sıfırlar.
   void cancelSearch() {
-    final token = _searchCancelToken;
-    if (token != null && !token.isCancelled) token.cancel();
+    _searchCancelToken?.cancel();
     _searchCancelToken = null;
   }
 
