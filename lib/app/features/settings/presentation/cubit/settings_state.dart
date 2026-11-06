@@ -16,4 +16,6 @@ abstract class SettingsState with _$SettingsState {
 
   bool get isSigningOut => status == SettingsStatus.signingOut;
   bool get isDeletingAccount => status == SettingsStatus.deletingAccount;
+  bool get isSignedOut => status == SettingsStatus.signedOut;
+  bool get isFailure => status == SettingsStatus.failure;
 }

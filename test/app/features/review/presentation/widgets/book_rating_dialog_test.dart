@@ -2,7 +2,7 @@ import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/review/domain/models/book_review.dart';
 import 'package:biblioteca/app/features/review/domain/repositories/review_repository.dart';
 import 'package:biblioteca/app/features/review/presentation/cubit/review_cubit.dart';
-import 'package:biblioteca/app/features/review/presentation/widgets/book_rating_dialog.dart';
+import 'package:biblioteca/app/features/review/presentation/review_presentation_imports.dart';
 import 'package:biblioteca/core/errors/result.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

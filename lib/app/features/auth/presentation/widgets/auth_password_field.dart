@@ -34,9 +34,10 @@ class AuthPasswordField extends StatelessWidget {
 
     return BlocBuilder<AuthCubit, AuthState>(
       builder: (context, state) {
-        final visible = isConfirm
-            ? state.confirmPasswordVisible
-            : state.passwordVisible;
+        final presentation = cubit.passwordFieldPresentation(
+          isConfirm: isConfirm,
+        );
+        final visible = presentation.visible;
 
         return CustomTextField(
           model: CustomTextFieldModel(
@@ -52,10 +53,8 @@ class AuthPasswordField extends StatelessWidget {
             ),
             suffixIcon: CustomIcon(
               model: CustomIconModel(
-                icon: visible ? CupertinoIcons.eye_slash : CupertinoIcons.eye,
-                onPressed: isConfirm
-                    ? cubit.toggleConfirmPasswordVisibility
-                    : cubit.togglePasswordVisibility,
+                icon: presentation.icon,
+                onPressed: presentation.toggle,
               ),
             ),
             validator: validator,

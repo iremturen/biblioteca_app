@@ -1,21 +1,18 @@
 part of '../author_detail_presentation_imports.dart';
 
 class AuthorProfileHeader extends StatelessWidget {
-  final AuthorReference reference;
-  final Author? author;
+  final String displayName;
+  final String photoUrl;
 
   const AuthorProfileHeader({
     super.key,
-    required this.reference,
-    required this.author,
+    required this.displayName,
+    required this.photoUrl,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final displayName = author?.name.isNotEmpty == true
-        ? author!.name
-        : reference.name;
     return Column(
       spacing: AppSpacing.medium.value,
       children: [
@@ -28,25 +25,12 @@ class AuthorProfileHeader extends StatelessWidget {
               shape: BoxShape.circle,
               color: AppColors.softSage,
             ),
-            child: author?.photoUrl == null
-                ? CustomIcon(
-                    model: CustomIconModel(
-                      icon: Icons.person_rounded,
-                      size: AppLoadingSize.large.value,
-                      color: AppColors.primary,
-                    ),
-                  )
-                : CachedNetworkImage(
-                    imageUrl: author!.photoUrl!,
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) => CustomIcon(
-                      model: CustomIconModel(
-                        icon: Icons.person_rounded,
-                        size: AppLoadingSize.large.value,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
+            child: CachedNetworkImage(
+              imageUrl: photoUrl,
+              fit: BoxFit.cover,
+              placeholder: (_, _) => _fallbackAvatar(),
+              errorWidget: (_, _, _) => _fallbackAvatar(),
+            ),
           ),
         ),
         CustomText(
@@ -61,4 +45,12 @@ class AuthorProfileHeader extends StatelessWidget {
       ],
     );
   }
+
+  Widget _fallbackAvatar() => CustomIcon(
+    model: CustomIconModel(
+      icon: Icons.person_rounded,
+      size: AppLoadingSize.large.value,
+      color: AppColors.primary,
+    ),
+  );
 }

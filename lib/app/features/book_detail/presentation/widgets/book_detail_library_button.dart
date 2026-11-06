@@ -1,21 +1,15 @@
 part of '../book_detail_presentation_imports.dart';
 
 class BookDetailLibraryButton extends StatelessWidget {
-  const BookDetailLibraryButton({
-    super.key,
-    required this.summary,
-    required this.detail,
-  });
+  const BookDetailLibraryButton({super.key, required this.book});
 
-  final BookSummary? summary;
-  final BookDetail? detail;
+  final BookSummary book;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LibraryCubit, LibraryState>(
       builder: (context, state) {
-        final book = detail?.toSummary(carried: summary) ?? summary!;
-        final savedBook = _findSavedBook(state.books, book.workId);
+        final savedBook = state.bookForWorkId(book.workId);
         final cubit = context.read<LibraryCubit>();
 
         return LiquidGlassMenu(
@@ -23,35 +17,25 @@ class BookDetailLibraryButton extends StatelessWidget {
           menuChildren: [
             for (final shelf in LibraryShelfStatus.values)
               LiquidGlassMenuItem(
-                label: _shelfLabel(shelf),
-                onPressed: state.isMutating
-                    ? null
-                    : () => cubit.saveBook(book, shelf),
+                label: shelf.bookDetailLabel,
+                onPressed: <bool, VoidCallback?>{
+                  true: null,
+                  false: () => cubit.saveBook(book, shelf),
+                }[state.isMutating],
               ),
           ],
           triggerBuilder: (context, controller) => BookDetailLibraryButtonTrigger(
             controller: controller,
             isMutating: state.isMutating,
             isSaved: savedBook != null,
-            label: savedBook == null
-                ? AppStrings.libraryAddToLibrary
-                : '${AppStrings.libraryInMyLibrary} · ${_shelfLabel(savedBook.shelf)}',
+            label: <bool, String>{
+              true: AppStrings.libraryAddToLibrary,
+              false:
+                  '${AppStrings.libraryInMyLibrary} · ${savedBook?.shelf.bookDetailLabel}',
+            }[savedBook == null]!,
           ),
         );
       },
     );
   }
-
-  LibraryBook? _findSavedBook(List<LibraryBook> books, String workId) {
-    for (final book in books) {
-      if (book.book.workId == workId) return book;
-    }
-    return null;
-  }
-
-  String _shelfLabel(LibraryShelfStatus shelf) => switch (shelf) {
-    LibraryShelfStatus.wantToRead => AppStrings.libraryShelfWantToRead,
-    LibraryShelfStatus.reading => AppStrings.libraryShelfReading,
-    LibraryShelfStatus.finished => AppStrings.libraryShelfFinished,
-  };
 }

@@ -6,21 +6,18 @@ class BookDetailSubjects extends StatelessWidget {
   final List<String> subjects;
 
   @override
-  Widget build(BuildContext context) {
-    if (subjects.isEmpty) {
-      return BookDetailSection(
-        title: AppStrings.bookDetailSubjects,
-        child: CustomText(
-          model: CustomTextModel(
-            text: AppStrings.bookDetailNoSubjects,
-            fontSize: AppFontSize.small.value,
-            color: AppColors.warmGray,
-          ),
+  Widget build(BuildContext context) => <bool, Widget>{
+    true: BookDetailSection(
+      title: AppStrings.bookDetailSubjects,
+      child: CustomText(
+        model: CustomTextModel(
+          text: AppStrings.bookDetailNoSubjects,
+          fontSize: AppFontSize.small.value,
+          color: AppColors.warmGray,
         ),
-      );
-    }
-
-    return BookDetailSection(
+      ),
+    ),
+    false: BookDetailSection(
       title: AppStrings.bookDetailSubjects,
       child: Wrap(
         spacing: AppSpacing.extraSmall.value,
@@ -39,8 +36,8 @@ class BookDetailSubjects extends StatelessWidget {
               borderColor: AppColors.terracotta,
               fontSize: AppFontSize.tiny,
             ),
-          if (subjects.length > AppSizes.bookDetailVisibleSubjects)
-            CustomTextButton(
+          <bool, Widget>{
+            true: CustomTextButton(
               model: CustomTextButtonModel(
                 text: AppStrings.bookDetailShowAllSubjects,
                 onPressed: () => AppBottomSheet.show<void>(
@@ -62,8 +59,10 @@ class BookDetailSubjects extends StatelessWidget {
                 isCompact: true,
               ),
             ),
+            false: const SizedBox.shrink(),
+          }[subjects.length > AppSizes.bookDetailVisibleSubjects]!,
         ],
       ),
-    );
-  }
+    ),
+  }[subjects.isEmpty]!;
 }

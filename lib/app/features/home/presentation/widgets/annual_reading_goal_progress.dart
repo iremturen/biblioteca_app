@@ -12,10 +12,10 @@ class AnnualReadingGoalProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final safeGoal = goal > 0 ? goal : 1;
-    final progress = (booksCompleted / safeGoal).clamp(0.0, 1.0);
-    final percent = (booksCompleted * 100 / safeGoal).floor().clamp(0, 100);
-    final hasReachedGoal = booksCompleted >= safeGoal;
+    final goalValues = (goal: goal, booksCompleted: booksCompleted);
+    final safeGoal = goalValues.safeGoal;
+    final progress = goalValues.progress;
+    final percent = goalValues.percent;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,29 +74,32 @@ class AnnualReadingGoalProgress extends StatelessWidget {
             ),
           ),
         ),
-        if (hasReachedGoal || progress >= 0.5)
-          Row(
-            spacing: AppSpacing.small.value,
-            children: [
-              CustomIcon(
-                model: CustomIconModel(
-                  icon: CupertinoIcons.scope,
-                  size: AppFontSize.medium.value,
-                  color: AppColors.mustardGold,
-                ),
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: hasReachedGoal
-                      ? AppStrings.homeReadingGoalReached
-                      : AppStrings.homeReadingGoalHalfway,
-                  fontSize: AppFontSize.small.value,
-                  color: AppColors.white,
-                ),
-              ),
-            ],
-          ),
+        <HomeGoalMilestone, Widget>{
+          HomeGoalMilestone.none: const SizedBox.shrink(),
+          HomeGoalMilestone.halfway: _milestone(goalValues.milestoneText),
+          HomeGoalMilestone.reached: _milestone(goalValues.milestoneText),
+        }[goalValues.milestone]!,
       ],
     );
   }
+
+  Widget _milestone(String text) => Row(
+    spacing: AppSpacing.small.value,
+    children: [
+      CustomIcon(
+        model: CustomIconModel(
+          icon: CupertinoIcons.scope,
+          size: AppFontSize.medium.value,
+          color: AppColors.mustardGold,
+        ),
+      ),
+      CustomText(
+        model: CustomTextModel(
+          text: text,
+          fontSize: AppFontSize.small.value,
+          color: AppColors.white,
+        ),
+      ),
+    ],
+  );
 }

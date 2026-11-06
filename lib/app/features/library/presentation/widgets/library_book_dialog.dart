@@ -61,6 +61,9 @@ class LibraryBookDialog extends StatelessWidget {
 
   void _saveProgress(BuildContext context, LibraryCubit cubit) {
     final pages = cubit.validateProgressInput();
-    if (pages != null) Navigator.of(context).pop(pages);
+    <bool, VoidCallback>{
+      true: () {},
+      false: () => Navigator.of(context).pop(pages),
+    }[pages == null]!();
   }
 }

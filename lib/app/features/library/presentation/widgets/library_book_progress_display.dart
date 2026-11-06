@@ -28,9 +28,11 @@ class LibraryBookProgressDisplay extends StatelessWidget {
                 Expanded(
                   child: CustomText(
                     model: CustomTextModel(
-                      text: totalPages != null && totalPages > 0
-                          ? '${book.effectiveCurrentPage} / $totalPages ${AppStrings.libraryProgressPagesUnit}'
-                          : AppStrings.libraryProgressPageCountNotSet,
+                      text: <bool, String>{
+                        true:
+                            '${book.effectiveCurrentPage} / ${totalPages ?? 0} ${AppStrings.libraryProgressPagesUnit}',
+                        false: AppStrings.libraryProgressPageCountNotSet,
+                      }[totalPages != null && totalPages > 0]!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(

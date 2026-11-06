@@ -48,14 +48,16 @@ class LibraryBookCard extends StatelessWidget {
             shelfColor: book.shelf.displayColor,
             onBookSelected: onBookSelected,
           ),
-          if (book.shelf == LibraryShelfStatus.reading)
-            LibraryBookProgressSection(
+          <bool, Widget>{
+            true: LibraryBookProgressSection(
               book: book,
               isBusy: isBusy,
               onProgressSelected: onProgressSelected,
             ),
-          if (showShelfActions)
-            LibraryBookCardActions(
+            false: const SizedBox.shrink(),
+          }[book.isReading]!,
+          <bool, Widget>{
+            true: LibraryBookCardActions(
               book: book,
               isBusy: isBusy,
               onShelfSelected: onShelfSelected,
@@ -63,6 +65,8 @@ class LibraryBookCard extends StatelessWidget {
               onNoteSelected: onNoteSelected,
               onRemove: onRemove,
             ),
+            false: const SizedBox.shrink(),
+          }[showShelfActions]!,
         ],
       ),
     ),

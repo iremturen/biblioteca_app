@@ -27,6 +27,17 @@ class StatusMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final retryButton = <bool, Widget?>{
+      true: CustomTextButton(
+        model: CustomTextButtonModel(
+          text: retryLabel,
+          onPressed: onRetry,
+          fontSize: AppFontSize.small.value,
+        ),
+      ),
+      false: null,
+    }[onRetry != null];
+
     return Center(
       child: Padding(
         padding: EdgeInsets.all(AppSpacing.large.value),
@@ -42,17 +53,7 @@ class StatusMessage extends StatelessWidget {
                 color: messageColor ?? Theme.of(context).colorScheme.onSurface,
               ),
             ),
-            if (action != null)
-              action!
-            else if (onRetry != null) ...[
-              CustomTextButton(
-                model: CustomTextButtonModel(
-                  text: retryLabel,
-                  onPressed: onRetry!,
-                  fontSize: AppFontSize.small.value,
-                ),
-              ),
-            ],
+            ?(action ?? retryButton),
           ],
         ),
       ),

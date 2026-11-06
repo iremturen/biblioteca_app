@@ -45,7 +45,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'library_review_actions.dart';
+part 'library_presentation_actions.dart';
 part 'library_shelf_presentation.dart';
+part 'library_state_presentation.dart';
 part 'pages/library_page.dart';
 part 'widgets/library_book_card.dart';
 part 'widgets/library_book_card_actions.dart';

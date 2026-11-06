@@ -20,10 +20,7 @@ class ForgotPasswordForm extends StatelessWidget {
   void _submit(BuildContext context) {
     final cubit = context.read<AuthCubit>();
     FocusScope.of(context).unfocus();
-    if (!cubit.forgotPasswordFormKey.currentState!.validate()) return;
-    cubit.sendPasswordResetEmail(
-      cubit.forgotPasswordEmailController.text.trim(),
-    );
+    cubit.submitPasswordReset();
   }
 
   @override

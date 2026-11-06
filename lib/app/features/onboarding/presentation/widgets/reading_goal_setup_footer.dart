@@ -31,7 +31,7 @@ class ReadingGoalSetupFooter extends StatelessWidget {
           isLoading: isLoading,
           backgroundColor: Theme.of(context).colorScheme.primary,
           foregroundColor: Theme.of(context).colorScheme.onPrimary,
-          onPressed: isLoading ? null : onContinue,
+          onPressed: onContinue,
         ),
       ),
     ],

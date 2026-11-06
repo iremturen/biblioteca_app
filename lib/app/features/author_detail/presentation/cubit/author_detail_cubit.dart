@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/models/author.dart';
@@ -91,6 +92,27 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
     );
     if (isClosed || generation != _generation) return;
     _applyWorksResult(result, append: true);
+  }
+
+  bool onScrollNotification(ScrollNotification notification) {
+    if (notification is ScrollUpdateNotification &&
+        notification.metrics.axis == Axis.vertical &&
+        notification.metrics.extentAfter <
+            AppSizes.authorWorksPaginationThreshold) {
+      loadMoreWorks();
+    }
+    return false;
+  }
+
+  void scrollToTop() {
+    if (!scrollController.hasClients) return;
+    scrollController.animateTo(
+      0,
+      duration: const Duration(
+        milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
+      ),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _applyAuthorResult(Result<Author> result) {

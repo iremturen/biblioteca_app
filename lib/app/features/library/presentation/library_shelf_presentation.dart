@@ -13,3 +13,12 @@ extension LibraryShelfPresentation on LibraryShelfStatus {
     LibraryShelfStatus.finished => AppColors.mustardGold,
   };
 }
+
+extension LibraryFilterPresentation on LibraryFilter {
+  String get displayName => switch (this) {
+    LibraryFilter.all => AppStrings.libraryFilterAll,
+    LibraryFilter.wantToRead => AppStrings.libraryFilterWantToRead,
+    LibraryFilter.reading => AppStrings.libraryFilterReading,
+    LibraryFilter.finished => AppStrings.libraryFilterFinished,
+  };
+}

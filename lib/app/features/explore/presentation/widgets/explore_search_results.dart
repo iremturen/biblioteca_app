@@ -32,39 +32,24 @@ class ExploreSearchResults extends StatelessWidget {
   final ValueChanged<BookSummary> onBookSelected;
 
   @override
-  Widget build(BuildContext context) {
-    return switch (state.searchStatus) {
-      ExploreSearchStatus.idle => _message(
-        AppStrings.exploreSearchMinCharacters,
-      ),
-      ExploreSearchStatus.waiting ||
-      ExploreSearchStatus.loading => _loading(context),
-      ExploreSearchStatus.empty => _message(AppStrings.exploreSearchEmpty),
-      ExploreSearchStatus.failure => _message(
-        state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
-        onRetry: onRetry,
-      ),
-      ExploreSearchStatus.success => _results(context),
-    };
-  }
+  Widget build(BuildContext context) => <ExploreSearchView, Widget>{
+    ExploreSearchView.idle: _message(AppStrings.exploreSearchMinCharacters),
+    ExploreSearchView.loading: _loading(context),
+    ExploreSearchView.empty: _message(AppStrings.exploreSearchEmpty),
+    ExploreSearchView.failure: _message(
+      state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
+      onRetry: onRetry,
+    ),
+    ExploreSearchView.success: _results(context),
+  }[state.searchView]!;
 
   Widget _results(BuildContext context) {
-    final scrollController = context
-        .read<ExploreCubit>()
-        .searchResultsScrollController;
-    final hasFooter = state.isLoadingMore || state.loadMoreError;
+    final cubit = context.read<ExploreCubit>();
+    final scrollController = cubit.searchResultsScrollController;
     return Stack(
       children: [
         NotificationListener<ScrollNotification>(
-          onNotification: (notification) {
-            if (notification is ScrollUpdateNotification &&
-                notification.metrics.axis == Axis.vertical &&
-                notification.metrics.extentAfter <
-                    AppSizes.exploreSearchPaginationThreshold) {
-              onLoadMore();
-            }
-            return false;
-          },
+          onNotification: cubit.onSearchScroll,
           child: ListView.builder(
             controller: scrollController,
             padding: EdgeInsets.only(
@@ -74,28 +59,33 @@ class ExploreSearchResults extends StatelessWidget {
                   AppSizes.navBarContentClearance +
                   MediaQuery.viewPaddingOf(context).bottom,
             ),
-            itemCount: state.searchBooks.length + (hasFooter ? 1 : 0),
-            itemBuilder: (context, index) {
-              if (index >= state.searchBooks.length) {
-                if (state.isLoadingMore) {
-                  return _loading(context, compact: true);
-                }
-                return Center(
-                  child: CustomTextButton(
-                    model: CustomTextButtonModel(
-                      text: AppStrings.profileRetry,
-                      onPressed: onLoadMore,
-                      fontSize: AppFontSize.small.value,
+            itemCount: state.searchListItemCount,
+            itemBuilder: (context, index) =>
+                <ExploreSearchListItemView, Widget>{
+                  ExploreSearchListItemView.book: BookListCard(
+                    book:
+                        state.searchBookAt(index) ??
+                        const BookSummary(
+                          workId: '',
+                          title: '',
+                          authorNames: [],
+                        ),
+                    onTap: () => onBookSelected(state.searchBooks[index]),
+                  ),
+                  ExploreSearchListItemView.loadingFooter: _loading(
+                    context,
+                    compact: true,
+                  ),
+                  ExploreSearchListItemView.errorFooter: Center(
+                    child: CustomTextButton(
+                      model: CustomTextButtonModel(
+                        text: AppStrings.profileRetry,
+                        onPressed: onLoadMore,
+                        fontSize: AppFontSize.small.value,
+                      ),
                     ),
                   ),
-                );
-              }
-              final book = state.searchBooks[index];
-              return BookListCard(
-                book: book,
-                onTap: () => onBookSelected(book),
-              );
-            },
+                }[state.searchListItemView(index)]!,
           ),
         ),
         Positioned(
@@ -103,27 +93,17 @@ class ExploreSearchResults extends StatelessWidget {
           bottom:
               AppSizes.navBarContentClearance +
               MediaQuery.viewPaddingOf(context).bottom,
-          child: ScrollToTopButton(
-            onPressed: () {
-              if (!scrollController.hasClients) return;
-              scrollController.animateTo(
-                0,
-                duration: const Duration(
-                  milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
-                ),
-                curve: Curves.easeOutCubic,
-              );
-            },
-          ),
+          child: ScrollToTopButton(onPressed: cubit.scrollSearchToTop),
         ),
       ],
     );
   }
 
   Widget _loading(BuildContext context, {bool compact = false}) {
-    final size = compact
-        ? AppLoadingSize.small.value
-        : AppLoadingSize.medium.value;
+    final size = <bool, double>{
+      true: AppLoadingSize.small.value,
+      false: AppLoadingSize.medium.value,
+    }[compact]!;
     return Center(
       child: Padding(
         padding: EdgeInsets.all(AppSpacing.large.value),

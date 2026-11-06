@@ -11,24 +11,24 @@ class BookDetailAuthors extends StatelessWidget {
   final ValueChanged<AuthorReference> onAuthorSelected;
 
   @override
-  Widget build(BuildContext context) {
-    if (authors.isEmpty) {
-      return CustomText(
-        model: CustomTextModel(
-          text: AppStrings.exploreUnknownAuthor,
-          fontSize: AppFontSize.medium.value,
-          color: AppColors.warmGray,
-        ),
-      );
-    }
-
-    return Wrap(
+  Widget build(BuildContext context) => <bool, Widget>{
+    true: CustomText(
+      model: CustomTextModel(
+        text: AppStrings.exploreUnknownAuthor,
+        fontSize: AppFontSize.medium.value,
+        color: AppColors.warmGray,
+      ),
+    ),
+    false: Wrap(
       spacing: AppSpacing.small.value,
       runSpacing: AppSpacing.small.value,
       children: [
-        _authorLabel(authors.first, onSelected: onAuthorSelected),
-        if (authors.length > 1)
-          CustomTextButton(
+        _authorLabel(
+          authors.firstOrNull ?? const AuthorReference(authorId: '', name: ''),
+          onSelected: onAuthorSelected,
+        ),
+        <bool, Widget>{
+          true: CustomTextButton(
             model: CustomTextButtonModel(
               text: AppStrings.bookDetailShowAllAuthors,
               onPressed: () => AppBottomSheet.show<void>(
@@ -42,9 +42,10 @@ class BookDetailAuthors extends StatelessWidget {
                       label: author.name,
                       isChip: author.authorId.isNotEmpty,
                       textColor: AppColors.warmGray,
-                      onSelected: author.authorId.isEmpty
-                          ? null
-                          : () => onAuthorSelected(author),
+                      onSelected: <bool, VoidCallback?>{
+                        true: null,
+                        false: () => onAuthorSelected(author),
+                      }[author.authorId.isEmpty],
                     ),
                 ],
               ),
@@ -53,25 +54,24 @@ class BookDetailAuthors extends StatelessWidget {
               isCompact: true,
             ),
           ),
+          false: const SizedBox.shrink(),
+        }[authors.length > 1]!,
       ],
-    );
-  }
+    ),
+  }[authors.isEmpty]!;
 
   Widget _authorLabel(
     AuthorReference author, {
     required ValueChanged<AuthorReference> onSelected,
-  }) {
-    if (author.authorId.isEmpty) {
-      return CustomText(
-        model: CustomTextModel(
-          text: author.name,
-          fontSize: AppFontSize.medium.value,
-          color: AppColors.warmGray,
-        ),
-      );
-    }
-
-    return CustomChip(
+  }) => <bool, Widget>{
+    true: CustomText(
+      model: CustomTextModel(
+        text: author.name,
+        fontSize: AppFontSize.medium.value,
+        color: AppColors.warmGray,
+      ),
+    ),
+    false: CustomChip(
       label: author.name,
       backgroundColor: AppColors.mustardGold.withValues(
         alpha: AppOpacity.light.value,
@@ -79,6 +79,6 @@ class BookDetailAuthors extends StatelessWidget {
       textColor: AppColors.mustardGold,
       borderColor: AppColors.mustardGold,
       onTap: () => onSelected(author),
-    );
-  }
+    ),
+  }[author.authorId.isEmpty]!;
 }

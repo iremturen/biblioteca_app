@@ -60,22 +60,20 @@ class ExplorePage extends StatelessWidget {
           Expanded(
             child: BlocBuilder<ExploreCubit, ExploreState>(
               builder: (context, state) {
-                if (state.searchQuery.isNotEmpty) {
-                  return ExploreSearchResults(
+                return <bool, Widget>{
+                  true: ExploreSearchResults(
                     key: ValueKey(state.searchQuery),
                     state: state,
                     onRetry: context.read<ExploreCubit>().retrySearch,
-                    onLoadMore: context
-                        .read<ExploreCubit>()
-                        .loadNextSearchPage,
+                    onLoadMore: context.read<ExploreCubit>().loadNextSearchPage,
                     onBookSelected: context.openBookDetail,
-                  );
-                }
-                return ExploreDiscoveryContent(
-                  onCategorySelected: context.openExploreCategory,
-                  onBookSelected: context.openBookDetail,
-                  onAuthorSelected: context.openAuthorDetail,
-                );
+                  ),
+                  false: ExploreDiscoveryContent(
+                    onCategorySelected: context.openExploreCategory,
+                    onBookSelected: context.openBookDetail,
+                    onAuthorSelected: context.openAuthorDetail,
+                  ),
+                }[state.searchQuery.isNotEmpty]!;
               },
             ),
           ),

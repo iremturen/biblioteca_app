@@ -14,20 +14,6 @@ class BookDetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final summary = state.summary;
-    final detail = state.detail;
-    final authorNames = summary?.authorNames ?? const <String>[];
-    final authorKeys = detail?.authorKeys.isNotEmpty == true
-        ? detail!.authorKeys
-        : summary?.authorKeys ?? const <String>[];
-    final authors = [
-      for (var index = 0; index < authorNames.length; index++)
-        AuthorReference(
-          authorId: index < authorKeys.length ? authorKeys[index] : '',
-          name: authorNames[index],
-        ),
-    ];
-
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.large.value,
@@ -41,58 +27,61 @@ class BookDetailContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           BookDetailHeader(
-            title: detail?.title.isNotEmpty == true
-                ? detail!.title
-                : summary?.title ?? AppStrings.exploreUntitledBook,
-            authors: authors,
+            title: state.displayTitle,
+            authors: state.authors,
             onAuthorSelected: onAuthorSelected,
-            coverUrl: detail?.coverUrl ?? summary?.coverUrl,
-            firstPublishDate:
-                detail?.firstPublishDate ??
-                summary?.firstPublishYear?.toString(),
+            coverUrl: state.coverUrl,
+            firstPublishDate: state.publishDate,
           ),
-          if (summary != null || detail != null)
-            BookDetailLibraryButton(summary: summary, detail: detail),
-          if (state.status == BookDetailStatus.loading)
-            Center(
-              child: CustomLoading(
-                model: CustomLoadingModel(
-                  size: AppLoadingSize.small.value,
-                  color: AppColors.primary,
-                ),
+          ...<bool, List<Widget>>{
+            true: [
+              BookDetailLibraryButton(
+                book:
+                    state.libraryBook ??
+                    const BookSummary(workId: '', title: '', authorNames: []),
               ),
-            ),
-          if (state.status == BookDetailStatus.failure)
-            StatusMessage(
-              message: state.errorMessage ?? AppStrings.bookDetailFailed,
-              onRetry: onRetry,
-            ),
-
-          if (state.status == BookDetailStatus.success) ...[
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.large.value,
-              children: [
-                BookDetailSection(
-                  title: AppStrings.bookDetailAbout,
-                  child: ExpandableText(
-                    text:
-                        detail?.description ??
-                        AppStrings.bookDetailNoDescription,
-                    maxLines: AppSizes.expandableTextPreviewMaxLines,
-                    expanded: state.isDescriptionExpanded,
-                    onExpandedChanged: (_) =>
-                        context.read<BookDetailCubit>().toggleDescription(),
+            ],
+            false: const [],
+          }[state.hasLibraryBook]!,
+          ...<BookDetailSectionsView, List<Widget>>{
+            BookDetailSectionsView.loading: [
+              Center(
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.small.value,
+                    color: AppColors.primary,
                   ),
                 ),
-                BookDetailSubjects(subjects: detail?.subjects ?? const []),
-                MoreBooksByAuthorButton(
-                  authors: authors,
-                  onAuthorSelected: onAuthorSelected,
-                ),
-              ],
-            ),
-          ],
+              ),
+            ],
+            BookDetailSectionsView.failure: [
+              StatusMessage(message: state.failureText, onRetry: onRetry),
+            ],
+            BookDetailSectionsView.success: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.large.value,
+                children: [
+                  BookDetailSection(
+                    title: AppStrings.bookDetailAbout,
+                    child: ExpandableText(
+                      text: state.description,
+                      maxLines: AppSizes.expandableTextPreviewMaxLines,
+                      expanded: state.isDescriptionExpanded,
+                      onExpandedChanged: (_) =>
+                          context.read<BookDetailCubit>().toggleDescription(),
+                    ),
+                  ),
+                  BookDetailSubjects(subjects: state.subjects),
+                  MoreBooksByAuthorButton(
+                    authors: state.authors,
+                    onAuthorSelected: onAuthorSelected,
+                  ),
+                ],
+              ),
+            ],
+            BookDetailSectionsView.empty: const [],
+          }[state.sectionsView]!,
         ],
       ),
     );

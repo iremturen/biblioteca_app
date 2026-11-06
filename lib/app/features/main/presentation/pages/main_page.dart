@@ -19,55 +19,39 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = MainNavItems.items;
-
     return BlocBuilder<MainNavigationCubit, int>(
       builder: (context, currentIndex) {
-        return BlocListener<MainNavigationCubit, int>(
-          listener: (context, index) {
-            if (index == 2 || index == 3) {
-              final libraryCubit = context.read<LibraryCubit>();
-              if (libraryCubit.state.status == LibraryLoadStatus.initial ||
-                  libraryCubit.state.status == LibraryLoadStatus.failure) {
-                libraryCubit.load();
-              }
-            }
-          },
-          child: Scaffold(
-            //notum:
-            //color: AppColors.background,
-            resizeToAvoidBottomInset: true,
-            floatingActionButton: CustomBottomNavBar(
-              model: CustomBottomNavBarModel(
-                items: items,
-                currentIndex: currentIndex,
-                onTap: context.read<MainNavigationCubit>().selectTab,
+        final navigationCubit = context.read<MainNavigationCubit>();
+        final libraryCubit = context.read<LibraryCubit>();
+        return Scaffold(
+          resizeToAvoidBottomInset: true,
+          floatingActionButton: CustomBottomNavBar(
+            model: CustomBottomNavBarModel(
+              items: MainNavItems.items,
+              currentIndex: currentIndex,
+              onTap: (index) =>
+                  navigationCubit.selectTab(index, libraryCubit: libraryCubit),
+            ),
+          ),
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              IndexedStack(
+                index: currentIndex,
+                children: [
+                  HomePage(
+                    onSeeAllReading: () =>
+                        navigationCubit.showReadingShelf(libraryCubit),
+                  ),
+                  const ExplorePage(),
+                  const LibraryPage(),
+                  const ReviewPage(),
+                  ProfilePage(onSettings: onSettings),
+                ],
               ),
-            ),
-            floatingActionButtonLocation:
-                FloatingActionButtonLocation.centerDocked,
-            body: Stack(
-              fit: StackFit.expand,
-              children: [
-                IndexedStack(
-                  index: currentIndex,
-                  children: [
-                    HomePage(
-                      onSeeAllReading: () {
-                        context.read<LibraryCubit>().selectFilter(
-                          LibraryFilter.reading,
-                        );
-                        context.read<MainNavigationCubit>().selectTab(2);
-                      },
-                    ),
-                    const ExplorePage(),
-                    const LibraryPage(),
-                    const ReviewPage(),
-                    ProfilePage(onSettings: onSettings),
-                  ],
-                ),
-              ],
-            ),
+            ],
           ),
         );
       },

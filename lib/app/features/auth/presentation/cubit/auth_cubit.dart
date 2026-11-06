@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/models/app_snack_bar_notice.dart';
@@ -81,6 +81,50 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
   void toggleConfirmPasswordVisibility() {
     emit(state.copyWith(confirmPasswordVisible: !state.confirmPasswordVisible));
   }
+
+  ({bool visible, IconData icon, VoidCallback toggle})
+  passwordFieldPresentation({required bool isConfirm}) => isConfirm
+      ? (
+          visible: state.confirmPasswordVisible,
+          icon: state.confirmPasswordVisible
+              ? CupertinoIcons.eye_slash
+              : CupertinoIcons.eye,
+          toggle: toggleConfirmPasswordVisibility,
+        )
+      : (
+          visible: state.passwordVisible,
+          icon: state.passwordVisible
+              ? CupertinoIcons.eye_slash
+              : CupertinoIcons.eye,
+          toggle: togglePasswordVisibility,
+        );
+
+  void submitSignIn() {
+    if (!signInFormKey.currentState!.validate()) return;
+    signIn(
+      email: signInEmailController.text.trim(),
+      password: signInPasswordController.text,
+    );
+  }
+
+  void submitSignUp() {
+    if (!signUpFormKey.currentState!.validate()) return;
+    signUp(
+      firstName: signUpFirstNameController.text,
+      lastName: signUpLastNameController.text,
+      username: signUpUsernameController.text,
+      email: signUpEmailController.text,
+      password: signUpPasswordController.text,
+    );
+  }
+
+  void submitPasswordReset() {
+    if (!forgotPasswordFormKey.currentState!.validate()) return;
+    sendPasswordResetEmail(forgotPasswordEmailController.text.trim());
+  }
+
+  VoidCallback? get sendVerificationEmailAction =>
+      state.isLoading ? null : sendVerificationEmail;
 
   Future<void> signIn({required String email, required String password}) async {
     if (state.isLoading) return;
@@ -189,6 +233,14 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
 
   Future<void> signOut() async {
     await _authRepository.signOut();
+  }
+
+  Future<void> signOutAndReturn({
+    required bool Function() isMounted,
+    required VoidCallback onReturn,
+  }) async {
+    await signOut();
+    if (isMounted()) onReturn();
   }
 
   void _setStatus(AuthStatus status) {

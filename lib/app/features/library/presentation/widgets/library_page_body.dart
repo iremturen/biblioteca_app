@@ -21,18 +21,14 @@ class LibraryPageBody extends StatelessWidget {
   final ValueChanged<({LibraryBook book, String note})> onNoteSelected;
 
   @override
-  Widget build(BuildContext context) {
-    if (state.status == LibraryLoadStatus.failure && state.books.isEmpty) {
-      return SafeArea(
-        child: StatusMessage(
-          message: state.errorMessage ?? AppStrings.libraryLoadFailed,
-          onRetry: () => onRetry(),
-        ),
-      );
-    }
-
-    final errorMessage = reviewStatus.errorMessage ?? state.errorMessage;
-    return SafeArea(
+  Widget build(BuildContext context) => <LibraryPageView, Widget>{
+    LibraryPageView.failure: SafeArea(
+      child: StatusMessage(
+        message: state.errorMessage ?? AppStrings.libraryLoadFailed,
+        onRetry: () => onRetry(),
+      ),
+    ),
+    LibraryPageView.content: SafeArea(
       top: false,
       bottom: false,
       child: RefreshIndicator(
@@ -58,33 +54,48 @@ class LibraryPageBody extends StatelessWidget {
                       onFilterSelected: onFilterSelected,
                       onSearchChanged: onSearchChanged,
                     ),
-                    if ((state.status == LibraryLoadStatus.loading ||
-                            state.isMutating) &&
-                        state.books.isNotEmpty)
-                      const LinearProgressIndicator(
-                        color: AppColors.primary,
-                        backgroundColor: AppColors.softSage,
-                      ),
-                    if (errorMessage != null && state.books.isNotEmpty)
-                      CustomText(
-                        model: CustomTextModel(
-                          text: errorMessage,
-                          fontSize: AppFontSize.small.value,
-                          color: AppColors.terracotta,
+                    ...<bool, List<Widget>>{
+                      true: const [
+                        LinearProgressIndicator(
+                          color: AppColors.primary,
+                          backgroundColor: AppColors.softSage,
                         ),
-                      ),
-                    if (state.status == LibraryLoadStatus.failure &&
-                        state.books.isNotEmpty)
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: CustomTextButton(
-                          model: CustomTextButtonModel(
-                            text: AppStrings.profileRetry,
-                            onPressed: onRetry,
-                            icon: Icons.refresh_rounded,
+                      ],
+                      false: const [],
+                    }[state.showStatusProgress]!,
+                    ...<bool, List<Widget>>{
+                      true: [
+                        CustomText(
+                          model: CustomTextModel(
+                            text:
+                                state.errorMessageWithReview(
+                                  reviewStatus.errorMessage,
+                                ) ??
+                                '',
+                            fontSize: AppFontSize.small.value,
+                            color: AppColors.terracotta,
                           ),
                         ),
-                      ),
+                      ],
+                      false: const [],
+                    }[state.errorMessageWithReview(reviewStatus.errorMessage) !=
+                            null &&
+                        state.books.isNotEmpty]!,
+                    ...<bool, List<Widget>>{
+                      true: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: CustomTextButton(
+                            model: CustomTextButtonModel(
+                              text: AppStrings.profileRetry,
+                              onPressed: onRetry,
+                              icon: Icons.refresh_rounded,
+                            ),
+                          ),
+                        ),
+                      ],
+                      false: const [],
+                    }[state.showFailureRetry]!,
                   ],
                 ),
               ),
@@ -95,17 +106,21 @@ class LibraryPageBody extends StatelessWidget {
               onNoteSelected: onNoteSelected,
               isReviewSaving: reviewStatus.isSaving,
             ),
-            if (state.filteredBooks.isEmpty)
-              SliverToBoxAdapter(
-                child: SizedBox(
-                  height:
-                      AppSizes.navBarContentClearance +
-                      MediaQuery.viewPaddingOf(context).bottom,
+            ...<bool, List<Widget>>{
+              true: [
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height:
+                        AppSizes.navBarContentClearance +
+                        MediaQuery.viewPaddingOf(context).bottom,
+                  ),
                 ),
-              ),
+              ],
+              false: const [],
+            }[state.showBottomClearance]!,
           ],
         ),
       ),
-    );
-  }
+    ),
+  }[state.pageView]!;
 }

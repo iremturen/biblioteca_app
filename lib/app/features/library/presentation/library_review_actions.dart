@@ -19,11 +19,7 @@ class LibraryReviewActions {
   Future<void> saveNote(String workId, String note) async {
     final saved = await reviewCubit.saveNote(workId, note);
     if (saved && !libraryCubit.isClosed) {
-      final normalizedNote = note.trim();
-      libraryCubit.updateBookNote(
-        workId,
-        normalizedNote.isEmpty ? null : normalizedNote,
-      );
+      libraryCubit.updateBookNote(workId, note);
     }
   }
 }

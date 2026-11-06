@@ -13,30 +13,25 @@ class AuthorDetailBody extends StatelessWidget {
             width: DeviceSize.contentWidth(context),
             child: BlocBuilder<AuthorDetailCubit, AuthorDetailState>(
               builder: (context, state) {
-                if (state.author == null &&
-                    state.status == AuthorDetailStatus.loading) {
-                  return Center(
+                return <AuthorDetailView, Widget>{
+                  AuthorDetailView.loading: Center(
                     child: CustomLoading(
                       model: CustomLoadingModel(
                         size: AppLoadingSize.large.value,
                         color: AppColors.primary,
                       ),
                     ),
-                  );
-                }
-                if (state.author == null &&
-                    state.status == AuthorDetailStatus.failure) {
-                  return StatusMessage(
+                  ),
+                  AuthorDetailView.failure: StatusMessage(
                     message:
                         state.errorMessage ?? AppStrings.authorDetailFailed,
-                    onRetry: () =>
-                        context.read<AuthorDetailCubit>().retryAuthor(),
-                  );
-                }
-                return AuthorDetailContent(
-                  state: state,
-                  scrollController: cubit.scrollController,
-                );
+                    onRetry: cubit.retryAuthor,
+                  ),
+                  AuthorDetailView.content: AuthorDetailContent(
+                    state: state,
+                    scrollController: cubit.scrollController,
+                  ),
+                }[state.view]!;
               },
             ),
           ),
@@ -44,19 +39,7 @@ class AuthorDetailBody extends StatelessWidget {
         Positioned(
           right: AppSpacing.large.value,
           bottom: AppSpacing.large.value,
-          child: ScrollToTopButton(
-            onPressed: () {
-              final scrollController = cubit.scrollController;
-              if (!scrollController.hasClients) return;
-              scrollController.animateTo(
-                0,
-                duration: const Duration(
-                  milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
-                ),
-                curve: Curves.easeOutCubic,
-              );
-            },
-          ),
+          child: ScrollToTopButton(onPressed: cubit.scrollToTop),
         ),
       ],
     );

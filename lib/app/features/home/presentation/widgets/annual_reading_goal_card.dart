@@ -14,8 +14,7 @@ class AnnualReadingGoalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final safeGoal = goal > 0 ? goal : 1;
-    final hasReachedGoal = booksCompleted >= safeGoal;
+    final goalValues = (goal: goal, booksCompleted: booksCompleted);
 
     return CustomContainer(
       model: CustomContainerModel(
@@ -34,9 +33,7 @@ class AnnualReadingGoalCard extends StatelessWidget {
                 '{year}',
                 '$year',
               ),
-              subtitle: hasReachedGoal
-                  ? AppStrings.homeReadingGoalReached
-                  : AppStrings.homeReadingGoalHeadline,
+              subtitle: goalValues.cardSubtitle,
               alignment: TextAlign.start,
               titleFontSize: AppFontSize.medium.value,
               subtitleFontSize: AppFontSize.large.value,

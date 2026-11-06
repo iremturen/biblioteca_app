@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/result.dart';
@@ -34,6 +35,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   final AuthRepository? authRepository;
   final ProfileRepository? profileRepository;
 
+  VoidCallback? get continueAction => state.canContinue ? getStarted : null;
+
   Future<void> checkOnboardingStatus() async {
     emit(
       OnboardingLoading(
@@ -56,7 +59,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
         emit(
           OnboardingRequired(
             annualReadingGoal: _readingGoalPreferences.annualReadingGoal,
-            annualReadingGoalInput: '${_readingGoalPreferences.annualReadingGoal}',
+            annualReadingGoalInput:
+                '${_readingGoalPreferences.annualReadingGoal}',
           ),
         );
       }
