@@ -106,8 +106,8 @@ Future<void> setupDependencies() async {
     ),
   );
   // Ekranlarda kullanılacak Cubit'leri kaydet.
-  getIt.registerFactory<ProfileCubit>(
-    () => ProfileCubit(
+  getIt.registerSingleton<ProfileCubit>(
+    ProfileCubit(
       getIt<ProfileRepository>(),
       getIt<ReadingGoalPreferencesService>(),
       userId: getIt<AuthRepository>().currentUser?.id,

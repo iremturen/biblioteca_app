@@ -23,6 +23,7 @@ import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';
+import '../features/profile/presentation/pages/edit_profile_page.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/settings_presentation_imports.dart';
 import '../features/auth/presentation/pages/welcome_page.dart';
@@ -74,7 +75,7 @@ abstract final class AppRouter {
             providers: [
               BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
               BlocProvider(create: (_) => getIt<ExploreCubit>()..load()),
-              BlocProvider(create: (_) => getIt<ProfileCubit>()),
+              BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
             ],
             child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
           );
@@ -136,10 +137,24 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.settings,
-        builder: (context, state) => BlocProvider(
-          create: (_) => getIt<SettingsCubit>(),
-          child: SettingsPage(onSignedOut: () => context.go(AppRoutes.welcome)),
-        ),
+        builder: (context, state) {
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<SettingsCubit>()),
+              BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+            ],
+            child: SettingsPage(onSignedOut: () => context.go(AppRoutes.welcome)),
+          );
+        },
+        routes: [
+          GoRoute(
+            path: 'edit-profile',
+            builder: (context, state) => BlocProvider<ProfileCubit>.value(
+              value: getIt<ProfileCubit>(),
+              child: const EditProfilePage(),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.onboarding,

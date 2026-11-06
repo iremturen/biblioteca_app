@@ -160,6 +160,7 @@ abstract final class AppStrings {
   static const settingsDeletePasswordRequired =
       'Enter your password to delete your account.';
   static const settingsCancel = 'Cancel';
+  static const settingsEditProfile = 'Edit Profile';
 
   static const onboardingTitleBrand = 'Biblioteca';
   static const onboardingTitleSuffix = ' welcomes you';

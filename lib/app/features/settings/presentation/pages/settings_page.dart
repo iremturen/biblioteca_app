@@ -80,101 +80,151 @@ class SettingsPage extends StatelessWidget {
         ),
       );
       if (!context.mounted || password == null) return;
-      if (password.isEmpty) {
-        AppSnackBar.show(
-          context,
-          host: context.read<SettingsCubit>(),
-          message: AppStrings.settingsDeletePasswordRequired,
-          type: AppSnackBarType.error,
-        );
-        return;
-      }
       await cubit.deleteAccount(password: password);
     } finally {
       passwordController.dispose();
     }
   }
 
+  Future<void> _editAnnualReadingGoal(BuildContext context) async {
+    final profileCubit = context.read<ProfileCubit>();
+    profileCubit.beginAnnualGoalEdit();
+    final goal = await ReadingGoalDialog.show(context, cubit: profileCubit);
+    if (goal == null || !context.mounted) return;
+    await profileCubit.saveAnnualReadingGoal(goal: goal);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return BlocListener<SettingsCubit, SettingsState>(
-      listener: (context, state) {
-        if (state.status == SettingsStatus.signedOut) {
-          onSignedOut();
-        } else if (state.status == SettingsStatus.failure) {
-          AppSnackBar.show(
-            context,
-            host: context.read<SettingsCubit>(),
-            message: state.errorMessage ?? '',
-            type: AppSnackBarType.error,
-          );
-        }
-      },
-      child: CustomScaffold(
-        appBar: const CustomAppBar(
-          model: CustomAppBarModel(
-            title: AppStrings.settingsTitle,
-            centerTitle: true,
-            showBackButton: true,
-            showDivider: true,
-          ),
+      listenWhen: (_, state) => state.isSignedOut,
+      listener: (_, _) => onSignedOut(),
+      child: BlocListener<SettingsCubit, SettingsState>(
+        listenWhen: (_, state) => state.isFailure,
+        listener: (context, state) => AppSnackBar.show(
+          context,
+          host: context.read<SettingsCubit>(),
+          message: state.errorMessage ?? '',
+          type: AppSnackBarType.error,
         ),
-        body: SingleChildScrollView(
-          padding: EdgeInsets.all(AppSpacing.medium.value),
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: SizedBox(
-              width: DeviceSize.contentWidth(context),
-              child: Column(
-                spacing: AppSpacing.large.value,
-                children: [
-                  CustomProfileCard(
-                    model: CustomProfileCardModel(
-                      items: [
-                        CustomProfileCardItemModel(
-                          icon: CupertinoIcons.question_circle,
-                          title: AppStrings.settingsHelpCenter,
-                          onTap: () {},
-                        ),
-                        CustomProfileCardItemModel(
-                          icon: CupertinoIcons.doc_text,
-                          title: AppStrings.settingsTerms,
-                          onTap: () {},
-                        ),
-                        CustomProfileCardItemModel(
-                          icon: CupertinoIcons.mail,
-                          title: AppStrings.settingsContact,
-                          onTap: () {},
-                        ),
-                      ],
-                    ),
-                  ),
-                  CustomProfileCard(
-                    model: CustomProfileCardModel(
-                      items: [
-                        CustomProfileCardItemModel(
-                          icon: CupertinoIcons.square_arrow_right,
-                          title: AppStrings.settingsSignOut,
-                          iconColor: colorScheme.error,
-                          showChevron: false,
-                          onTap: () => context.read<SettingsCubit>().signOut(),
-                        ),
-                        CustomProfileCardItemModel(
-                          icon: CupertinoIcons.trash,
-                          title: AppStrings.settingsDeleteAccount,
-                          iconColor: colorScheme.error,
-                          showChevron: false,
-                          onTap: () => _confirmDelete(context),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+        child: CustomScaffold(
+          appBar: const CustomAppBar(
+            model: CustomAppBarModel(
+              title: AppStrings.settingsTitle,
+              centerTitle: true,
+              showBackButton: true,
+              showDivider: true,
             ),
           ),
+          body: BlocBuilder<ProfileCubit, ProfileState>(
+            builder: (context, profileState) {
+              return SingleChildScrollView(
+                  padding: EdgeInsets.all(AppSpacing.medium.value),
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: SizedBox(
+                      width: DeviceSize.contentWidth(context),
+                      child: Column(
+                        spacing: AppSpacing.large.value,
+                        children: [
+                          CustomProfileCard(
+                            model: CustomProfileCardModel(
+                              items: [
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.pencil,
+                                  title: AppStrings.settingsEditProfile,
+                                  iconColor: AppColors.primary,
+                                  onTap: () =>
+                                      context.push(AppRoutes.editProfile),
+                                ),
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.book,
+                                  title: AppStrings
+                                      .profileAnnualReadingGoalValue
+                                      .replaceAll(
+                                        '{count}',
+                                        '${profileState.annualReadingGoal}',
+                                      ),
+                                  iconColor: AppColors.primary,
+                                  onTap: () =>
+                                      _editAnnualReadingGoal(context),
+                                ),
+                              ],
+                            ),
+                          ),
+                          CustomProfileCard(
+                            model: CustomProfileCardModel(
+                              items: [
+                                CustomProfileCardItemModel(
+                                  icon: profileState.emailVerified
+                                      ? CupertinoIcons.checkmark_seal
+                                      : CupertinoIcons.exclamationmark_circle,
+                                  title: profileState.emailVerified
+                                      ? AppStrings.profileEmailVerified
+                                      : AppStrings.profileEmailNotVerified,
+                                  iconColor: AppColors.mustardGold,
+                                  showChevron: false,
+                                ),
+                                if (profileState.memberSince != null)
+                                  CustomProfileCardItemModel(
+                                    icon: CupertinoIcons.calendar,
+                                    title:
+                                        '${AppStrings.profileMemberSince}: ${formatDate(profileState.memberSince!)}',
+                                    iconColor: AppColors.mustardGold,
+                                    showChevron: false,
+                                  ),
+                              ],
+                            ),
+                          ),
+                          CustomProfileCard(
+                            model: CustomProfileCardModel(
+                              items: [
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.question_circle,
+                                  title: AppStrings.settingsHelpCenter,
+                                  onTap: () {},
+                                ),
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.doc_text,
+                                  title: AppStrings.settingsTerms,
+                                  onTap: () {},
+                                ),
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.mail,
+                                  title: AppStrings.settingsContact,
+                                  onTap: () {},
+                                ),
+                              ],
+                            ),
+                          ),
+                          CustomProfileCard(
+                            model: CustomProfileCardModel(
+                              items: [
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.square_arrow_right,
+                                  title: AppStrings.settingsSignOut,
+                                  iconColor: Theme.of(context).colorScheme.error,
+                                  showChevron: false,
+                                  onTap: () =>
+                                      context.read<SettingsCubit>().signOut(),
+                                ),
+                                CustomProfileCardItemModel(
+                                  icon: CupertinoIcons.trash,
+                                  title: AppStrings.settingsDeleteAccount,
+                                  iconColor: Theme.of(context).colorScheme.error,
+                                  showChevron: false,
+                                  onTap: () => _confirmDelete(context),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
         ),
       ),
     );
