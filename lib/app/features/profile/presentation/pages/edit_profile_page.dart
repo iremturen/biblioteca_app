@@ -30,11 +30,13 @@ class EditProfilePage extends StatelessWidget {
         form.formFirstName.trim() == form.firstName &&
         form.formLastName.trim() == form.lastName &&
         form.formUsername.trim() == form.username &&
+        form.formBio.trim() == form.bio &&
         form.hasDisplayName;
     await cubit.saveProfile(
       firstName: form.formFirstName,
       lastName: form.formLastName,
       username: form.formUsername,
+      bio: form.formBio,
     );
     if (!context.mounted) return;
     if (cubit.state.status == ProfileStatus.failure &&
@@ -59,6 +61,7 @@ class EditProfilePage extends StatelessWidget {
           previous.firstName != current.firstName ||
           previous.lastName != current.lastName ||
           previous.username != current.username ||
+          previous.bio != current.bio ||
           previous.email != current.email,
       listener: (context, state) {
         final cubit = context.read<ProfileCubit>();
@@ -136,11 +139,13 @@ class EditProfilePage extends StatelessWidget {
                     firstName: state.formFirstName,
                     lastName: state.formLastName,
                     username: state.formUsername,
+                    bio: state.formBio,
                     email: state.email,
                     revision: state.formRevision,
                     onFirstNameChanged: cubit.updateFirstName,
                     onLastNameChanged: cubit.updateLastName,
                     onUsernameChanged: cubit.updateUsername,
+                    onBioChanged: cubit.updateBio,
                     onSave: () => _save(context),
                     isSaving: state.isSaving,
                     isUploadingPhoto: state.isUploadingPhoto,

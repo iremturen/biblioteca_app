@@ -179,7 +179,10 @@ Future<void> setupDependencies() async {
     () => BookDetailRepositoryImpl(getIt<BookDetailDataSource>()),
   );
   getIt.registerFactory<BookDetailCubit>(
-    () => BookDetailCubit(getIt<BookDetailRepository>()),
+    () => BookDetailCubit(
+      getIt<BookDetailRepository>(),
+      getIt<ReviewRepository>(),
+    ),
   );
 
   // Yazar detayı veri katmanlarını kaydet.

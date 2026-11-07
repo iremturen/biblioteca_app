@@ -1,8 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/models/book_review.dart';
+import '../../domain/models/book_review_post.dart';
 import '../../domain/repositories/review_repository.dart';
 import 'review_state.dart';
 
@@ -13,6 +15,45 @@ class ReviewCubit extends Cubit<ReviewState> {
   ReviewCubit(this._repository) : super(const ReviewState());
 
   final ReviewRepository _repository;
+
+  Future<List<BookReviewPost>> loadBookReviews(String workId) async {
+    final result = await _repository.loadBookReviews(workId);
+    return switch (result) {
+      Success(value: final posts) => posts,
+      Error(failure: final failure) => throw Exception(
+        failure is UnknownFailure && failure.details != null
+            ? failure.details
+            : FailureMessage.of(failure),
+      ),
+    };
+  }
+
+  Future<List<BookReviewPost>> loadReviewFeed() async {
+    final result = await _repository.loadReviewFeed();
+    return switch (result) {
+      Success(value: final posts) => posts,
+      Error(failure: final failure) => throw Exception(
+        failure is UnknownFailure && failure.details != null
+            ? failure.details
+            : FailureMessage.of(failure),
+      ),
+    };
+  }
+
+  Future<List<BookReviewPost>> loadUserReviews(String username) async {
+    final result = await _repository.loadUserReviews(username);
+    return switch (result) {
+      Success(value: final posts) => posts,
+      Error(failure: final failure) => throw Exception(
+        failure is UnknownFailure && failure.details != null
+            ? failure.details
+            : FailureMessage.of(failure),
+      ),
+    };
+  }
+
+  Stream<List<BookReviewPost>> watchReviewFeed() =>
+      _repository.watchReviewFeed();
 
   void beginRating(int? rating) {
     emit(state.copyWith(selectedRating: rating ?? 0, errorMessage: null));
@@ -39,6 +80,25 @@ class ReviewCubit extends Cubit<ReviewState> {
 
   Future<bool> saveNote(String workId, String note) =>
       _saveReview(BookReview(workId: workId, note: note.trim()));
+
+  Future<bool> deleteReview(String workId) async {
+    emit(state.copyWith(isSaving: true, errorMessage: null));
+    final result = await _repository.deleteReview(workId);
+    if (isClosed) return false;
+    switch (result) {
+      case Success():
+        emit(state.copyWith(isSaving: false, errorMessage: null));
+        return true;
+      case Error(failure: final failure):
+        emit(
+          state.copyWith(
+            isSaving: false,
+            errorMessage: FailureMessage.of(failure),
+          ),
+        );
+        return false;
+    }
+  }
 
   Future<bool> _saveReview(BookReview review) async {
     emit(state.copyWith(isSaving: true, errorMessage: null));

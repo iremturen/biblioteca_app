@@ -21,6 +21,7 @@ class ProfileDataSource {
   static const _accountDeletionTimeout = Duration(seconds: 15);
   static const _minUsernameLength = 3;
   static const _maxUsernameLength = 30;
+  static const maxBioLength = 160;
 
   final FirebaseAuth _firebaseAuth;
   final FirebaseFirestore _firestore;
@@ -92,6 +93,7 @@ class ProfileDataSource {
     required String firstName,
     required String lastName,
     required String username,
+    String? bio,
   }) async {
     final user = _requireUser();
     final trimmedUsername = username.trim();
@@ -126,6 +128,7 @@ class ProfileDataSource {
         'username': usernameKey,
         'usernameLower': usernameKey,
         'usernameDisplay': trimmedUsername,
+        if (bio != null) 'bio': bio.trim(),
         if (!profileSnapshot.exists) 'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
@@ -266,6 +269,7 @@ class ProfileDataSource {
       username: username,
       email: user.email ?? '',
       hasDisplayName: username.isNotEmpty,
+      bio: (data['bio'] as String?)?.trim() ?? '',
       photoBytes: _decodePhoto(data['photoBase64']),
       emailVerified: user.emailVerified,
       memberSince: createdAt is Timestamp

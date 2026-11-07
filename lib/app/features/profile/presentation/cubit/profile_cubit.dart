@@ -70,9 +70,29 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
 
   final ProfileRepository _repository;
   final ReadingGoalPreferencesService _preferences;
-  final String? _userId;
+  String? _userId;
+  int _loadGeneration = 0;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  Future<void> reloadForUser(String? userId) async {
+    if (_userId == userId) return;
+    _userId = userId;
+    // Invalidate any request started for the previous signed-in account.
+    _loadGeneration++;
+    final cached = userId == null ? null : _repository.cachedProfile(userId);
+    final goal = _cachedGoal(_preferences, userId);
+    emit(
+      cached == null
+          ? ProfileState(
+              status: ProfileStatus.loading,
+              annualReadingGoal: goal,
+              annualGoalDraft: goal,
+            )
+          : ProfileState.fromProfile(cached),
+    );
+    await load();
+  }
 
   static ProfileState _initialState(
     ProfileRepository repository,
@@ -100,12 +120,14 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
   }
 
   Future<void> load() async {
+    final generation = ++_loadGeneration;
     final showingProfile = _hasProfile(state);
     if (!showingProfile) {
       emit(state.copyWith(status: ProfileStatus.loading, errorMessage: null));
     }
 
     final result = await _repository.loadProfile();
+    if (isClosed || generation != _loadGeneration) return;
     switch (result) {
       case Success(:final value):
         final goal =
@@ -113,9 +135,10 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
             ReadingGoalConstants.defaultAnnualBookGoal;
         emit(_profileState(value, fallbackAnnualReadingGoal: goal));
         await _rememberGoal(goal);
+        if (isClosed || generation != _loadGeneration) return;
         if (value.annualReadingGoal == null) {
           final saved = await _repository.updateAnnualReadingGoal(goal);
-          if (isClosed) return;
+          if (isClosed || generation != _loadGeneration) return;
           if (saved case Success(:final value)) {
             emit(_profileState(value, fallbackAnnualReadingGoal: goal));
           }
@@ -142,16 +165,19 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
     required String firstName,
     required String lastName,
     required String username,
+    required String bio,
   }) async {
     if (state.isSaving || state.isUploadingPhoto) return;
 
     final trimmedFirstName = firstName.trim();
     final trimmedLastName = lastName.trim();
     final trimmedUsername = username.trim();
+    final trimmedBio = bio.trim();
     final unchanged =
         trimmedFirstName == state.firstName &&
         trimmedLastName == state.lastName &&
         trimmedUsername == state.username &&
+        trimmedBio == state.bio &&
         state.hasDisplayName;
     if (unchanged) return;
 
@@ -161,6 +187,7 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
       firstName: trimmedFirstName,
       lastName: trimmedLastName,
       username: trimmedUsername,
+      bio: trimmedBio,
     );
     switch (result) {
       case Success(:final value):
@@ -184,12 +211,16 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
   void updateUsername(String value) =>
       emit(state.copyWith(formUsername: value, isFormDirty: true));
 
+  void updateBio(String value) =>
+      emit(state.copyWith(formBio: value, isFormDirty: true));
+
   void resetFormFromProfile() {
     emit(
       state.copyWith(
         formFirstName: state.firstName,
         formLastName: state.lastName,
         formUsername: state.username,
+        formBio: state.bio,
         isFormDirty: false,
         formRevision: state.formRevision + 1,
       ),
@@ -333,6 +364,7 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
         formFirstName: state.formFirstName,
         formLastName: state.formLastName,
         formUsername: state.formUsername,
+        formBio: state.formBio,
         isFormDirty: true,
         formRevision: state.formRevision,
         goalInput: goalInput,

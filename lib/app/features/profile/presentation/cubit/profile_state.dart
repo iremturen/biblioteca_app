@@ -29,6 +29,7 @@ abstract class ProfileState with _$ProfileState {
     @Default('') String firstName,
     @Default('') String lastName,
     @Default('') String username,
+    @Default('') String bio,
     @Default('') String email,
     @Default(false) bool hasDisplayName,
     Uint8List? photoBytes,
@@ -41,6 +42,7 @@ abstract class ProfileState with _$ProfileState {
     @Default('') String formFirstName,
     @Default('') String formLastName,
     @Default('') String formUsername,
+    @Default('') String formBio,
     @Default(false) bool isFormDirty,
     @Default(0) int formRevision,
     String? errorMessage,
@@ -61,6 +63,7 @@ abstract class ProfileState with _$ProfileState {
       firstName: profile.firstName,
       lastName: profile.lastName,
       username: profile.username,
+      bio: profile.bio,
       email: profile.email,
       hasDisplayName: profile.hasDisplayName,
       photoBytes: profile.photoBytes,
@@ -71,6 +74,7 @@ abstract class ProfileState with _$ProfileState {
       formFirstName: profile.firstName,
       formLastName: profile.lastName,
       formUsername: profile.username,
+      formBio: profile.bio,
       errorMessage: errorMessage,
     );
   }
@@ -78,6 +82,10 @@ abstract class ProfileState with _$ProfileState {
   bool get isSaving =>
       status == ProfileStatus.saving || status == ProfileStatus.savingGoal;
   bool get isUploadingPhoto => status == ProfileStatus.uploadingPhoto;
+
+  bool get hasBio => bio.isNotEmpty;
+
+  String get fullName => '$firstName $lastName'.trim();
 
   bool get isGoalInputValid {
     final value = int.tryParse(goalInput);

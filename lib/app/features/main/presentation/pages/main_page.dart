@@ -25,7 +25,7 @@ class MainPage extends StatelessWidget {
       builder: (context, currentIndex) {
         return BlocListener<MainNavigationCubit, int>(
           listener: (context, index) {
-            if (index == 2 || index == 3) {
+            if (index >= 2) {
               final libraryCubit = context.read<LibraryCubit>();
               if (libraryCubit.state.status == LibraryLoadStatus.initial ||
                   libraryCubit.state.status == LibraryLoadStatus.failure) {

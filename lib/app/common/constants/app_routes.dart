@@ -2,6 +2,8 @@ abstract final class AppRoutes {
   AppRoutes._();
 
   static const home = '/';
+  static const community = '/readers';
+  static const readerProfile = '/readers/:username';
   static const onboarding = '/onboarding';
   static const readingGoalSetup = '/reading-goal';
   static const welcome = '/welcome';

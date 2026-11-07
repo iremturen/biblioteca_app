@@ -45,6 +45,16 @@ abstract final class AppStrings {
   static const libraryNotePrivacy = 'Only you can see this note.';
   static const libraryNoteSave = 'Save note';
   static const reviewTitle = 'Reviews & Notes';
+  static const reviewSearchHint = 'Search books';
+  static const reviewSearchEmpty = 'No matching reviews.';
+  static const homeSocialFeedTitle = 'What readers are reading';
+  static const homeSocialFeedMore = 'See more';
+  static const reviewFeedEmpty = 'No reader reviews yet.';
+  static const communityTitle = 'What readers are reading';
+  static const communitySearchUsers = 'Search by username';
+  static const communityNoUsers = 'No readers found.';
+  static const communityReaders = 'Readers';
+  static const communityReviews = 'Reviews';
   static const reviewEmpty =
       'Books with your ratings or notes will appear here.';
   static const reviewEdit = 'Edit review';
@@ -63,6 +73,10 @@ abstract final class AppStrings {
   static const libraryAddToLibrary = 'Add to My Library';
   static const libraryInMyLibrary = 'In My Library';
   static const libraryRemoveBook = 'Remove from My Library';
+  static const profileDeleteReview = 'Delete review';
+  static const profileDeleteReviewTitle = 'Delete this review?';
+  static const profileDeleteReviewMessage =
+      'Your rating and review will be removed. The book will stay in your library.';
   static const libraryShelfWantToRead = 'Want to Read';
   static const libraryShelfReading = 'Reading';
   static const libraryShelfFinished = 'Finished';
@@ -101,6 +115,7 @@ abstract final class AppStrings {
   static const exploreSearchClear = 'Clear search';
 
   static const bookDetailAbout = 'About this book';
+  static const bookDetailReviews = 'Readers’ reviews';
   static const bookDetailSubjects = 'Subjects';
   static const bookDetailAuthors = 'Authors';
   static const bookDetailShowAllAuthors = 'View all';
@@ -125,6 +140,15 @@ abstract final class AppStrings {
   static const close = 'Close';
 
   static const profileTitle = 'Profile';
+  static const profileBio = 'Bio';
+  static const profileBioHint = 'Tell readers a little about yourself';
+  static const profileReviewCount = 'Reviews';
+  static const profileBookCount = 'Books';
+  static const profileGoalProgress = '{finished} / {goal} books read in {year}';
+  static const profileGoalReached = 'Goal reached: {finished} books in {year}';
+  static const profileLibrary = 'Library';
+  static const profileLibraryEmpty = 'No books in your library yet.';
+  static const profileReviewsEmpty = 'No reviews yet.';
   static const profileUsername = 'Username';
   static const profileUsernameHint = 'Your username';
   static const profileEmailLocked = 'Email address cannot be changed.';

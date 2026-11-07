@@ -36,7 +36,7 @@ abstract final class AppSizes {
   static const double navBarRefractionIndex = 1.015;
 
   static const double homeGoalTrackOpacity = 0.28;
-  static const int homeCurrentlyReadingBookLimit = 2;
+  static const int homeCurrentlyReadingBookLimit = 1;
 
   static const double bookCoverPlaceholderIconSize = 36;
 

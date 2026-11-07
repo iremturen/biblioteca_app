@@ -25,7 +25,9 @@ abstract class LibraryState with _$LibraryState {
     String? progressInputError,
   }) = _LibraryState;
 
-  List<LibraryBook> get _booksForSelectedFilter => switch (filter) {
+  List<LibraryBook> get _booksForSelectedFilter => booksFor(filter);
+
+  List<LibraryBook> booksFor(LibraryFilter filter) => switch (filter) {
     LibraryFilter.all => books,
     LibraryFilter.wantToRead =>
       books
@@ -66,6 +68,14 @@ abstract class LibraryState with _$LibraryState {
             book.finishedAt?.year == year,
       )
       .length;
+
+  List<LibraryBook> get reviewBooks => books
+      .where(
+        (book) => book.rating != null || (book.note ?? '').trim().isNotEmpty,
+      )
+      .toList(growable: false);
+
+  int get reviewCount => reviewBooks.length;
 
   int get readingCount =>
       books.where((book) => book.shelf == LibraryShelfStatus.reading).length;

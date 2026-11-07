@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,6 +22,9 @@ import '../features/author_detail/presentation/author_detail_presentation_import
 import '../common/domain/models/book_summary.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
+import '../features/library/presentation/cubit/library_cubit.dart';
+import '../features/home/presentation/home_presentation_imports.dart';
+import '../features/review/domain/models/reader_profile_preview.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';
 import '../features/profile/presentation/pages/edit_profile_page.dart';
@@ -71,13 +75,34 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) {
+          final profileCubit = getIt<ProfileCubit>();
+          profileCubit.reloadForUser(getIt<AuthRepository>().currentUser?.id);
           return MultiBlocProvider(
             providers: [
               BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
               BlocProvider(create: (_) => getIt<ExploreCubit>()..load()),
-              BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+              BlocProvider<ProfileCubit>.value(value: profileCubit),
             ],
             child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.community,
+        builder: (context, state) => const CommunityPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.readerProfile,
+        builder: (context, state) {
+          final profile = state.extra;
+          final routeUsername = state.pathParameters['username']?.toLowerCase();
+          if (profile is! ReaderProfilePreview ||
+              profile.username.toLowerCase() != routeUsername) {
+            return const CommunityPage();
+          }
+          return ReaderProfilePage(
+            key: ValueKey(profile.username.toLowerCase()),
+            profile: profile,
           );
         },
       ),
@@ -111,9 +136,36 @@ abstract final class AppRouter {
           final summary = state.extra is BookSummary
               ? state.extra! as BookSummary
               : null;
-          return BlocProvider(
-            create: (_) =>
-                getIt<BookDetailCubit>()..load(workId, summary: summary),
+          final ownBook = context
+              .read<LibraryCubit>()
+              .state
+              .books
+              .where((book) => book.book.workId == workId)
+              .firstOrNull;
+          final profile = getIt<ProfileCubit>().state;
+          final reviewBook =
+              summary ??
+              ownBook?.book ??
+              BookSummary(workId: workId, title: '', authorNames: const []);
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) {
+                  final cubit = getIt<BookDetailCubit>();
+                  cubit.load(workId, summary: summary);
+                  cubit.loadReviews(
+                    workId: workId,
+                    book: reviewBook,
+                    ownBook: ownBook,
+                    username: profile.username,
+                    displayName: profile.fullName,
+                    photoBytes: profile.photoBytes,
+                  );
+                  return cubit;
+                },
+              ),
+              BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+            ],
             child: BookDetailPage(workId: workId, summary: summary),
           );
         },
@@ -143,7 +195,9 @@ abstract final class AppRouter {
               BlocProvider(create: (_) => getIt<SettingsCubit>()),
               BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
             ],
-            child: SettingsPage(onSignedOut: () => context.go(AppRoutes.welcome)),
+            child: SettingsPage(
+              onSignedOut: () => context.go(AppRoutes.welcome),
+            ),
           );
         },
         routes: [

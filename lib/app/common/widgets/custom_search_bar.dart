@@ -49,6 +49,8 @@ class CustomSearchBar extends StatelessWidget {
           final cubit = context.read<CustomSearchBarCubit>();
           final inputStyle = _inputStyle(context);
           return AnimatedContainer(
+            width: double.infinity,
+            height: AppSpacing.extraLarge.value + AppSpacing.large.value,
             duration: const Duration(
               milliseconds: AppSizes.searchFocusAnimationMilliseconds,
             ),
@@ -123,6 +125,8 @@ class CustomSearchBar extends StatelessWidget {
                                 textStyle: inputStyle,
                                 onChanged: onChanged,
                                 decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: AppColors.background,
                                   isCollapsed: true,
                                   isDense: true,
                                   hintText: hintText,

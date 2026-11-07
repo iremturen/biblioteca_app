@@ -1,16 +1,31 @@
 part of '../review_presentation_imports.dart';
 
-class ReviewPage extends StatelessWidget {
+class ReviewPage extends StatefulWidget {
   const ReviewPage({super.key});
+
+  @override
+  State<ReviewPage> createState() => _ReviewPageState();
+}
+
+class _ReviewPageState extends State<ReviewPage> {
+  String _query = '';
 
   @override
   Widget build(BuildContext context) => BlocBuilder<LibraryCubit, LibraryState>(
     builder: (context, libraryState) => BlocBuilder<ReviewCubit, ReviewState>(
       builder: (context, reviewState) {
-        final books = libraryState.books
+        final allBooks = libraryState.books
             .where(
               (book) =>
                   book.rating != null || book.note?.trim().isNotEmpty == true,
+            )
+            .toList(growable: false);
+        final query = _query.trim().toLowerCase();
+        final books = allBooks
+            .where(
+              (book) =>
+                  query.isEmpty ||
+                  book.book.title.toLowerCase().contains(query),
             )
             .toList(growable: false);
         final errorMessage =
@@ -35,6 +50,20 @@ class ReviewPage extends StatelessWidget {
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        AppSpacing.large.value,
+                        AppSpacing.medium.value,
+                        AppSpacing.large.value,
+                        0,
+                      ),
+                      child: CustomSearchBar(
+                        hintText: AppStrings.reviewSearchHint,
+                        onChanged: (value) => setState(() => _query = value),
+                      ),
+                    ),
+                  ),
                   if (errorMessage != null && books.isNotEmpty)
                     SliverToBoxAdapter(
                       child: Padding(
@@ -77,10 +106,12 @@ class ReviewPage extends StatelessWidget {
                       ),
                     )
                   else if (books.isEmpty)
-                    const SliverFillRemaining(
+                    SliverFillRemaining(
                       hasScrollBody: false,
                       child: StatusMessage(
-                        message: AppStrings.reviewEmpty,
+                        message: query.isEmpty
+                            ? AppStrings.reviewEmpty
+                            : AppStrings.reviewSearchEmpty,
                         messageColor: AppColors.warmGray,
                       ),
                     )
@@ -104,11 +135,13 @@ class ReviewPage extends StatelessWidget {
                             isBusy:
                                 libraryState.isMutating || reviewState.isSaving,
                             onBookSelected: () =>
-                                _openBookDetail(context, book.book),
+                                context.openBookDetail(book.book),
                             onEditRating: () =>
                                 unawaited(_editRating(context, book)),
                             onEditNote: () =>
                                 unawaited(_editNote(context, book)),
+                            onDelete: () =>
+                                unawaited(_deleteReview(context, book)),
                           );
                         },
                       ),
@@ -157,7 +190,40 @@ class ReviewPage extends StatelessWidget {
     }
   }
 
-  void _openBookDetail(BuildContext context, BookSummary book) {
-    context.openBookDetail(book);
+  Future<void> _deleteReview(BuildContext context, LibraryBook book) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text(AppStrings.profileDeleteReviewTitle),
+        content: const Text(AppStrings.profileDeleteReviewMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text(AppStrings.settingsCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text(AppStrings.settingsDeleteAccountConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final deleted = await context.read<ReviewCubit>().deleteReview(
+      book.book.workId,
+    );
+    if (!context.mounted) return;
+    if (deleted) {
+      context.read<LibraryCubit>().clearBookReview(book.book.workId);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            context.read<ReviewCubit>().state.errorMessage ??
+                'Could not delete review.',
+          ),
+        ),
+      );
+    }
   }
 }

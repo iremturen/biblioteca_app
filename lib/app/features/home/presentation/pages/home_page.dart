@@ -60,6 +60,7 @@ class HomePage extends StatelessWidget {
                     state: libraryState,
                     onSeeAll: onSeeAllReading,
                   ),
+                  const HomeSocialFeedSection(),
                 ],
               ),
             );

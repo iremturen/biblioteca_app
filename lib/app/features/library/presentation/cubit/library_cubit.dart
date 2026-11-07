@@ -124,6 +124,16 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
+  Future<List<LibraryBook>> loadBooksForUsername(String username) async {
+    final result = await _repository.loadBooksForUsername(username);
+    return switch (result) {
+      Success(value: final books) => books,
+      Error(failure: final failure) => throw Exception(
+        FailureMessage.of(failure),
+      ),
+    };
+  }
+
   void selectFilter(LibraryFilter filter) {
     if (filter == state.filter) return;
     emit(state.copyWith(filter: filter));
@@ -293,6 +303,20 @@ class LibraryCubit extends Cubit<LibraryState> {
           for (final item in state.books)
             if (item.book.workId == workId)
               item.copyWith(note: note, clearNote: note == null)
+            else
+              item,
+        ],
+      ),
+    );
+  }
+
+  void clearBookReview(String workId) {
+    emit(
+      state.copyWith(
+        books: [
+          for (final item in state.books)
+            if (item.book.workId == workId)
+              item.copyWith(clearRating: true, clearNote: true)
             else
               item,
         ],

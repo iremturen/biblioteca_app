@@ -8,6 +8,7 @@ class ReviewBookCard extends StatelessWidget {
     required this.onBookSelected,
     required this.onEditNote,
     required this.onEditRating,
+    required this.onDelete,
   });
 
   final LibraryBook book;
@@ -15,6 +16,7 @@ class ReviewBookCard extends StatelessWidget {
   final VoidCallback onBookSelected;
   final VoidCallback onEditNote;
   final VoidCallback onEditRating;
+  final VoidCallback onDelete;
 
   static const double _menuWidth = AppSizes.reviewOptionsMenuWidth;
 
@@ -140,6 +142,11 @@ class ReviewBookCard extends StatelessWidget {
                     : AppStrings.libraryAddNote,
                 icon: CupertinoIcons.pencil,
                 onPressed: isBusy ? null : onEditNote,
+              ),
+              LiquidGlassMenuItem(
+                label: AppStrings.profileDeleteReview,
+                icon: CupertinoIcons.trash,
+                onPressed: isBusy ? null : onDelete,
               ),
             ],
             triggerBuilder: (context, controller) => IconButton(

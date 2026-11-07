@@ -28,11 +28,13 @@ class ProfileAvatar extends StatelessWidget {
     required this.photoBytes,
     required this.isUploading,
     required this.isSaving,
+    this.editable = true,
   });
 
   final Uint8List? photoBytes;
   final bool isUploading;
   final bool isSaving;
+  final bool editable;
 
   bool _canUseCamera(BuildContext context) {
     final platform = Theme.of(context).platform;
@@ -105,7 +107,9 @@ class ProfileAvatar extends StatelessWidget {
       button: true,
       label: AppStrings.profileChangePhoto,
       child: GestureDetector(
-        onTap: isUploading || isSaving ? null : () => _changePhoto(context),
+        onTap: editable && !isUploading && !isSaving
+            ? () => _changePhoto(context)
+            : null,
         child: SizedBox(
           width: AppSizes.profileAvatarSize,
           height: AppSizes.profileAvatarSize,
@@ -115,11 +119,12 @@ class ProfileAvatar extends StatelessWidget {
               Positioned.fill(child: _avatarImage(colorScheme, photoBytes)),
               if (isUploading)
                 const Positioned.fill(child: _AvatarUploadOverlay()),
-              const Positioned(
-                right: 0,
-                bottom: 0,
-                child: _AvatarCameraBadge(),
-              ),
+              if (editable)
+                const Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: _AvatarCameraBadge(),
+                ),
             ],
           ),
         ),

@@ -1,5 +1,7 @@
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/review/domain/models/book_review.dart';
+import 'package:biblioteca/app/features/review/domain/models/book_review_post.dart';
+import 'package:biblioteca/app/features/review/domain/models/book_review_post.dart';
 import 'package:biblioteca/app/features/review/domain/repositories/review_repository.dart';
 import 'package:biblioteca/app/features/review/presentation/cubit/review_cubit.dart';
 import 'package:biblioteca/app/features/review/presentation/widgets/book_rating_dialog.dart';
@@ -45,6 +47,25 @@ class _OpenRating extends StatelessWidget {
 }
 
 class _Repository implements ReviewRepository {
+  @override
+  Future<Result<List<BookReviewPost>>> loadReviewFeed() async =>
+      const Success(<BookReviewPost>[]);
+
+  @override
+  Future<Result<List<BookReviewPost>>> loadUserReviews(String username) async =>
+      const Success(<BookReviewPost>[]);
+
+  @override
+  Stream<List<BookReviewPost>> watchReviewFeed() => const Stream.empty();
+
+  @override
+  Future<Result<List<BookReviewPost>>> loadBookReviews(String workId) async =>
+      const Success(<BookReviewPost>[]);
+
+  @override
+  Future<Result<Unit>> deleteReview(String workId) async =>
+      const Success(Unit());
+
   @override
   Future<Result<Unit>> saveReview(BookReview review) async {
     return const Success(Unit());
