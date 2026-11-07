@@ -41,6 +41,8 @@ import '../features/review/data/repositories/review_repository_impl.dart';
 import '../features/review/domain/repositories/review_repository.dart';
 import '../features/review/presentation/cubit/review_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
+import '../features/home/presentation/cubit/community_cubit.dart';
+import '../features/review/domain/models/reader_profile_preview.dart';
 import '../features/profile/data/datasources/local/profile_local_data_source.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -122,7 +124,9 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<AuthCubit>(
     () => AuthCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
   );
-  getIt.registerFactory<MainNavigationCubit>(MainNavigationCubit.new);
+  getIt.registerFactory<MainNavigationCubit>(
+    () => MainNavigationCubit(getIt<LibraryCubit>()),
+  );
 
   // Explore için HTTP istemcisini ve veri katmanlarını kaydet.
   getIt.registerLazySingleton<Dio>(() {
@@ -225,6 +229,13 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<ReviewRepository>(
     () => ReviewRepositoryImpl(getIt<ReviewRemoteDataSource>()),
+  );
+  getIt.registerFactoryParam<CommunityCubit, ReaderProfilePreview?, void>(
+    (profile, _) => CommunityCubit(
+      getIt<ReviewRepository>(),
+      getIt<LibraryRepository>(),
+      profile,
+    ),
   );
   getIt.registerFactory<ReviewCubit>(
     () => ReviewCubit(getIt<ReviewRepository>()),

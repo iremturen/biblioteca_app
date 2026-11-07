@@ -20,7 +20,9 @@ import '../common/domain/models/book_summary.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
 import '../features/library/presentation/cubit/library_cubit.dart';
-import '../features/home/presentation/home_presentation_imports.dart';
+import '../features/home/presentation/cubit/community_cubit.dart';
+import '../features/home/presentation/pages/community_page.dart';
+import '../features/home/presentation/pages/reader_profile_page.dart';
 import '../features/review/domain/models/reader_profile_preview.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
 import '../features/profile/presentation/cubit/profile_cubit.dart';
@@ -83,7 +85,10 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.community,
-        builder: (context, state) => const CommunityPage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<CommunityCubit>(param1: null)..load(),
+          child: const CommunityPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.readerProfile,
@@ -92,11 +97,17 @@ abstract final class AppRouter {
           final routeUsername = state.pathParameters['username']?.toLowerCase();
           if (profile is! ReaderProfilePreview ||
               profile.username.toLowerCase() != routeUsername) {
-            return const CommunityPage();
+            return BlocProvider(
+              create: (_) => getIt<CommunityCubit>(param1: null)..load(),
+              child: const CommunityPage(),
+            );
           }
-          return ReaderProfilePage(
-            key: ValueKey(profile.username.toLowerCase()),
-            profile: profile,
+          return BlocProvider(
+            create: (_) =>
+                getIt<CommunityCubit>(param1: profile)..loadReaderProfile(),
+            child: ReaderProfilePage(
+              key: ValueKey(profile.username.toLowerCase()),
+            ),
           );
         },
       ),

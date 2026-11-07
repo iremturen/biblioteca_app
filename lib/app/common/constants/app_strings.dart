@@ -53,6 +53,7 @@ abstract final class AppStrings {
   static const communityTitle = 'What readers are reading';
   static const communitySearchUsers = 'Search by username';
   static const communityNoUsers = 'No readers found.';
+  static const communityLoadFailed = 'Could not load the community feed.';
   static const communityReaders = 'Readers';
   static const communityReviews = 'Reviews';
   static const reviewEmpty =

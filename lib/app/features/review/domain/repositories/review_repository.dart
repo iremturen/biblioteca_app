@@ -12,6 +12,11 @@ abstract class ReviewRepository {
 
   Future<Result<List<BookReviewPost>>> loadReviewFeed();
 
+  Future<Result<List<BookReviewPost>>> loadReviewFeedPage({
+    required int offset,
+    required int limit,
+  });
+
   Future<Result<List<BookReviewPost>>> loadUserReviews(String username);
 
   Stream<List<BookReviewPost>> watchReviewFeed();

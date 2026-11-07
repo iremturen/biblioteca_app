@@ -37,6 +37,14 @@ abstract final class AppSizes {
 
   static const double homeGoalTrackOpacity = 0.28;
   static const int homeCurrentlyReadingBookLimit = 1;
+  static const int homeSocialFeedVisiblePostCount = 3;
+  static const double homeSocialFeedCardWidth = 300;
+  static const int communityFeedPageSize = 20;
+  static const double communityLoadMoreThreshold = 500;
+  static const int homeSocialFeedTitleLineCount = 2;
+  static const int homeSocialFeedCardHorizontalInsetCount = 2;
+  static const int homeSocialFeedCardVerticalSpacingCount = 4;
+  static const int homeSocialFeedNoteVerticalInsetCount = 2;
 
   static const double bookCoverPlaceholderIconSize = 36;
 

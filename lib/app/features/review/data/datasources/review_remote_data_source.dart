@@ -10,7 +10,7 @@ import '../../domain/models/book_review_post.dart';
 
 /// Kitap değerlendirme işlemlerini Firestore üzerinden yürütür.
 class ReviewRemoteDataSource {
-  const ReviewRemoteDataSource(this._auth, this._firestore);
+  ReviewRemoteDataSource(this._auth, this._firestore);
 
   static const _usersCollection = 'users';
   static const _libraryCollection = 'library';
@@ -19,6 +19,7 @@ class ReviewRemoteDataSource {
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
+  final Map<int, DocumentSnapshot<Map<String, dynamic>>> _reviewFeedCursors = {};
 
   Future<void> saveReview(BookReview review) async {
     if (review.rating == null && review.note == null) return;
@@ -146,6 +147,32 @@ class ReviewRemoteDataSource {
         .get()
         .timeout(_requestTimeout);
     return [for (final document in snapshot.docs) ?_toPost(document.data())];
+  }
+
+  Future<List<BookReviewPost>> loadReviewFeedPage({
+    required int offset,
+    required int limit,
+  }) async {
+    if (offset == 0) _reviewFeedCursors.clear();
+    Query<Map<String, dynamic>> query = _firestore
+        .collectionGroup('reviews')
+        .orderBy('updatedAt', descending: true);
+    final cursor = _reviewFeedCursors[offset];
+    if (offset > 0 && cursor == null) return const [];
+    if (cursor != null) query = query.startAfterDocument(cursor);
+    final snapshot = await query
+        .limit(limit)
+        .get()
+        .timeout(_requestTimeout);
+    if (snapshot.docs.isNotEmpty) {
+      _reviewFeedCursors[offset + snapshot.docs.length] = snapshot.docs.last;
+    }
+    return [
+      for (final document in snapshot.docs)
+        if (document.reference.parent.parent?.parent.id ==
+            _publicReviewsCollection)
+          ?_toPost(document.data()),
+    ];
   }
 
   Future<List<BookReviewPost>> loadUserReviews(String username) async {

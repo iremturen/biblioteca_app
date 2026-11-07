@@ -1,22 +1,12 @@
 part of '../home_presentation_imports.dart';
 
 class AnnualReadingGoalProgress extends StatelessWidget {
-  const AnnualReadingGoalProgress({
-    super.key,
-    required this.goal,
-    required this.booksCompleted,
-  });
+  const AnnualReadingGoalProgress({super.key, required this.progressData});
 
-  final int goal;
-  final int booksCompleted;
+  final AnnualReadingGoalProgressData progressData;
 
   @override
   Widget build(BuildContext context) {
-    final safeGoal = goal > 0 ? goal : 1;
-    final progress = (booksCompleted / safeGoal).clamp(0.0, 1.0);
-    final percent = (booksCompleted * 100 / safeGoal).floor().clamp(0, 100);
-    final hasReachedGoal = booksCompleted >= safeGoal;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.small.value,
@@ -31,7 +21,7 @@ class AnnualReadingGoalProgress extends StatelessWidget {
                 children: [
                   CustomText(
                     model: CustomTextModel(
-                      text: '$booksCompleted',
+                      text: '${progressData.booksCompleted}',
                       fontSize: AppFontSize.extraLarge.value,
                       fontWeight: AppFontWeight.bold.value,
                       color: AppColors.white,
@@ -41,7 +31,7 @@ class AnnualReadingGoalProgress extends StatelessWidget {
                     child: CustomText(
                       model: CustomTextModel(
                         text:
-                            '/ $safeGoal ${AppStrings.onboardingReadingGoalBooks}',
+                            '/ ${progressData.goal} ${AppStrings.onboardingReadingGoalBooks}',
                         fontSize: AppFontSize.medium.value,
                         fontWeight: AppFontWeight.medium.value,
                         color: AppColors.white,
@@ -55,7 +45,10 @@ class AnnualReadingGoalProgress extends StatelessWidget {
             ),
             CustomText(
               model: CustomTextModel(
-                text: AppStrings.percentValue.replaceAll('{value}', '$percent'),
+                text: AppStrings.percentValue.replaceAll(
+                  '{value}',
+                  '${progressData.percent}',
+                ),
                 fontSize: AppFontSize.large.value,
                 fontWeight: AppFontWeight.bold.value,
                 color: AppColors.white,
@@ -66,7 +59,7 @@ class AnnualReadingGoalProgress extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(AppBorderRadius.circular.value),
           child: LinearProgressIndicator(
-            value: progress,
+            value: progressData.progress,
             minHeight: AppSpacing.small.value,
             color: AppColors.mustardGold,
             backgroundColor: AppColors.white.withValues(
@@ -74,29 +67,36 @@ class AnnualReadingGoalProgress extends StatelessWidget {
             ),
           ),
         ),
-        if (hasReachedGoal || progress >= 0.5)
-          Row(
-            spacing: AppSpacing.small.value,
-            children: [
-              CustomIcon(
-                model: CustomIconModel(
-                  icon: CupertinoIcons.scope,
-                  size: AppFontSize.medium.value,
-                  color: AppColors.mustardGold,
-                ),
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: hasReachedGoal
-                      ? AppStrings.homeReadingGoalReached
-                      : AppStrings.homeReadingGoalHalfway,
-                  fontSize: AppFontSize.small.value,
-                  color: AppColors.white,
-                ),
-              ),
-            ],
-          ),
+        ...<AnnualReadingGoalMilestoneView, List<Widget>>{
+          AnnualReadingGoalMilestoneView.hidden: const [],
+          AnnualReadingGoalMilestoneView.halfway: [
+            _milestone(AppStrings.homeReadingGoalHalfway),
+          ],
+          AnnualReadingGoalMilestoneView.reached: [
+            _milestone(AppStrings.homeReadingGoalReached),
+          ],
+        }[progressData.milestoneView]!,
       ],
     );
   }
+
+  Widget _milestone(String message) => Row(
+    spacing: AppSpacing.small.value,
+    children: [
+      CustomIcon(
+        model: CustomIconModel(
+          icon: CupertinoIcons.scope,
+          size: AppFontSize.medium.value,
+          color: AppColors.mustardGold,
+        ),
+      ),
+      CustomText(
+        model: CustomTextModel(
+          text: message,
+          fontSize: AppFontSize.small.value,
+          color: AppColors.white,
+        ),
+      ),
+    ],
+  );
 }

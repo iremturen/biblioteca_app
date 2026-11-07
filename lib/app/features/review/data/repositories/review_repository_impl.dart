@@ -57,6 +57,23 @@ class ReviewRepositoryImpl implements ReviewRepository {
   }
 
   @override
+  Future<Result<List<BookReviewPost>>> loadReviewFeedPage({
+    required int offset,
+    required int limit,
+  }) async {
+    try {
+      return Success(
+        await _remote.loadReviewFeedPage(offset: offset, limit: limit),
+      );
+    } catch (error) {
+      final failure = _mapError(error);
+      return Error(
+        failure is UnknownFailure ? UnknownFailure(error.toString()) : failure,
+      );
+    }
+  }
+
+  @override
   Future<Result<List<BookReviewPost>>> loadUserReviews(String username) async {
     try {
       return Success(await _remote.loadUserReviews(username));
