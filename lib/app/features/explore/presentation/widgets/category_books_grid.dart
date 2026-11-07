@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_spacing.dart';
@@ -9,22 +10,22 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/widgets/book_grid_card.dart';
 import '../../../../../core/widgets/custom_text_button.dart';
-import '../constants/explore_layout_constants.dart';
+import '../cubit/explore_cubit.dart';
 
 class CategoryBooksGrid extends StatelessWidget {
   const CategoryBooksGrid({
     super.key,
     required this.books,
-    required this.isLoadingMore,
-    required this.loadMoreError,
+    required this.footerView,
     required this.onLoadMore,
+    required this.onScroll,
     required this.onBookSelected,
   });
 
   final List<BookSummary> books;
-  final bool isLoadingMore;
-  final bool loadMoreError;
+  final ExploreCategoryFooterView footerView;
   final VoidCallback onLoadMore;
+  final bool Function(ScrollNotification) onScroll;
   final ValueChanged<BookSummary> onBookSelected;
 
   @override
@@ -32,52 +33,54 @@ class CategoryBooksGrid extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: NotificationListener<ScrollNotification>(
-            onNotification: (notification) {
-              if (notification is ScrollUpdateNotification &&
-                  notification.metrics.axis == Axis.vertical &&
-                  notification.metrics.extentAfter <
-                      AppSizes.exploreSearchPaginationThreshold) {
-                onLoadMore();
-              }
-              return false;
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = context
+                  .read<ExploreCubit>()
+                  .categoryBooksColumnCount(constraints.maxWidth);
+              return NotificationListener<ScrollNotification>(
+                onNotification: onScroll,
+                child: GridView.builder(
+                  padding: EdgeInsets.all(AppSpacing.medium.value),
+                  itemCount: books.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: AppSpacing.small.value,
+                    mainAxisSpacing: AppSpacing.small.value,
+                    childAspectRatio:
+                        AppSizes.exploreCategoryBookGridAspectRatio,
+                  ),
+                  itemBuilder: (context, index) => BookGridCard(
+                    book: books[index],
+                    onTap: () => onBookSelected(books[index]),
+                    coverAspectRatio:
+                        AppSizes.exploreCategoryBookCoverAspectRatio,
+                    coverBorderRadius: AppBorderRadius.small.value,
+                    cardBorderRadius: AppBorderRadius.medium.value,
+                    titleMaxLines: AppSizes.exploreCategoryBookTitleMaxLines,
+                    firstAuthorOnly: true,
+                    showCoverLoadingIndicator: false,
+                    hasSurface: true,
+                    contentPadding: EdgeInsets.all(AppSpacing.small.value),
+                  ),
+                ),
+              );
             },
-            child: GridView.builder(
-              padding: EdgeInsets.all(AppSpacing.medium.value),
-              itemCount: books.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: ExploreLayoutConstants.categoryBooksColumnCount,
-                crossAxisSpacing: AppSpacing.small.value,
-                mainAxisSpacing: AppSpacing.small.value,
-                childAspectRatio: AppSizes.exploreCategoryBookGridAspectRatio,
-              ),
-              itemBuilder: (context, index) => BookGridCard(
-                book: books[index],
-                onTap: () => onBookSelected(books[index]),
-                coverAspectRatio: AppSizes.exploreCategoryBookCoverAspectRatio,
-                coverBorderRadius: AppBorderRadius.small.value,
-                cardBorderRadius: AppBorderRadius.medium.value,
-                titleMaxLines: AppSizes.exploreCategoryBookTitleMaxLines,
-                firstAuthorOnly: true,
-                showCoverLoadingIndicator: false,
-                hasSurface: true,
-                contentPadding: EdgeInsets.all(AppSpacing.small.value),
-              ),
-            ),
           ),
         ),
-        if (isLoadingMore)
-          const LinearProgressIndicator(
+        <ExploreCategoryFooterView, Widget>{
+          ExploreCategoryFooterView.none: const SizedBox.shrink(),
+          ExploreCategoryFooterView.loading: const LinearProgressIndicator(
             color: AppColors.primary,
             backgroundColor: AppColors.softSage,
-          )
-        else if (loadMoreError)
-          CustomTextButton(
+          ),
+          ExploreCategoryFooterView.retry: CustomTextButton(
             model: CustomTextButtonModel(
               text: AppStrings.profileRetry,
               onPressed: onLoadMore,
             ),
           ),
+        }[footerView]!,
       ],
     );
   }

@@ -8,7 +8,6 @@ import '../di/injection_container.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
 import '../features/auth/presentation/auth_presentation_imports.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
-import '../features/explore/presentation/cubit/category_books_search_cubit.dart';
 import '../features/explore/presentation/constants/explore_categories.dart';
 import '../features/explore/presentation/pages/category_books_page.dart';
 import '../features/explore/domain/models/explore_category.dart';
@@ -117,7 +116,6 @@ abstract final class AppRouter {
                     getIt<ExploreCubit>()
                       ..loadCategoryBooks(category.subjectKeys),
               ),
-              BlocProvider(create: (_) => CategoryBooksSearchCubit()),
             ],
             child: CategoryBooksPage(category: category),
           );

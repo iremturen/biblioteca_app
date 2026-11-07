@@ -53,19 +53,11 @@ class ExploreSearchResults extends StatelessWidget {
     final scrollController = context
         .read<ExploreCubit>()
         .searchResultsScrollController;
-    final hasFooter = state.isLoadingMore || state.loadMoreError;
+    final cubit = context.read<ExploreCubit>();
     return Stack(
       children: [
         NotificationListener<ScrollNotification>(
-          onNotification: (notification) {
-            if (notification is ScrollUpdateNotification &&
-                notification.metrics.axis == Axis.vertical &&
-                notification.metrics.extentAfter <
-                    AppSizes.exploreSearchPaginationThreshold) {
-              onLoadMore();
-            }
-            return false;
-          },
+          onNotification: cubit.onSearchResultsScroll,
           child: ListView.builder(
             controller: scrollController,
             padding: EdgeInsets.only(
@@ -75,13 +67,21 @@ class ExploreSearchResults extends StatelessWidget {
                   AppSizes.navBarContentClearance +
                   MediaQuery.viewPaddingOf(context).bottom,
             ),
-            itemCount: state.searchBooks.length + (hasFooter ? 1 : 0),
+            itemCount:
+                state.searchBooks.length +
+                (cubit.hasSearchResultsFooter ? 1 : 0),
             itemBuilder: (context, index) {
-              if (index >= state.searchBooks.length) {
-                if (state.isLoadingMore) {
-                  return _loading(context, compact: true);
-                }
-                return Center(
+              final rowView = <ExploreSearchRowView, Widget Function()>{
+                ExploreSearchRowView.book: () {
+                  final book = state.searchBooks[index];
+                  return BookListCard(
+                    book: book,
+                    onTap: () => onBookSelected(book),
+                  );
+                },
+                ExploreSearchRowView.loading: () =>
+                    _loading(context, compact: true),
+                ExploreSearchRowView.retry: () => Center(
                   child: CustomTextButton(
                     model: CustomTextButtonModel(
                       text: AppStrings.profileRetry,
@@ -89,13 +89,9 @@ class ExploreSearchResults extends StatelessWidget {
                       fontSize: AppFontSize.small.value,
                     ),
                   ),
-                );
-              }
-              final book = state.searchBooks[index];
-              return BookListCard(
-                book: book,
-                onTap: () => onBookSelected(book),
-              );
+                ),
+              };
+              return rowView[cubit.searchResultRowView(index)]!();
             },
           ),
         ),
@@ -104,18 +100,7 @@ class ExploreSearchResults extends StatelessWidget {
           bottom:
               AppSizes.navBarContentClearance +
               MediaQuery.viewPaddingOf(context).bottom,
-          child: ScrollToTopButton(
-            onPressed: () {
-              if (!scrollController.hasClients) return;
-              scrollController.animateTo(
-                0,
-                duration: const Duration(
-                  milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
-                ),
-                curve: Curves.easeOutCubic,
-              );
-            },
-          ),
+          child: ScrollToTopButton(onPressed: cubit.scrollSearchResultsToTop),
         ),
       ],
     );

@@ -37,5 +37,6 @@ abstract class ExploreState with _$ExploreState {
     @Default(false) bool isLoadingMoreCategoryBooks,
     @Default(false) bool hasReachedCategoryBooksEnd,
     @Default(false) bool categoryBooksLoadMoreError,
+    @Default('') String categorySearchQuery,
   }) = _ExploreState;
 }
