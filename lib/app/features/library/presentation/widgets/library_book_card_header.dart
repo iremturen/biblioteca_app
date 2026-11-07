@@ -17,6 +17,7 @@ class LibraryBookCardHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final summary = book.book;
+    final cubit = context.read<LibraryCubit>();
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -48,9 +49,7 @@ class LibraryBookCardHeader extends StatelessWidget {
               ),
               CustomText(
                 model: CustomTextModel(
-                  text: summary.authorNames.isEmpty
-                      ? AppStrings.exploreUnknownAuthor
-                      : summary.authorNames.join(', '),
+                  text: cubit.authorLabel(book),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   fontSize: AppFontSize.regular.value,
@@ -68,8 +67,12 @@ class LibraryBookCardHeader extends StatelessWidget {
                   fontSize: AppFontSize.tiny,
                 ),
               ),
-              if (book.shelf == LibraryShelfStatus.finished)
-                LibraryBookFinishedDetails(book: book),
+              ...<LibraryFinishedDetailsView, List<Widget>>{
+                LibraryFinishedDetailsView.hidden: const [],
+                LibraryFinishedDetailsView.visible: [
+                  LibraryBookFinishedDetails(book: book),
+                ],
+              }[cubit.finishedDetailsView(book)]!,
             ],
           ),
         ),

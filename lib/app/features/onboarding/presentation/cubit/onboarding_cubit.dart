@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../../core/errors/result.dart';
 import 'package:biblioteca/app/features/onboarding/data/services/onboarding_preferences_service.dart';
@@ -34,6 +35,27 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   final AuthRepository? authRepository;
   final ProfileRepository? profileRepository;
 
+  bool get isLoading => state is OnboardingLoading;
+
+  bool get hasValidAnnualGoalInput {
+    final value = int.tryParse(state.annualReadingGoalInput);
+    return value != null &&
+        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
+        value <= ReadingGoalConstants.maximumAnnualBookGoal;
+  }
+
+  bool get canDecreaseAnnualGoal =>
+      state.annualReadingGoal > ReadingGoalConstants.minimumAnnualBookGoal;
+
+  bool get canIncreaseAnnualGoal =>
+      state.annualReadingGoal < ReadingGoalConstants.maximumAnnualBookGoal;
+
+  VoidCallback? get continueAction =>
+      hasValidAnnualGoalInput && !isLoading ? getStarted : null;
+
+  bool isCompletedState(OnboardingState candidate) =>
+      candidate is OnboardingCompleted;
+
   Future<void> checkOnboardingStatus() async {
     emit(
       OnboardingLoading(
@@ -56,7 +78,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
         emit(
           OnboardingRequired(
             annualReadingGoal: _readingGoalPreferences.annualReadingGoal,
-            annualReadingGoalInput: '${_readingGoalPreferences.annualReadingGoal}',
+            annualReadingGoalInput:
+                '${_readingGoalPreferences.annualReadingGoal}',
           ),
         );
       }
@@ -135,7 +158,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
   Future<void> getStarted() async {
     final goal = int.tryParse(state.annualReadingGoalInput);
-    if (!state.hasValidAnnualGoalInput || goal == null) return;
+    if (!hasValidAnnualGoalInput || goal == null) return;
     emit(
       OnboardingLoading(
         annualReadingGoal: goal,

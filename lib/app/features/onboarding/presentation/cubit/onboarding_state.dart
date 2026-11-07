@@ -41,11 +41,4 @@ abstract class OnboardingState with _$OnboardingState {
     @Default(_defaultGoalInput) String annualReadingGoalInput,
     @Default(0) int annualGoalInputRevision,
   }) = OnboardingError;
-
-  bool get hasValidAnnualGoalInput {
-    final value = int.tryParse(annualReadingGoalInput);
-    return value != null &&
-        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
-        value <= ReadingGoalConstants.maximumAnnualBookGoal;
-  }
 }

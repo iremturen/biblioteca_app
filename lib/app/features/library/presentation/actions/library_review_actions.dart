@@ -1,4 +1,4 @@
-part of 'library_presentation_imports.dart';
+part of '../library_presentation_imports.dart';
 
 class LibraryReviewActions {
   const LibraryReviewActions({

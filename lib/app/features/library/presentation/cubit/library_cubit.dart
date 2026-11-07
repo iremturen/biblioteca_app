@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
+import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/library_book.dart';
@@ -33,6 +35,57 @@ class LibraryCubit extends Cubit<LibraryState> {
     LibraryShelfStatus.reading: AppStrings.libraryShelfReading,
     LibraryShelfStatus.finished: AppStrings.libraryShelfFinished,
   }[shelf]!;
+
+  Color shelfColor(LibraryShelfStatus shelf) => {
+    LibraryShelfStatus.wantToRead: AppColors.terracotta,
+    LibraryShelfStatus.reading: AppColors.primary,
+    LibraryShelfStatus.finished: AppColors.mustardGold,
+  }[shelf]!;
+
+  String authorLabel(LibraryBook book) => book.book.authorNames.isEmpty
+      ? AppStrings.exploreUnknownAuthor
+      : book.book.authorNames.join(', ');
+
+  List<LibraryBookCardSection> bookCardSections(
+    LibraryBook book, {
+    required bool showShelfActions,
+  }) => [
+    if (book.shelf == LibraryShelfStatus.reading)
+      LibraryBookCardSection.progress,
+    if (showShelfActions) LibraryBookCardSection.actions,
+  ];
+
+  LibraryFinishedDetailsView finishedDetailsView(LibraryBook book) =>
+      book.shelf == LibraryShelfStatus.finished
+      ? LibraryFinishedDetailsView.visible
+      : LibraryFinishedDetailsView.hidden;
+
+  List<LibraryFinishedDetailItem> finishedDetailItems(LibraryBook book) => [
+    if (book.finishedAt != null) LibraryFinishedDetailItem.finishedDate,
+    if (book.rating != null) LibraryFinishedDetailItem.rating,
+  ];
+
+  LibraryNoteActionView noteActionView(LibraryBook book) =>
+      book.note?.trim().isNotEmpty == true
+      ? LibraryNoteActionView.edit
+      : LibraryNoteActionView.add;
+
+  LibraryPageCountView pageCountView(LibraryBook book) =>
+      book.totalPages != null && book.totalPages! > 0
+      ? LibraryPageCountView.configured
+      : LibraryPageCountView.missing;
+
+  String progressPageCountLabel(LibraryBook book) =>
+      '${book.effectiveCurrentPage} / ${book.totalPages} ${AppStrings.libraryProgressPagesUnit}';
+
+  LibraryProgressErrorView get progressErrorView =>
+      state.progressInputError == null
+      ? LibraryProgressErrorView.hidden
+      : LibraryProgressErrorView.visible;
+
+  LibraryActionEnabledView actionEnabledView(bool isBusy) => isBusy
+      ? LibraryActionEnabledView.disabled
+      : LibraryActionEnabledView.enabled;
 
   String filterLabel(LibraryFilter filter) => {
     LibraryFilter.all: AppStrings.libraryFilterAll,
@@ -66,16 +119,22 @@ class LibraryCubit extends Cubit<LibraryState> {
     return CurrentlyReadingView.empty;
   }
 
-  int get pageContentIndex =>
-      state.status == LibraryLoadStatus.failure && state.books.isEmpty ? 0 : 1;
+  LibraryPageBodyView get pageBodyView =>
+      state.status == LibraryLoadStatus.failure && state.books.isEmpty
+      ? LibraryPageBodyView.failure
+      : LibraryPageBodyView.content;
 
-  int get booksSliverViewIndex {
+  LibraryBooksSliverView get booksSliverView {
     if (state.status == LibraryLoadStatus.loading && state.books.isEmpty) {
-      return 0;
+      return LibraryBooksSliverView.loading;
     }
-    if (state.status == LibraryLoadStatus.empty) return 1;
-    if (state.filteredBooks.isEmpty) return 2;
-    return 3;
+    if (state.status == LibraryLoadStatus.empty) {
+      return LibraryBooksSliverView.empty;
+    }
+    if (state.filteredBooks.isEmpty) {
+      return LibraryBooksSliverView.noResults;
+    }
+    return LibraryBooksSliverView.books;
   }
 
   bool get showBooksBottomClearance => state.filteredBooks.isEmpty;

@@ -9,7 +9,6 @@ import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_loading_size.dart';
 import '../../../core/constants/app_font_weight.dart';
 import '../../../core/constants/app_spacing.dart';
-import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import '../../../core/models/custom_container_model.dart';
 import '../../../core/models/custom_icon_model.dart';
 import '../../../core/models/custom_text_field_model.dart';
@@ -28,6 +27,8 @@ class ReadingGoalEditor extends StatelessWidget {
   final int inputRevision;
   final int goal;
   final bool isValid;
+  final bool canDecrease;
+  final bool canIncrease;
   final ValueChanged<String> onInputChanged;
   final ValueChanged<int> onGoalSelected;
 
@@ -37,6 +38,8 @@ class ReadingGoalEditor extends StatelessWidget {
     required this.inputRevision,
     required this.goal,
     required this.isValid,
+    required this.canDecrease,
+    required this.canIncrease,
     required this.onInputChanged,
     required this.onGoalSelected,
   });
@@ -53,8 +56,6 @@ class ReadingGoalEditor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canDecrease = goal > ReadingGoalConstants.minimumAnnualBookGoal;
-    final canIncrease = goal < ReadingGoalConstants.maximumAnnualBookGoal;
     final content = Column(
       spacing: AppSpacing.medium.value,
       children: [
@@ -127,17 +128,20 @@ class ReadingGoalEditor extends StatelessWidget {
             color: AppColors.warmGray,
           ),
         ),
-        if (!isValid) ...[
-          SizedBox(height: AppSpacing.small.value),
-          CustomText(
-            model: CustomTextModel(
-              text: AppStrings.readingGoalInvalid,
-              textAlign: TextAlign.center,
-              fontSize: AppFontSize.small.value,
-              color: AppColors.terracotta,
+        ...<bool, List<Widget>>{
+          true: const [],
+          false: [
+            SizedBox(height: AppSpacing.small.value),
+            CustomText(
+              model: CustomTextModel(
+                text: AppStrings.readingGoalInvalid,
+                textAlign: TextAlign.center,
+                fontSize: AppFontSize.small.value,
+                color: AppColors.terracotta,
+              ),
             ),
-          ),
-        ],
+          ],
+        }[isValid]!,
       ],
     );
 
@@ -163,21 +167,27 @@ class _GoalStepButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: GestureDetector(
-        onTap: enabled ? onPressed : null,
+        onTap: <bool, VoidCallback?>{true: onPressed, false: null}[enabled],
         child: CustomContainer(
           model: CustomContainerModel(
             width: ReadingGoalEditor._stepButtonSize,
             height: ReadingGoalEditor._stepButtonSize,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: enabled ? AppColors.softSage : AppColors.searchField,
+              color: <bool, Color>{
+                true: AppColors.softSage,
+                false: AppColors.searchField,
+              }[enabled]!,
               shape: BoxShape.circle,
             ),
             child: CustomIcon(
               model: CustomIconModel(
                 icon: icon,
                 size: AppFontSize.large.value,
-                color: enabled ? AppColors.primary : AppColors.warmGray,
+                color: <bool, Color>{
+                  true: AppColors.primary,
+                  false: AppColors.warmGray,
+                }[enabled]!,
               ),
             ),
           ),

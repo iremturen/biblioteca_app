@@ -22,14 +22,14 @@ class LibraryBookOptionsMenu extends StatelessWidget {
     menuChildren: [
       for (final shelf in LibraryShelfStatus.values)
         LiquidGlassMenuItem(
-          label: shelf.displayName,
-          onPressed: isBusy ? null : () => onShelfSelected(shelf),
+          label: context.read<LibraryCubit>().shelfLabel(shelf),
+          onPressed: _enabledAction(context, () => onShelfSelected(shelf)),
         ),
       Divider(height: AppSpacing.small.value, color: AppColors.borderGray),
       LiquidGlassMenuItem(
         label: AppStrings.libraryRemoveBook,
         color: AppColors.terracotta,
-        onPressed: isBusy ? null : onRemove,
+        onPressed: _enabledAction(context, onRemove),
       ),
     ],
     triggerBuilder: (context, controller) => IconButton(
@@ -38,9 +38,13 @@ class LibraryBookOptionsMenu extends StatelessWidget {
         minWidth: AppSizes.libraryMenuButtonSize,
         minHeight: AppSizes.libraryMenuButtonSize,
       ),
-      onPressed: isBusy
-          ? null
-          : () => controller.isOpen ? controller.close() : controller.open(),
+      onPressed: _enabledAction(
+        context,
+        () => <bool, VoidCallback>{
+          true: controller.close,
+          false: controller.open,
+        }[controller.isOpen]!,
+      ),
       icon: Icon(
         CupertinoIcons.ellipsis_vertical,
         color: AppColors.charcoal,
@@ -48,4 +52,10 @@ class LibraryBookOptionsMenu extends StatelessWidget {
       ),
     ),
   );
+
+  VoidCallback? _enabledAction(BuildContext context, VoidCallback action) =>
+      <LibraryActionEnabledView, VoidCallback?>{
+        LibraryActionEnabledView.enabled: action,
+        LibraryActionEnabledView.disabled: null,
+      }[context.read<LibraryCubit>().actionEnabledView(isBusy)];
 }

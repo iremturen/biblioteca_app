@@ -14,6 +14,24 @@ enum LibraryBookAction { startReading, finish, rate, note }
 
 enum LibraryPageIndicator { progress, error, retry }
 
+enum LibraryPageBodyView { failure, content }
+
+enum LibraryBooksSliverView { loading, empty, noResults, books }
+
+enum LibraryBookCardSection { progress, actions }
+
+enum LibraryFinishedDetailsView { hidden, visible }
+
+enum LibraryFinishedDetailItem { finishedDate, rating }
+
+enum LibraryNoteActionView { add, edit }
+
+enum LibraryPageCountView { configured, missing }
+
+enum LibraryProgressErrorView { hidden, visible }
+
+enum LibraryActionEnabledView { enabled, disabled }
+
 /// Kitaplık ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class LibraryState with _$LibraryState {

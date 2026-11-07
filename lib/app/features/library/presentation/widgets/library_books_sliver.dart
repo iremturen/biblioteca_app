@@ -17,8 +17,8 @@ class LibraryBooksSliver extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LibraryCubit>();
-    return <int, Widget Function()>{
-      0: () => SliverFillRemaining(
+    return <LibraryBooksSliverView, Widget>{
+      LibraryBooksSliverView.loading: SliverFillRemaining(
         hasScrollBody: false,
         child: Center(
           child: CustomLoading(
@@ -29,21 +29,21 @@ class LibraryBooksSliver extends StatelessWidget {
           ),
         ),
       ),
-      1: () => const SliverFillRemaining(
+      LibraryBooksSliverView.empty: const SliverFillRemaining(
         hasScrollBody: false,
         child: StatusMessage(
           message: AppStrings.libraryEmpty,
           messageColor: AppColors.warmGray,
         ),
       ),
-      2: () => SliverFillRemaining(
+      LibraryBooksSliverView.noResults: SliverFillRemaining(
         hasScrollBody: false,
         child: StatusMessage(
           message: cubit.filteredBooksEmptyMessage,
           messageColor: AppColors.warmGray,
         ),
       ),
-      3: () => SliverPadding(
+      LibraryBooksSliverView.books: SliverPadding(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.large.value,
           0,
@@ -82,6 +82,6 @@ class LibraryBooksSliver extends StatelessWidget {
           },
         ),
       ),
-    }[cubit.booksSliverViewIndex]!();
+    }[cubit.booksSliverView]!;
   }
 }

@@ -75,6 +75,19 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
+  bool get isGoalInputValid {
+    final value = int.tryParse(state.goalInput);
+    return value != null &&
+        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
+        value <= ReadingGoalConstants.maximumAnnualBookGoal;
+  }
+
+  bool get canDecreaseAnnualGoalDraft =>
+      state.annualGoalDraft > ReadingGoalConstants.minimumAnnualBookGoal;
+
+  bool get canIncreaseAnnualGoalDraft =>
+      state.annualGoalDraft < ReadingGoalConstants.maximumAnnualBookGoal;
+
   Future<void> reloadForUser(String? userId) async {
     if (_userId == userId) return;
     _userId = userId;

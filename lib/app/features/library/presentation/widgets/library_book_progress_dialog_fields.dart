@@ -38,15 +38,19 @@ class LibraryBookProgressDialogFields extends StatelessWidget {
           ),
         ),
       ),
-      if (state.progressInputError case final error?)
-        CustomText(
-          model: CustomTextModel(
-            text: error,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.terracotta),
+      ...<LibraryProgressErrorView, List<Widget>>{
+        LibraryProgressErrorView.hidden: const [],
+        LibraryProgressErrorView.visible: [
+          CustomText(
+            model: CustomTextModel(
+              text: state.progressInputError ?? '',
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppColors.terracotta),
+            ),
           ),
-        ),
+        ],
+      }[cubit.progressErrorView]!,
     ],
   );
 

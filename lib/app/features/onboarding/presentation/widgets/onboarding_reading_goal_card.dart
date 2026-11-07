@@ -7,6 +7,8 @@ class OnboardingReadingGoalCard extends StatelessWidget {
     required this.inputRevision,
     required this.goal,
     required this.isValid,
+    required this.canDecrease,
+    required this.canIncrease,
     required this.onInputChanged,
     required this.onGoalSelected,
   });
@@ -15,6 +17,8 @@ class OnboardingReadingGoalCard extends StatelessWidget {
   final int inputRevision;
   final int goal;
   final bool isValid;
+  final bool canDecrease;
+  final bool canIncrease;
   final ValueChanged<String> onInputChanged;
   final ValueChanged<int> onGoalSelected;
 
@@ -44,6 +48,8 @@ class OnboardingReadingGoalCard extends StatelessWidget {
         inputRevision: inputRevision,
         goal: goal,
         isValid: isValid,
+        canDecrease: canDecrease,
+        canIncrease: canIncrease,
         onInputChanged: onInputChanged,
         onGoalSelected: onGoalSelected,
       ),

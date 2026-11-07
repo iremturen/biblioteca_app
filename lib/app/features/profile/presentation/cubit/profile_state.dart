@@ -86,11 +86,4 @@ abstract class ProfileState with _$ProfileState {
   bool get hasBio => bio.isNotEmpty;
 
   String get fullName => '$firstName $lastName'.trim();
-
-  bool get isGoalInputValid {
-    final value = int.tryParse(goalInput);
-    return value != null &&
-        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
-        value <= ReadingGoalConstants.maximumAnnualBookGoal;
-  }
 }
