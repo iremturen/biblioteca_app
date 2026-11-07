@@ -6,15 +6,13 @@ class AuthorBioSection extends StatelessWidget {
     required this.bio,
     required this.isExpanded,
     required this.onExpandedChanged,
-    this.birthDate,
-    this.deathDate,
+    required this.lifeDateLabels,
   });
 
-  final String? bio;
+  final String bio;
   final bool isExpanded;
   final ValueChanged<bool> onExpandedChanged;
-  final String? birthDate;
-  final String? deathDate;
+  final List<String> lifeDateLabels;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -28,10 +26,9 @@ class AuthorBioSection extends StatelessWidget {
           fontWeight: AppFontWeight.bold.value,
         ),
       ),
-      if (birthDate != null || deathDate != null)
-        AuthorLifeDates(birthDate: birthDate, deathDate: deathDate),
+      AuthorLifeDates(labels: lifeDateLabels),
       ExpandableText(
-        text: bio ?? AppStrings.authorNoBiography,
+        text: bio,
         maxLines: AppSizes.expandableTextPreviewMaxLines,
         expanded: isExpanded,
         onExpandedChanged: onExpandedChanged,

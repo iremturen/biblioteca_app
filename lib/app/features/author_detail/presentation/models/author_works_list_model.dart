@@ -4,16 +4,14 @@ class AuthorWorksListModel {
   const AuthorWorksListModel({
     required this.books,
     required this.authorName,
-    required this.isLoading,
-    required this.isLoadingMore,
-    required this.hasReachedEnd,
     required this.errorMessage,
+    required this.worksView,
+    required this.footerView,
   });
 
   final List<BookSummary> books;
   final String authorName;
-  final bool isLoading;
-  final bool isLoadingMore;
-  final bool hasReachedEnd;
   final String? errorMessage;
+  final AuthorWorksView worksView;
+  final AuthorWorksFooterView footerView;
 }

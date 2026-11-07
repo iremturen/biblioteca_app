@@ -8,55 +8,33 @@ class AuthorDetailBody extends StatelessWidget {
     final cubit = context.read<AuthorDetailCubit>();
     return Stack(
       children: [
-        Center(
-          child: SizedBox(
-            width: DeviceSize.contentWidth(context),
-            child: BlocBuilder<AuthorDetailCubit, AuthorDetailState>(
-              builder: (context, state) {
-                if (state.author == null &&
-                    state.status == AuthorDetailStatus.loading) {
-                  return Center(
-                    child: CustomLoading(
-                      model: CustomLoadingModel(
-                        size: AppLoadingSize.large.value,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  );
-                }
-                if (state.author == null &&
-                    state.status == AuthorDetailStatus.failure) {
-                  return StatusMessage(
-                    message:
-                        state.errorMessage ?? AppStrings.authorDetailFailed,
-                    onRetry: () =>
-                        context.read<AuthorDetailCubit>().retryAuthor(),
-                  );
-                }
-                return AuthorDetailContent(
-                  state: state,
-                  scrollController: cubit.scrollController,
-                );
-              },
-            ),
-          ),
+        BlocBuilder<AuthorDetailCubit, AuthorDetailState>(
+          builder: (context, state) {
+            final views = <AuthorDetailPageView, Widget>{
+              AuthorDetailPageView.loading: Center(
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.large.value,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+              AuthorDetailPageView.error: StatusMessage(
+                message: state.errorMessage ?? AppStrings.authorDetailFailed,
+                onRetry: cubit.retryAuthor,
+              ),
+              AuthorDetailPageView.content: AuthorDetailContent(
+                state: state,
+                scrollController: cubit.scrollController,
+              ),
+            };
+            return views[state.pageView]!;
+          },
         ),
         Positioned(
           right: AppSpacing.large.value,
           bottom: AppSpacing.large.value,
-          child: ScrollToTopButton(
-            onPressed: () {
-              final scrollController = cubit.scrollController;
-              if (!scrollController.hasClients) return;
-              scrollController.animateTo(
-                0,
-                duration: const Duration(
-                  milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
-                ),
-                curve: Curves.easeOutCubic,
-              );
-            },
-          ),
+          child: ScrollToTopButton(onPressed: cubit.scrollToTop),
         ),
       ],
     );

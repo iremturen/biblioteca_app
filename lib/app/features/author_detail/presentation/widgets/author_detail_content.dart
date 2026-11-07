@@ -13,21 +13,10 @@ class AuthorDetailContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthorDetailCubit>();
-    final author = state.author;
-    final authorName = author?.name.isNotEmpty == true
-        ? author!.name
-        : state.reference.name;
+    final authorName = state.displayName;
 
     return NotificationListener<ScrollNotification>(
-      onNotification: (notification) {
-        if (notification is ScrollUpdateNotification &&
-            notification.metrics.axis == Axis.vertical &&
-            notification.metrics.extentAfter <
-                AppSizes.authorWorksPaginationThreshold) {
-          cubit.loadMoreWorks();
-        }
-        return false;
-      },
+      onNotification: cubit.handleScrollNotification,
       child: CustomScrollView(
         controller: scrollController,
         slivers: [
@@ -36,47 +25,45 @@ class AuthorDetailContent extends StatelessWidget {
               AppSpacing.large.value,
               AppSpacing.large.value,
               AppSpacing.large.value,
+              0,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: AuthorSummary(
+                state: state,
+                onRetry: cubit.retryAuthor,
+                onBioExpanded: cubit.toggleBioExpanded,
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.large.value,
+              AppSpacing.extraLarge.value,
+              AppSpacing.large.value,
               AppSizes.navBarContentClearance +
                   MediaQuery.viewPaddingOf(context).bottom,
             ),
-            sliver: SliverMainAxisGroup(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: AuthorSummary(
-                    state: state,
-                    onRetry: cubit.retryAuthor,
-                    onBioExpanded: cubit.toggleBioExpanded,
-                  ),
+            sliver: AuthorWorksContent(
+              model: AuthorWorksListModel(
+                books: state.works,
+                authorName: authorName,
+                errorMessage: state.worksErrorMessage,
+                worksView: state.worksView,
+                footerView: state.worksFooterView,
+              ),
+              onRetry: cubit.retryWorks,
+              onRetryMore: cubit.loadMoreWorks,
+              onBookSelected: (book) => context.openBookDetail(
+                BookSummary(
+                  workId: book.workId,
+                  title: book.title,
+                  authorNames: [authorName],
+                  authorKeys: [state.reference.authorId],
+                  coverUrl: book.coverUrl,
+                  firstPublishYear: book.firstPublishYear,
                 ),
-                SliverPadding(
-                  padding: EdgeInsets.only(top: AppSpacing.extraLarge.value),
-                  sliver: SliverMainAxisGroup(
-                    slivers: AuthorWorksList(
-                      model: AuthorWorksListModel(
-                        books: state.works,
-                        authorName: authorName,
-                        isLoading: state.isLoadingWorks,
-                        isLoadingMore: state.isLoadingMore,
-                        hasReachedEnd: state.hasReachedEnd,
-                        errorMessage: state.worksErrorMessage,
-                      ),
-                      onRetry: cubit.retryWorks,
-                      onRetryMore: cubit.loadMoreWorks,
-                      onBookSelected: (book) => context.openBookDetail(
-                        BookSummary(
-                          workId: book.workId,
-                          title: book.title,
-                          authorNames: [authorName],
-                          authorKeys: [state.reference.authorId],
-                          coverUrl: book.coverUrl,
-                          firstPublishYear: book.firstPublishYear,
-                        ),
-                      ),
-                    ).slivers(),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ).sliver(),
           ),
         ],
       ),
