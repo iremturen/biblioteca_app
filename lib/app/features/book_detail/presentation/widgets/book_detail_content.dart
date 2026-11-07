@@ -68,13 +68,8 @@ class BookDetailContent extends StatelessWidget {
                       onExpandedChanged: (_) => cubit.toggleDescription(),
                     ),
                   ),
-                  BookDetailSubjects(
-                    subjects: state.detail?.subjects ?? const [],
-                  ),
-                  MoreBooksByAuthorButton(
-                    authors: cubit.authors,
-                    onAuthorSelected: onAuthorSelected,
-                  ),
+                  const BookDetailSubjects(),
+                  MoreBooksByAuthorButton(onAuthorSelected: onAuthorSelected),
                   BookDetailReviews(key: ValueKey(cubit.displayBook.workId)),
                 ],
               ),

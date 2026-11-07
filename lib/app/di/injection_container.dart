@@ -21,7 +21,6 @@ import '../features/explore/domain/repositories/explore_repository.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
 import '../features/explore/data/datasources/open_library_rate_limit_interceptor.dart';
 import '../features/book_detail/data/datasources/book_detail_data_source.dart';
-import '../features/book_detail/data/datasources/local/book_detail_local_data_source.dart';
 import '../features/book_detail/data/datasources/remote/book_detail_remote_data_source.dart';
 import '../features/book_detail/data/repositories/book_detail_repository_impl.dart';
 import '../features/book_detail/domain/repositories/book_detail_repository.dart';
@@ -166,14 +165,8 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<BookDetailRemoteDataSource>(
     () => BookDetailRemoteDataSource(getIt<Dio>()),
   );
-  getIt.registerLazySingleton<BookDetailLocalDataSource>(
-    () => BookDetailLocalDataSource(getIt<JsonCacheStore>()),
-  );
   getIt.registerLazySingleton<BookDetailDataSource>(
-    () => BookDetailDataSource(
-      getIt<BookDetailRemoteDataSource>(),
-      getIt<BookDetailLocalDataSource>(),
-    ),
+    () => BookDetailDataSource(getIt<BookDetailRemoteDataSource>()),
   );
   getIt.registerLazySingleton<BookDetailRepository>(
     () => BookDetailRepositoryImpl(getIt<BookDetailDataSource>()),

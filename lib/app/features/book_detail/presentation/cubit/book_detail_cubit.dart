@@ -1,9 +1,9 @@
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
+import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../author_detail/domain/models/author_reference.dart';
@@ -12,6 +12,12 @@ import '../../../review/domain/repositories/review_repository.dart';
 import '../../domain/repositories/book_detail_repository.dart';
 import '../mappers/book_detail_reviews_mapper.dart';
 import 'book_detail_state.dart';
+
+enum BookDetailAuthorsView { unknown, list }
+
+enum BookDetailAuthorLabelView { plain, linked }
+
+enum BookDetailSubjectsView { empty, list }
 
 /// Kitap detayı ekranının işlemlerini ve state geçişlerini yönetir.
 class BookDetailCubit extends Cubit<BookDetailState> {
@@ -64,6 +70,36 @@ class BookDetailCubit extends Cubit<BookDetailState> {
         ),
     ];
   }
+
+  BookDetailAuthorsView get authorsView => authors.isEmpty
+      ? BookDetailAuthorsView.unknown
+      : BookDetailAuthorsView.list;
+  bool get hasMultipleAuthors => authors.length > 1;
+  BookDetailAuthorLabelView authorLabelView(AuthorReference author) =>
+      author.authorId.isEmpty
+      ? BookDetailAuthorLabelView.plain
+      : BookDetailAuthorLabelView.linked;
+  VoidCallback? authorSelectionAction(
+    AuthorReference author,
+    ValueChanged<AuthorReference> onSelected,
+  ) => author.authorId.isEmpty ? null : () => onSelected(author);
+
+  List<AuthorReference> get linkedAuthors => authors
+      .where((author) => author.authorId.isNotEmpty)
+      .toList(growable: false);
+  bool get hasLinkedAuthors => linkedAuthors.isNotEmpty;
+  bool get hasMoreLinkedAuthors => linkedAuthors.length > 2;
+  BookDetailSubjectsView get subjectsView =>
+      (state.detail?.subjects.isEmpty ?? true)
+      ? BookDetailSubjectsView.empty
+      : BookDetailSubjectsView.list;
+  List<String> get visibleSubjects => (state.detail?.subjects ?? const [])
+      .take(AppSizes.bookDetailVisibleSubjects)
+      .toList(growable: false);
+  bool get hasMoreSubjects =>
+      (state.detail?.subjects.length ?? 0) > AppSizes.bookDetailVisibleSubjects;
+  List<String> get allSubjects => state.detail?.subjects ?? const [];
+  bool get hasFirstPublishDate => firstPublishDate != null;
 
   BookSummary get displayBook =>
       state.detail?.toSummary(carried: state.summary) ??

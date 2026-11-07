@@ -18,25 +18,19 @@ class BookDetailHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<BookDetailCubit>();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isCompact =
-            constraints.maxWidth < DeviceSizeConstants.compactWidthBreakpoint;
-        final coverWidth = isCompact
-            ? BookDetailLayoutConstants.compactCoverWidth
-            : AppSizes.bookDetailCoverWidth;
-        final coverHeight = isCompact
-            ? BookDetailLayoutConstants.compactCoverHeight
-            : AppSizes.bookDetailCoverHeight;
+        final layout = BookDetailLayoutConstants.forWidth(constraints.maxWidth);
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: isCompact ? AppSpacing.small.value : AppSpacing.large.value,
+          spacing: layout.spacing,
           children: [
             BookCover(
               imageUrl: coverUrl,
-              width: coverWidth,
-              height: coverHeight,
+              width: layout.coverWidth,
+              height: layout.coverHeight,
               borderRadius: AppBorderRadius.medium.value,
               iconSize: AppSizes.bookCoverPlaceholderIconSize,
               boxShadow: [
@@ -67,14 +61,16 @@ class BookDetailHeader extends StatelessWidget {
                       authors: authors,
                       onAuthorSelected: onAuthorSelected,
                     ),
-                    if (firstPublishDate != null)
-                      CustomChip(
+                    <bool, Widget Function()>{
+                      false: () => const SizedBox.shrink(),
+                      true: () => CustomChip(
                         label:
                             '${AppStrings.bookDetailPublished} · $firstPublishDate',
                         backgroundColor: AppColors.softSage,
                         textColor: AppColors.primary,
                         borderColor: AppColors.primary,
                       ),
+                    }[cubit.hasFirstPublishDate]!(),
                   ],
                 ),
               ),
