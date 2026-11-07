@@ -1,8 +1,4 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../common/widgets/app_snack_bar.dart';
-import '../cubit/auth_cubit.dart';
+part of '../auth_presentation_imports.dart';
 
 /// Hata mesajlarını gösterir ve verilen status'lara karşılık gelen aksiyonları çalıştırır.
 class AuthStatusListener extends StatelessWidget {

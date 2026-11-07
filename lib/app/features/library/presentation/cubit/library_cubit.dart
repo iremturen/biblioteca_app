@@ -25,6 +25,78 @@ class LibraryCubit extends Cubit<LibraryState> {
   var _hasUserEvent = false;
   StreamSubscription<String?>? _userIds;
 
+  LibraryBook? findBook(String workId) =>
+      state.books.where((book) => book.book.workId == workId).firstOrNull;
+
+  String shelfLabel(LibraryShelfStatus shelf) => {
+    LibraryShelfStatus.wantToRead: AppStrings.libraryShelfWantToRead,
+    LibraryShelfStatus.reading: AppStrings.libraryShelfReading,
+    LibraryShelfStatus.finished: AppStrings.libraryShelfFinished,
+  }[shelf]!;
+
+  String filterLabel(LibraryFilter filter) => {
+    LibraryFilter.all: AppStrings.libraryFilterAll,
+    LibraryFilter.wantToRead: AppStrings.libraryFilterWantToRead,
+    LibraryFilter.reading: AppStrings.libraryFilterReading,
+    LibraryFilter.finished: AppStrings.libraryFilterFinished,
+  }[filter]!;
+
+  List<LibraryBookAction> actionsForShelf(LibraryShelfStatus shelf) => {
+    LibraryShelfStatus.wantToRead: [LibraryBookAction.startReading],
+    LibraryShelfStatus.reading: [
+      LibraryBookAction.finish,
+      LibraryBookAction.note,
+    ],
+    LibraryShelfStatus.finished: [
+      LibraryBookAction.rate,
+      LibraryBookAction.note,
+    ],
+  }[shelf]!;
+
+  CurrentlyReadingView get currentlyReadingView {
+    if (state.currentlyReadingBooks.isNotEmpty) {
+      return CurrentlyReadingView.books;
+    }
+    if (state.status == LibraryLoadStatus.failure) {
+      return CurrentlyReadingView.failure;
+    }
+    if (state.status == LibraryLoadStatus.loading && state.books.isEmpty) {
+      return CurrentlyReadingView.loading;
+    }
+    return CurrentlyReadingView.empty;
+  }
+
+  int get pageContentIndex =>
+      state.status == LibraryLoadStatus.failure && state.books.isEmpty ? 0 : 1;
+
+  int get booksSliverViewIndex {
+    if (state.status == LibraryLoadStatus.loading && state.books.isEmpty) {
+      return 0;
+    }
+    if (state.status == LibraryLoadStatus.empty) return 1;
+    if (state.filteredBooks.isEmpty) return 2;
+    return 3;
+  }
+
+  bool get showBooksBottomClearance => state.filteredBooks.isEmpty;
+
+  String get filteredBooksEmptyMessage => state.searchQuery.trim().isNotEmpty
+      ? AppStrings.librarySearchEmpty
+      : AppStrings.libraryFilterEmpty;
+
+  List<LibraryPageIndicator> pageIndicators({
+    required bool isReviewSaving,
+    required String? reviewError,
+  }) => [
+    if ((state.status == LibraryLoadStatus.loading || isReviewSaving) &&
+        state.books.isNotEmpty)
+      LibraryPageIndicator.progress,
+    if ((reviewError ?? state.errorMessage) != null && state.books.isNotEmpty)
+      LibraryPageIndicator.error,
+    if (state.status == LibraryLoadStatus.failure && state.books.isNotEmpty)
+      LibraryPageIndicator.retry,
+  ];
+
   void _onUserChanged(String? userId) {
     if (_hasUserEvent && userId == _activeUserId) return;
     final accountChanged = _hasUserEvent;

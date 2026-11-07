@@ -6,9 +6,7 @@ import 'package:biblioteca/app/features/onboarding/data/services/onboarding_pref
 import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../di/injection_container.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
-import '../features/auth/presentation/cubit/auth_cubit.dart';
-import '../features/auth/presentation/pages/email_verification_page.dart';
-import '../features/auth/presentation/pages/forgot_password_page.dart';
+import '../features/auth/presentation/auth_presentation_imports.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
 import '../features/explore/presentation/cubit/category_books_search_cubit.dart';
 import '../features/explore/presentation/constants/explore_categories.dart';
@@ -30,9 +28,6 @@ import '../features/profile/presentation/cubit/profile_cubit.dart';
 import '../features/profile/presentation/pages/edit_profile_page.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/settings_presentation_imports.dart';
-import '../features/auth/presentation/pages/welcome_page.dart';
-import '../features/auth/presentation/pages/sign_in_page.dart';
-import '../features/auth/presentation/pages/sign_up_page.dart';
 import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import '../features/onboarding/presentation/onboarding_presentation_imports.dart';
 import '../common/constants/app_routes.dart';
@@ -261,13 +256,25 @@ abstract final class AppRouter {
             onSignIn: () => context.pushReplacement(AppRoutes.signIn),
             onSignedUp: () =>
                 context.go('${AppRoutes.emailVerification}?setupGoal=true'),
+            onVerificationEmailFailed: (message) => context.go(
+              Uri(
+                path: AppRoutes.emailVerification,
+                queryParameters: {
+                  'setupGoal': 'true',
+                  'verificationError': ?message,
+                },
+              ).toString(),
+            ),
           ),
         ),
       ),
       GoRoute(
         path: AppRoutes.emailVerification,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<AuthCubit>(),
+          create: (_) => getIt<AuthCubit>()
+            ..setInitialVerificationError(
+              state.uri.queryParameters['verificationError'],
+            ),
           child: EmailVerificationPage(
             email: getIt<AuthRepository>().currentUser?.email ?? '',
             onVerified: () => context.go(

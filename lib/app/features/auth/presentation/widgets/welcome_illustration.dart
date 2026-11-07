@@ -1,18 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:biblioteca/core/constants/app_font_size.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
-
-import '../../../../../core/constants/app_font_family.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/models/custom_container_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_container.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_assets.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
+part of '../auth_presentation_imports.dart';
 
 class WelcomeIllustration extends StatelessWidget {
   final double height;

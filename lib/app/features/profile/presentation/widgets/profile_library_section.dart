@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_font_size.dart';
@@ -14,7 +15,7 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/navigation/book_navigation.dart';
 import '../../../../common/widgets/book_cover.dart';
 import '../../../library/domain/models/library_book.dart';
-import '../../../library/presentation/cubit/library_state.dart';
+import '../../../library/presentation/cubit/library_cubit.dart';
 
 class ProfileLibrarySection extends StatelessWidget {
   const ProfileLibrarySection({super.key, required this.state});
@@ -27,15 +28,9 @@ class ProfileLibrarySection extends StatelessWidget {
 
   final LibraryState state;
 
-  static String _shelfLabel(LibraryFilter filter) => switch (filter) {
-    LibraryFilter.wantToRead => AppStrings.libraryFilterWantToRead,
-    LibraryFilter.reading => AppStrings.libraryFilterReading,
-    LibraryFilter.finished => AppStrings.libraryFilterFinished,
-    LibraryFilter.all => AppStrings.libraryFilterAll,
-  };
-
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
     final isLoading = state.status == LibraryLoadStatus.loading;
     final placeholder = <bool, Widget>{
       true: CustomLoading(
@@ -54,7 +49,10 @@ class ProfileLibrarySection extends StatelessWidget {
 
     final shelves = <Widget>[
       for (final shelf in _shelves)
-        _ShelfRow(label: _shelfLabel(shelf), books: state.booksFor(shelf)),
+        _ShelfRow(
+          label: cubit.filterLabel(shelf),
+          books: state.booksFor(shelf),
+        ),
     ];
 
     return <bool, Widget>{

@@ -12,9 +12,10 @@ class HomeCurrentlyReadingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
     final readingBooks = state.currentlyReadingBooks
         .take(AppSizes.homeCurrentlyReadingBookLimit)
-        .toList();
+        .toList(growable: false);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,40 +39,44 @@ class HomeCurrentlyReadingSection extends StatelessWidget {
             ),
           ],
         ),
-        if (state.status == LibraryLoadStatus.loading && state.books.isEmpty)
-          const LinearProgressIndicator(
-            color: AppColors.primary,
-            backgroundColor: AppColors.softSage,
-          )
-        else if (readingBooks.isEmpty &&
-            state.status == LibraryLoadStatus.failure)
-          StatusMessage(
-            message: state.errorMessage ?? AppStrings.libraryLoadFailed,
-            onRetry: context.read<LibraryCubit>().load,
-          )
-        else if (readingBooks.isEmpty)
-          const StatusMessage(
-            message: AppStrings.libraryCurrentlyReadingEmpty,
-            messageColor: AppColors.warmGray,
-          )
-        else
-          for (final book in readingBooks)
-            LibraryBookCard(
-              book: book,
-              isBusy: state.isMutating,
-              onBookSelected: () => context.openBookDetail(book.book),
-              onShelfSelected: (shelf) => context
-                  .read<LibraryCubit>()
-                  .updateShelf(book.book.workId, shelf),
-              onProgressSelected: (pages) => context
-                  .read<LibraryCubit>()
-                  .updateProgress(book.book.workId, pages.$1, pages.$2),
-              onRatingSelected: (_) {},
-              onNoteSelected: (_) {},
-              onRemove: () =>
-                  context.read<LibraryCubit>().removeBook(book.book.workId),
-              showShelfActions: false,
+        IndexedStack(
+          index: cubit.currentlyReadingView.index,
+          children: [
+            const LinearProgressIndicator(
+              color: AppColors.primary,
+              backgroundColor: AppColors.softSage,
             ),
+            StatusMessage(
+              message: state.errorMessage ?? AppStrings.libraryLoadFailed,
+              onRetry: cubit.load,
+            ),
+            const StatusMessage(
+              message: AppStrings.libraryCurrentlyReadingEmpty,
+              messageColor: AppColors.warmGray,
+            ),
+            Column(
+              children: [
+                for (final book in readingBooks)
+                  LibraryBookCard(
+                    book: book,
+                    isBusy: state.isMutating,
+                    onBookSelected: () => context.openBookDetail(book.book),
+                    onShelfSelected: (shelf) =>
+                        cubit.updateShelf(book.book.workId, shelf),
+                    onProgressSelected: (pages) => cubit.updateProgress(
+                      book.book.workId,
+                      pages.$1,
+                      pages.$2,
+                    ),
+                    onRatingSelected: (_) {},
+                    onNoteSelected: (_) {},
+                    onRemove: () => cubit.removeBook(book.book.workId),
+                    showShelfActions: false,
+                  ),
+              ],
+            ),
+          ],
+        ),
       ],
     );
   }

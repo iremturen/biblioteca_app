@@ -1,29 +1,27 @@
-import 'package:flutter/material.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../cubit/auth_cubit.dart';
-import '../widgets/auth_status_listener.dart';
-import '../widgets/sign_up_form.dart';
+part of '../auth_presentation_imports.dart';
 
 class SignUpPage extends StatelessWidget {
   const SignUpPage({
     super.key,
     required this.onSignIn,
     required this.onSignedUp,
+    required this.onVerificationEmailFailed,
   });
 
   final VoidCallback onSignIn;
   final VoidCallback onSignedUp;
+  final ValueChanged<String?> onVerificationEmailFailed;
 
   @override
   Widget build(BuildContext context) {
     return AuthStatusListener(
-      onStatus: {AuthStatus.signUpSuccess: onSignedUp},
+      onStatus: {
+        AuthStatus.signUpSuccess: onSignedUp,
+        AuthStatus.signUpVerificationEmailFailure: () =>
+            onVerificationEmailFailed(
+              context.read<AuthCubit>().state.errorMessage,
+            ),
+      },
       child: CustomScaffold(
         appBar: const CustomAppBar(
           model: CustomAppBarModel(showBackButton: true),

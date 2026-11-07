@@ -43,6 +43,7 @@ enum AuthFailureReason {
   weakPassword,
   tooManyRequests,
   requiresRecentLogin,
+  accountCleanupFailed,
 }
 
 /// Kimlik doğrulama işlemine özgü hata nedenini taşır.

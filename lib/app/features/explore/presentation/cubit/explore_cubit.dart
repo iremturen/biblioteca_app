@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
+import '../../../../common/constants/app_strings.dart';
 import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
 import '../../domain/models/trending_period.dart';
@@ -34,6 +35,58 @@ class ExploreCubit extends Cubit<ExploreState> {
   int _searchGeneration = ExploreSearchConfig.initialGeneration;
   int _categoryBooksGeneration = ExploreSearchConfig.initialGeneration;
   bool _preloadStarted = false;
+
+  int get trendingViewIndex => switch (state.status) {
+    ExploreStatus.initial || ExploreStatus.loading => 0,
+    ExploreStatus.success => 1,
+    ExploreStatus.empty => 2,
+    ExploreStatus.failure => 3,
+  };
+
+  int get searchViewIndex => switch (state.searchStatus) {
+    ExploreSearchStatus.idle => 0,
+    ExploreSearchStatus.waiting || ExploreSearchStatus.loading => 1,
+    ExploreSearchStatus.empty => 2,
+    ExploreSearchStatus.failure => 3,
+    ExploreSearchStatus.success => 4,
+  };
+
+  int categoryBooksViewIndex(List<BookSummary> books) =>
+      switch (state.categoryBooksStatus) {
+        ExploreCategoryBooksStatus.initial ||
+        ExploreCategoryBooksStatus.loading => 0,
+        ExploreCategoryBooksStatus.success => books.isEmpty ? 2 : 1,
+        ExploreCategoryBooksStatus.empty => 3,
+        ExploreCategoryBooksStatus.failure => 4,
+      };
+
+  List<BookSummary> filterCategoryBooks(String query) {
+    final normalizedQuery = query.toLowerCase();
+    return state.categoryBooks
+        .where(
+          (book) =>
+              normalizedQuery.isEmpty ||
+              book.title.toLowerCase().contains(normalizedQuery) ||
+              book.authorNames.any(
+                (author) => author.toLowerCase().contains(normalizedQuery),
+              ),
+        )
+        .toList(growable: false);
+  }
+
+  String trendingTitle(TrendingPeriod period) => {
+    TrendingPeriod.trend: AppStrings.exploreTrendingTitle,
+    TrendingPeriod.daily: AppStrings.exploreTrendingDailyTitle,
+    TrendingPeriod.monthly: AppStrings.exploreTrendingMonthlyTitle,
+    TrendingPeriod.yearly: AppStrings.exploreTrendingYearlyTitle,
+  }[period]!;
+
+  String trendingFilterLabel(TrendingPeriod period) => {
+    TrendingPeriod.trend: AppStrings.exploreTrendingFilterTrend,
+    TrendingPeriod.daily: AppStrings.exploreTrendingFilterDaily,
+    TrendingPeriod.monthly: AppStrings.exploreTrendingFilterMonthly,
+    TrendingPeriod.yearly: AppStrings.exploreTrendingFilterYearly,
+  }[period]!;
 
   Future<void> load() async {
     if (isClosed) return;

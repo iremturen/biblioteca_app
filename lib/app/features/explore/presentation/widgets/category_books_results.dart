@@ -29,64 +29,50 @@ class CategoryBooksResults extends StatelessWidget {
     return BlocBuilder<CategoryBooksSearchCubit, String>(
       builder: (context, query) => BlocBuilder<ExploreCubit, ExploreState>(
         builder: (context, state) {
-          final books = _filterBooks(state.categoryBooks, query);
-          void loadMore() => context
-              .read<ExploreCubit>()
-              .loadNextCategoryBooks(category.subjectKeys);
+          final cubit = context.read<ExploreCubit>();
+          final books = cubit.filterCategoryBooks(query);
+          void loadMore() => context.read<ExploreCubit>().loadNextCategoryBooks(
+            category.subjectKeys,
+          );
 
-          return switch (state.categoryBooksStatus) {
-            ExploreCategoryBooksStatus.initial ||
-            ExploreCategoryBooksStatus.loading => Center(
-              child: CustomLoading(
-                model: CustomLoadingModel(
-                  size: AppLoadingSize.large.value,
-                  color: AppColors.primary,
+          return IndexedStack(
+            index: cubit.categoryBooksViewIndex(books),
+            children: [
+              Center(
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.large.value,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
-            ),
-            ExploreCategoryBooksStatus.success => books.isEmpty
-                ? EmptyCategorySearchResults(
-                    query: query,
-                    isLoadingMore: state.isLoadingMoreCategoryBooks,
-                    hasReachedEnd: state.hasReachedCategoryBooksEnd,
-                    loadMoreError: state.categoryBooksLoadMoreError,
-                    onLoadMore: loadMore,
-                  )
-                : CategoryBooksGrid(
-                    books: books,
-                    isLoadingMore: state.isLoadingMoreCategoryBooks,
-                    loadMoreError: state.categoryBooksLoadMoreError,
-                    onLoadMore: loadMore,
-                    onBookSelected: onBookSelected,
-                  ),
-            ExploreCategoryBooksStatus.empty => const StatusMessage(
-              message: AppStrings.exploreCategoryBooksEmpty,
-            ),
-            ExploreCategoryBooksStatus.failure => StatusMessage(
-              message:
-                  state.categoryBooksErrorMessage ??
-                  AppStrings.exploreCategoryBooksFailed,
-              onRetry: () => context
-                  .read<ExploreCubit>()
-                  .loadCategoryBooks(category.subjectKeys),
-            ),
-          };
+              CategoryBooksGrid(
+                books: books,
+                isLoadingMore: state.isLoadingMoreCategoryBooks,
+                loadMoreError: state.categoryBooksLoadMoreError,
+                onLoadMore: loadMore,
+                onBookSelected: onBookSelected,
+              ),
+              EmptyCategorySearchResults(
+                query: query,
+                isLoadingMore: state.isLoadingMoreCategoryBooks,
+                hasReachedEnd: state.hasReachedCategoryBooksEnd,
+                loadMoreError: state.categoryBooksLoadMoreError,
+                onLoadMore: loadMore,
+              ),
+              const StatusMessage(
+                message: AppStrings.exploreCategoryBooksEmpty,
+              ),
+              StatusMessage(
+                message:
+                    state.categoryBooksErrorMessage ??
+                    AppStrings.exploreCategoryBooksFailed,
+                onRetry: () => cubit.loadCategoryBooks(category.subjectKeys),
+              ),
+            ],
+          );
         },
       ),
     );
-  }
-
-  List<BookSummary> _filterBooks(List<BookSummary> books, String query) {
-    final normalizedQuery = query.toLowerCase();
-    return books
-        .where(
-          (book) =>
-              normalizedQuery.isEmpty ||
-              book.title.toLowerCase().contains(normalizedQuery) ||
-              book.authorNames.any(
-                (author) => author.toLowerCase().contains(normalizedQuery),
-              ),
-        )
-        .toList(growable: false);
   }
 }

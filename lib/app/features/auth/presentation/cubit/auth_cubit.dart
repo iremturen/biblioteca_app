@@ -82,6 +82,35 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
     emit(state.copyWith(confirmPasswordVisible: !state.confirmPasswordVisible));
   }
 
+  void setInitialVerificationError(String? message) {
+    if (message == null || message.isEmpty) return;
+    emit(state.copyWith(errorMessage: message));
+  }
+
+  Future<void> submitSignInForm() async {
+    if (signInFormKey.currentState?.validate() != true) return;
+    await signIn(
+      email: signInEmailController.text.trim(),
+      password: signInPasswordController.text,
+    );
+  }
+
+  Future<void> submitSignUpForm() async {
+    if (signUpFormKey.currentState?.validate() != true) return;
+    await signUp(
+      firstName: signUpFirstNameController.text,
+      lastName: signUpLastNameController.text,
+      username: signUpUsernameController.text,
+      email: signUpEmailController.text,
+      password: signUpPasswordController.text,
+    );
+  }
+
+  Future<void> submitPasswordResetForm() async {
+    if (forgotPasswordFormKey.currentState?.validate() != true) return;
+    await sendPasswordResetEmail(forgotPasswordEmailController.text.trim());
+  }
+
   Future<void> signIn({required String email, required String password}) async {
     if (state.isLoading) return;
     _setStatus(AuthStatus.loading);
@@ -131,15 +160,27 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
     );
     if (isClosed) return;
     if (created case Error(:final failure)) {
-      await _authRepository.deleteCurrentUser();
+      final cleanup = await _authRepository.deleteCurrentUser();
       if (isClosed) return;
+      if (cleanup case Error()) {
+        _setFailure(
+          AuthStatus.signUpFailure,
+          const AuthFailure(AuthFailureReason.accountCleanupFailed),
+        );
+        return;
+      }
       _setFailure(AuthStatus.signUpFailure, failure);
       return;
     }
 
-    await _authRepository.sendEmailVerification();
+    final verification = await _authRepository.sendEmailVerification();
     if (isClosed) return;
-    _setStatus(AuthStatus.signUpSuccess);
+    switch (verification) {
+      case Success():
+        _setStatus(AuthStatus.signUpSuccess);
+      case Error(:final failure):
+        _setFailure(AuthStatus.signUpVerificationEmailFailure, failure);
+    }
   }
 
   Future<void> sendPasswordResetEmail(String email) async {
@@ -188,7 +229,18 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
   }
 
   Future<void> signOut() async {
-    await _authRepository.signOut();
+    if (state.isLoading) return;
+    _setStatus(AuthStatus.loading);
+
+    final result = await _authRepository.signOut();
+    if (isClosed) return;
+
+    switch (result) {
+      case Success():
+        _setStatus(AuthStatus.signOutSuccess);
+      case Error(:final failure):
+        _setFailure(AuthStatus.signOutFailure, failure);
+    }
   }
 
   void _setStatus(AuthStatus status) {

@@ -22,15 +22,19 @@ class LibraryPageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (state.status == LibraryLoadStatus.failure && state.books.isEmpty) {
-      return SafeArea(
+    final cubit = context.read<LibraryCubit>();
+    return <int, Widget Function()>{
+      0: () => SafeArea(
         child: StatusMessage(
           message: state.errorMessage ?? AppStrings.libraryLoadFailed,
-          onRetry: () => onRetry(),
+          onRetry: onRetry,
         ),
-      );
-    }
+      ),
+      1: () => _content(context, cubit),
+    }[cubit.pageContentIndex]!();
+  }
 
+  Widget _content(BuildContext context, LibraryCubit cubit) {
     final errorMessage = reviewStatus.errorMessage ?? state.errorMessage;
     return SafeArea(
       top: false,
@@ -58,33 +62,34 @@ class LibraryPageBody extends StatelessWidget {
                       onFilterSelected: onFilterSelected,
                       onSearchChanged: onSearchChanged,
                     ),
-                    if ((state.status == LibraryLoadStatus.loading ||
-                            state.isMutating) &&
-                        state.books.isNotEmpty)
-                      const LinearProgressIndicator(
-                        color: AppColors.primary,
-                        backgroundColor: AppColors.softSage,
-                      ),
-                    if (errorMessage != null && state.books.isNotEmpty)
-                      CustomText(
-                        model: CustomTextModel(
-                          text: errorMessage,
-                          fontSize: AppFontSize.small.value,
-                          color: AppColors.terracotta,
-                        ),
-                      ),
-                    if (state.status == LibraryLoadStatus.failure &&
-                        state.books.isNotEmpty)
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: CustomTextButton(
-                          model: CustomTextButtonModel(
-                            text: AppStrings.profileRetry,
-                            onPressed: onRetry,
-                            icon: Icons.refresh_rounded,
+                    for (final indicator in cubit.pageIndicators(
+                      isReviewSaving: reviewStatus.isSaving,
+                      reviewError: reviewStatus.errorMessage,
+                    ))
+                      <LibraryPageIndicator, Widget>{
+                        LibraryPageIndicator.progress:
+                            const LinearProgressIndicator(
+                              color: AppColors.primary,
+                              backgroundColor: AppColors.softSage,
+                            ),
+                        LibraryPageIndicator.error: CustomText(
+                          model: CustomTextModel(
+                            text: errorMessage ?? '',
+                            fontSize: AppFontSize.small.value,
+                            color: AppColors.terracotta,
                           ),
                         ),
-                      ),
+                        LibraryPageIndicator.retry: Align(
+                          alignment: Alignment.centerLeft,
+                          child: CustomTextButton(
+                            model: CustomTextButtonModel(
+                              text: AppStrings.profileRetry,
+                              onPressed: onRetry,
+                              icon: Icons.refresh_rounded,
+                            ),
+                          ),
+                        ),
+                      }[indicator]!,
                   ],
                 ),
               ),
@@ -95,14 +100,16 @@ class LibraryPageBody extends StatelessWidget {
               onNoteSelected: onNoteSelected,
               isReviewSaving: reviewStatus.isSaving,
             ),
-            if (state.filteredBooks.isEmpty)
-              SliverToBoxAdapter(
-                child: SizedBox(
-                  height:
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: {
+                  true:
                       AppSizes.navBarContentClearance +
                       MediaQuery.viewPaddingOf(context).bottom,
-                ),
+                  false: 0.0,
+                }[cubit.showBooksBottomClearance]!,
               ),
+            ),
           ],
         ),
       ),

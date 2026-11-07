@@ -19,46 +19,43 @@ class LibraryBookCardActions extends StatelessWidget {
   final VoidCallback onRemove;
 
   @override
-  Widget build(BuildContext context) => Row(
-    spacing: AppSpacing.tiny.value,
-    children: [
-      ..._shelfActions(context),
-      LibraryBookOptionsMenu(
-        isBusy: isBusy,
-        onShelfSelected: onShelfSelected,
-        onRemove: onRemove,
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
+    return Row(
+      spacing: AppSpacing.tiny.value,
+      children: [
+        for (final action in cubit.actionsForShelf(book.shelf))
+          _actionFor(context, action),
+        LibraryBookOptionsMenu(
+          isBusy: isBusy,
+          onShelfSelected: onShelfSelected,
+          onRemove: onRemove,
+        ),
+      ],
+    );
+  }
 
-  List<Widget> _shelfActions(BuildContext context) => switch (book.shelf) {
-    LibraryShelfStatus.wantToRead => [
-      _action(
-        context,
-        label: AppStrings.libraryStartReading,
-        icon: CupertinoIcons.book,
-        onPressed: () => onShelfSelected(LibraryShelfStatus.reading),
-      ),
-    ],
-    LibraryShelfStatus.reading => [
-      _action(
-        context,
-        label: AppStrings.libraryFinishBook,
-        icon: CupertinoIcons.checkmark_seal,
-        onPressed: () => onShelfSelected(LibraryShelfStatus.finished),
-      ),
-      _noteButton(context),
-    ],
-    LibraryShelfStatus.finished => [
-      _action(
-        context,
-        label: AppStrings.libraryRateBook,
-        icon: CupertinoIcons.star,
-        onPressed: () => _rateBook(context),
-      ),
-      _noteButton(context),
-    ],
-  };
+  Widget _actionFor(BuildContext context, LibraryBookAction action) => {
+    LibraryBookAction.startReading: _action(
+      context,
+      label: AppStrings.libraryStartReading,
+      icon: CupertinoIcons.book,
+      onPressed: () => onShelfSelected(LibraryShelfStatus.reading),
+    ),
+    LibraryBookAction.finish: _action(
+      context,
+      label: AppStrings.libraryFinishBook,
+      icon: CupertinoIcons.checkmark_seal,
+      onPressed: () => onShelfSelected(LibraryShelfStatus.finished),
+    ),
+    LibraryBookAction.rate: _action(
+      context,
+      label: AppStrings.libraryRateBook,
+      icon: CupertinoIcons.star,
+      onPressed: () => _rateBook(context),
+    ),
+    LibraryBookAction.note: _noteButton(context),
+  }[action]!;
 
   Widget _noteButton(BuildContext context) => _action(
     context,

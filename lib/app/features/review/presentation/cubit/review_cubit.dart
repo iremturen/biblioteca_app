@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
+import '../../../../common/constants/app_strings.dart';
 import '../../domain/models/book_review.dart';
 import '../../domain/models/book_review_post.dart';
 import '../../domain/repositories/review_repository.dart';
+import '../../../library/domain/models/library_book.dart';
+import '../../../library/presentation/cubit/library_state.dart';
 import 'review_state.dart';
 
 export 'review_state.dart';
@@ -15,6 +18,40 @@ class ReviewCubit extends Cubit<ReviewState> {
   ReviewCubit(this._repository) : super(const ReviewState());
 
   final ReviewRepository _repository;
+
+  List<LibraryBook> filterReviewBooks(List<LibraryBook> books, String query) {
+    final normalizedQuery = query.trim().toLowerCase();
+    return books
+        .where(
+          (book) =>
+              (book.rating != null || book.note?.trim().isNotEmpty == true) &&
+              (normalizedQuery.isEmpty ||
+                  book.book.title.toLowerCase().contains(normalizedQuery)),
+        )
+        .toList(growable: false);
+  }
+
+  int reviewPageContentIndex({
+    required LibraryLoadStatus libraryStatus,
+    required List<LibraryBook> libraryBooks,
+    required List<LibraryBook> filteredBooks,
+  }) {
+    if (libraryStatus == LibraryLoadStatus.loading && libraryBooks.isEmpty) {
+      return 0;
+    }
+    if (libraryStatus == LibraryLoadStatus.failure && libraryBooks.isEmpty) {
+      return 1;
+    }
+    if (filteredBooks.isEmpty) return 2;
+    return 3;
+  }
+
+  String reviewEmptyMessage(String query) => query.trim().isEmpty
+      ? AppStrings.reviewEmpty
+      : AppStrings.reviewSearchEmpty;
+
+  bool showReviewError(String? message, List<LibraryBook> books) =>
+      message != null && books.isNotEmpty;
 
   Future<List<BookReviewPost>> loadBookReviews(String workId) async {
     final result = await _repository.loadBookReviews(workId);

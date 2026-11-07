@@ -14,6 +14,7 @@ class LibraryOverviewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.large.value,
@@ -26,7 +27,7 @@ class LibraryOverviewSection extends StatelessWidget {
         HorizontalFilterChips<LibraryFilter>(
           options: LibraryFilter.values,
           selectedOption: state.filter,
-          labelBuilder: _filterLabel,
+          labelBuilder: cubit.filterLabel,
           onSelected: onFilterSelected,
           selectedBackgroundColor: AppColors.terracotta,
           unselectedBackgroundColor: AppColors.white,
@@ -48,11 +49,4 @@ class LibraryOverviewSection extends StatelessWidget {
       ],
     );
   }
-
-  String _filterLabel(LibraryFilter filter) => switch (filter) {
-    LibraryFilter.all => AppStrings.libraryFilterAll,
-    LibraryFilter.wantToRead => AppStrings.libraryFilterWantToRead,
-    LibraryFilter.reading => AppStrings.libraryFilterReading,
-    LibraryFilter.finished => AppStrings.libraryFilterFinished,
-  };
 }

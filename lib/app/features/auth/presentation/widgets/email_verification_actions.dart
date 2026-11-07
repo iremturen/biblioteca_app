@@ -1,31 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_text_button_model.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../../core/widgets/custom_text_button.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../cubit/auth_cubit.dart';
+part of '../auth_presentation_imports.dart';
 
 class EmailVerificationActions extends StatelessWidget {
-  const EmailVerificationActions({
-    super.key,
-    required this.onBackToSignIn,
-  });
-
-  final VoidCallback onBackToSignIn;
-
-  Future<void> _backToSignIn(BuildContext context) async {
-    await context.read<AuthCubit>().signOut();
-    if (!context.mounted) return;
-    onBackToSignIn();
-  }
+  const EmailVerificationActions({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +27,7 @@ class EmailVerificationActions extends StatelessWidget {
             CustomButton(
               model: CustomButtonModel(
                 text: AppStrings.sendVerificationEmail,
-                onPressed: state.isLoading
-                    ? null
-                    : cubit.sendVerificationEmail,
+                onPressed: cubit.sendVerificationEmail,
                 backgroundColor: AppColors.background,
                 foregroundColor: AppColors.primary,
                 side: const BorderSide(color: AppColors.primary),
@@ -64,7 +38,7 @@ class EmailVerificationActions extends StatelessWidget {
             CustomTextButton(
               model: CustomTextButtonModel(
                 text: AppStrings.backToSignIn,
-                onPressed: () => _backToSignIn(context),
+                onPressed: cubit.signOut,
                 fontSize: AppFontSize.small.value,
                 fontWeight: AppFontWeight.bold.value,
               ),

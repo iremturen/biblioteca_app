@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../widgets/welcome_actions.dart';
-import '../widgets/welcome_illustration.dart';
-import '../widgets/welcome_terms.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
+part of '../auth_presentation_imports.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({

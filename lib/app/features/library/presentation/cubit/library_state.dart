@@ -8,6 +8,12 @@ enum LibraryLoadStatus { initial, loading, success, empty, failure }
 
 enum LibraryFilter { all, wantToRead, reading, finished }
 
+enum CurrentlyReadingView { loading, failure, empty, books }
+
+enum LibraryBookAction { startReading, finish, rate, note }
+
+enum LibraryPageIndicator { progress, error, retry }
+
 /// Kitaplık ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class LibraryState with _$LibraryState {

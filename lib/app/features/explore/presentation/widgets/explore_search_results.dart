@@ -33,19 +33,20 @@ class ExploreSearchResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (state.searchStatus) {
-      ExploreSearchStatus.idle => _message(
-        AppStrings.exploreSearchMinCharacters,
-      ),
-      ExploreSearchStatus.waiting ||
-      ExploreSearchStatus.loading => _loading(context),
-      ExploreSearchStatus.empty => _message(AppStrings.exploreSearchEmpty),
-      ExploreSearchStatus.failure => _message(
-        state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
-        onRetry: onRetry,
-      ),
-      ExploreSearchStatus.success => _results(context),
-    };
+    final cubit = context.read<ExploreCubit>();
+    return IndexedStack(
+      index: cubit.searchViewIndex,
+      children: [
+        _message(AppStrings.exploreSearchMinCharacters),
+        _loading(context),
+        _message(AppStrings.exploreSearchEmpty),
+        _message(
+          state.searchErrorMessage ?? AppStrings.exploreSearchFailed,
+          onRetry: onRetry,
+        ),
+        _results(context),
+      ],
+    );
   }
 
   Widget _results(BuildContext context) {

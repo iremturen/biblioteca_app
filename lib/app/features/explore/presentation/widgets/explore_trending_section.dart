@@ -28,6 +28,7 @@ class ExploreTrendingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ExploreCubit>();
     return BlocBuilder<ExploreCubit, ExploreState>(
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,8 +36,8 @@ class ExploreTrendingSection extends StatelessWidget {
           HorizontalFilterChips<TrendingPeriod>(
             options: TrendingPeriod.values,
             selectedOption: state.trendingPeriod,
-            labelBuilder: _trendingFilterLabel,
-            onSelected: context.read<ExploreCubit>().selectTrendingPeriod,
+            labelBuilder: cubit.trendingFilterLabel,
+            onSelected: cubit.selectTrendingPeriod,
             selectedBackgroundColor: AppColors.primary,
             unselectedBackgroundColor: AppColors.softSage,
             selectedTextColor: AppColors.white,
@@ -59,55 +60,41 @@ class ExploreTrendingSection extends StatelessWidget {
             ),
             child: CustomText(
               model: CustomTextModel(
-                text: _trendingTitle(state.trendingPeriod),
+                text: cubit.trendingTitle(state.trendingPeriod),
                 fontSize: AppFontSize.large.value,
                 fontWeight: AppFontWeight.bold.value,
               ),
             ),
           ),
-          switch (state.status) {
-            ExploreStatus.initial ||
-            ExploreStatus.loading => SizedBox(
-              height: AppSizes.exploreTrendingCoverHeight,
-              child: Center(
-                child: CustomLoading(
-                  model: CustomLoadingModel(
-                    size: AppLoadingSize.medium.value,
-                    color: AppColors.primary,
+          IndexedStack(
+            index: cubit.trendingViewIndex,
+            children: [
+              SizedBox(
+                height: AppSizes.exploreTrendingCoverHeight,
+                child: Center(
+                  child: CustomLoading(
+                    model: CustomLoadingModel(
+                      size: AppLoadingSize.medium.value,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
               ),
-            ),
-            ExploreStatus.success => ExploreTrendingBooks(
-              books: state.trendingBooks,
-              onBookSelected: onBookSelected,
-            ),
-            ExploreStatus.empty => const StatusMessage(
-              message: AppStrings.exploreTrendingEmpty,
-            ),
-            ExploreStatus.failure => StatusMessage(
-              message:
-                  state.errorMessage ??
-                  FailureMessage.of(const NetworkFailure()),
-              onRetry: context.read<ExploreCubit>().load,
-            ),
-          },
+              ExploreTrendingBooks(
+                books: state.trendingBooks,
+                onBookSelected: onBookSelected,
+              ),
+              const StatusMessage(message: AppStrings.exploreTrendingEmpty),
+              StatusMessage(
+                message:
+                    state.errorMessage ??
+                    FailureMessage.of(const NetworkFailure()),
+                onRetry: cubit.load,
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
 }
-
-String _trendingTitle(TrendingPeriod period) => switch (period) {
-  TrendingPeriod.trend => AppStrings.exploreTrendingTitle,
-  TrendingPeriod.daily => AppStrings.exploreTrendingDailyTitle,
-  TrendingPeriod.monthly => AppStrings.exploreTrendingMonthlyTitle,
-  TrendingPeriod.yearly => AppStrings.exploreTrendingYearlyTitle,
-};
-
-String _trendingFilterLabel(TrendingPeriod period) => switch (period) {
-  TrendingPeriod.trend => AppStrings.exploreTrendingFilterTrend,
-  TrendingPeriod.daily => AppStrings.exploreTrendingFilterDaily,
-  TrendingPeriod.monthly => AppStrings.exploreTrendingFilterMonthly,
-  TrendingPeriod.yearly => AppStrings.exploreTrendingFilterYearly,
-};

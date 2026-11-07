@@ -14,22 +14,16 @@ class _ReviewPageState extends State<ReviewPage> {
   Widget build(BuildContext context) => BlocBuilder<LibraryCubit, LibraryState>(
     builder: (context, libraryState) => BlocBuilder<ReviewCubit, ReviewState>(
       builder: (context, reviewState) {
-        final allBooks = libraryState.books
-            .where(
-              (book) =>
-                  book.rating != null || book.note?.trim().isNotEmpty == true,
-            )
-            .toList(growable: false);
-        final query = _query.trim().toLowerCase();
-        final books = allBooks
-            .where(
-              (book) =>
-                  query.isEmpty ||
-                  book.book.title.toLowerCase().contains(query),
-            )
-            .toList(growable: false);
+        final cubit = context.read<ReviewCubit>();
+        final books = cubit.filterReviewBooks(libraryState.books, _query);
         final errorMessage =
             reviewState.errorMessage ?? libraryState.errorMessage;
+        final showError = cubit.showReviewError(errorMessage, books);
+        final contentIndex = cubit.reviewPageContentIndex(
+          libraryStatus: libraryState.status,
+          libraryBooks: libraryState.books,
+          filteredBooks: books,
+        );
 
         return CustomScaffold(
           constrainBody: true,
@@ -64,26 +58,27 @@ class _ReviewPageState extends State<ReviewPage> {
                       ),
                     ),
                   ),
-                  if (errorMessage != null && books.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          AppSpacing.large.value,
-                          AppSpacing.medium.value,
-                          AppSpacing.large.value,
-                          0,
-                        ),
-                        child: CustomText(
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        AppSpacing.large.value,
+                        AppSpacing.medium.value,
+                        AppSpacing.large.value,
+                        0,
+                      ),
+                      child: {
+                        true: CustomText(
                           model: CustomTextModel(
-                            text: errorMessage,
+                            text: errorMessage ?? '',
                             style: const TextStyle(color: AppColors.terracotta),
                           ),
                         ),
-                      ),
+                        false: const SizedBox.shrink(),
+                      }[showError]!,
                     ),
-                  if (libraryState.status == LibraryLoadStatus.loading &&
-                      libraryState.books.isEmpty)
-                    SliverFillRemaining(
+                  ),
+                  <int, Widget>{
+                    0: SliverFillRemaining(
                       hasScrollBody: false,
                       child: Center(
                         child: CustomLoading(
@@ -93,10 +88,8 @@ class _ReviewPageState extends State<ReviewPage> {
                           ),
                         ),
                       ),
-                    )
-                  else if (libraryState.status == LibraryLoadStatus.failure &&
-                      libraryState.books.isEmpty)
-                    SliverFillRemaining(
+                    ),
+                    1: SliverFillRemaining(
                       hasScrollBody: false,
                       child: StatusMessage(
                         message:
@@ -104,19 +97,15 @@ class _ReviewPageState extends State<ReviewPage> {
                             AppStrings.libraryLoadFailed,
                         onRetry: context.read<LibraryCubit>().load,
                       ),
-                    )
-                  else if (books.isEmpty)
-                    SliverFillRemaining(
+                    ),
+                    2: SliverFillRemaining(
                       hasScrollBody: false,
                       child: StatusMessage(
-                        message: query.isEmpty
-                            ? AppStrings.reviewEmpty
-                            : AppStrings.reviewSearchEmpty,
+                        message: cubit.reviewEmptyMessage(_query),
                         messageColor: AppColors.warmGray,
                       ),
-                    )
-                  else
-                    SliverPadding(
+                    ),
+                    3: SliverPadding(
                       padding: EdgeInsets.fromLTRB(
                         AppSpacing.large.value,
                         AppSpacing.medium.value,
@@ -146,6 +135,7 @@ class _ReviewPageState extends State<ReviewPage> {
                         },
                       ),
                     ),
+                  }[contentIndex]!,
                 ],
               ),
             ),

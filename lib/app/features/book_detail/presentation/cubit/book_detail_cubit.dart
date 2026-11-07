@@ -31,6 +31,19 @@ class BookDetailCubit extends Cubit<BookDetailState> {
     BookDetailStatus.success => 3,
   };
 
+  int get pageContentIndex => switch ((state.summary, state.status)) {
+    (null, BookDetailStatus.loading) => 0,
+    (null, BookDetailStatus.failure) => 1,
+    _ => 2,
+  };
+
+  int get reviewsContentIndex => switch (state.reviewsStatus) {
+    BookDetailReviewsStatus.initial || BookDetailReviewsStatus.loading => 0,
+    BookDetailReviewsStatus.failure => 1,
+    BookDetailReviewsStatus.empty => 2,
+    BookDetailReviewsStatus.success => 3,
+  };
+
   String get title {
     final detailTitle = state.detail?.title;
     if (detailTitle != null && detailTitle.isNotEmpty) return detailTitle;

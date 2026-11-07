@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/utils/form_validators.dart';
-import '../../../../common/constants/app_strings.dart';
-import 'auth_password_field.dart';
+part of '../auth_presentation_imports.dart';
 
 class SignUpPasswordFields extends StatelessWidget {
   const SignUpPasswordFields({

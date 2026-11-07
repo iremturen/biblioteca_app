@@ -1,10 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
+part of '../auth_presentation_imports.dart';
 
 class WelcomeTerms extends StatelessWidget {
   const WelcomeTerms({super.key});

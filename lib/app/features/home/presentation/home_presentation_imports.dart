@@ -14,7 +14,6 @@ import 'package:biblioteca/app/common/widgets/status_message.dart';
 import 'package:biblioteca/app/features/library/presentation/cubit/library_cubit.dart';
 import 'package:biblioteca/app/features/library/presentation/library_presentation_imports.dart';
 import 'package:biblioteca/app/features/profile/presentation/cubit/profile_cubit.dart';
-import 'package:biblioteca/app/features/profile/presentation/cubit/profile_state.dart';
 import 'package:biblioteca/app/features/profile/presentation/widgets/profile_header.dart';
 import 'package:biblioteca/app/features/profile/presentation/widgets/profile_library_tab.dart';
 import 'package:biblioteca/app/features/profile/presentation/widgets/profile_reviews_tab.dart';

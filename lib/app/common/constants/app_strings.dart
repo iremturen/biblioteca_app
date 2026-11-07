@@ -209,7 +209,6 @@ abstract final class AppStrings {
   static const welcomeSubtitle =
       'Explore books, keep your reading organized, and make every page count.';
   static const welcomeOr = 'OR';
-  static const welcomeGoogleSignIn = 'Continue with Google';
   static const welcomeTermsPrefix = 'By continuing, you agree to the ';
   static const welcomeTerms = 'Terms of Use';
   static const welcomeTermsJoin = ' and ';
