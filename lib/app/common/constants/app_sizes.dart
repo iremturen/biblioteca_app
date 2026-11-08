@@ -104,6 +104,7 @@ abstract final class AppSizes {
   static const int reviewNoteMaxLines = 2;
   static const double reviewOptionsMenuWidth = 184;
   static const double ratingStarSize = 34;
+  static const int ratingStarCount = 5;
   static const int ratingAnimationMilliseconds = 180;
   static const int noteFieldMinLines = 4;
   static const int noteFieldMaxLines = 7;

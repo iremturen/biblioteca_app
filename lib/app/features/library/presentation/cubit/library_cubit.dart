@@ -606,9 +606,9 @@ class LibraryCubit extends Cubit<LibraryState> {
   void applySavedRating({
     required bool saved,
     required String workId,
-    required int rating,
+    required int? rating,
   }) {
-    if (saved && !isClosed) updateBookRating(workId, rating);
+    if (saved && !isClosed && rating != null) updateBookRating(workId, rating);
   }
 
   void updateBookNote(String workId, String? note) {
@@ -628,14 +628,15 @@ class LibraryCubit extends Cubit<LibraryState> {
   void applySavedNote({
     required bool saved,
     required String workId,
-    required String note,
+    required String? note,
   }) {
-    if (!saved || isClosed) return;
+    if (!saved || isClosed || note == null) return;
     final normalizedNote = note.trim();
     updateBookNote(workId, normalizedNote.isEmpty ? null : normalizedNote);
   }
 
   void clearBookReview(String workId) {
+    if (isClosed) return;
     emit(
       state.copyWith(
         books: [

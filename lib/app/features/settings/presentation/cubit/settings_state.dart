@@ -4,6 +4,12 @@ part 'settings_state.freezed.dart';
 
 enum SettingsStatus { initial, signingOut, signedOut, deletingAccount, failure }
 
+enum SettingsOptionalInfoView { hidden, visible }
+
+enum SettingsEmailVerificationView { verified, unverified }
+
+enum SettingsDialogResultView { dismissed, confirmed }
+
 /// Ayarlar ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class SettingsState with _$SettingsState {

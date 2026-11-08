@@ -72,6 +72,7 @@ class LibraryBookCardActionButton extends StatelessWidget {
       context,
       bookTitle: book.book.title,
       note: book.note,
+      maxLength: BookReview.maxNoteLength,
     );
     cubit.dispatchDialogResult(note, onNoteSelected);
   }

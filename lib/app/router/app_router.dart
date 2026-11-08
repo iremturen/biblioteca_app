@@ -19,6 +19,8 @@ import '../features/author_detail/presentation/author_detail_presentation_import
 import '../common/domain/models/book_summary.dart';
 import '../common/pages/privacy_policy_page.dart';
 import '../common/pages/terms_of_use_page.dart';
+import '../common/pages/help_center_page.dart';
+import '../common/pages/contact_page.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
 import '../features/library/presentation/cubit/library_cubit.dart';
@@ -222,6 +224,14 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.privacyPolicy,
         builder: (context, state) => const PrivacyPolicyPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.helpCenter,
+        builder: (context, state) => const HelpCenterPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.contact,
+        builder: (context, state) => const ContactPage(),
       ),
       GoRoute(
         path: AppRoutes.onboarding,

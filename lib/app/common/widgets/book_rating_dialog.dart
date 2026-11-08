@@ -1,32 +1,40 @@
-part of '../review_presentation_imports.dart';
+import 'package:flutter/material.dart';
+
+import '../../../core/constants/app_border_radius.dart';
+import '../../../core/constants/app_font_weight.dart';
+import '../../../core/constants/app_opacity.dart';
+import '../../../core/constants/app_spacing.dart';
+import '../../../core/models/custom_container_model.dart';
+import '../../../core/models/custom_text_model.dart';
+import '../../../core/widgets/custom_container.dart';
+import '../../../core/widgets/custom_text.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_sizes.dart';
+import '../constants/app_strings.dart';
+import 'app_dialog_actions.dart';
+import 'app_dialog_shell.dart';
+import 'custom_header.dart';
 
 class BookRatingDialog extends StatelessWidget {
-  const BookRatingDialog._({required this.bookTitle});
+  const BookRatingDialog({super.key, required this.bookTitle, this.rating});
 
   final String bookTitle;
+  final int? rating;
 
   static Future<int?> show(
     BuildContext context, {
     required String bookTitle,
     int? rating,
-  }) async {
-    final cubit = context.read<ReviewCubit>();
-    cubit.beginRating(rating);
-    try {
-      return await showDialog<int>(
-        context: context,
-        builder: (_) => BookRatingDialog._(bookTitle: bookTitle),
-      );
-    } finally {
-      cubit.clearDialog();
-    }
-  }
+  }) => showDialog<int>(
+    context: context,
+    builder: (_) => BookRatingDialog(bookTitle: bookTitle, rating: rating),
+  );
 
   @override
-  Widget build(BuildContext context) => BlocBuilder<ReviewCubit, ReviewState>(
-    builder: (context, state) {
-      final cubit = context.read<ReviewCubit>();
-      return AppDialogShell(
+  Widget build(BuildContext context) {
+    var selectedRating = rating ?? 0;
+    return StatefulBuilder(
+      builder: (context, setState) => AppDialogShell(
         children: [
           CustomHeader(
             title: AppStrings.libraryRatingTitle,
@@ -67,7 +75,7 @@ class BookRatingDialog extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  for (var star = 1; star <= 5; star++)
+                  for (var star = 1; star <= AppSizes.ratingStarCount; star++)
                     Expanded(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -78,12 +86,13 @@ class BookRatingDialog extends StatelessWidget {
                             width: AppSizes.ratingStarSize,
                             height: AppSizes.ratingStarSize,
                           ),
-                          onPressed: () => cubit.selectRating(star),
+                          onPressed: () =>
+                              setState(() => selectedRating = star),
                           icon: Icon(
-                            star <= state.selectedRating
+                            star <= selectedRating
                                 ? Icons.star_rounded
                                 : Icons.star_outline_rounded,
-                            color: star <= state.selectedRating
+                            color: star <= selectedRating
                                 ? AppColors.mustardGold
                                 : AppColors.warmGray,
                             size: AppSizes.ratingStarSize,
@@ -101,16 +110,16 @@ class BookRatingDialog extends StatelessWidget {
               milliseconds: AppSizes.ratingAnimationMilliseconds,
             ),
             child: CustomText(
-              key: ValueKey(state.selectedRating),
+              key: ValueKey(selectedRating),
               model: CustomTextModel(
-                text: state.selectedRating == 0
+                text: selectedRating == 0
                     ? AppStrings.libraryRatingPrompt
                     : AppStrings.ratingOutOfFiveSpaced.replaceAll(
                         '{rating}',
-                        '${state.selectedRating}',
+                        '$selectedRating',
                       ),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: state.selectedRating == 0
+                  color: selectedRating == 0
                       ? AppColors.warmGray
                       : AppColors.primary,
                   fontWeight: AppFontWeight.medium.value,
@@ -123,12 +132,12 @@ class BookRatingDialog extends StatelessWidget {
             cancelLabel: AppStrings.libraryProgressCancel,
             confirmLabel: AppStrings.libraryRatingSave,
             confirmIcon: Icons.check_rounded,
-            confirmEnabled: state.selectedRating > 0,
+            confirmEnabled: selectedRating > 0,
             onCancel: () => Navigator.of(context).pop(),
-            onConfirm: () => Navigator.of(context).pop(state.selectedRating),
+            onConfirm: () => Navigator.of(context).pop(selectedRating),
           ),
         ],
-      );
-    },
-  );
+      ),
+    );
+  }
 }

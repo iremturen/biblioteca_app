@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/widgets.dart';
+import 'package:biblioteca/app/common/widgets/liquid_glass_menu.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
@@ -59,27 +60,65 @@ class ReviewCubit extends Cubit<ReviewState> {
         .toList(growable: false);
   }
 
-  int reviewPageContentIndex({
+  ReviewPageContentView reviewPageContentView({
     required LibraryLoadStatus libraryStatus,
     required List<LibraryBook> libraryBooks,
     required List<LibraryBook> filteredBooks,
-  }) {
-    if (libraryStatus == LibraryLoadStatus.loading && libraryBooks.isEmpty) {
-      return 0;
-    }
-    if (libraryStatus == LibraryLoadStatus.failure && libraryBooks.isEmpty) {
-      return 1;
-    }
-    if (filteredBooks.isEmpty) return 2;
-    return 3;
-  }
+  }) => switch ((libraryStatus, libraryBooks.isEmpty, filteredBooks.isEmpty)) {
+    (LibraryLoadStatus.loading, true, _) => ReviewPageContentView.loading,
+    (LibraryLoadStatus.failure, true, _) => ReviewPageContentView.failure,
+    (_, _, true) => ReviewPageContentView.empty,
+    _ => ReviewPageContentView.books,
+  };
 
   String reviewEmptyMessage(String query) => query.trim().isEmpty
       ? AppStrings.reviewEmpty
       : AppStrings.reviewSearchEmpty;
 
-  bool showReviewError(String? message, List<LibraryBook> books) =>
-      message != null && books.isNotEmpty;
+  ReviewErrorView reviewErrorView(String? message, List<LibraryBook> books) =>
+      message != null && books.isNotEmpty
+      ? ReviewErrorView.visible
+      : ReviewErrorView.hidden;
+
+  ReviewBookRatingView ratingView(LibraryBook book) => book.rating != null
+      ? ReviewBookRatingView.visible
+      : ReviewBookRatingView.hidden;
+
+  ReviewBookNoteView noteView(LibraryBook book) =>
+      book.note?.trim().isNotEmpty == true
+      ? ReviewBookNoteView.visible
+      : ReviewBookNoteView.hidden;
+
+  String noteMenuLabel(LibraryBook book) =>
+      noteView(book) == ReviewBookNoteView.visible
+      ? AppStrings.libraryEditNote
+      : AppStrings.libraryAddNote;
+
+  List<Widget> ratingMenuItems(
+    LibraryBook book,
+    bool isBusy,
+    VoidCallback onEditRating,
+  ) => ratingMenuView(book) == ReviewBookRatingView.visible
+      ? [
+          LiquidGlassMenuItem(
+            label: book.rating == null
+                ? AppStrings.libraryRateBook
+                : AppStrings.reviewEditRating,
+            icon: CupertinoIcons.star,
+            onPressed: isBusy ? null : onEditRating,
+          ),
+        ]
+      : const [];
+
+  ReviewBookRatingView ratingMenuView(LibraryBook book) =>
+      book.rating != null || book.shelf == LibraryShelfStatus.finished
+      ? ReviewBookRatingView.visible
+      : ReviewBookRatingView.hidden;
+
+  VoidCallback? menuToggleAction(bool isBusy, MenuController controller) =>
+      isBusy
+      ? null
+      : () => controller.isOpen ? controller.close() : controller.open();
 
   Future<List<BookReviewPost>> loadBookReviews(String workId) async {
     final result = await _repository.loadBookReviews(workId);
@@ -120,33 +159,43 @@ class ReviewCubit extends Cubit<ReviewState> {
   Stream<List<BookReviewPost>> watchReviewFeed() =>
       _repository.watchReviewFeed();
 
-  void beginRating(int? rating) {
-    emit(state.copyWith(selectedRating: rating ?? 0, errorMessage: null));
-  }
-
-  void selectRating(int rating) {
-    emit(state.copyWith(selectedRating: rating));
-  }
-
-  void beginNote(String? note) {
-    emit(state.copyWith(noteInput: note ?? '', errorMessage: null));
-  }
-
-  void updateNoteInput(String value) {
-    emit(state.copyWith(noteInput: value));
-  }
-
-  void clearDialog() {
-    emit(state.copyWith(selectedRating: 0, noteInput: ''));
-  }
-
   Future<bool> saveRating(String workId, int rating) =>
       _saveReview(BookReview(workId: workId, rating: rating));
 
   Future<bool> saveNote(String workId, String note) =>
       _saveReview(BookReview(workId: workId, note: note.trim()));
 
+  Future<ReviewPageActionView> savePageRating(
+    String workId,
+    int? rating,
+  ) async {
+    if (rating == null) return ReviewPageActionView.cancelled;
+    final saved = await saveRating(workId, rating);
+    return saved ? ReviewPageActionView.saved : ReviewPageActionView.failed;
+  }
+
+  Future<ReviewPageActionView> savePageNote(String workId, String? note) async {
+    if (note == null) return ReviewPageActionView.cancelled;
+    final saved = await saveNote(workId, note);
+    return saved ? ReviewPageActionView.saved : ReviewPageActionView.failed;
+  }
+
+  Future<ReviewPageActionView> deletePageReview(
+    String workId,
+    bool? confirmed,
+  ) async {
+    if (confirmed != true) return ReviewPageActionView.cancelled;
+    final deleted = await deleteReview(workId);
+    return deleted ? ReviewPageActionView.saved : ReviewPageActionView.failed;
+  }
+
+  String? normalizedPageNote(String note) {
+    final normalized = note.trim();
+    return normalized.isEmpty ? null : normalized;
+  }
+
   Future<bool> deleteReview(String workId) async {
+    if (isClosed) return false;
     emit(state.copyWith(isSaving: true, errorMessage: null));
     final result = await _repository.deleteReview(workId);
     if (isClosed) return false;
@@ -166,6 +215,7 @@ class ReviewCubit extends Cubit<ReviewState> {
   }
 
   Future<bool> _saveReview(BookReview review) async {
+    if (isClosed) return false;
     emit(state.copyWith(isSaving: true, errorMessage: null));
     final result = await _repository.saveReview(review);
     if (isClosed) return false;

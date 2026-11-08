@@ -15,6 +15,8 @@ abstract final class AppRoutes {
   static const editProfile = '/settings/edit-profile';
   static const termsOfUse = '/terms-of-use';
   static const privacyPolicy = '/privacy-policy';
+  static const helpCenter = '/help-center';
+  static const contact = '/contact';
   static const bookDetail = '/books/:workId';
   static const bookDetailName = 'bookDetail';
   static const exploreCategoryBooks = '/explore/categories/:categoryId';

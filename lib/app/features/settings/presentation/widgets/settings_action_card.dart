@@ -41,6 +41,7 @@ class SettingsActionCard extends StatelessWidget {
             ),
             child: ListView.separated(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: model.items.length,
               itemBuilder: (context, index) =>

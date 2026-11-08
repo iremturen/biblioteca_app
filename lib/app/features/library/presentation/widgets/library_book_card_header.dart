@@ -38,23 +38,20 @@ class LibraryBookCardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSpacing.small.value,
             children: [
-              CustomText(
-                model: CustomTextModel(
-                  text: summary.title,
-                  maxLines: AppSizes.libraryBookTitleMaxLines,
-                  overflow: TextOverflow.ellipsis,
+              BookTitleAuthors(
+                book: summary,
+                titleMaxLines: AppSizes.libraryBookTitleMaxLines,
+                spacing: AppSpacing.small.value,
+                titleStyle: TextStyle(
                   fontSize: AppFontSize.medium.value,
                   fontWeight: AppFontWeight.bold.value,
+                  color: AppColors.charcoal,
                 ),
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: cubit.authorLabel(book),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                authorStyle: TextStyle(
                   fontSize: AppFontSize.regular.value,
                   color: AppColors.warmGray,
                 ),
+                onTitleTap: onBookSelected,
               ),
               Align(
                 alignment: Alignment.centerLeft,
