@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:biblioteca/app/features/onboarding/data/services/onboarding_preferences_service.dart';
 import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
-import '../di/injection_container.dart';
+import '../di/injection_container_imports.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
 import '../features/auth/presentation/auth_presentation_imports.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';

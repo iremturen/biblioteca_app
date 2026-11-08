@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../core/utils/app_frame.dart';
 import '../core/widgets/keyboard_dismiss.dart';
 import 'common/constants/app_strings.dart';
-import 'di/injection_container.dart';
+import 'di/injection_container_imports.dart';
 import 'features/library/presentation/cubit/library_cubit.dart';
 import 'features/home/presentation/cubit/community_cubit.dart';
 import 'features/review/presentation/cubit/review_cubit.dart';
