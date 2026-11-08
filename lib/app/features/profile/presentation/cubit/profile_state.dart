@@ -19,6 +19,29 @@ enum ProfileStatus {
   failure,
 }
 
+enum ProfileEditContentView { loading, failure, form }
+
+enum ProfileEditNoticeView { hidden, success, failure }
+
+enum ProfileHeaderBioView { hidden, visible }
+
+enum ProfileHeaderGoalView { hidden, visible }
+
+enum ProfileAvatarImageView { photo, placeholder }
+
+enum ProfileAvatarDecorationView {
+  none,
+  uploading,
+  editable,
+  uploadingEditable,
+}
+
+enum ProfileAvatarTapView { enabled, disabled }
+
+enum ProfileGoalProgressView { inProgress, reached }
+
+enum ProfilePhotoSourceSelectionView { sourcePicker, gallery }
+
 /// Profil ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class ProfileState with _$ProfileState {

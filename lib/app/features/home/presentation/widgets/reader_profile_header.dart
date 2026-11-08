@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../profile/presentation/cubit/profile_state.dart';
-import '../../../profile/presentation/widgets/profile_header.dart';
+import '../../../profile/presentation/profile_presentation_imports.dart';
 import '../cubit/community_cubit.dart';
 
 class ReaderProfileHeader extends StatelessWidget {
@@ -11,17 +10,24 @@ class ReaderProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ProfileHeader(
-    state: ProfileState(
-      firstName: cubit.readerFirstName,
-      lastName: cubit.readerLastName,
-      username: cubit.profile!.username,
-      photoBytes: cubit.profile!.photoBytes,
+    model: ProfileHeaderModel(
+      state: ProfileState(
+        firstName: cubit.readerFirstName,
+        lastName: cubit.readerLastName,
+        username: cubit.profile!.username,
+        photoBytes: cubit.profile!.photoBytes,
+      ),
+      bioView: cubit.readerHeaderBioView,
+      avatarImageView: cubit.readerAvatarImageView,
+      avatarDecorationView: cubit.readerAvatarDecorationView,
+      avatarTapView: cubit.readerAvatarTapView,
+      goalProgressView: ProfileGoalProgressView.inProgress,
+      reviewCount: cubit.readerReviewBooks.length,
+      bookCount: cubit.state.readerBooks.length,
+      goalCount: 0,
+      finishedThisYear: cubit.readerFinishedThisYear,
+      year: cubit.readerCurrentYear,
+      goalView: ProfileHeaderGoalView.hidden,
     ),
-    reviewCount: cubit.readerReviewBooks.length,
-    bookCount: cubit.state.readerBooks.length,
-    goalCount: 0,
-    finishedThisYear: cubit.readerFinishedThisYear,
-    year: cubit.readerCurrentYear,
-    showGoal: false,
   );
 }

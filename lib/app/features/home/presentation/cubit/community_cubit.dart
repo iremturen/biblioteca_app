@@ -9,10 +9,11 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../library/domain/models/library_book.dart';
 import '../../../library/domain/repositories/library_repository.dart';
-import '../../../library/presentation/cubit/library_state.dart';
+import '../../../library/presentation/cubit/library_cubit.dart';
 import '../../../review/domain/models/book_review_post.dart';
 import '../../../review/domain/models/reader_profile_preview.dart';
 import '../../../review/domain/repositories/review_repository.dart';
+import '../../../profile/presentation/cubit/profile_state.dart';
 import 'community_state.dart';
 
 export 'community_state.dart';
@@ -87,6 +88,18 @@ class CommunityCubit extends Cubit<CommunityState> {
 
   bool readerHasPhoto(ReaderProfilePreview reader) => reader.photoBytes != null;
 
+  ProfileHeaderBioView get readerHeaderBioView => ProfileHeaderBioView.hidden;
+
+  ProfileAvatarImageView get readerAvatarImageView =>
+      profile?.photoBytes != null && profile!.photoBytes!.isNotEmpty
+      ? ProfileAvatarImageView.photo
+      : ProfileAvatarImageView.placeholder;
+
+  ProfileAvatarDecorationView get readerAvatarDecorationView =>
+      ProfileAvatarDecorationView.none;
+
+  ProfileAvatarTapView get readerAvatarTapView => ProfileAvatarTapView.disabled;
+
   void watchHomeFeed() {
     final generation = ++_homeFeedGeneration;
     unawaited(_homeFeedSubscription?.cancel());
@@ -123,6 +136,12 @@ class CommunityCubit extends Cubit<CommunityState> {
     books: state.readerBooks,
   );
 
+  ProfileLibraryView get readerProfileLibraryView =>
+      LibraryCubit.profileLibraryViewFor(readerLibraryState);
+
+  List<ProfileLibraryShelfPresentation> get readerProfileShelves =>
+      LibraryCubit.profileShelfPresentationsFor(readerLibraryState);
+
   List<LibraryBook> get readerReviewBooks => state.readerReviews
       .map(
         (post) => LibraryBook(
@@ -133,6 +152,10 @@ class CommunityCubit extends Cubit<CommunityState> {
         ),
       )
       .toList(growable: false);
+
+  ProfileReviewsView get readerProfileReviewsView => readerReviewBooks.isEmpty
+      ? ProfileReviewsView.empty
+      : ProfileReviewsView.reviews;
 
   int get readerFinishedThisYear =>
       readerLibraryState.finishedBooksInYear(readerCurrentYear);

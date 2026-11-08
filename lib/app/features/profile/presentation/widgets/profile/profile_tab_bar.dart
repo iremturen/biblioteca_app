@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_border_radius.dart';
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
+part of '../../profile_presentation_imports.dart';
 
 class ProfileTabBar extends StatelessWidget implements PreferredSizeWidget {
   const ProfileTabBar({super.key});

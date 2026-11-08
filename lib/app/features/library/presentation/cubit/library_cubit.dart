@@ -25,8 +25,29 @@ class LibraryBookActionPresentation {
   final IconData icon;
 }
 
+enum ProfileLibraryView { loading, empty, shelves }
+
+enum ProfileReviewsView { empty, reviews }
+
+class ProfileLibraryShelfPresentation {
+  const ProfileLibraryShelfPresentation({
+    required this.filter,
+    required this.label,
+    required this.books,
+  });
+
+  final LibraryFilter filter;
+  final String label;
+  final List<LibraryBook> books;
+}
+
 /// Kitaplık ekranının işlemlerini ve state geçişlerini yönetir.
 class LibraryCubit extends Cubit<LibraryState> {
+  static const _profileShelfFilters = [
+    LibraryFilter.wantToRead,
+    LibraryFilter.reading,
+    LibraryFilter.finished,
+  ];
   LibraryCubit(this._repository, {Stream<String?>? userIds})
     : super(const LibraryState()) {
     _userIds = userIds?.listen(_onUserChanged);
@@ -40,6 +61,43 @@ class LibraryCubit extends Cubit<LibraryState> {
   String? _activeUserId;
   var _hasUserEvent = false;
   StreamSubscription<String?>? _userIds;
+
+  ProfileLibraryView get profileLibraryView => profileLibraryViewFor(state);
+
+  static ProfileLibraryView profileLibraryViewFor(LibraryState value) =>
+      switch ((value.books.isNotEmpty, value.status)) {
+        (true, _) => ProfileLibraryView.shelves,
+        (false, LibraryLoadStatus.loading) => ProfileLibraryView.loading,
+        _ => ProfileLibraryView.empty,
+      };
+
+  List<ProfileLibraryShelfPresentation> get profileShelfPresentations =>
+      profileShelfPresentationsFor(state);
+
+  static List<ProfileLibraryShelfPresentation> profileShelfPresentationsFor(
+    LibraryState value,
+  ) => [
+    for (final filter in _profileShelfFilters)
+      ProfileLibraryShelfPresentation(
+        filter: filter,
+        label: profileShelfLabel(filter),
+        books: value.booksFor(filter),
+      ),
+  ];
+
+  static String profileShelfLabel(LibraryFilter filter) => switch (filter) {
+    LibraryFilter.wantToRead => AppStrings.libraryShelfWantToRead,
+    LibraryFilter.reading => AppStrings.libraryShelfReading,
+    LibraryFilter.finished => AppStrings.libraryShelfFinished,
+    LibraryFilter.all => AppStrings.libraryShelfWantToRead,
+  };
+
+  ProfileReviewsView get profileReviewsView => profileReviewsViewFor(state);
+
+  static ProfileReviewsView profileReviewsViewFor(LibraryState value) =>
+      value.reviewBooks.isEmpty
+      ? ProfileReviewsView.empty
+      : ProfileReviewsView.reviews;
 
   void _onSearchFocusChanged() {
     final hasFocus = searchFocusNode.hasFocus;

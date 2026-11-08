@@ -6,7 +6,7 @@ import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/home_presentation_imports.dart';
 import '../../../library/presentation/library_presentation_imports.dart';
-import '../../../profile/presentation/pages/profile_page.dart';
+import '../../../profile/presentation/profile_presentation_imports.dart';
 import '../../../review/presentation/review_presentation_imports.dart';
 import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';

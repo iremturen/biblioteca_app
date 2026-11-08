@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../../common/models/app_snack_bar_notice.dart';
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
+import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
@@ -87,6 +89,84 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
 
   bool get canIncreaseAnnualGoalDraft =>
       state.annualGoalDraft < ReadingGoalConstants.maximumAnnualBookGoal;
+
+  ProfileEditContentView get editContentView =>
+      switch ((state.status, state.email.isEmpty)) {
+        (ProfileStatus.loading, true) => ProfileEditContentView.loading,
+        (ProfileStatus.failure, true) => ProfileEditContentView.failure,
+        _ => ProfileEditContentView.form,
+      };
+
+  ProfileEditNoticeView editNoticeView(ProfileState value) =>
+      switch ((value.status, value.email.isEmpty)) {
+        (ProfileStatus.saved, _) => ProfileEditNoticeView.success,
+        (ProfileStatus.failure, _) => ProfileEditNoticeView.failure,
+        _ => ProfileEditNoticeView.hidden,
+      };
+
+  ProfileHeaderBioView headerBioView(ProfileState value) =>
+      value.hasBio ? ProfileHeaderBioView.visible : ProfileHeaderBioView.hidden;
+
+  ProfileHeaderGoalView headerGoalView(bool showGoal) =>
+      showGoal ? ProfileHeaderGoalView.visible : ProfileHeaderGoalView.hidden;
+
+  ProfileGoalProgressView goalProgressView({
+    required int finished,
+    required int goal,
+  }) => finished >= goal
+      ? ProfileGoalProgressView.reached
+      : ProfileGoalProgressView.inProgress;
+
+  ProfileAvatarImageView avatarImageView(Uint8List? bytes) =>
+      bytes != null && bytes.isNotEmpty
+      ? ProfileAvatarImageView.photo
+      : ProfileAvatarImageView.placeholder;
+
+  ProfileAvatarDecorationView avatarDecorationView({
+    required bool isUploading,
+    required bool editable,
+  }) => switch ((isUploading, editable)) {
+    (false, false) => ProfileAvatarDecorationView.none,
+    (true, false) => ProfileAvatarDecorationView.uploading,
+    (false, true) => ProfileAvatarDecorationView.editable,
+    (true, true) => ProfileAvatarDecorationView.uploadingEditable,
+  };
+
+  ProfileAvatarTapView avatarTapView({required bool editable}) =>
+      editable && !state.isUploadingPhoto && !state.isSaving
+      ? ProfileAvatarTapView.enabled
+      : ProfileAvatarTapView.disabled;
+
+  ProfilePhotoSourceSelectionView photoSourceSelectionView(
+    TargetPlatform platform,
+  ) => switch (platform) {
+    TargetPlatform.iOS ||
+    TargetPlatform.android => ProfilePhotoSourceSelectionView.sourcePicker,
+    _ => ProfilePhotoSourceSelectionView.gallery,
+  };
+
+  VoidCallback? profileFormSaveAction(VoidCallback onSave) =>
+      state.isUploadingPhoto ? null : onSave;
+
+  Future<void> saveProfileForm() async {
+    if (!formKey.currentState!.validate()) return;
+    final form = state;
+    final unchanged =
+        form.formFirstName.trim() == form.firstName &&
+        form.formLastName.trim() == form.lastName &&
+        form.formUsername.trim() == form.username &&
+        form.formBio.trim() == form.bio &&
+        form.hasDisplayName;
+    await saveProfile(
+      firstName: form.formFirstName,
+      lastName: form.formLastName,
+      username: form.formUsername,
+      bio: form.formBio,
+    );
+    if (unchanged || state.status == ProfileStatus.saved) {
+      resetFormFromProfile();
+    }
+  }
 
   Future<void> reloadForUser(String? userId) async {
     if (_userId == userId) return;
@@ -349,6 +429,31 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
           ),
         );
         return false;
+    }
+  }
+
+  Future<void> pickAndUploadPhoto(ImageSource? source) async {
+    if (source == null) return;
+    try {
+      final picked = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: AppSizes.profilePhotoMaxWidth,
+        imageQuality: AppSizes.profilePhotoQuality,
+      );
+      if (isClosed) return;
+      if (picked == null) return;
+      final bytes = await picked.readAsBytes();
+      if (isClosed) return;
+      if (bytes.isEmpty) return;
+      await uploadPhoto(bytes);
+    } catch (_) {
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          status: ProfileStatus.failure,
+          errorMessage: AppStrings.profilePhotoPickFailed,
+        ),
+      );
     }
   }
 

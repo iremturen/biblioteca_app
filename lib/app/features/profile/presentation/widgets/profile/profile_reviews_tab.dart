@@ -1,34 +1,25 @@
-import 'dart:typed_data';
-
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/book_review_card.dart';
-import '../../../library/domain/models/library_book.dart';
+part of '../../profile_presentation_imports.dart';
 
 class ProfileReviewsTab extends StatelessWidget {
   const ProfileReviewsTab({
     super.key,
     required this.books,
+    required this.view,
     required this.username,
     required this.displayName,
     required this.photoBytes,
   });
 
   final List<LibraryBook> books;
+  final ProfileReviewsView view;
   final String username;
   final String displayName;
   final Uint8List? photoBytes;
 
   @override
   Widget build(BuildContext context) {
-    final content = <bool, Widget>{
-      true: const SliverFillRemaining(
+    final content = <ProfileReviewsView, Widget>{
+      ProfileReviewsView.empty: const SliverFillRemaining(
         hasScrollBody: false,
         child: Center(
           child: CustomText(
@@ -39,7 +30,7 @@ class ProfileReviewsTab extends StatelessWidget {
           ),
         ),
       ),
-      false: SliverPadding(
+      ProfileReviewsView.reviews: SliverPadding(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.large.value,
           AppSpacing.medium.value,
@@ -59,7 +50,7 @@ class ProfileReviewsTab extends StatelessWidget {
           ),
         ),
       ),
-    }[books.isEmpty]!;
+    }[view]!;
 
     return CustomScrollView(
       key: const PageStorageKey('profile-reviews'),

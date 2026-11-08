@@ -1,14 +1,14 @@
-import 'package:flutter/material.dart';
-
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../library/presentation/cubit/library_state.dart';
-import 'profile_library_section.dart';
+part of '../../profile_presentation_imports.dart';
 
 class ProfileLibraryTab extends StatelessWidget {
-  const ProfileLibraryTab({super.key, required this.state});
+  const ProfileLibraryTab({
+    super.key,
+    required this.view,
+    required this.shelves,
+  });
 
-  final LibraryState state;
+  final ProfileLibraryView view;
+  final List<ProfileLibraryShelfPresentation> shelves;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class ProfileLibraryTab extends StatelessWidget {
                 MediaQuery.viewPaddingOf(context).bottom,
           ),
           sliver: SliverToBoxAdapter(
-            child: ProfileLibrarySection(state: state),
+            child: ProfileLibrarySection(view: view, shelves: shelves),
           ),
         ),
       ],

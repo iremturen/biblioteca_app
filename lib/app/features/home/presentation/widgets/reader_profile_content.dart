@@ -5,9 +5,7 @@ import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_scaffold.dart';
-import '../../../profile/presentation/widgets/profile_library_tab.dart';
-import '../../../profile/presentation/widgets/profile_reviews_tab.dart';
-import '../../../profile/presentation/widgets/profile_tab_bar.dart';
+import '../../../profile/presentation/profile_presentation_imports.dart';
 import '../cubit/community_cubit.dart';
 import 'reader_profile_header.dart';
 
@@ -52,9 +50,13 @@ class ReaderProfileContent extends StatelessWidget {
         ],
         body: TabBarView(
           children: [
-            ProfileLibraryTab(state: cubit.readerLibraryState),
+            ProfileLibraryTab(
+              view: cubit.readerProfileLibraryView,
+              shelves: cubit.readerProfileShelves,
+            ),
             ProfileReviewsTab(
               books: cubit.readerReviewBooks,
+              view: cubit.readerProfileReviewsView,
               username: cubit.profile!.username,
               displayName: cubit.profile!.displayName,
               photoBytes: cubit.profile!.photoBytes,

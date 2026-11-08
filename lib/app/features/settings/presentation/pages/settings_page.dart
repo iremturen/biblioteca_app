@@ -127,17 +127,17 @@ class SettingsPage extends StatelessWidget {
                     child: Column(
                       spacing: AppSpacing.large.value,
                       children: [
-                        CustomProfileCard(
-                          model: CustomProfileCardModel(
+                        SettingsActionCard(
+                          model: SettingsActionCardModel(
                             items: [
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.pencil,
                                 title: AppStrings.settingsEditProfile,
                                 iconColor: AppColors.primary,
                                 onTap: () =>
                                     context.push(AppRoutes.editProfile),
                               ),
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.book,
                                 title: AppStrings.profileAnnualReadingGoalValue
                                     .replaceAll(
@@ -150,10 +150,10 @@ class SettingsPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        CustomProfileCard(
-                          model: CustomProfileCardModel(
+                        SettingsActionCard(
+                          model: SettingsActionCardModel(
                             items: [
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: profileState.emailVerified
                                     ? CupertinoIcons.checkmark_seal
                                     : CupertinoIcons.exclamationmark_circle,
@@ -164,7 +164,7 @@ class SettingsPage extends StatelessWidget {
                                 showChevron: false,
                               ),
                               if (profileState.memberSince != null)
-                                CustomProfileCardItemModel(
+                                SettingsActionItemModel(
                                   icon: CupertinoIcons.calendar,
                                   title:
                                       '${AppStrings.profileMemberSince}: ${formatDate(profileState.memberSince!)}',
@@ -174,26 +174,26 @@ class SettingsPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        CustomProfileCard(
-                          model: CustomProfileCardModel(
+                        SettingsActionCard(
+                          model: SettingsActionCardModel(
                             items: [
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.question_circle,
                                 title: AppStrings.settingsHelpCenter,
                                 onTap: () {},
                               ),
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.doc_text,
                                 title: AppStrings.settingsTerms,
                                 onTap: () => context.push(AppRoutes.termsOfUse),
                               ),
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.lock_shield,
                                 title: AppStrings.settingsPrivacyPolicy,
                                 onTap: () =>
                                     context.push(AppRoutes.privacyPolicy),
                               ),
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.mail,
                                 title: AppStrings.settingsContact,
                                 onTap: () {},
@@ -201,10 +201,10 @@ class SettingsPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        CustomProfileCard(
-                          model: CustomProfileCardModel(
+                        SettingsActionCard(
+                          model: SettingsActionCardModel(
                             items: [
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.square_arrow_right,
                                 title: AppStrings.settingsSignOut,
                                 iconColor: Theme.of(context).colorScheme.error,
@@ -212,7 +212,7 @@ class SettingsPage extends StatelessWidget {
                                 onTap: () =>
                                     context.read<SettingsCubit>().signOut(),
                               ),
-                              CustomProfileCardItemModel(
+                              SettingsActionItemModel(
                                 icon: CupertinoIcons.trash,
                                 title: AppStrings.settingsDeleteAccount,
                                 iconColor: Theme.of(context).colorScheme.error,

@@ -12,7 +12,7 @@ import 'package:biblioteca/app/features/library/presentation/cubit/library_cubit
 import 'package:biblioteca/app/features/library/presentation/library_presentation_imports.dart';
 import 'package:biblioteca/app/features/home/presentation/cubit/community_cubit.dart';
 import 'package:biblioteca/app/features/home/presentation/utils/home_social_feed_layout.dart';
-import 'package:biblioteca/app/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:biblioteca/app/features/profile/presentation/profile_presentation_imports.dart';
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import 'package:biblioteca/app/features/review/domain/models/book_review_post.dart';
 import 'package:biblioteca/app/features/library/domain/models/library_book.dart';
