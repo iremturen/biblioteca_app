@@ -6,6 +6,9 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/models/app_snack_bar_notice.dart';
 import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../domain/repositories/settings_repository.dart';
+import 'package:biblioteca/app/features/profile/presentation/cubit/profile_state.dart';
+import 'package:biblioteca/app/common/utils/format_date.dart';
+import '../models/settings_account_info_model.dart';
 import 'settings_state.dart';
 
 export 'settings_state.dart';
@@ -53,6 +56,26 @@ class SettingsCubit extends Cubit<SettingsState> implements AppSnackBarHost {
   SettingsCubit(this._settingsRepository) : super(const SettingsState());
 
   final SettingsRepository _settingsRepository;
+
+  SettingsOptionalInfoView memberSinceView(DateTime? memberSince) =>
+      memberSince == null
+      ? SettingsOptionalInfoView.hidden
+      : SettingsOptionalInfoView.visible;
+
+  SettingsDialogResultView dialogResultView(bool? result) => result == true
+      ? SettingsDialogResultView.confirmed
+      : SettingsDialogResultView.dismissed;
+
+  SettingsAccountInfoModel accountInfoFor(ProfileState profile) =>
+      SettingsAccountInfoModel(
+        emailVerificationView: profile.emailVerified
+            ? SettingsEmailVerificationView.verified
+            : SettingsEmailVerificationView.unverified,
+        memberSinceView: memberSinceView(profile.memberSince),
+        memberSinceLabel: profile.memberSince == null
+            ? null
+            : formatDate(profile.memberSince!),
+      );
 
   Future<void> signOut() async {
     if (state.isSigningOut) return;

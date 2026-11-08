@@ -36,7 +36,15 @@ abstract final class AppSizes {
   static const double navBarRefractionIndex = 1.015;
 
   static const double homeGoalTrackOpacity = 0.28;
-  static const int homeCurrentlyReadingBookLimit = 2;
+  static const int homeCurrentlyReadingBookLimit = 1;
+  static const int homeSocialFeedVisiblePostCount = 3;
+  static const double homeSocialFeedCardWidth = 300;
+  static const int communityFeedPageSize = 20;
+  static const double communityLoadMoreThreshold = 500;
+  static const int homeSocialFeedTitleLineCount = 2;
+  static const int homeSocialFeedCardHorizontalInsetCount = 2;
+  static const int homeSocialFeedCardVerticalSpacingCount = 4;
+  static const int homeSocialFeedNoteVerticalInsetCount = 2;
 
   static const double bookCoverPlaceholderIconSize = 36;
 
@@ -96,6 +104,7 @@ abstract final class AppSizes {
   static const int reviewNoteMaxLines = 2;
   static const double reviewOptionsMenuWidth = 184;
   static const double ratingStarSize = 34;
+  static const int ratingStarCount = 5;
   static const int ratingAnimationMilliseconds = 180;
   static const int noteFieldMinLines = 4;
   static const int noteFieldMaxLines = 7;

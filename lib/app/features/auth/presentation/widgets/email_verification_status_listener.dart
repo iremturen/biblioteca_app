@@ -1,20 +1,16 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/app_snack_bar.dart';
-import '../cubit/auth_cubit.dart';
-import 'auth_status_listener.dart';
+part of '../auth_presentation_imports.dart';
 
 class EmailVerificationStatusListener extends StatelessWidget {
   const EmailVerificationStatusListener({
     super.key,
     required this.child,
     required this.onVerified,
+    required this.onBackToSignIn,
   });
 
   final Widget child;
   final VoidCallback onVerified;
+  final VoidCallback onBackToSignIn;
 
   void _showMessage(
     BuildContext context,
@@ -41,6 +37,7 @@ class EmailVerificationStatusListener extends StatelessWidget {
         AuthStatus.notVerified: () =>
             _showMessage(context, AppStrings.emailNotVerified),
         AuthStatus.verified: onVerified,
+        AuthStatus.signOutSuccess: onBackToSignIn,
       },
       child: child,
     );

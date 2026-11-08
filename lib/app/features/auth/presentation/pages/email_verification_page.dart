@@ -1,15 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../widgets/email_verification_actions.dart';
-import '../widgets/email_verification_status_listener.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
+part of '../auth_presentation_imports.dart';
 
 class EmailVerificationPage extends StatelessWidget {
   final String email;
@@ -27,11 +16,12 @@ class EmailVerificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return EmailVerificationStatusListener(
       onVerified: onVerified,
+      onBackToSignIn: onBackToSignIn,
       child: CustomScaffold(
         body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(AppSpacing.large.value),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(AppSpacing.large.value),
+            child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
                   maxWidth: AppSizes.authFormMaxWidth,
@@ -40,6 +30,20 @@ class EmailVerificationPage extends StatelessWidget {
                   spacing: AppSpacing.large.value,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    BlocBuilder<AuthCubit, AuthState>(
+                      buildWhen: (previous, current) =>
+                          previous.errorMessage != current.errorMessage,
+                      builder: (context, state) => Visibility(
+                        visible: state.hasErrorMessage,
+                        child: CustomText(
+                          model: CustomTextModel(
+                            text: state.errorMessage ?? '',
+                            color: AppColors.terracotta,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ),
                     const CustomIcon(
                       model: CustomIconModel(
                         icon: CupertinoIcons.envelope_badge,
@@ -49,12 +53,11 @@ class EmailVerificationPage extends StatelessWidget {
                     ),
                     CustomHeader(
                       title: AppStrings.verifyEmailTitle,
-                      subtitle: '${AppStrings.verifyEmailInstructions}\n\n$email',
+                      subtitle:
+                          '${AppStrings.verifyEmailInstructions}\n\n$email',
                       alignment: TextAlign.center,
                     ),
-                    EmailVerificationActions(
-                      onBackToSignIn: onBackToSignIn,
-                    ),
+                    const EmailVerificationActions(),
                   ],
                 ),
               ),

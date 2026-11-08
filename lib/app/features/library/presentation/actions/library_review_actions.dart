@@ -1,0 +1,21 @@
+part of '../library_presentation_imports.dart';
+
+class LibraryReviewActions {
+  const LibraryReviewActions({
+    required this.libraryCubit,
+    required this.reviewCubit,
+  });
+
+  final LibraryCubit libraryCubit;
+  final ReviewCubit reviewCubit;
+
+  Future<void> saveRating(String workId, int rating) async {
+    final saved = await reviewCubit.saveRating(workId, rating);
+    libraryCubit.applySavedRating(saved: saved, workId: workId, rating: rating);
+  }
+
+  Future<void> saveNote(String workId, String note) async {
+    final saved = await reviewCubit.saveNote(workId, note);
+    libraryCubit.applySavedNote(saved: saved, workId: workId, note: note);
+  }
+}

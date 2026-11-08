@@ -25,50 +25,60 @@ class LibraryBookCard extends StatelessWidget {
   final bool showShelfActions;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.white,
-    elevation: AppSizes.libraryCardElevation,
-    shadowColor: AppColors.charcoal.withValues(alpha: AppOpacity.subtle.value),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
-      side: BorderSide(
-        color: AppColors.borderGray.withValues(alpha: AppOpacity.muted.value),
+  Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
+    return Material(
+      color: AppColors.white,
+      elevation: AppSizes.libraryCardElevation,
+      shadowColor: AppColors.charcoal.withValues(
+        alpha: AppOpacity.subtle.value,
       ),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: Padding(
-      padding: EdgeInsets.all(AppSpacing.small.value),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.small.value,
-        children: [
-          LibraryBookCardHeader(
-            book: book,
-            shelfLabel: book.shelf.displayName,
-            shelfColor: book.shelf.displayColor,
-            onBookSelected: onBookSelected,
-          ),
-          <bool, Widget>{
-            true: LibraryBookProgressSection(
-              book: book,
-              isBusy: isBusy,
-              onProgressSelected: onProgressSelected,
-            ),
-            false: const SizedBox.shrink(),
-          }[book.isReading]!,
-          <bool, Widget>{
-            true: LibraryBookCardActions(
-              book: book,
-              isBusy: isBusy,
-              onShelfSelected: onShelfSelected,
-              onRatingSelected: onRatingSelected,
-              onNoteSelected: onNoteSelected,
-              onRemove: onRemove,
-            ),
-            false: const SizedBox.shrink(),
-          }[showShelfActions]!,
-        ],
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppBorderRadius.extraLarge.value),
+        side: BorderSide(
+          color: AppColors.borderGray.withValues(alpha: AppOpacity.muted.value),
+        ),
       ),
-    ),
-  );
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: EdgeInsets.all(AppSpacing.small.value),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            LibraryBookCardHeader(
+              book: book,
+              shelfLabel: cubit.shelfLabel(book.shelf),
+              shelfColor: cubit.shelfColor(book.shelf),
+              onBookSelected: onBookSelected,
+            ),
+            <LibraryBookCardSectionView, Widget>{
+              LibraryBookCardSectionView.hidden: const SizedBox.shrink(),
+              LibraryBookCardSectionView.visible: Padding(
+                padding: EdgeInsets.only(top: AppSpacing.small.value),
+                child: LibraryBookProgressSection(
+                  book: book,
+                  isBusy: isBusy,
+                  onProgressSelected: onProgressSelected,
+                ),
+              ),
+            }[cubit.progressSectionView(book)]!,
+            <LibraryBookCardSectionView, Widget>{
+              LibraryBookCardSectionView.hidden: const SizedBox.shrink(),
+              LibraryBookCardSectionView.visible: Padding(
+                padding: EdgeInsets.only(top: AppSpacing.small.value),
+                child: LibraryBookCardActions(
+                  book: book,
+                  isBusy: isBusy,
+                  onShelfSelected: onShelfSelected,
+                  onRatingSelected: onRatingSelected,
+                  onNoteSelected: onNoteSelected,
+                  onRemove: onRemove,
+                ),
+              ),
+            }[cubit.shelfActionsView(showShelfActions)]!,
+          ],
+        ),
+      ),
+    );
+  }
 }

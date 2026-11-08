@@ -1,14 +1,4 @@
-import 'package:flutter/cupertino.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/utils/form_validators.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import 'auth_password_field.dart';
+part of '../auth_presentation_imports.dart';
 
 class SignInFields extends StatelessWidget {
   const SignInFields({

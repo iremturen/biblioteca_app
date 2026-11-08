@@ -29,6 +29,7 @@ class ProfileLocalDataSource {
     'username': profile.username,
     'email': profile.email,
     'hasDisplayName': profile.hasDisplayName,
+    'bio': profile.bio,
     'photoBase64': profile.photoBytes == null
         ? null
         : base64Encode(profile.photoBytes!),
@@ -47,6 +48,7 @@ class ProfileLocalDataSource {
       hasDisplayName: json['hasDisplayName'] is bool
           ? json['hasDisplayName'] as bool
           : username.isNotEmpty,
+      bio: stringOrEmpty(json['bio']),
       photoBytes: _decodePhoto(json['photoBase64']),
       emailVerified: json['emailVerified'] == true,
       memberSince: DateTime.tryParse(stringOrEmpty(json['memberSince'])),

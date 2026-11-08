@@ -21,106 +21,24 @@ class LibraryPageBody extends StatelessWidget {
   final ValueChanged<({LibraryBook book, String note})> onNoteSelected;
 
   @override
-  Widget build(BuildContext context) => <LibraryPageView, Widget>{
-    LibraryPageView.failure: SafeArea(
-      child: StatusMessage(
-        message: state.errorMessage ?? AppStrings.libraryLoadFailed,
-        onRetry: () => onRetry(),
-      ),
-    ),
-    LibraryPageView.content: SafeArea(
-      top: false,
-      bottom: false,
-      child: RefreshIndicator(
-        onRefresh: () => onRetry(),
-        color: AppColors.primary,
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.medium.value,
-                AppSpacing.large.value,
-                AppSpacing.large.value,
-                AppSpacing.medium.value,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  spacing: AppSpacing.large.value,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    LibraryOverviewSection(
-                      state: state,
-                      onFilterSelected: onFilterSelected,
-                      onSearchChanged: onSearchChanged,
-                    ),
-                    ...<bool, List<Widget>>{
-                      true: const [
-                        LinearProgressIndicator(
-                          color: AppColors.primary,
-                          backgroundColor: AppColors.softSage,
-                        ),
-                      ],
-                      false: const [],
-                    }[state.showStatusProgress]!,
-                    ...<bool, List<Widget>>{
-                      true: [
-                        CustomText(
-                          model: CustomTextModel(
-                            text:
-                                state.errorMessageWithReview(
-                                  reviewStatus.errorMessage,
-                                ) ??
-                                '',
-                            fontSize: AppFontSize.small.value,
-                            color: AppColors.terracotta,
-                          ),
-                        ),
-                      ],
-                      false: const [],
-                    }[state.errorMessageWithReview(reviewStatus.errorMessage) !=
-                            null &&
-                        state.books.isNotEmpty]!,
-                    ...<bool, List<Widget>>{
-                      true: [
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: CustomTextButton(
-                            model: CustomTextButtonModel(
-                              text: AppStrings.profileRetry,
-                              onPressed: onRetry,
-                              icon: Icons.refresh_rounded,
-                            ),
-                          ),
-                        ),
-                      ],
-                      false: const [],
-                    }[state.showFailureRetry]!,
-                  ],
-                ),
-              ),
-            ),
-            LibraryBooksSliver(
-              state: state,
-              onRatingSelected: onRatingSelected,
-              onNoteSelected: onNoteSelected,
-              isReviewSaving: reviewStatus.isSaving,
-            ),
-            ...<bool, List<Widget>>{
-              true: [
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height:
-                        AppSizes.navBarContentClearance +
-                        MediaQuery.viewPaddingOf(context).bottom,
-                  ),
-                ),
-              ],
-              false: const [],
-            }[state.showBottomClearance]!,
-          ],
+  Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
+    return <LibraryPageBodyView, Widget>{
+      LibraryPageBodyView.failure: SafeArea(
+        child: StatusMessage(
+          message: cubit.pageLoadErrorMessage,
+          onRetry: onRetry,
         ),
       ),
-    ),
-  }[state.pageView]!;
+      LibraryPageBodyView.content: LibraryPageContent(
+        state: state,
+        reviewStatus: reviewStatus,
+        onRetry: onRetry,
+        onFilterSelected: onFilterSelected,
+        onSearchChanged: onSearchChanged,
+        onRatingSelected: onRatingSelected,
+        onNoteSelected: onNoteSelected,
+      ),
+    }[cubit.pageBodyView]!;
+  }
 }

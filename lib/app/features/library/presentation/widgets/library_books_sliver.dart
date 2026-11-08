@@ -15,74 +15,73 @@ class LibraryBooksSliver extends StatelessWidget {
   final bool isReviewSaving;
 
   @override
-  Widget build(BuildContext context) => <LibraryBooksView, Widget>{
-    LibraryBooksView.loading: SliverFillRemaining(
-      hasScrollBody: false,
-      child: Center(
-        child: CustomLoading(
-          model: CustomLoadingModel(
-            size: AppLoadingSize.large.value,
-            color: AppColors.primary,
+  Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
+    return <LibraryBooksSliverView, Widget>{
+      LibraryBooksSliverView.loading: SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: CustomLoading(
+            model: CustomLoadingModel(
+              size: AppLoadingSize.large.value,
+              color: AppColors.primary,
+            ),
           ),
         ),
       ),
-    ),
-    LibraryBooksView.empty: const SliverFillRemaining(
-      hasScrollBody: false,
-      child: StatusMessage(
-        message: AppStrings.libraryEmpty,
-        messageColor: AppColors.warmGray,
+      LibraryBooksSliverView.empty: const SliverFillRemaining(
+        hasScrollBody: false,
+        child: StatusMessage(
+          message: AppStrings.libraryEmpty,
+          messageColor: AppColors.warmGray,
+        ),
       ),
-    ),
-    LibraryBooksView.searchEmpty: const SliverFillRemaining(
-      hasScrollBody: false,
-      child: StatusMessage(
-        message: AppStrings.librarySearchEmpty,
-        messageColor: AppColors.warmGray,
+      LibraryBooksSliverView.noResults: SliverFillRemaining(
+        hasScrollBody: false,
+        child: StatusMessage(
+          message: cubit.filteredBooksEmptyMessage,
+          messageColor: AppColors.warmGray,
+        ),
       ),
-    ),
-    LibraryBooksView.filterEmpty: const SliverFillRemaining(
-      hasScrollBody: false,
-      child: StatusMessage(
-        message: AppStrings.libraryFilterEmpty,
-        messageColor: AppColors.warmGray,
-      ),
-    ),
-    LibraryBooksView.content: SliverPadding(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.large.value,
-        0,
-        AppSpacing.large.value,
-        AppSizes.navBarContentClearance +
-            MediaQuery.viewPaddingOf(context).bottom,
-      ),
-      sliver: SliverList.builder(
-        itemCount: state.filteredBooks.length,
-        itemBuilder: (context, index) {
-          final libraryBook = state.filteredBooks[index];
-          return Padding(
-            padding: EdgeInsets.only(bottom: AppSpacing.medium.value),
-            child: LibraryBookCard(
-              book: libraryBook,
-              isBusy: state.isMutating || isReviewSaving,
-              onBookSelected: () => context.openBookDetail(libraryBook.book),
-              onShelfSelected: (shelf) => context
-                  .read<LibraryCubit>()
-                  .updateShelf(libraryBook.book.workId, shelf),
-              onProgressSelected: (pages) => context
-                  .read<LibraryCubit>()
-                  .updateProgress(libraryBook.book.workId, pages.$1, pages.$2),
-              onRatingSelected: (rating) =>
-                  onRatingSelected((book: libraryBook, rating: rating)),
-              onNoteSelected: (note) =>
-                  onNoteSelected((book: libraryBook, note: note)),
-              onRemove: () => context.read<LibraryCubit>().removeBook(
-                libraryBook.book.workId,
+      LibraryBooksSliverView.books: SliverPadding(
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.large.value,
+          0,
+          AppSpacing.large.value,
+          AppSizes.navBarContentClearance +
+              MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        sliver: SliverList.builder(
+          itemCount: state.filteredBooks.length,
+          itemBuilder: (context, index) {
+            final libraryBook = state.filteredBooks[index];
+            return Padding(
+              padding: EdgeInsets.only(bottom: AppSpacing.medium.value),
+              child: LibraryBookCard(
+                book: libraryBook,
+                isBusy: state.isMutating || isReviewSaving,
+                onBookSelected: () => context.openBookDetail(libraryBook.book),
+                onShelfSelected: (shelf) => context
+                    .read<LibraryCubit>()
+                    .updateShelf(libraryBook.book.workId, shelf),
+                onProgressSelected: (pages) =>
+                    context.read<LibraryCubit>().updateProgress(
+                      libraryBook.book.workId,
+                      pages.$1,
+                      pages.$2,
+                    ),
+                onRatingSelected: (rating) =>
+                    onRatingSelected((book: libraryBook, rating: rating)),
+                onNoteSelected: (note) =>
+                    onNoteSelected((book: libraryBook, note: note)),
+                onRemove: () => context.read<LibraryCubit>().removeBook(
+                  libraryBook.book.workId,
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
-    ),
-  }[state.booksView]!;
+    }[cubit.booksSliverView]!;
+  }
 }

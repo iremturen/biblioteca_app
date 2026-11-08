@@ -6,7 +6,7 @@ import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/widgets/status_message.dart';
-import '../cubit/explore_state.dart';
+import '../cubit/explore_cubit.dart';
 
 class EmptyCategorySearchResults extends StatelessWidget {
   const EmptyCategorySearchResults({
@@ -19,35 +19,23 @@ class EmptyCategorySearchResults extends StatelessWidget {
   final VoidCallback onLoadMore;
 
   @override
-  Widget build(BuildContext context) => <EmptyCategorySearchView, Widget>{
-    EmptyCategorySearchView.empty: const StatusMessage(
-      message: AppStrings.exploreSearchEmpty,
-    ),
-    EmptyCategorySearchView.failure: StatusMessage(
-      message: AppStrings.exploreCategoryBooksFailed,
-      onRetry: onLoadMore,
-    ),
-    EmptyCategorySearchView.loading: _EmptyCategorySearchLoader(
-      onLoadMore: onLoadMore,
-    ),
-  }[view]!;
-}
-
-class _EmptyCategorySearchLoader extends StatelessWidget {
-  const _EmptyCategorySearchLoader({required this.onLoadMore});
-
-  final VoidCallback onLoadMore;
-
-  @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => onLoadMore());
-    return Center(
-      child: CustomLoading(
-        model: CustomLoadingModel(
-          size: AppLoadingSize.medium.value,
-          color: AppColors.primary,
+    return <EmptyCategorySearchView, Widget>{
+      EmptyCategorySearchView.empty: const StatusMessage(
+        message: AppStrings.exploreSearchEmpty,
+      ),
+      EmptyCategorySearchView.loading: Center(
+        child: CustomLoading(
+          model: CustomLoadingModel(
+            size: AppLoadingSize.medium.value,
+            color: AppColors.primary,
+          ),
         ),
       ),
-    );
+      EmptyCategorySearchView.failure: StatusMessage(
+        message: AppStrings.exploreCategoryBooksFailed,
+        onRetry: onLoadMore,
+      ),
+    }[view]!;
   }
 }

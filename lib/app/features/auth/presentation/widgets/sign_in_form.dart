@@ -1,20 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_button_model.dart';
-import '../../../../../core/models/custom_text_button_model.dart';
-import '../../../../../core/widgets/custom_button.dart';
-import '../../../../../core/widgets/custom_text_button.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_header.dart';
-import '../cubit/auth_cubit.dart';
-import 'auth_footer.dart';
-import 'sign_in_fields.dart';
+part of '../auth_presentation_imports.dart';
 
 class SignInForm extends StatelessWidget {
   const SignInForm({
@@ -29,7 +13,7 @@ class SignInForm extends StatelessWidget {
   void _submit(BuildContext context) {
     final cubit = context.read<AuthCubit>();
     FocusScope.of(context).unfocus();
-    cubit.submitSignIn();
+    cubit.submitSignInForm();
   }
 
   @override

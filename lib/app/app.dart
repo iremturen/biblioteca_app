@@ -6,6 +6,7 @@ import '../core/widgets/keyboard_dismiss.dart';
 import 'common/constants/app_strings.dart';
 import 'di/injection_container.dart';
 import 'features/library/presentation/cubit/library_cubit.dart';
+import 'features/home/presentation/cubit/community_cubit.dart';
 import 'features/review/presentation/cubit/review_cubit.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
@@ -20,6 +21,9 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider<LibraryCubit>(create: (_) => getIt<LibraryCubit>()),
         BlocProvider<ReviewCubit>(create: (_) => getIt<ReviewCubit>()),
+        BlocProvider<CommunityCubit>(
+          create: (_) => getIt<CommunityCubit>(param1: null)..watchHomeFeed(),
+        ),
       ],
       child: MaterialApp.router(
         title: AppStrings.appTitle,

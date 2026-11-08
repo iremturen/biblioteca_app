@@ -30,7 +30,9 @@ final class UnauthenticatedFailure extends Failure {
 
 /// Sınıflandırılamayan işlem hatasını temsil eder.
 final class UnknownFailure extends Failure {
-  const UnknownFailure();
+  const UnknownFailure([this.details]);
+
+  final String? details;
 }
 
 enum AuthFailureReason {
@@ -41,6 +43,7 @@ enum AuthFailureReason {
   weakPassword,
   tooManyRequests,
   requiresRecentLogin,
+  accountCleanupFailed,
 }
 
 /// Kimlik doğrulama işlemine özgü hata nedenini taşır.

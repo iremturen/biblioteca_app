@@ -14,6 +14,8 @@ class BookDetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<BookDetailCubit>();
+
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.large.value,
@@ -27,24 +29,20 @@ class BookDetailContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           BookDetailHeader(
-            title: state.displayTitle,
-            authors: state.authors,
+            title: cubit.title,
+            authors: cubit.authors,
             onAuthorSelected: onAuthorSelected,
-            coverUrl: state.coverUrl,
-            firstPublishDate: state.publishDate,
+            coverUrl: cubit.coverUrl,
+            firstPublishDate: cubit.firstPublishDate,
           ),
-          ...<bool, List<Widget>>{
-            true: [
-              BookDetailLibraryButton(
-                book:
-                    state.libraryBook ??
-                    const BookSummary(workId: '', title: '', authorNames: []),
-              ),
-            ],
-            false: const [],
-          }[state.hasLibraryBook]!,
-          ...<BookDetailSectionsView, List<Widget>>{
-            BookDetailSectionsView.loading: [
+          BookDetailLibraryButton(
+            summary: cubit.displayBook,
+            detail: state.detail,
+          ),
+          IndexedStack(
+            index: cubit.contentIndex,
+            children: [
+              const SizedBox.shrink(),
               Center(
                 child: CustomLoading(
                   model: CustomLoadingModel(
@@ -53,11 +51,10 @@ class BookDetailContent extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
-            BookDetailSectionsView.failure: [
-              StatusMessage(message: state.failureText, onRetry: onRetry),
-            ],
-            BookDetailSectionsView.success: [
+              StatusMessage(
+                message: state.errorMessage ?? AppStrings.bookDetailFailed,
+                onRetry: onRetry,
+              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppSpacing.large.value,
@@ -65,23 +62,19 @@ class BookDetailContent extends StatelessWidget {
                   BookDetailSection(
                     title: AppStrings.bookDetailAbout,
                     child: ExpandableText(
-                      text: state.description,
+                      text: cubit.description,
                       maxLines: AppSizes.expandableTextPreviewMaxLines,
                       expanded: state.isDescriptionExpanded,
-                      onExpandedChanged: (_) =>
-                          context.read<BookDetailCubit>().toggleDescription(),
+                      onExpandedChanged: (_) => cubit.toggleDescription(),
                     ),
                   ),
-                  BookDetailSubjects(subjects: state.subjects),
-                  MoreBooksByAuthorButton(
-                    authors: state.authors,
-                    onAuthorSelected: onAuthorSelected,
-                  ),
+                  const BookDetailSubjects(),
+                  MoreBooksByAuthorButton(onAuthorSelected: onAuthorSelected),
+                  BookDetailReviews(key: ValueKey(cubit.displayBook.workId)),
                 ],
               ),
             ],
-            BookDetailSectionsView.empty: const [],
-          }[state.sectionsView]!,
+          ),
         ],
       ),
     );

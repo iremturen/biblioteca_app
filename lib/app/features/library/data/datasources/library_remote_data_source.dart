@@ -45,6 +45,35 @@ class LibraryRemoteDataSource {
         .toList();
   }
 
+  Future<List<LibraryBookDto>> loadBooksForUsername(String username) async {
+    if (_auth.currentUser == null) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+    final usernameSnapshot = await _firestore
+        .collection('usernames')
+        .doc(username.trim().toLowerCase())
+        .get()
+        .timeout(_requestTimeout);
+    final userId = usernameSnapshot.data()?['uid'];
+    if (userId is! String || userId.isEmpty) return const [];
+    final snapshot = await _firestore
+        .collection(_usersCollection)
+        .doc(userId)
+        .collection(_libraryCollection)
+        .orderBy('addedAt', descending: true)
+        .get()
+        .timeout(_requestTimeout);
+    return snapshot.docs
+        .map(
+          (document) =>
+              LibraryBookDto.fromFirestore(document.id, document.data()),
+        )
+        .where(
+          (book) => book.book.workId.isNotEmpty && book.book.title.isNotEmpty,
+        )
+        .toList();
+  }
+
   Future<LibraryBookDto> saveBook(
     BookSummary book,
     LibraryShelfStatus shelf,

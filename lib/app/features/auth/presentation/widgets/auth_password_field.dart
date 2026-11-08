@@ -1,12 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_field_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text_field.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../cubit/auth_cubit.dart';
+part of '../auth_presentation_imports.dart';
 
 class AuthPasswordField extends StatelessWidget {
   const AuthPasswordField({

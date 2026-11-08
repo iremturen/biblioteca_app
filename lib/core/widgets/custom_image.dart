@@ -1,6 +1,8 @@
 import 'package:biblioteca/core/models/custom_image_model.dart';
+import 'package:biblioteca/core/constants/app_loading_size.dart';
+import 'package:biblioteca/core/models/custom_loading_model.dart';
+import 'package:biblioteca/core/widgets/custom_loading.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 /// Ağ görselini yükleme ve hata durumlarıyla gösterir.
 class CustomImage extends StatelessWidget {
@@ -23,7 +25,13 @@ class CustomImage extends StatelessWidget {
               if (progress == null) return child;
 
               return model.placeholder ??
-                  const Center(child: CircularProgressIndicator());
+                  Center(
+                    child: CustomLoading(
+                      model: CustomLoadingModel(
+                        size: AppLoadingSize.small.value,
+                      ),
+                    ),
+                  );
             },
             errorBuilder: (context, error, stackTrace) {
               return _buildErrorWidget();

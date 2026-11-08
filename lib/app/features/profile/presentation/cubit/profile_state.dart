@@ -19,6 +19,29 @@ enum ProfileStatus {
   failure,
 }
 
+enum ProfileEditContentView { loading, failure, form }
+
+enum ProfileEditNoticeView { hidden, success, failure }
+
+enum ProfileHeaderBioView { hidden, visible }
+
+enum ProfileHeaderGoalView { hidden, visible }
+
+enum ProfileAvatarImageView { photo, placeholder }
+
+enum ProfileAvatarDecorationView {
+  none,
+  uploading,
+  editable,
+  uploadingEditable,
+}
+
+enum ProfileAvatarTapView { enabled, disabled }
+
+enum ProfileGoalProgressView { inProgress, reached }
+
+enum ProfilePhotoSourceSelectionView { sourcePicker, gallery }
+
 /// Profil ekranında gösterilecek verileri ve durumları taşır.
 @freezed
 abstract class ProfileState with _$ProfileState {
@@ -29,6 +52,7 @@ abstract class ProfileState with _$ProfileState {
     @Default('') String firstName,
     @Default('') String lastName,
     @Default('') String username,
+    @Default('') String bio,
     @Default('') String email,
     @Default(false) bool hasDisplayName,
     Uint8List? photoBytes,
@@ -41,6 +65,7 @@ abstract class ProfileState with _$ProfileState {
     @Default('') String formFirstName,
     @Default('') String formLastName,
     @Default('') String formUsername,
+    @Default('') String formBio,
     @Default(false) bool isFormDirty,
     @Default(0) int formRevision,
     String? errorMessage,
@@ -61,6 +86,7 @@ abstract class ProfileState with _$ProfileState {
       firstName: profile.firstName,
       lastName: profile.lastName,
       username: profile.username,
+      bio: profile.bio,
       email: profile.email,
       hasDisplayName: profile.hasDisplayName,
       photoBytes: profile.photoBytes,
@@ -71,6 +97,7 @@ abstract class ProfileState with _$ProfileState {
       formFirstName: profile.firstName,
       formLastName: profile.lastName,
       formUsername: profile.username,
+      formBio: profile.bio,
       errorMessage: errorMessage,
     );
   }
@@ -79,10 +106,7 @@ abstract class ProfileState with _$ProfileState {
       status == ProfileStatus.saving || status == ProfileStatus.savingGoal;
   bool get isUploadingPhoto => status == ProfileStatus.uploadingPhoto;
 
-  bool get isGoalInputValid {
-    final value = int.tryParse(goalInput);
-    return value != null &&
-        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
-        value <= ReadingGoalConstants.maximumAnnualBookGoal;
-  }
+  bool get hasBio => bio.isNotEmpty;
+
+  String get fullName => '$firstName $lastName'.trim();
 }

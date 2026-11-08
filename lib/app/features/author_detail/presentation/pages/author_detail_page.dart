@@ -8,6 +8,7 @@ class AuthorDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const CustomScaffold(
+      constrainBody: true,
       appBar: CustomAppBar(
         model: CustomAppBarModel(showBackButton: true, showDivider: true),
       ),

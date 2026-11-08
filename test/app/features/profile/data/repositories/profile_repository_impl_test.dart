@@ -89,6 +89,7 @@ void main() {
         firstName: 'Ada',
         lastName: 'Lovelace',
         username: 'taken',
+        bio: any(named: 'bio'),
       ),
     ).thenThrow(const UsernameTakenException());
     expectFailure(

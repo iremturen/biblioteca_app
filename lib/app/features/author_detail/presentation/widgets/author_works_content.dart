@@ -2,22 +2,20 @@ part of '../author_detail_presentation_imports.dart';
 
 class AuthorWorksContent {
   const AuthorWorksContent({
-    required this.state,
-    required this.authorName,
+    required this.model,
     required this.onRetry,
     required this.onRetryMore,
     required this.onBookSelected,
   });
 
-  final AuthorDetailState state;
-  final String authorName;
+  final AuthorWorksListModel model;
   final VoidCallback onRetry;
   final VoidCallback onRetryMore;
   final ValueChanged<BookSummary> onBookSelected;
 
-  List<Widget> slivers() => [
-    ...<AuthorWorksView, List<Widget>>{
-      AuthorWorksView.loading: [
+  Widget sliver() {
+    final workViews = <AuthorWorksView, List<Widget> Function()>{
+      AuthorWorksView.loading: () => [
         SliverToBoxAdapter(
           child: Center(
             child: CustomLoading(
@@ -29,67 +27,85 @@ class AuthorWorksContent {
           ),
         ),
       ],
-      AuthorWorksView.failure: [
+      AuthorWorksView.error: () => [
         SliverToBoxAdapter(
-          child: StatusMessage(
-            message: state.worksErrorMessage ?? AppStrings.authorDetailFailed,
-            onRetry: onRetry,
-          ),
+          child: StatusMessage(message: model.errorMessage!, onRetry: onRetry),
         ),
       ],
-      AuthorWorksView.empty: const [
+      AuthorWorksView.empty: () => const [
         SliverToBoxAdapter(
           child: StatusMessage(message: AppStrings.authorWorksEmpty),
         ),
       ],
-      AuthorWorksView.content: [
+      AuthorWorksView.list: () => [
         SliverList.builder(
-          itemCount: state.works.length,
+          itemCount: model.books.length,
           itemBuilder: (context, index) => Padding(
-            padding: EdgeInsets.only(bottom: AppSpacing.small.value),
+            padding: EdgeInsets.only(
+              bottom: index == model.books.length - 1
+                  ? 0
+                  : AppSpacing.small.value,
+            ),
             child: BookListCard(
-              book: state.works[index],
-              fallbackAuthorName: authorName,
-              onTap: () => onBookSelected(state.works[index]),
+              book: model.books[index],
+              fallbackAuthorName: model.authorName,
+              onTap: () => onBookSelected(model.books[index]),
             ),
           ),
         ),
       ],
-    }[state.worksView]!,
-    ...<AuthorWorksTailView, List<Widget>>{
-      AuthorWorksTailView.loading: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.all(AppSpacing.medium.value),
-            child: Center(
-              child: CustomLoading(
-                model: CustomLoadingModel(
-                  size: AppLoadingSize.small.value,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-      AuthorWorksTailView.failure: [
-        SliverToBoxAdapter(
+    };
+    final footerViews = <AuthorWorksFooterView, Widget>{
+      AuthorWorksFooterView.loading: SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.all(AppSpacing.medium.value),
           child: Center(
-            child: CustomTextButton(
-              model: CustomTextButtonModel(
-                text: AppStrings.profileRetry,
-                onPressed: onRetryMore,
-                fontSize: AppFontSize.small.value,
+            child: CustomLoading(
+              model: CustomLoadingModel(
+                size: AppLoadingSize.small.value,
                 color: AppColors.primary,
               ),
             ),
           ),
         ),
+      ),
+      AuthorWorksFooterView.error: SliverToBoxAdapter(
+        child: Center(
+          child: CustomTextButton(
+            model: CustomTextButtonModel(
+              text: AppStrings.profileRetry,
+              onPressed: onRetryMore,
+              fontSize: AppFontSize.small.value,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+      ),
+      AuthorWorksFooterView.spacer: SliverToBoxAdapter(
+        child: SizedBox(height: AppSpacing.medium.value),
+      ),
+      AuthorWorksFooterView.none: const SliverToBoxAdapter(
+        child: SizedBox.shrink(),
+      ),
+    };
+
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.only(bottom: AppSpacing.small.value),
+            child: CustomText(
+              model: CustomTextModel(
+                text: AppStrings.authorWorksTitle,
+                fontSize: AppFontSize.large.value,
+                fontWeight: AppFontWeight.bold.value,
+              ),
+            ),
+          ),
+        ),
+        ...workViews[model.worksView]!(),
+        footerViews[model.footerView]!,
       ],
-      AuthorWorksTailView.more: [
-        SliverToBoxAdapter(child: SizedBox(height: AppSpacing.medium.value)),
-      ],
-      AuthorWorksTailView.end: const [],
-    }[state.worksTailView]!,
-  ];
+    );
+  }
 }

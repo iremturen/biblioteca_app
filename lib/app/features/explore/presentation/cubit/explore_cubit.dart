@@ -6,18 +6,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
+import '../../../../common/constants/app_strings.dart';
+import '../../../../../core/constants/device_size_constants.dart';
 import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
 import '../../domain/models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/repositories/explore_repository.dart';
+import '../constants/explore_layout_constants.dart';
 import 'explore_state.dart';
 
 export 'explore_state.dart';
 
+enum ExploreMainContentView { discovery, search }
+
+enum ExploreSearchRowView { book, loading, retry }
+
+enum ExploreCategoryFooterView { none, loading, retry }
+
+enum EmptyCategorySearchView { empty, loading, failure }
+
 /// Keşif ekranının işlemlerini ve state geçişlerini yönetir.
 class ExploreCubit extends Cubit<ExploreState> {
-  ExploreCubit(this._repository) : super(const ExploreState());
+  ExploreCubit(this._repository) : super(const ExploreState()) {
+    searchFocusNode.addListener(_onSearchFocusChanged);
+  }
 
   static const _preloadOrder = [
     TrendingPeriod.yearly,
@@ -27,6 +40,8 @@ class ExploreCubit extends Cubit<ExploreState> {
   ];
 
   final ExploreRepository _repository;
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
   final ScrollController searchResultsScrollController = ScrollController();
   final Map<TrendingPeriod, List<BookSummary>> _shelves = {};
   final Map<TrendingPeriod, Future<void>> _inFlight = {};
@@ -35,6 +50,177 @@ class ExploreCubit extends Cubit<ExploreState> {
   int _searchGeneration = ExploreSearchConfig.initialGeneration;
   int _categoryBooksGeneration = ExploreSearchConfig.initialGeneration;
   bool _preloadStarted = false;
+  List<String> _activeCategorySubjectKeys = const [];
+
+  void _onSearchFocusChanged() {
+    final hasFocus = searchFocusNode.hasFocus;
+    if (state.searchHasFocus == hasFocus) return;
+    emit(state.copyWith(searchHasFocus: hasFocus));
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    onSearchChanged('');
+  }
+
+  void clearCategorySearch() {
+    searchController.clear();
+    onCategorySearchChanged('');
+  }
+
+  ExploreMainContentView get mainContentView => state.searchQuery.isNotEmpty
+      ? ExploreMainContentView.search
+      : ExploreMainContentView.discovery;
+
+  bool get hasSearchResultsFooter => state.isLoadingMore || state.loadMoreError;
+
+  ExploreSearchRowView searchResultRowView(int index) {
+    if (index < state.searchBooks.length) return ExploreSearchRowView.book;
+    return state.isLoadingMore
+        ? ExploreSearchRowView.loading
+        : ExploreSearchRowView.retry;
+  }
+
+  ExploreCategoryFooterView get categoryFooterView =>
+      state.isLoadingMoreCategoryBooks
+      ? ExploreCategoryFooterView.loading
+      : state.categoryBooksLoadMoreError
+      ? ExploreCategoryFooterView.retry
+      : ExploreCategoryFooterView.none;
+
+  EmptyCategorySearchView get emptyCategorySearchView =>
+      state.categoryBooksLoadMoreError
+      ? EmptyCategorySearchView.failure
+      : state.isLoadingMoreCategoryBooks
+      ? EmptyCategorySearchView.loading
+      : EmptyCategorySearchView.empty;
+
+  int categoryBooksColumnCount(double availableWidth) =>
+      availableWidth >= DeviceSizeConstants.wideLayoutBreakpoint
+      ? ExploreLayoutConstants.wideGridColumnCount
+      : availableWidth >= DeviceSizeConstants.tabletWidthBreakpoint
+      ? ExploreLayoutConstants.tabletGridColumnCount
+      : ExploreLayoutConstants.phoneGridColumnCount;
+
+  int categoryColumnCount({
+    required double crossAxisExtent,
+    required double viewportWidth,
+  }) => switch ((
+    crossAxisExtent >= DeviceSizeConstants.wideLayoutBreakpoint,
+    crossAxisExtent >= DeviceSizeConstants.tabletWidthBreakpoint,
+    viewportWidth < DeviceSizeConstants.compactWidthBreakpoint,
+  )) {
+    (true, _, _) => ExploreLayoutConstants.wideGridColumnCount,
+    (_, true, _) => ExploreLayoutConstants.tabletGridColumnCount,
+    (_, _, true) => ExploreLayoutConstants.compactGridColumnCount,
+    _ => ExploreLayoutConstants.phoneGridColumnCount,
+  };
+
+  int get trendingViewIndex => switch (state.status) {
+    ExploreStatus.initial || ExploreStatus.loading => 0,
+    ExploreStatus.success => 1,
+    ExploreStatus.empty => 2,
+    ExploreStatus.failure => 3,
+  };
+
+  int get searchViewIndex => switch (state.searchStatus) {
+    ExploreSearchStatus.idle => 0,
+    ExploreSearchStatus.waiting || ExploreSearchStatus.loading => 1,
+    ExploreSearchStatus.empty => 2,
+    ExploreSearchStatus.failure => 3,
+    ExploreSearchStatus.success => 4,
+  };
+
+  int categoryBooksViewIndex(List<BookSummary> books) =>
+      switch (state.categoryBooksStatus) {
+        ExploreCategoryBooksStatus.initial ||
+        ExploreCategoryBooksStatus.loading => 0,
+        ExploreCategoryBooksStatus.success => books.isEmpty ? 2 : 1,
+        ExploreCategoryBooksStatus.empty => 3,
+        ExploreCategoryBooksStatus.failure => 4,
+      };
+
+  List<BookSummary> filterCategoryBooks(String query) {
+    final normalizedQuery = query.toLowerCase();
+    return state.categoryBooks
+        .where(
+          (book) =>
+              normalizedQuery.isEmpty ||
+              book.title.toLowerCase().contains(normalizedQuery) ||
+              book.authorNames.any(
+                (author) => author.toLowerCase().contains(normalizedQuery),
+              ),
+        )
+        .toList(growable: false);
+  }
+
+  void onCategorySearchChanged(String query) {
+    final normalizedQuery = query.trim();
+    emit(
+      state.copyWith(
+        categorySearchQuery: normalizedQuery,
+        searchHasText: query.isNotEmpty,
+      ),
+    );
+    _loadCategoryPagesUntilSearchMatch(normalizedQuery);
+  }
+
+  void _loadCategoryPagesUntilSearchMatch(String query) {
+    if (query.isEmpty ||
+        state.categoryBooksStatus != ExploreCategoryBooksStatus.success ||
+        state.isLoadingMoreCategoryBooks ||
+        state.categoryBooksLoadMoreError ||
+        state.hasReachedCategoryBooksEnd ||
+        filterCategoryBooks(query).isNotEmpty) {
+      return;
+    }
+    loadNextCategoryBooks(_activeCategorySubjectKeys);
+  }
+
+  bool onSearchResultsScroll(ScrollNotification notification) {
+    if (notification is ScrollUpdateNotification &&
+        notification.metrics.axis == Axis.vertical &&
+        notification.metrics.extentAfter <
+            AppSizes.exploreSearchPaginationThreshold) {
+      loadNextSearchPage();
+    }
+    return false;
+  }
+
+  bool onCategoryBooksScroll(ScrollNotification notification) {
+    if (notification is ScrollUpdateNotification &&
+        notification.metrics.axis == Axis.vertical &&
+        notification.metrics.extentAfter <
+            AppSizes.exploreSearchPaginationThreshold) {
+      loadNextCategoryBooks(_activeCategorySubjectKeys);
+    }
+    return false;
+  }
+
+  void scrollSearchResultsToTop() {
+    if (!searchResultsScrollController.hasClients) return;
+    searchResultsScrollController.animateTo(
+      0,
+      duration: const Duration(
+        milliseconds: AppSizes.scrollToTopAnimationMilliseconds,
+      ),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  String trendingTitle(TrendingPeriod period) => {
+    TrendingPeriod.trend: AppStrings.exploreTrendingTitle,
+    TrendingPeriod.daily: AppStrings.exploreTrendingDailyTitle,
+    TrendingPeriod.monthly: AppStrings.exploreTrendingMonthlyTitle,
+    TrendingPeriod.yearly: AppStrings.exploreTrendingYearlyTitle,
+  }[period]!;
+
+  String trendingFilterLabel(TrendingPeriod period) => {
+    TrendingPeriod.trend: AppStrings.exploreTrendingFilterTrend,
+    TrendingPeriod.daily: AppStrings.exploreTrendingFilterDaily,
+    TrendingPeriod.monthly: AppStrings.exploreTrendingFilterMonthly,
+    TrendingPeriod.yearly: AppStrings.exploreTrendingFilterYearly,
+  }[period]!;
 
   Future<void> load() async {
     if (isClosed) return;
@@ -149,7 +335,12 @@ class ExploreCubit extends Cubit<ExploreState> {
 
   void onSearchChanged(String rawQuery) {
     final query = rawQuery.trim();
-    if (query == state.searchQuery) return;
+    if (query == state.searchQuery) {
+      if (state.searchHasText != rawQuery.isNotEmpty) {
+        emit(state.copyWith(searchHasText: rawQuery.isNotEmpty));
+      }
+      return;
+    }
 
     _searchDebounce?.cancel();
     _searchGeneration++;
@@ -164,6 +355,7 @@ class ExploreCubit extends Cubit<ExploreState> {
       emit(
         state.copyWith(
           searchQuery: query,
+          searchHasText: rawQuery.isNotEmpty,
           searchStatus: ExploreSearchStatus.idle,
           searchBooks: const [],
           searchPage: ExploreSearchConfig.initialPage,
@@ -181,6 +373,7 @@ class ExploreCubit extends Cubit<ExploreState> {
     emit(
       state.copyWith(
         searchQuery: query,
+        searchHasText: rawQuery.isNotEmpty,
         searchStatus: ExploreSearchStatus.waiting,
         searchBooks: const [],
         searchPage: ExploreSearchConfig.initialPage,
@@ -301,6 +494,7 @@ class ExploreCubit extends Cubit<ExploreState> {
   }
 
   Future<void> loadCategoryBooks(List<String> subjectKeys) async {
+    _activeCategorySubjectKeys = List.unmodifiable(subjectKeys);
     final generation = ++_categoryBooksGeneration;
     emit(
       state.copyWith(
@@ -330,6 +524,7 @@ class ExploreCubit extends Cubit<ExploreState> {
             hasReachedCategoryBooksEnd: !page.hasMore,
           ),
         );
+        _loadCategoryPagesUntilSearchMatch(state.categorySearchQuery);
       },
     );
     if (isClosed || generation != _categoryBooksGeneration) return;
@@ -347,6 +542,7 @@ class ExploreCubit extends Cubit<ExploreState> {
             hasReachedCategoryBooksEnd: !page.hasMore || page.books.isEmpty,
           ),
         );
+        _loadCategoryPagesUntilSearchMatch(state.categorySearchQuery);
       case Error(failure: final failure):
         if (showedStale) return;
         emit(
@@ -439,6 +635,7 @@ class ExploreCubit extends Cubit<ExploreState> {
 
   ExploreState _clearedSearchState() => state.copyWith(
     searchQuery: '',
+    searchHasText: false,
     searchStatus: ExploreSearchStatus.idle,
     searchBooks: const [],
     searchPage: ExploreSearchConfig.initialPage,
@@ -454,6 +651,10 @@ class ExploreCubit extends Cubit<ExploreState> {
     _searchDebounce?.cancel();
     _repository.cancelSearch();
     searchResultsScrollController.dispose();
+    searchFocusNode
+      ..removeListener(_onSearchFocusChanged)
+      ..dispose();
+    searchController.dispose();
     return super.close();
   }
 }

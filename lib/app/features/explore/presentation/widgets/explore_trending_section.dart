@@ -28,6 +28,7 @@ class ExploreTrendingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ExploreCubit>();
     return BlocBuilder<ExploreCubit, ExploreState>(
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,8 +36,8 @@ class ExploreTrendingSection extends StatelessWidget {
           HorizontalFilterChips<TrendingPeriod>(
             options: TrendingPeriod.values,
             selectedOption: state.trendingPeriod,
-            labelBuilder: state.trendingFilterLabel,
-            onSelected: context.read<ExploreCubit>().selectTrendingPeriod,
+            labelBuilder: cubit.trendingFilterLabel,
+            onSelected: cubit.selectTrendingPeriod,
             selectedBackgroundColor: AppColors.primary,
             unselectedBackgroundColor: AppColors.softSage,
             selectedTextColor: AppColors.white,
@@ -59,38 +60,39 @@ class ExploreTrendingSection extends StatelessWidget {
             ),
             child: CustomText(
               model: CustomTextModel(
-                text: state.trendingTitle,
+                text: cubit.trendingTitle(state.trendingPeriod),
                 fontSize: AppFontSize.large.value,
                 fontWeight: AppFontWeight.bold.value,
               ),
             ),
           ),
-          <ExploreTrendingView, Widget>{
-            ExploreTrendingView.loading: SizedBox(
-              height: AppSizes.exploreTrendingCoverHeight,
-              child: Center(
-                child: CustomLoading(
-                  model: CustomLoadingModel(
-                    size: AppLoadingSize.medium.value,
-                    color: AppColors.primary,
+          IndexedStack(
+            index: cubit.trendingViewIndex,
+            children: [
+              SizedBox(
+                height: AppSizes.exploreTrendingCoverHeight,
+                child: Center(
+                  child: CustomLoading(
+                    model: CustomLoadingModel(
+                      size: AppLoadingSize.medium.value,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
               ),
-            ),
-            ExploreTrendingView.success: ExploreTrendingBooks(
-              books: state.trendingBooks,
-              onBookSelected: onBookSelected,
-            ),
-            ExploreTrendingView.empty: const StatusMessage(
-              message: AppStrings.exploreTrendingEmpty,
-            ),
-            ExploreTrendingView.failure: StatusMessage(
-              message:
-                  state.errorMessage ??
-                  FailureMessage.of(const NetworkFailure()),
-              onRetry: context.read<ExploreCubit>().load,
-            ),
-          }[state.trendingView]!,
+              ExploreTrendingBooks(
+                books: state.trendingBooks,
+                onBookSelected: onBookSelected,
+              ),
+              const StatusMessage(message: AppStrings.exploreTrendingEmpty),
+              StatusMessage(
+                message:
+                    state.errorMessage ??
+                    FailureMessage.of(const NetworkFailure()),
+                onRetry: cubit.load,
+              ),
+            ],
+          ),
         ],
       ),
     );

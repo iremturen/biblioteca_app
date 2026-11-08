@@ -52,28 +52,40 @@ class ExplorePage extends StatelessWidget {
               AppSpacing.large.value,
               AppSpacing.medium.value,
             ),
-            child: CustomSearchBar(
-              verticalPadding: AppSpacing.compact.value,
-              onChanged: context.read<ExploreCubit>().onSearchChanged,
+            child: BlocBuilder<ExploreCubit, ExploreState>(
+              builder: (context, state) {
+                final cubit = context.read<ExploreCubit>();
+                return CustomSearchBar(
+                  controller: cubit.searchController,
+                  focusNode: cubit.searchFocusNode,
+                  hasFocus: state.searchHasFocus,
+                  hasText: state.searchHasText,
+                  verticalPadding: AppSpacing.compact.value,
+                  onChanged: cubit.onSearchChanged,
+                  onClear: cubit.clearSearch,
+                );
+              },
             ),
           ),
           Expanded(
             child: BlocBuilder<ExploreCubit, ExploreState>(
               builder: (context, state) {
-                return <bool, Widget>{
-                  true: ExploreSearchResults(
-                    key: ValueKey(state.searchQuery),
-                    state: state,
-                    onRetry: context.read<ExploreCubit>().retrySearch,
-                    onLoadMore: context.read<ExploreCubit>().loadNextSearchPage,
-                    onBookSelected: context.openBookDetail,
-                  ),
-                  false: ExploreDiscoveryContent(
+                final cubit = context.read<ExploreCubit>();
+                final content = <ExploreMainContentView, Widget>{
+                  ExploreMainContentView.discovery: ExploreDiscoveryContent(
                     onCategorySelected: context.openExploreCategory,
                     onBookSelected: context.openBookDetail,
                     onAuthorSelected: context.openAuthorDetail,
                   ),
-                }[state.searchQuery.isNotEmpty]!;
+                  ExploreMainContentView.search: ExploreSearchResults(
+                    key: ValueKey(state.searchQuery),
+                    state: state,
+                    onRetry: cubit.retrySearch,
+                    onLoadMore: cubit.loadNextSearchPage,
+                    onBookSelected: context.openBookDetail,
+                  ),
+                };
+                return content[cubit.mainContentView]!;
               },
             ),
           ),

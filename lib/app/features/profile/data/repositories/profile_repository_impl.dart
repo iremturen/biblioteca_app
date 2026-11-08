@@ -48,12 +48,14 @@ class ProfileRepositoryImpl implements ProfileRepository {
     required String firstName,
     required String lastName,
     required String username,
+    String? bio,
   }) {
     return _remembered(
       () => _dataSource.updateProfile(
         firstName: firstName,
         lastName: lastName,
         username: username,
+        bio: bio,
       ),
     );
   }

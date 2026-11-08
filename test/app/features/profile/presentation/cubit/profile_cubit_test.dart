@@ -92,6 +92,7 @@ void main() {
         firstName: profile.firstName,
         lastName: profile.lastName,
         username: profile.username,
+        bio: profile.bio,
       );
     },
     expect: () => [_readyState(profile)],
@@ -101,6 +102,7 @@ void main() {
           firstName: any(named: 'firstName'),
           lastName: any(named: 'lastName'),
           username: any(named: 'username'),
+          bio: any(named: 'bio'),
         ),
       );
     },
@@ -114,6 +116,7 @@ void main() {
           firstName: profile.firstName,
           lastName: profile.lastName,
           username: 'yeniad',
+          bio: profile.bio,
         ),
       ).thenAnswer((_) async => Success(profile.copyWithUsername('yeniad')));
     },
@@ -124,6 +127,7 @@ void main() {
         firstName: profile.firstName,
         lastName: profile.lastName,
         username: 'yeniad',
+        bio: profile.bio,
       );
     },
     expect: () => [
@@ -145,6 +149,7 @@ void main() {
           firstName: any(named: 'firstName'),
           lastName: any(named: 'lastName'),
           username: any(named: 'username'),
+          bio: any(named: 'bio'),
         ),
       ).thenAnswer((_) async => const Error(UsernameTakenFailure()));
     },
@@ -155,6 +160,7 @@ void main() {
         firstName: profile.firstName,
         lastName: profile.lastName,
         username: 'dolu',
+        bio: profile.bio,
       );
     },
     expect: () => [

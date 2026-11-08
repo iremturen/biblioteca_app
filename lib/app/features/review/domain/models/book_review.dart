@@ -19,7 +19,7 @@ class BookReview {
     }
   }
 
-  static const maxNoteLength = 1000;
+  static const maxNoteLength = 150;
 
   final String workId;
   final int? rating;

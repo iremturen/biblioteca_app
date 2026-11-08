@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ReviewState {
 
- bool get isSaving; int get selectedRating; String get noteInput; String? get errorMessage;
+ bool get isSaving; String get searchQuery; bool get searchHasFocus; bool get searchHasText; String? get errorMessage;
 /// Create a copy of ReviewState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ReviewStateCopyWith<ReviewState> get copyWith => _$ReviewStateCopyWithImpl<Revi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.selectedRating, selectedRating) || other.selectedRating == selectedRating)&&(identical(other.noteInput, noteInput) || other.noteInput == noteInput)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.searchHasFocus, searchHasFocus) || other.searchHasFocus == searchHasFocus)&&(identical(other.searchHasText, searchHasText) || other.searchHasText == searchHasText)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSaving,selectedRating,noteInput,errorMessage);
+int get hashCode => Object.hash(runtimeType,isSaving,searchQuery,searchHasFocus,searchHasText,errorMessage);
 
 @override
 String toString() {
-  return 'ReviewState(isSaving: $isSaving, selectedRating: $selectedRating, noteInput: $noteInput, errorMessage: $errorMessage)';
+  return 'ReviewState(isSaving: $isSaving, searchQuery: $searchQuery, searchHasFocus: $searchHasFocus, searchHasText: $searchHasText, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ReviewStateCopyWith<$Res>  {
   factory $ReviewStateCopyWith(ReviewState value, $Res Function(ReviewState) _then) = _$ReviewStateCopyWithImpl;
 @useResult
 $Res call({
- bool isSaving, int selectedRating, String noteInput, String? errorMessage
+ bool isSaving, String searchQuery, bool searchHasFocus, bool searchHasText, String? errorMessage
 });
 
 
@@ -62,12 +62,13 @@ class _$ReviewStateCopyWithImpl<$Res>
 
 /// Create a copy of ReviewState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isSaving = null,Object? selectedRating = null,Object? noteInput = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isSaving = null,Object? searchQuery = null,Object? searchHasFocus = null,Object? searchHasText = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
-as bool,selectedRating: null == selectedRating ? _self.selectedRating : selectedRating // ignore: cast_nullable_to_non_nullable
-as int,noteInput: null == noteInput ? _self.noteInput : noteInput // ignore: cast_nullable_to_non_nullable
-as String,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as bool,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String,searchHasFocus: null == searchHasFocus ? _self.searchHasFocus : searchHasFocus // ignore: cast_nullable_to_non_nullable
+as bool,searchHasText: null == searchHasText ? _self.searchHasText : searchHasText // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -153,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSaving,  int selectedRating,  String noteInput,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSaving,  String searchQuery,  bool searchHasFocus,  bool searchHasText,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ReviewState() when $default != null:
-return $default(_that.isSaving,_that.selectedRating,_that.noteInput,_that.errorMessage);case _:
+return $default(_that.isSaving,_that.searchQuery,_that.searchHasFocus,_that.searchHasText,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -174,10 +175,10 @@ return $default(_that.isSaving,_that.selectedRating,_that.noteInput,_that.errorM
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSaving,  int selectedRating,  String noteInput,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSaving,  String searchQuery,  bool searchHasFocus,  bool searchHasText,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _ReviewState():
-return $default(_that.isSaving,_that.selectedRating,_that.noteInput,_that.errorMessage);case _:
+return $default(_that.isSaving,_that.searchQuery,_that.searchHasFocus,_that.searchHasText,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +195,10 @@ return $default(_that.isSaving,_that.selectedRating,_that.noteInput,_that.errorM
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSaving,  int selectedRating,  String noteInput,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSaving,  String searchQuery,  bool searchHasFocus,  bool searchHasText,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _ReviewState() when $default != null:
-return $default(_that.isSaving,_that.selectedRating,_that.noteInput,_that.errorMessage);case _:
+return $default(_that.isSaving,_that.searchQuery,_that.searchHasFocus,_that.searchHasText,_that.errorMessage);case _:
   return null;
 
 }
@@ -209,12 +210,13 @@ return $default(_that.isSaving,_that.selectedRating,_that.noteInput,_that.errorM
 
 
 class _ReviewState implements ReviewState {
-  const _ReviewState({this.isSaving = false, this.selectedRating = 0, this.noteInput = '', this.errorMessage});
+  const _ReviewState({this.isSaving = false, this.searchQuery = '', this.searchHasFocus = false, this.searchHasText = false, this.errorMessage});
   
 
 @override@JsonKey() final  bool isSaving;
-@override@JsonKey() final  int selectedRating;
-@override@JsonKey() final  String noteInput;
+@override@JsonKey() final  String searchQuery;
+@override@JsonKey() final  bool searchHasFocus;
+@override@JsonKey() final  bool searchHasText;
 @override final  String? errorMessage;
 
 /// Create a copy of ReviewState
@@ -227,16 +229,16 @@ _$ReviewStateCopyWith<_ReviewState> get copyWith => __$ReviewStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.selectedRating, selectedRating) || other.selectedRating == selectedRating)&&(identical(other.noteInput, noteInput) || other.noteInput == noteInput)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.searchHasFocus, searchHasFocus) || other.searchHasFocus == searchHasFocus)&&(identical(other.searchHasText, searchHasText) || other.searchHasText == searchHasText)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSaving,selectedRating,noteInput,errorMessage);
+int get hashCode => Object.hash(runtimeType,isSaving,searchQuery,searchHasFocus,searchHasText,errorMessage);
 
 @override
 String toString() {
-  return 'ReviewState(isSaving: $isSaving, selectedRating: $selectedRating, noteInput: $noteInput, errorMessage: $errorMessage)';
+  return 'ReviewState(isSaving: $isSaving, searchQuery: $searchQuery, searchHasFocus: $searchHasFocus, searchHasText: $searchHasText, errorMessage: $errorMessage)';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class _$ReviewStateCopyWith<$Res> implements $ReviewStateCopyWith
   factory _$ReviewStateCopyWith(_ReviewState value, $Res Function(_ReviewState) _then) = __$ReviewStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isSaving, int selectedRating, String noteInput, String? errorMessage
+ bool isSaving, String searchQuery, bool searchHasFocus, bool searchHasText, String? errorMessage
 });
 
 
@@ -264,12 +266,13 @@ class __$ReviewStateCopyWithImpl<$Res>
 
 /// Create a copy of ReviewState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isSaving = null,Object? selectedRating = null,Object? noteInput = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isSaving = null,Object? searchQuery = null,Object? searchHasFocus = null,Object? searchHasText = null,Object? errorMessage = freezed,}) {
   return _then(_ReviewState(
 isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
-as bool,selectedRating: null == selectedRating ? _self.selectedRating : selectedRating // ignore: cast_nullable_to_non_nullable
-as int,noteInput: null == noteInput ? _self.noteInput : noteInput // ignore: cast_nullable_to_non_nullable
-as String,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as bool,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String,searchHasFocus: null == searchHasFocus ? _self.searchHasFocus : searchHasFocus // ignore: cast_nullable_to_non_nullable
+as bool,searchHasText: null == searchHasText ? _self.searchHasText : searchHasText // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

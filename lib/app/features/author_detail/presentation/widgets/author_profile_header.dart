@@ -2,12 +2,14 @@ part of '../author_detail_presentation_imports.dart';
 
 class AuthorProfileHeader extends StatelessWidget {
   final String displayName;
-  final String photoUrl;
+  final String? photoUrl;
+  final AuthorPhotoView photoView;
 
   const AuthorProfileHeader({
     super.key,
     required this.displayName,
     required this.photoUrl,
+    required this.photoView,
   });
 
   @override
@@ -25,12 +27,26 @@ class AuthorProfileHeader extends StatelessWidget {
               shape: BoxShape.circle,
               color: AppColors.softSage,
             ),
-            child: CachedNetworkImage(
-              imageUrl: photoUrl,
-              fit: BoxFit.cover,
-              placeholder: (_, _) => _fallbackAvatar(),
-              errorWidget: (_, _, _) => _fallbackAvatar(),
-            ),
+            child: <AuthorPhotoView, Widget Function()>{
+              AuthorPhotoView.placeholder: () => CustomIcon(
+                model: CustomIconModel(
+                  icon: Icons.person_rounded,
+                  size: AppLoadingSize.large.value,
+                  color: AppColors.primary,
+                ),
+              ),
+              AuthorPhotoView.image: () => CachedNetworkImage(
+                imageUrl: photoUrl!,
+                fit: BoxFit.cover,
+                errorWidget: (_, _, _) => CustomIcon(
+                  model: CustomIconModel(
+                    icon: Icons.person_rounded,
+                    size: AppLoadingSize.large.value,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+            }[photoView]!(),
           ),
         ),
         CustomText(
@@ -45,12 +61,4 @@ class AuthorProfileHeader extends StatelessWidget {
       ],
     );
   }
-
-  Widget _fallbackAvatar() => CustomIcon(
-    model: CustomIconModel(
-      icon: Icons.person_rounded,
-      size: AppLoadingSize.large.value,
-      color: AppColors.primary,
-    ),
-  );
 }

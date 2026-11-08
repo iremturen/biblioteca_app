@@ -18,22 +18,10 @@ class BookDetailHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<BookDetailCubit>();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isCompact =
-            constraints.maxWidth < DeviceSizeConstants.compactWidthBreakpoint;
-        final layout = <bool, ({double width, double height, double spacing})>{
-          true: (
-            width: BookDetailLayoutConstants.compactCoverWidth,
-            height: BookDetailLayoutConstants.compactCoverHeight,
-            spacing: AppSpacing.small.value,
-          ),
-          false: (
-            width: AppSizes.bookDetailCoverWidth,
-            height: AppSizes.bookDetailCoverHeight,
-            spacing: AppSpacing.large.value,
-          ),
-        }[isCompact]!;
+        final layout = BookDetailLayoutConstants.forWidth(constraints.maxWidth);
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,8 +29,8 @@ class BookDetailHeader extends StatelessWidget {
           children: [
             BookCover(
               imageUrl: coverUrl,
-              width: layout.width,
-              height: layout.height,
+              width: layout.coverWidth,
+              height: layout.coverHeight,
               borderRadius: AppBorderRadius.medium.value,
               iconSize: AppSizes.bookCoverPlaceholderIconSize,
               boxShadow: [
@@ -73,16 +61,16 @@ class BookDetailHeader extends StatelessWidget {
                       authors: authors,
                       onAuthorSelected: onAuthorSelected,
                     ),
-                    <bool, Widget>{
-                      true: CustomChip(
+                    <bool, Widget Function()>{
+                      false: () => const SizedBox.shrink(),
+                      true: () => CustomChip(
                         label:
-                            '${AppStrings.bookDetailPublished} · ${firstPublishDate ?? ''}',
+                            '${AppStrings.bookDetailPublished} · $firstPublishDate',
                         backgroundColor: AppColors.softSage,
                         textColor: AppColors.primary,
                         borderColor: AppColors.primary,
                       ),
-                      false: const SizedBox.shrink(),
-                    }[firstPublishDate != null]!,
+                    }[cubit.hasFirstPublishDate]!(),
                   ],
                 ),
               ),

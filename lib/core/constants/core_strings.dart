@@ -14,6 +14,8 @@ abstract final class CoreStrings {
   static const authErrorRequiresRecentLogin =
       'For security, sign out and sign in again, then try once more.';
   static const authErrorUnknown = 'Something went wrong. Please try again.';
+  static const authErrorAccountCleanupFailed =
+      'Your profile could not be created and the account could not be removed. Try signing in with this email or contact support.';
   static const profilePermissionDenied =
       'You do not have permission to save this profile.';
   static const profilePhotoTooLarge =

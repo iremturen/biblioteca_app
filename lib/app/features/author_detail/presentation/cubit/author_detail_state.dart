@@ -9,53 +9,15 @@ part 'author_detail_state.freezed.dart';
 
 enum AuthorDetailStatus { initial, loading, success, failure }
 
-enum AuthorDetailView { loading, failure, content }
+enum AuthorDetailPageView { loading, error, content }
 
-enum AuthorWorksView { loading, failure, empty, content }
+enum AuthorSummaryView { error, biography }
 
-enum AuthorWorksTailView { loading, failure, more, end }
+enum AuthorWorksView { loading, error, empty, list }
 
-extension AuthorDetailPresentation on AuthorDetailState {
-  AuthorDetailView get view => switch ((author, status)) {
-    (null, AuthorDetailStatus.loading) => AuthorDetailView.loading,
-    (null, AuthorDetailStatus.failure) => AuthorDetailView.failure,
-    _ => AuthorDetailView.content,
-  };
+enum AuthorWorksFooterView { loading, error, spacer, none }
 
-  AuthorDetailView get summaryView => status == AuthorDetailStatus.failure
-      ? AuthorDetailView.failure
-      : AuthorDetailView.content;
-
-  String get displayName =>
-      author?.name.isNotEmpty == true ? author!.name : reference.name;
-
-  String get photoUrl => author?.photoUrl ?? '';
-
-  List<String> get lifeDates => [
-    if (author?.birthDate != null)
-      '${AppStrings.authorBorn} ${author!.birthDate}',
-    if (author?.deathDate != null)
-      '${AppStrings.authorDied} ${author!.deathDate}',
-  ];
-
-  AuthorWorksView get worksView =>
-      switch ((isLoadingWorks, works, worksErrorMessage)) {
-        (true, [], _) => AuthorWorksView.loading,
-        (false, [], final String? message) when message != null =>
-          AuthorWorksView.failure,
-        (false, [], _) => AuthorWorksView.empty,
-        _ => AuthorWorksView.content,
-      };
-
-  AuthorWorksTailView get worksTailView =>
-      switch ((isLoadingMore, worksErrorMessage, hasReachedEnd)) {
-        (true, _, _) => AuthorWorksTailView.loading,
-        (false, final String? message, _) when message != null =>
-          AuthorWorksTailView.failure,
-        (false, null, false) => AuthorWorksTailView.more,
-        _ => AuthorWorksTailView.end,
-      };
-}
+enum AuthorPhotoView { placeholder, image }
 
 /// Yazar detayı ekranında gösterilecek verileri ve durumları taşır.
 @freezed
@@ -73,4 +35,46 @@ abstract class AuthorDetailState with _$AuthorDetailState {
     String? worksErrorMessage,
     @Default(false) bool isBioExpanded,
   }) = _AuthorDetailState;
+}
+
+extension AuthorDetailStatePresentation on AuthorDetailState {
+  AuthorDetailPageView get pageView => switch ((author, status)) {
+    (null, AuthorDetailStatus.loading) => AuthorDetailPageView.loading,
+    (null, AuthorDetailStatus.failure) => AuthorDetailPageView.error,
+    _ => AuthorDetailPageView.content,
+  };
+  AuthorSummaryView get summaryView => status == AuthorDetailStatus.failure
+      ? AuthorSummaryView.error
+      : AuthorSummaryView.biography;
+  AuthorWorksView get worksView => switch ((
+    isLoadingWorks && works.isEmpty,
+    worksErrorMessage != null && works.isEmpty,
+    works.isEmpty,
+  )) {
+    (true, _, _) => AuthorWorksView.loading,
+    (_, true, _) => AuthorWorksView.error,
+    (_, _, true) => AuthorWorksView.empty,
+    _ => AuthorWorksView.list,
+  };
+  AuthorWorksFooterView get worksFooterView =>
+      switch ((isLoadingMore, worksErrorMessage != null, hasReachedEnd)) {
+        (true, _, _) => AuthorWorksFooterView.loading,
+        (_, true, _) => AuthorWorksFooterView.error,
+        (_, _, false) => AuthorWorksFooterView.spacer,
+        _ => AuthorWorksFooterView.none,
+      };
+  AuthorPhotoView get photoView => author?.photoUrl == null
+      ? AuthorPhotoView.placeholder
+      : AuthorPhotoView.image;
+  String get biography => author?.bio ?? AppStrings.authorNoBiography;
+  List<String> get lifeDateLabels => [
+    author?.birthDate == null
+        ? null
+        : '${AppStrings.authorBorn} ${author!.birthDate}',
+    author?.deathDate == null
+        ? null
+        : '${AppStrings.authorDied} ${author!.deathDate}',
+  ].whereType<String>().toList();
+  String get displayName =>
+      author?.name.trim().isNotEmpty == true ? author!.name : reference.name;
 }

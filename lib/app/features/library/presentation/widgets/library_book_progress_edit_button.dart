@@ -14,9 +14,13 @@ class LibraryBookProgressEditButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
     return IconButton(
       tooltip: AppStrings.libraryProgressUpdate,
-      onPressed: libraryActionCallback(isBusy, () => _editProgress(context)),
+      onPressed: <LibraryActionEnabledView, VoidCallback?>{
+        LibraryActionEnabledView.enabled: () => _editProgress(context),
+        LibraryActionEnabledView.disabled: null,
+      }[cubit.actionEnabledView(isBusy)],
       visualDensity: VisualDensity.compact,
       constraints: const BoxConstraints.tightFor(
         width: AppSizes.libraryProgressButtonSize,
@@ -33,12 +37,15 @@ class LibraryBookProgressEditButton extends StatelessWidget {
   }
 
   Future<void> _editProgress(BuildContext context) async {
+    final cubit = context.read<LibraryCubit>();
     final pages = await LibraryBookDialog.showProgress(
       context,
       currentPage: book.effectiveCurrentPage,
       totalPages: book.totalPages,
       bookTitle: book.book.title,
     );
-    await saveProgressIfSelected(pages, onProgressSelected);
+    await cubit.dispatchAsyncDialogResult(pages, (value) async {
+      await onProgressSelected(value);
+    });
   }
 }

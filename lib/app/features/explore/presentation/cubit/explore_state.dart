@@ -130,6 +130,8 @@ abstract class ExploreState with _$ExploreState {
     String? errorMessage,
     @Default([]) List<BookSummary> trendingBooks,
     @Default('') String searchQuery,
+    @Default(false) bool searchHasFocus,
+    @Default(false) bool searchHasText,
     @Default(ExploreSearchStatus.idle) ExploreSearchStatus searchStatus,
     String? searchErrorMessage,
     @Default([]) List<BookSummary> searchBooks,
@@ -146,5 +148,6 @@ abstract class ExploreState with _$ExploreState {
     @Default(false) bool isLoadingMoreCategoryBooks,
     @Default(false) bool hasReachedCategoryBooksEnd,
     @Default(false) bool categoryBooksLoadMoreError,
+    @Default('') String categorySearchQuery,
   }) = _ExploreState;
 }

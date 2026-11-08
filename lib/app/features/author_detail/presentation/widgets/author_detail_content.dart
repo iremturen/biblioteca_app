@@ -16,7 +16,7 @@ class AuthorDetailContent extends StatelessWidget {
     final authorName = state.displayName;
 
     return NotificationListener<ScrollNotification>(
-      onNotification: cubit.onScrollNotification,
+      onNotification: cubit.handleScrollNotification,
       child: CustomScrollView(
         controller: scrollController,
         slivers: [
@@ -25,40 +25,45 @@ class AuthorDetailContent extends StatelessWidget {
               AppSpacing.large.value,
               AppSpacing.large.value,
               AppSpacing.large.value,
+              0,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: AuthorSummary(
+                state: state,
+                onRetry: cubit.retryAuthor,
+                onBioExpanded: cubit.toggleBioExpanded,
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.large.value,
+              AppSpacing.extraLarge.value,
+              AppSpacing.large.value,
               AppSizes.navBarContentClearance +
                   MediaQuery.viewPaddingOf(context).bottom,
             ),
-            sliver: SliverMainAxisGroup(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: AuthorSummary(
-                    state: state,
-                    onRetry: cubit.retryAuthor,
-                    onBioExpanded: cubit.toggleBioExpanded,
-                  ),
+            sliver: AuthorWorksContent(
+              model: AuthorWorksListModel(
+                books: state.works,
+                authorName: authorName,
+                errorMessage: state.worksErrorMessage,
+                worksView: state.worksView,
+                footerView: state.worksFooterView,
+              ),
+              onRetry: cubit.retryWorks,
+              onRetryMore: cubit.loadMoreWorks,
+              onBookSelected: (book) => context.openBookDetail(
+                BookSummary(
+                  workId: book.workId,
+                  title: book.title,
+                  authorNames: [authorName],
+                  authorKeys: [state.reference.authorId],
+                  coverUrl: book.coverUrl,
+                  firstPublishYear: book.firstPublishYear,
                 ),
-                SliverPadding(
-                  padding: EdgeInsets.only(top: AppSpacing.extraLarge.value),
-                  sliver: SliverMainAxisGroup(
-                    slivers: AuthorWorksList(
-                      state: state,
-                      onRetry: cubit.retryWorks,
-                      onRetryMore: cubit.loadMoreWorks,
-                      onBookSelected: (book) => context.openBookDetail(
-                        BookSummary(
-                          workId: book.workId,
-                          title: book.title,
-                          authorNames: [authorName],
-                          authorKeys: [state.reference.authorId],
-                          coverUrl: book.coverUrl,
-                          firstPublishYear: book.firstPublishYear,
-                        ),
-                      ),
-                    ).slivers(),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ).sliver(),
           ),
         ],
       ),

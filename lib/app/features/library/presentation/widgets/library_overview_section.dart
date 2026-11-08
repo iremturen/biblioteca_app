@@ -14,6 +14,7 @@ class LibraryOverviewSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<LibraryCubit>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.large.value,
@@ -26,7 +27,7 @@ class LibraryOverviewSection extends StatelessWidget {
         HorizontalFilterChips<LibraryFilter>(
           options: LibraryFilter.values,
           selectedOption: state.filter,
-          labelBuilder: (filter) => filter.displayName,
+          labelBuilder: cubit.filterLabel,
           onSelected: onFilterSelected,
           selectedBackgroundColor: AppColors.terracotta,
           unselectedBackgroundColor: AppColors.white,
@@ -40,10 +41,17 @@ class LibraryOverviewSection extends StatelessWidget {
             vertical: AppSpacing.small.value,
           ),
         ),
-        CustomSearchBar(
-          hintText: AppStrings.librarySearchHint,
-          verticalPadding: AppSpacing.compact.value,
-          onChanged: onSearchChanged,
+        BlocBuilder<LibraryCubit, LibraryState>(
+          builder: (context, state) => CustomSearchBar(
+            controller: cubit.searchController,
+            focusNode: cubit.searchFocusNode,
+            hasFocus: state.searchHasFocus,
+            hasText: state.searchHasText,
+            hintText: AppStrings.librarySearchHint,
+            verticalPadding: AppSpacing.compact.value,
+            onChanged: onSearchChanged,
+            onClear: cubit.clearSearch,
+          ),
         ),
       ],
     );

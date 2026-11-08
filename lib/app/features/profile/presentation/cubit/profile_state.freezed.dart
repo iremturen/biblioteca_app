@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileState {
 
- ProfileStatus get status; String get firstName; String get lastName; String get username; String get email; bool get hasDisplayName; Uint8List? get photoBytes; bool get emailVerified; DateTime? get memberSince; int get annualReadingGoal; int get annualGoalDraft; String get goalInput; int get goalInputRevision; String get formFirstName; String get formLastName; String get formUsername; bool get isFormDirty; int get formRevision; String? get errorMessage;
+ ProfileStatus get status; String get firstName; String get lastName; String get username; String get bio; String get email; bool get hasDisplayName; Uint8List? get photoBytes; bool get emailVerified; DateTime? get memberSince; int get annualReadingGoal; int get annualGoalDraft; String get goalInput; int get goalInputRevision; String get formFirstName; String get formLastName; String get formUsername; String get formBio; bool get isFormDirty; int get formRevision; String? get errorMessage;
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ProfileStateCopyWith<ProfileState> get copyWith => _$ProfileStateCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.hasDisplayName, hasDisplayName) || other.hasDisplayName == hasDisplayName)&&const DeepCollectionEquality().equals(other.photoBytes, photoBytes)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.memberSince, memberSince) || other.memberSince == memberSince)&&(identical(other.annualReadingGoal, annualReadingGoal) || other.annualReadingGoal == annualReadingGoal)&&(identical(other.annualGoalDraft, annualGoalDraft) || other.annualGoalDraft == annualGoalDraft)&&(identical(other.goalInput, goalInput) || other.goalInput == goalInput)&&(identical(other.goalInputRevision, goalInputRevision) || other.goalInputRevision == goalInputRevision)&&(identical(other.formFirstName, formFirstName) || other.formFirstName == formFirstName)&&(identical(other.formLastName, formLastName) || other.formLastName == formLastName)&&(identical(other.formUsername, formUsername) || other.formUsername == formUsername)&&(identical(other.isFormDirty, isFormDirty) || other.isFormDirty == isFormDirty)&&(identical(other.formRevision, formRevision) || other.formRevision == formRevision)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.username, username) || other.username == username)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.email, email) || other.email == email)&&(identical(other.hasDisplayName, hasDisplayName) || other.hasDisplayName == hasDisplayName)&&const DeepCollectionEquality().equals(other.photoBytes, photoBytes)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.memberSince, memberSince) || other.memberSince == memberSince)&&(identical(other.annualReadingGoal, annualReadingGoal) || other.annualReadingGoal == annualReadingGoal)&&(identical(other.annualGoalDraft, annualGoalDraft) || other.annualGoalDraft == annualGoalDraft)&&(identical(other.goalInput, goalInput) || other.goalInput == goalInput)&&(identical(other.goalInputRevision, goalInputRevision) || other.goalInputRevision == goalInputRevision)&&(identical(other.formFirstName, formFirstName) || other.formFirstName == formFirstName)&&(identical(other.formLastName, formLastName) || other.formLastName == formLastName)&&(identical(other.formUsername, formUsername) || other.formUsername == formUsername)&&(identical(other.formBio, formBio) || other.formBio == formBio)&&(identical(other.isFormDirty, isFormDirty) || other.isFormDirty == isFormDirty)&&(identical(other.formRevision, formRevision) || other.formRevision == formRevision)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hashAll([runtimeType,status,firstName,lastName,username,email,hasDisplayName,const DeepCollectionEquality().hash(photoBytes),emailVerified,memberSince,annualReadingGoal,annualGoalDraft,goalInput,goalInputRevision,formFirstName,formLastName,formUsername,isFormDirty,formRevision,errorMessage]);
+int get hashCode => Object.hashAll([runtimeType,status,firstName,lastName,username,bio,email,hasDisplayName,const DeepCollectionEquality().hash(photoBytes),emailVerified,memberSince,annualReadingGoal,annualGoalDraft,goalInput,goalInputRevision,formFirstName,formLastName,formUsername,formBio,isFormDirty,formRevision,errorMessage]);
 
 @override
 String toString() {
-  return 'ProfileState(status: $status, firstName: $firstName, lastName: $lastName, username: $username, email: $email, hasDisplayName: $hasDisplayName, photoBytes: $photoBytes, emailVerified: $emailVerified, memberSince: $memberSince, annualReadingGoal: $annualReadingGoal, annualGoalDraft: $annualGoalDraft, goalInput: $goalInput, goalInputRevision: $goalInputRevision, formFirstName: $formFirstName, formLastName: $formLastName, formUsername: $formUsername, isFormDirty: $isFormDirty, formRevision: $formRevision, errorMessage: $errorMessage)';
+  return 'ProfileState(status: $status, firstName: $firstName, lastName: $lastName, username: $username, bio: $bio, email: $email, hasDisplayName: $hasDisplayName, photoBytes: $photoBytes, emailVerified: $emailVerified, memberSince: $memberSince, annualReadingGoal: $annualReadingGoal, annualGoalDraft: $annualGoalDraft, goalInput: $goalInput, goalInputRevision: $goalInputRevision, formFirstName: $formFirstName, formLastName: $formLastName, formUsername: $formUsername, formBio: $formBio, isFormDirty: $isFormDirty, formRevision: $formRevision, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ProfileStateCopyWith<$Res>  {
   factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) _then) = _$ProfileStateCopyWithImpl;
 @useResult
 $Res call({
- ProfileStatus status, String firstName, String lastName, String username, String email, bool hasDisplayName, Uint8List? photoBytes, bool emailVerified, DateTime? memberSince, int annualReadingGoal, int annualGoalDraft, String goalInput, int goalInputRevision, String formFirstName, String formLastName, String formUsername, bool isFormDirty, int formRevision, String? errorMessage
+ ProfileStatus status, String firstName, String lastName, String username, String bio, String email, bool hasDisplayName, Uint8List? photoBytes, bool emailVerified, DateTime? memberSince, int annualReadingGoal, int annualGoalDraft, String goalInput, int goalInputRevision, String formFirstName, String formLastName, String formUsername, String formBio, bool isFormDirty, int formRevision, String? errorMessage
 });
 
 
@@ -62,12 +62,13 @@ class _$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? firstName = null,Object? lastName = null,Object? username = null,Object? email = null,Object? hasDisplayName = null,Object? photoBytes = freezed,Object? emailVerified = null,Object? memberSince = freezed,Object? annualReadingGoal = null,Object? annualGoalDraft = null,Object? goalInput = null,Object? goalInputRevision = null,Object? formFirstName = null,Object? formLastName = null,Object? formUsername = null,Object? isFormDirty = null,Object? formRevision = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? firstName = null,Object? lastName = null,Object? username = null,Object? bio = null,Object? email = null,Object? hasDisplayName = null,Object? photoBytes = freezed,Object? emailVerified = null,Object? memberSince = freezed,Object? annualReadingGoal = null,Object? annualGoalDraft = null,Object? goalInput = null,Object? goalInputRevision = null,Object? formFirstName = null,Object? formLastName = null,Object? formUsername = null,Object? formBio = null,Object? isFormDirty = null,Object? formRevision = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProfileStatus,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String,bio: null == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,hasDisplayName: null == hasDisplayName ? _self.hasDisplayName : hasDisplayName // ignore: cast_nullable_to_non_nullable
 as bool,photoBytes: freezed == photoBytes ? _self.photoBytes : photoBytes // ignore: cast_nullable_to_non_nullable
@@ -80,6 +81,7 @@ as String,goalInputRevision: null == goalInputRevision ? _self.goalInputRevision
 as int,formFirstName: null == formFirstName ? _self.formFirstName : formFirstName // ignore: cast_nullable_to_non_nullable
 as String,formLastName: null == formLastName ? _self.formLastName : formLastName // ignore: cast_nullable_to_non_nullable
 as String,formUsername: null == formUsername ? _self.formUsername : formUsername // ignore: cast_nullable_to_non_nullable
+as String,formBio: null == formBio ? _self.formBio : formBio // ignore: cast_nullable_to_non_nullable
 as String,isFormDirty: null == isFormDirty ? _self.isFormDirty : isFormDirty // ignore: cast_nullable_to_non_nullable
 as bool,formRevision: null == formRevision ? _self.formRevision : formRevision // ignore: cast_nullable_to_non_nullable
 as int,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -168,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProfileStatus status,  String firstName,  String lastName,  String username,  String email,  bool hasDisplayName,  Uint8List? photoBytes,  bool emailVerified,  DateTime? memberSince,  int annualReadingGoal,  int annualGoalDraft,  String goalInput,  int goalInputRevision,  String formFirstName,  String formLastName,  String formUsername,  bool isFormDirty,  int formRevision,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProfileStatus status,  String firstName,  String lastName,  String username,  String bio,  String email,  bool hasDisplayName,  Uint8List? photoBytes,  bool emailVerified,  DateTime? memberSince,  int annualReadingGoal,  int annualGoalDraft,  String goalInput,  int goalInputRevision,  String formFirstName,  String formLastName,  String formUsername,  String formBio,  bool isFormDirty,  int formRevision,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that.email,_that.hasDisplayName,_that.photoBytes,_that.emailVerified,_that.memberSince,_that.annualReadingGoal,_that.annualGoalDraft,_that.goalInput,_that.goalInputRevision,_that.formFirstName,_that.formLastName,_that.formUsername,_that.isFormDirty,_that.formRevision,_that.errorMessage);case _:
+return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that.bio,_that.email,_that.hasDisplayName,_that.photoBytes,_that.emailVerified,_that.memberSince,_that.annualReadingGoal,_that.annualGoalDraft,_that.goalInput,_that.goalInputRevision,_that.formFirstName,_that.formLastName,_that.formUsername,_that.formBio,_that.isFormDirty,_that.formRevision,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -189,10 +191,10 @@ return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProfileStatus status,  String firstName,  String lastName,  String username,  String email,  bool hasDisplayName,  Uint8List? photoBytes,  bool emailVerified,  DateTime? memberSince,  int annualReadingGoal,  int annualGoalDraft,  String goalInput,  int goalInputRevision,  String formFirstName,  String formLastName,  String formUsername,  bool isFormDirty,  int formRevision,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProfileStatus status,  String firstName,  String lastName,  String username,  String bio,  String email,  bool hasDisplayName,  Uint8List? photoBytes,  bool emailVerified,  DateTime? memberSince,  int annualReadingGoal,  int annualGoalDraft,  String goalInput,  int goalInputRevision,  String formFirstName,  String formLastName,  String formUsername,  String formBio,  bool isFormDirty,  int formRevision,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState():
-return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that.email,_that.hasDisplayName,_that.photoBytes,_that.emailVerified,_that.memberSince,_that.annualReadingGoal,_that.annualGoalDraft,_that.goalInput,_that.goalInputRevision,_that.formFirstName,_that.formLastName,_that.formUsername,_that.isFormDirty,_that.formRevision,_that.errorMessage);case _:
+return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that.bio,_that.email,_that.hasDisplayName,_that.photoBytes,_that.emailVerified,_that.memberSince,_that.annualReadingGoal,_that.annualGoalDraft,_that.goalInput,_that.goalInputRevision,_that.formFirstName,_that.formLastName,_that.formUsername,_that.formBio,_that.isFormDirty,_that.formRevision,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +211,10 @@ return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProfileStatus status,  String firstName,  String lastName,  String username,  String email,  bool hasDisplayName,  Uint8List? photoBytes,  bool emailVerified,  DateTime? memberSince,  int annualReadingGoal,  int annualGoalDraft,  String goalInput,  int goalInputRevision,  String formFirstName,  String formLastName,  String formUsername,  bool isFormDirty,  int formRevision,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProfileStatus status,  String firstName,  String lastName,  String username,  String bio,  String email,  bool hasDisplayName,  Uint8List? photoBytes,  bool emailVerified,  DateTime? memberSince,  int annualReadingGoal,  int annualGoalDraft,  String goalInput,  int goalInputRevision,  String formFirstName,  String formLastName,  String formUsername,  String formBio,  bool isFormDirty,  int formRevision,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that.email,_that.hasDisplayName,_that.photoBytes,_that.emailVerified,_that.memberSince,_that.annualReadingGoal,_that.annualGoalDraft,_that.goalInput,_that.goalInputRevision,_that.formFirstName,_that.formLastName,_that.formUsername,_that.isFormDirty,_that.formRevision,_that.errorMessage);case _:
+return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that.bio,_that.email,_that.hasDisplayName,_that.photoBytes,_that.emailVerified,_that.memberSince,_that.annualReadingGoal,_that.annualGoalDraft,_that.goalInput,_that.goalInputRevision,_that.formFirstName,_that.formLastName,_that.formUsername,_that.formBio,_that.isFormDirty,_that.formRevision,_that.errorMessage);case _:
   return null;
 
 }
@@ -224,13 +226,14 @@ return $default(_that.status,_that.firstName,_that.lastName,_that.username,_that
 
 
 class _ProfileState extends ProfileState {
-  const _ProfileState({this.status = ProfileStatus.initial, this.firstName = '', this.lastName = '', this.username = '', this.email = '', this.hasDisplayName = false, this.photoBytes, this.emailVerified = false, this.memberSince, this.annualReadingGoal = ReadingGoalConstants.defaultAnnualBookGoal, this.annualGoalDraft = ReadingGoalConstants.defaultAnnualBookGoal, this.goalInput = '', this.goalInputRevision = 0, this.formFirstName = '', this.formLastName = '', this.formUsername = '', this.isFormDirty = false, this.formRevision = 0, this.errorMessage}): super._();
+  const _ProfileState({this.status = ProfileStatus.initial, this.firstName = '', this.lastName = '', this.username = '', this.bio = '', this.email = '', this.hasDisplayName = false, this.photoBytes, this.emailVerified = false, this.memberSince, this.annualReadingGoal = ReadingGoalConstants.defaultAnnualBookGoal, this.annualGoalDraft = ReadingGoalConstants.defaultAnnualBookGoal, this.goalInput = '', this.goalInputRevision = 0, this.formFirstName = '', this.formLastName = '', this.formUsername = '', this.formBio = '', this.isFormDirty = false, this.formRevision = 0, this.errorMessage}): super._();
   
 
 @override@JsonKey() final  ProfileStatus status;
 @override@JsonKey() final  String firstName;
 @override@JsonKey() final  String lastName;
 @override@JsonKey() final  String username;
+@override@JsonKey() final  String bio;
 @override@JsonKey() final  String email;
 @override@JsonKey() final  bool hasDisplayName;
 @override final  Uint8List? photoBytes;
@@ -243,6 +246,7 @@ class _ProfileState extends ProfileState {
 @override@JsonKey() final  String formFirstName;
 @override@JsonKey() final  String formLastName;
 @override@JsonKey() final  String formUsername;
+@override@JsonKey() final  String formBio;
 @override@JsonKey() final  bool isFormDirty;
 @override@JsonKey() final  int formRevision;
 @override final  String? errorMessage;
@@ -257,16 +261,16 @@ _$ProfileStateCopyWith<_ProfileState> get copyWith => __$ProfileStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.hasDisplayName, hasDisplayName) || other.hasDisplayName == hasDisplayName)&&const DeepCollectionEquality().equals(other.photoBytes, photoBytes)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.memberSince, memberSince) || other.memberSince == memberSince)&&(identical(other.annualReadingGoal, annualReadingGoal) || other.annualReadingGoal == annualReadingGoal)&&(identical(other.annualGoalDraft, annualGoalDraft) || other.annualGoalDraft == annualGoalDraft)&&(identical(other.goalInput, goalInput) || other.goalInput == goalInput)&&(identical(other.goalInputRevision, goalInputRevision) || other.goalInputRevision == goalInputRevision)&&(identical(other.formFirstName, formFirstName) || other.formFirstName == formFirstName)&&(identical(other.formLastName, formLastName) || other.formLastName == formLastName)&&(identical(other.formUsername, formUsername) || other.formUsername == formUsername)&&(identical(other.isFormDirty, isFormDirty) || other.isFormDirty == isFormDirty)&&(identical(other.formRevision, formRevision) || other.formRevision == formRevision)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.username, username) || other.username == username)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.email, email) || other.email == email)&&(identical(other.hasDisplayName, hasDisplayName) || other.hasDisplayName == hasDisplayName)&&const DeepCollectionEquality().equals(other.photoBytes, photoBytes)&&(identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified)&&(identical(other.memberSince, memberSince) || other.memberSince == memberSince)&&(identical(other.annualReadingGoal, annualReadingGoal) || other.annualReadingGoal == annualReadingGoal)&&(identical(other.annualGoalDraft, annualGoalDraft) || other.annualGoalDraft == annualGoalDraft)&&(identical(other.goalInput, goalInput) || other.goalInput == goalInput)&&(identical(other.goalInputRevision, goalInputRevision) || other.goalInputRevision == goalInputRevision)&&(identical(other.formFirstName, formFirstName) || other.formFirstName == formFirstName)&&(identical(other.formLastName, formLastName) || other.formLastName == formLastName)&&(identical(other.formUsername, formUsername) || other.formUsername == formUsername)&&(identical(other.formBio, formBio) || other.formBio == formBio)&&(identical(other.isFormDirty, isFormDirty) || other.isFormDirty == isFormDirty)&&(identical(other.formRevision, formRevision) || other.formRevision == formRevision)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hashAll([runtimeType,status,firstName,lastName,username,email,hasDisplayName,const DeepCollectionEquality().hash(photoBytes),emailVerified,memberSince,annualReadingGoal,annualGoalDraft,goalInput,goalInputRevision,formFirstName,formLastName,formUsername,isFormDirty,formRevision,errorMessage]);
+int get hashCode => Object.hashAll([runtimeType,status,firstName,lastName,username,bio,email,hasDisplayName,const DeepCollectionEquality().hash(photoBytes),emailVerified,memberSince,annualReadingGoal,annualGoalDraft,goalInput,goalInputRevision,formFirstName,formLastName,formUsername,formBio,isFormDirty,formRevision,errorMessage]);
 
 @override
 String toString() {
-  return 'ProfileState(status: $status, firstName: $firstName, lastName: $lastName, username: $username, email: $email, hasDisplayName: $hasDisplayName, photoBytes: $photoBytes, emailVerified: $emailVerified, memberSince: $memberSince, annualReadingGoal: $annualReadingGoal, annualGoalDraft: $annualGoalDraft, goalInput: $goalInput, goalInputRevision: $goalInputRevision, formFirstName: $formFirstName, formLastName: $formLastName, formUsername: $formUsername, isFormDirty: $isFormDirty, formRevision: $formRevision, errorMessage: $errorMessage)';
+  return 'ProfileState(status: $status, firstName: $firstName, lastName: $lastName, username: $username, bio: $bio, email: $email, hasDisplayName: $hasDisplayName, photoBytes: $photoBytes, emailVerified: $emailVerified, memberSince: $memberSince, annualReadingGoal: $annualReadingGoal, annualGoalDraft: $annualGoalDraft, goalInput: $goalInput, goalInputRevision: $goalInputRevision, formFirstName: $formFirstName, formLastName: $formLastName, formUsername: $formUsername, formBio: $formBio, isFormDirty: $isFormDirty, formRevision: $formRevision, errorMessage: $errorMessage)';
 }
 
 
@@ -277,7 +281,7 @@ abstract mixin class _$ProfileStateCopyWith<$Res> implements $ProfileStateCopyWi
   factory _$ProfileStateCopyWith(_ProfileState value, $Res Function(_ProfileState) _then) = __$ProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- ProfileStatus status, String firstName, String lastName, String username, String email, bool hasDisplayName, Uint8List? photoBytes, bool emailVerified, DateTime? memberSince, int annualReadingGoal, int annualGoalDraft, String goalInput, int goalInputRevision, String formFirstName, String formLastName, String formUsername, bool isFormDirty, int formRevision, String? errorMessage
+ ProfileStatus status, String firstName, String lastName, String username, String bio, String email, bool hasDisplayName, Uint8List? photoBytes, bool emailVerified, DateTime? memberSince, int annualReadingGoal, int annualGoalDraft, String goalInput, int goalInputRevision, String formFirstName, String formLastName, String formUsername, String formBio, bool isFormDirty, int formRevision, String? errorMessage
 });
 
 
@@ -294,12 +298,13 @@ class __$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? firstName = null,Object? lastName = null,Object? username = null,Object? email = null,Object? hasDisplayName = null,Object? photoBytes = freezed,Object? emailVerified = null,Object? memberSince = freezed,Object? annualReadingGoal = null,Object? annualGoalDraft = null,Object? goalInput = null,Object? goalInputRevision = null,Object? formFirstName = null,Object? formLastName = null,Object? formUsername = null,Object? isFormDirty = null,Object? formRevision = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? firstName = null,Object? lastName = null,Object? username = null,Object? bio = null,Object? email = null,Object? hasDisplayName = null,Object? photoBytes = freezed,Object? emailVerified = null,Object? memberSince = freezed,Object? annualReadingGoal = null,Object? annualGoalDraft = null,Object? goalInput = null,Object? goalInputRevision = null,Object? formFirstName = null,Object? formLastName = null,Object? formUsername = null,Object? formBio = null,Object? isFormDirty = null,Object? formRevision = null,Object? errorMessage = freezed,}) {
   return _then(_ProfileState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProfileStatus,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
+as String,bio: null == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,hasDisplayName: null == hasDisplayName ? _self.hasDisplayName : hasDisplayName // ignore: cast_nullable_to_non_nullable
 as bool,photoBytes: freezed == photoBytes ? _self.photoBytes : photoBytes // ignore: cast_nullable_to_non_nullable
@@ -312,6 +317,7 @@ as String,goalInputRevision: null == goalInputRevision ? _self.goalInputRevision
 as int,formFirstName: null == formFirstName ? _self.formFirstName : formFirstName // ignore: cast_nullable_to_non_nullable
 as String,formLastName: null == formLastName ? _self.formLastName : formLastName // ignore: cast_nullable_to_non_nullable
 as String,formUsername: null == formUsername ? _self.formUsername : formUsername // ignore: cast_nullable_to_non_nullable
+as String,formBio: null == formBio ? _self.formBio : formBio // ignore: cast_nullable_to_non_nullable
 as String,isFormDirty: null == isFormDirty ? _self.isFormDirty : isFormDirty // ignore: cast_nullable_to_non_nullable
 as bool,formRevision: null == formRevision ? _self.formRevision : formRevision // ignore: cast_nullable_to_non_nullable
 as int,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable

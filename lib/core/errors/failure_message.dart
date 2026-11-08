@@ -24,6 +24,8 @@ abstract final class FailureMessage {
           CoreStrings.authErrorTooManyRequests,
         AuthFailureReason.requiresRecentLogin =>
           CoreStrings.authErrorRequiresRecentLogin,
+        AuthFailureReason.accountCleanupFailed =>
+          CoreStrings.authErrorAccountCleanupFailed,
       },
     };
   }

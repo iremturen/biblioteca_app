@@ -20,19 +20,14 @@ class LibraryBookOptionsMenu extends StatelessWidget {
     alignment: AlignmentDirectional.bottomEnd,
     alignmentOffset: const Offset(-_menuWidth, 0),
     menuChildren: [
-      for (final shelf in LibraryShelfStatus.values)
-        LiquidGlassMenuItem(
-          label: shelf.displayName,
-          onPressed: libraryActionCallback(
-            isBusy,
-            () => onShelfSelected(shelf),
-          ),
-        ),
+      _shelfMenuItem(context, LibraryShelfStatus.wantToRead),
+      _shelfMenuItem(context, LibraryShelfStatus.reading),
+      _shelfMenuItem(context, LibraryShelfStatus.finished),
       Divider(height: AppSpacing.small.value, color: AppColors.borderGray),
       LiquidGlassMenuItem(
         label: AppStrings.libraryRemoveBook,
         color: AppColors.terracotta,
-        onPressed: libraryActionCallback(isBusy, onRemove),
+        onPressed: _enabledAction(context, onRemove),
       ),
     ],
     triggerBuilder: (context, controller) => IconButton(
@@ -41,9 +36,9 @@ class LibraryBookOptionsMenu extends StatelessWidget {
         minWidth: AppSizes.libraryMenuButtonSize,
         minHeight: AppSizes.libraryMenuButtonSize,
       ),
-      onPressed: libraryActionCallback(
-        isBusy,
-        <bool, VoidCallback>{
+      onPressed: _enabledAction(
+        context,
+        () => <bool, VoidCallback>{
           true: controller.close,
           false: controller.open,
         }[controller.isOpen]!,
@@ -55,4 +50,16 @@ class LibraryBookOptionsMenu extends StatelessWidget {
       ),
     ),
   );
+
+  VoidCallback? _enabledAction(BuildContext context, VoidCallback action) =>
+      <LibraryActionEnabledView, VoidCallback?>{
+        LibraryActionEnabledView.enabled: action,
+        LibraryActionEnabledView.disabled: null,
+      }[context.read<LibraryCubit>().actionEnabledView(isBusy)];
+
+  Widget _shelfMenuItem(BuildContext context, LibraryShelfStatus shelf) =>
+      LiquidGlassMenuItem(
+        label: context.read<LibraryCubit>().shelfLabel(shelf),
+        onPressed: _enabledAction(context, () => onShelfSelected(shelf)),
+      );
 }

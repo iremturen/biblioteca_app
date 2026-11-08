@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -5,11 +6,8 @@ import 'package:biblioteca/app/features/onboarding/data/services/onboarding_pref
 import 'package:biblioteca/app/features/profile/data/services/reading_goal_preferences_service.dart';
 import '../di/injection_container.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
-import '../features/auth/presentation/cubit/auth_cubit.dart';
-import '../features/auth/presentation/pages/email_verification_page.dart';
-import '../features/auth/presentation/pages/forgot_password_page.dart';
+import '../features/auth/presentation/auth_presentation_imports.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
-import '../features/explore/presentation/cubit/category_books_search_cubit.dart';
 import '../features/explore/presentation/constants/explore_categories.dart';
 import '../features/explore/presentation/pages/category_books_page.dart';
 import '../features/explore/domain/models/explore_category.dart';
@@ -19,15 +17,21 @@ import '../features/author_detail/domain/models/author_reference.dart';
 import '../features/author_detail/presentation/cubit/author_detail_cubit.dart';
 import '../features/author_detail/presentation/author_detail_presentation_imports.dart';
 import '../common/domain/models/book_summary.dart';
+import '../common/pages/privacy_policy_page.dart';
+import '../common/pages/terms_of_use_page.dart';
+import '../common/pages/help_center_page.dart';
+import '../common/pages/contact_page.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
 import '../features/main/presentation/pages/main_page.dart';
+import '../features/library/presentation/cubit/library_cubit.dart';
+import '../features/home/presentation/cubit/community_cubit.dart';
+import '../features/home/presentation/pages/community_page.dart';
+import '../features/home/presentation/pages/reader_profile_page.dart';
+import '../features/review/domain/models/reader_profile_preview.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
-import '../features/profile/presentation/cubit/profile_cubit.dart';
+import '../features/profile/presentation/profile_presentation_imports.dart';
 import '../features/settings/presentation/cubit/settings_cubit.dart';
 import '../features/settings/presentation/settings_presentation_imports.dart';
-import '../features/auth/presentation/pages/welcome_page.dart';
-import '../features/auth/presentation/pages/sign_in_page.dart';
-import '../features/auth/presentation/pages/sign_up_page.dart';
 import '../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import '../features/onboarding/presentation/onboarding_presentation_imports.dart';
 import '../common/constants/app_routes.dart';
@@ -70,13 +74,43 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) {
+          final profileCubit = getIt<ProfileCubit>();
+          profileCubit.reloadForUser(getIt<AuthRepository>().currentUser?.id);
           return MultiBlocProvider(
             providers: [
               BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
               BlocProvider(create: (_) => getIt<ExploreCubit>()..load()),
-              BlocProvider(create: (_) => getIt<ProfileCubit>()),
+              BlocProvider<ProfileCubit>.value(value: profileCubit),
             ],
             child: MainPage(onSettings: () => context.push(AppRoutes.settings)),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.community,
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<CommunityCubit>(param1: null)..load(),
+          child: const CommunityPage(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.readerProfile,
+        builder: (context, state) {
+          final profile = state.extra;
+          final routeUsername = state.pathParameters['username']?.toLowerCase();
+          if (profile is! ReaderProfilePreview ||
+              profile.username.toLowerCase() != routeUsername) {
+            return BlocProvider(
+              create: (_) => getIt<CommunityCubit>(param1: null)..load(),
+              child: const CommunityPage(),
+            );
+          }
+          return BlocProvider(
+            create: (_) =>
+                getIt<CommunityCubit>(param1: profile)..loadReaderProfile(),
+            child: ReaderProfilePage(
+              key: ValueKey(profile.username.toLowerCase()),
+            ),
           );
         },
       ),
@@ -96,7 +130,6 @@ abstract final class AppRouter {
                     getIt<ExploreCubit>()
                       ..loadCategoryBooks(category.subjectKeys),
               ),
-              BlocProvider(create: (_) => CategoryBooksSearchCubit()),
             ],
             child: CategoryBooksPage(category: category),
           );
@@ -110,9 +143,36 @@ abstract final class AppRouter {
           final summary = state.extra is BookSummary
               ? state.extra! as BookSummary
               : null;
-          return BlocProvider(
-            create: (_) =>
-                getIt<BookDetailCubit>()..load(workId, summary: summary),
+          final ownBook = context
+              .read<LibraryCubit>()
+              .state
+              .books
+              .where((book) => book.book.workId == workId)
+              .firstOrNull;
+          final profile = getIt<ProfileCubit>().state;
+          final reviewBook =
+              summary ??
+              ownBook?.book ??
+              BookSummary(workId: workId, title: '', authorNames: const []);
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) {
+                  final cubit = getIt<BookDetailCubit>();
+                  cubit.load(workId, summary: summary);
+                  cubit.loadReviews(
+                    workId: workId,
+                    book: reviewBook,
+                    ownBook: ownBook,
+                    username: profile.username,
+                    displayName: profile.fullName,
+                    photoBytes: profile.photoBytes,
+                  );
+                  return cubit;
+                },
+              ),
+              BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+            ],
             child: BookDetailPage(workId: workId, summary: summary),
           );
         },
@@ -136,10 +196,42 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.settings,
-        builder: (context, state) => BlocProvider(
-          create: (_) => getIt<SettingsCubit>(),
-          child: SettingsPage(onSignedOut: () => context.go(AppRoutes.welcome)),
-        ),
+        builder: (context, state) {
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<SettingsCubit>()),
+              BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+            ],
+            child: SettingsPage(
+              onSignedOut: () => context.go(AppRoutes.welcome),
+            ),
+          );
+        },
+        routes: [
+          GoRoute(
+            path: 'edit-profile',
+            builder: (context, state) => BlocProvider<ProfileCubit>.value(
+              value: getIt<ProfileCubit>(),
+              child: const EditProfilePage(),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.termsOfUse,
+        builder: (context, state) => const TermsOfUsePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.privacyPolicy,
+        builder: (context, state) => const PrivacyPolicyPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.helpCenter,
+        builder: (context, state) => const HelpCenterPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.contact,
+        builder: (context, state) => const ContactPage(),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
@@ -192,13 +284,25 @@ abstract final class AppRouter {
             onSignIn: () => context.pushReplacement(AppRoutes.signIn),
             onSignedUp: () =>
                 context.go('${AppRoutes.emailVerification}?setupGoal=true'),
+            onVerificationEmailFailed: (message) => context.go(
+              Uri(
+                path: AppRoutes.emailVerification,
+                queryParameters: {
+                  'setupGoal': 'true',
+                  'verificationError': ?message,
+                },
+              ).toString(),
+            ),
           ),
         ),
       ),
       GoRoute(
         path: AppRoutes.emailVerification,
         builder: (context, state) => BlocProvider(
-          create: (_) => getIt<AuthCubit>(),
+          create: (_) => getIt<AuthCubit>()
+            ..setInitialVerificationError(
+              state.uri.queryParameters['verificationError'],
+            ),
           child: EmailVerificationPage(
             email: getIt<AuthRepository>().currentUser?.email ?? '',
             onVerified: () => context.go(

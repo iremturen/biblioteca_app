@@ -14,7 +14,10 @@ class AnnualReadingGoalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final goalValues = (goal: goal, booksCompleted: booksCompleted);
+    final progressData = AnnualReadingGoalProgressData.calculate(
+      goal: goal,
+      booksCompleted: booksCompleted,
+    );
 
     return CustomContainer(
       model: CustomContainerModel(
@@ -33,7 +36,12 @@ class AnnualReadingGoalCard extends StatelessWidget {
                 '{year}',
                 '$year',
               ),
-              subtitle: goalValues.cardSubtitle,
+              subtitle: <AnnualReadingGoalHeadlineView, String>{
+                AnnualReadingGoalHeadlineView.reached:
+                    AppStrings.homeReadingGoalReached,
+                AnnualReadingGoalHeadlineView.inProgress:
+                    AppStrings.homeReadingGoalHeadline,
+              }[progressData.headlineView]!,
               alignment: TextAlign.start,
               titleFontSize: AppFontSize.medium.value,
               subtitleFontSize: AppFontSize.large.value,
@@ -43,10 +51,7 @@ class AnnualReadingGoalCard extends StatelessWidget {
               ),
               subtitleColor: AppColors.white,
             ),
-            AnnualReadingGoalProgress(
-              goal: goal,
-              booksCompleted: booksCompleted,
-            ),
+            AnnualReadingGoalProgress(progressData: progressData),
           ],
         ),
       ),

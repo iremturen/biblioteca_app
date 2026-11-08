@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:flutter/foundation.dart';
 
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 
@@ -42,19 +41,4 @@ abstract class OnboardingState with _$OnboardingState {
     @Default(_defaultGoalInput) String annualReadingGoalInput,
     @Default(0) int annualGoalInputRevision,
   }) = OnboardingError;
-
-  bool get hasValidAnnualGoalInput {
-    final value = int.tryParse(annualReadingGoalInput);
-    return value != null &&
-        value >= ReadingGoalConstants.minimumAnnualBookGoal &&
-        value <= ReadingGoalConstants.maximumAnnualBookGoal;
-  }
-
-  bool get isLoading => this is OnboardingLoading;
-  bool get isCompleted => this is OnboardingCompleted;
-  bool get canContinue => hasValidAnnualGoalInput && !isLoading;
-
-  void notifyCompletion(VoidCallback callback) {
-    if (isCompleted) callback();
-  }
 }

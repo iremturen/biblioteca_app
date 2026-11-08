@@ -6,8 +6,7 @@ import '../../../../common/widgets/custom_nav_bar.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/home_presentation_imports.dart';
 import '../../../library/presentation/library_presentation_imports.dart';
-import '../../../library/presentation/cubit/library_cubit.dart';
-import '../../../profile/presentation/pages/profile_page.dart';
+import '../../../profile/presentation/profile_presentation_imports.dart';
 import '../../../review/presentation/review_presentation_imports.dart';
 import '../const/main_nav_items.dart';
 import '../cubit/main_navigation_cubit.dart';
@@ -19,39 +18,31 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<MainNavigationCubit, int>(
-      builder: (context, currentIndex) {
-        final navigationCubit = context.read<MainNavigationCubit>();
-        final libraryCubit = context.read<LibraryCubit>();
+    return BlocBuilder<MainNavigationCubit, MainTab>(
+      builder: (context, _) {
+        final cubit = context.read<MainNavigationCubit>();
+        final pages = <MainTab, Widget>{
+          MainTab.home: HomePage(onSeeAllReading: cubit.openReadingShelf),
+          MainTab.explore: const ExplorePage(),
+          MainTab.library: const LibraryPage(),
+          MainTab.reviews: const ReviewPage(),
+          MainTab.profile: ProfilePage(onSettings: onSettings),
+        };
+
         return Scaffold(
           resizeToAvoidBottomInset: true,
           floatingActionButton: CustomBottomNavBar(
             model: CustomBottomNavBarModel(
               items: MainNavItems.items,
-              currentIndex: currentIndex,
-              onTap: (index) =>
-                  navigationCubit.selectTab(index, libraryCubit: libraryCubit),
+              currentIndex: cubit.currentIndex,
+              onTap: cubit.selectTab,
             ),
           ),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
-          body: Stack(
-            fit: StackFit.expand,
-            children: [
-              IndexedStack(
-                index: currentIndex,
-                children: [
-                  HomePage(
-                    onSeeAllReading: () =>
-                        navigationCubit.showReadingShelf(libraryCubit),
-                  ),
-                  const ExplorePage(),
-                  const LibraryPage(),
-                  const ReviewPage(),
-                  ProfilePage(onSettings: onSettings),
-                ],
-              ),
-            ],
+          body: IndexedStack(
+            index: cubit.currentIndex,
+            children: [for (final tab in MainTab.values) pages[tab]!],
           ),
         );
       },

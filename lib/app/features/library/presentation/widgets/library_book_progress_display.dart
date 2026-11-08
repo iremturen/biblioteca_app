@@ -7,7 +7,7 @@ class LibraryBookProgressDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final totalPages = book.totalPages;
+    final cubit = context.read<LibraryCubit>();
     final progressPercent = book.effectiveProgressPercent;
 
     return CustomContainer(
@@ -28,11 +28,12 @@ class LibraryBookProgressDisplay extends StatelessWidget {
                 Expanded(
                   child: CustomText(
                     model: CustomTextModel(
-                      text: <bool, String>{
-                        true:
-                            '${book.effectiveCurrentPage} / ${totalPages ?? 0} ${AppStrings.libraryProgressPagesUnit}',
-                        false: AppStrings.libraryProgressPageCountNotSet,
-                      }[totalPages != null && totalPages > 0]!,
+                      text: <LibraryPageCountView, String>{
+                        LibraryPageCountView.configured: cubit
+                            .progressPageCountLabel(book),
+                        LibraryPageCountView.missing:
+                            AppStrings.libraryProgressPageCountNotSet,
+                      }[cubit.pageCountView(book)]!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(

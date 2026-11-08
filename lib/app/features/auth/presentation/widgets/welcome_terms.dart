@@ -1,10 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
+part of '../auth_presentation_imports.dart';
 
 class WelcomeTerms extends StatelessWidget {
   const WelcomeTerms({super.key});
@@ -12,31 +6,58 @@ class WelcomeTerms extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final termsStyle = TextStyle(
-      color: colorScheme.onSurface.withValues(
-        alpha: AppSizes.welcomeTermsOpacity,
-      ),
+    final baseColor = colorScheme.onSurface.withValues(
+      alpha: AppSizes.welcomeTermsOpacity,
     );
-    final linkStyle = termsStyle.copyWith(
-      decoration: TextDecoration.underline,
-      color: colorScheme.primary,
-      decorationColor: colorScheme.primary,
-    );
-
-    return CustomText(
-      model: CustomTextModel(
-        spans: [
-          const TextSpan(text: AppStrings.welcomeTermsPrefix),
-          TextSpan(text: AppStrings.welcomeTerms, style: linkStyle),
-          const TextSpan(text: AppStrings.welcomeTermsJoin),
-          TextSpan(text: AppStrings.welcomePrivacy, style: linkStyle),
-          const TextSpan(text: AppStrings.welcomeTermsSuffix),
-        ],
-        textAlign: TextAlign.center,
-        fontSize: AppFontSize.small.value,
-        height: AppSizes.onboardingSubtitleLineHeight,
-        style: termsStyle,
-      ),
+    final linkColor = colorScheme.primary;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      children: [
+        _text(AppStrings.welcomeTermsPrefix, baseColor),
+        _link(
+          context,
+          AppStrings.welcomeTerms,
+          AppRoutes.termsOfUse,
+          linkColor,
+        ),
+        _text(AppStrings.welcomeTermsJoin, baseColor),
+        _link(
+          context,
+          AppStrings.welcomePrivacy,
+          AppRoutes.privacyPolicy,
+          linkColor,
+        ),
+        _text(AppStrings.welcomeTermsSuffix, baseColor),
+      ],
     );
   }
+
+  Widget _text(String value, Color color) => CustomText(
+    model: CustomTextModel(
+      text: value,
+      fontSize: AppFontSize.small.value,
+      color: color,
+      height: AppSizes.onboardingSubtitleLineHeight,
+    ),
+  );
+
+  Widget _link(BuildContext context, String label, String route, Color color) =>
+      Semantics(
+        link: true,
+        child: GestureDetector(
+          onTap: () => context.push(route),
+          child: CustomText(
+            model: CustomTextModel(
+              text: label,
+              fontSize: AppFontSize.small.value,
+              color: color,
+              height: AppSizes.onboardingSubtitleLineHeight,
+              style: TextStyle(
+                decoration: TextDecoration.underline,
+                decorationColor: color,
+              ),
+            ),
+          ),
+        ),
+      );
 }

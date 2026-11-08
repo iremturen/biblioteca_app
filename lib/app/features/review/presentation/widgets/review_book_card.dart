@@ -8,6 +8,7 @@ class ReviewBookCard extends StatelessWidget {
     required this.onBookSelected,
     required this.onEditNote,
     required this.onEditRating,
+    required this.onDelete,
   });
 
   final LibraryBook book;
@@ -15,8 +16,7 @@ class ReviewBookCard extends StatelessWidget {
   final VoidCallback onBookSelected;
   final VoidCallback onEditNote;
   final VoidCallback onEditRating;
-
-  static const double _menuWidth = AppSizes.reviewOptionsMenuWidth;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -52,107 +52,37 @@ class ReviewBookCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: AppSpacing.tiny.value,
               children: [
-                InkWell(
-                  onTap: onBookSelected,
-                  child: CustomText(
-                    model: CustomTextModel(
-                      text: book.book.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                BookTitleAuthors(
+                  book: book.book,
+                  titleMaxLines: 1,
+                  spacing: AppSpacing.tiny.value,
+                  titleStyle:
+                      Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: AppColors.charcoal,
+                        fontWeight: AppFontWeight.bold.value,
+                      ) ??
+                      TextStyle(
                         color: AppColors.charcoal,
                         fontWeight: AppFontWeight.bold.value,
                       ),
-                    ),
-                  ),
-                ),
-                CustomText(
-                  model: CustomTextModel(
-                    text: book.book.authorNames.isEmpty
-                        ? AppStrings.exploreUnknownAuthor
-                        : book.book.authorNames.join(', '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: AppColors.warmGray),
-                  ),
-                ),
-                if (book.rating != null)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: AppSpacing.tiny.value,
-                    children: [
-                      CustomIcon(
-                        model: CustomIconModel(
-                          icon: CupertinoIcons.star_fill,
-                          size: AppFontSize.regular.value,
-                          color: AppColors.mustardGold,
-                        ),
-                      ),
-                      CustomText(
-                        model: CustomTextModel(
-                          text: AppStrings.ratingOutOfFive.replaceAll(
-                            '{rating}',
-                            '${book.rating}',
-                          ),
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: AppColors.charcoal,
-                                fontWeight: AppFontWeight.medium.value,
-                              ),
-                        ),
-                      ),
-                    ],
-                  ),
-                if (book.note?.trim().isNotEmpty == true)
-                  CustomText(
-                    model: CustomTextModel(
-                      text: book.note!,
-                      maxLines: AppSizes.reviewNoteMaxLines,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  authorStyle:
+                      Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.warmGray,
-                        height: AppSizes.reviewNoteLineHeight,
-                      ),
-                    ),
-                  ),
+                      ) ??
+                      const TextStyle(color: AppColors.warmGray),
+                  onTitleTap: onBookSelected,
+                ),
+                ReviewBookRating(book: book),
+                ReviewBookNote(book: book),
               ],
             ),
           ),
-          LiquidGlassMenu(
-            menuWidth: _menuWidth,
-            alignment: AlignmentDirectional.bottomEnd,
-            alignmentOffset: const Offset(-_menuWidth, 0),
-            menuChildren: [
-              if (book.rating != null ||
-                  book.shelf == LibraryShelfStatus.finished)
-                LiquidGlassMenuItem(
-                  label: book.rating == null
-                      ? AppStrings.libraryRateBook
-                      : AppStrings.reviewEditRating,
-                  icon: CupertinoIcons.star,
-                  onPressed: isBusy ? null : onEditRating,
-                ),
-              LiquidGlassMenuItem(
-                label: book.note?.trim().isNotEmpty == true
-                    ? AppStrings.libraryEditNote
-                    : AppStrings.libraryAddNote,
-                icon: CupertinoIcons.pencil,
-                onPressed: isBusy ? null : onEditNote,
-              ),
-            ],
-            triggerBuilder: (context, controller) => IconButton(
-              tooltip: AppStrings.reviewEdit,
-              onPressed: isBusy
-                  ? null
-                  : () => controller.isOpen
-                        ? controller.close()
-                        : controller.open(),
-              icon: const Icon(CupertinoIcons.ellipsis_vertical),
-              color: AppColors.charcoal,
-              visualDensity: VisualDensity.compact,
-            ),
+          ReviewBookActions(
+            book: book,
+            isBusy: isBusy,
+            onEditNote: onEditNote,
+            onEditRating: onEditRating,
+            onDelete: onDelete,
           ),
         ],
       ),

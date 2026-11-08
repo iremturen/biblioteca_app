@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../cubit/auth_cubit.dart';
-import '../widgets/auth_status_listener.dart';
-import '../widgets/sign_in_form.dart';
+part of '../auth_presentation_imports.dart';
 
 class SignInPage extends StatelessWidget {
   const SignInPage({

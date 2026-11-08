@@ -6,6 +6,8 @@ import '../models/library_book.dart';
 abstract class LibraryRepository {
   Future<Result<List<LibraryBook>>> loadBooks();
 
+  Future<Result<List<LibraryBook>>> loadBooksForUsername(String username);
+
   Future<Result<LibraryBook>> saveBook(
     BookSummary book,
     LibraryShelfStatus shelf,

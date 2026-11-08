@@ -22,20 +22,20 @@ class AuthorSummary extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: AuthorProfileHeader(
             displayName: state.displayName,
-            photoUrl: state.photoUrl,
+            photoUrl: state.author?.photoUrl,
+            photoView: state.photoView,
           ),
         ),
-        <AuthorDetailView, Widget>{
-          AuthorDetailView.loading: const SizedBox.shrink(),
-          AuthorDetailView.failure: StatusMessage(
+        <AuthorSummaryView, Widget>{
+          AuthorSummaryView.error: StatusMessage(
             message: state.errorMessage ?? AppStrings.authorDetailFailed,
             onRetry: onRetry,
           ),
-          AuthorDetailView.content: AuthorBioSection(
-            bio: state.author?.bio,
+          AuthorSummaryView.biography: AuthorBioSection(
+            bio: state.biography,
             isExpanded: state.isBioExpanded,
             onExpandedChanged: (_) => onBioExpanded(),
-            lifeDates: state.lifeDates,
+            lifeDateLabels: state.lifeDateLabels,
           ),
         }[state.summaryView]!,
       ],

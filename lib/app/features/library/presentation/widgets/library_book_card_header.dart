@@ -17,6 +17,7 @@ class LibraryBookCardHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final summary = book.book;
+    final cubit = context.read<LibraryCubit>();
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -37,23 +38,20 @@ class LibraryBookCardHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSpacing.small.value,
             children: [
-              CustomText(
-                model: CustomTextModel(
-                  text: summary.title,
-                  maxLines: AppSizes.libraryBookTitleMaxLines,
-                  overflow: TextOverflow.ellipsis,
+              BookTitleAuthors(
+                book: summary,
+                titleMaxLines: AppSizes.libraryBookTitleMaxLines,
+                spacing: AppSpacing.small.value,
+                titleStyle: TextStyle(
                   fontSize: AppFontSize.medium.value,
                   fontWeight: AppFontWeight.bold.value,
+                  color: AppColors.charcoal,
                 ),
-              ),
-              CustomText(
-                model: CustomTextModel(
-                  text: book.displayAuthorNames,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                authorStyle: TextStyle(
                   fontSize: AppFontSize.regular.value,
                   color: AppColors.warmGray,
                 ),
+                onTitleTap: onBookSelected,
               ),
               Align(
                 alignment: Alignment.centerLeft,
@@ -66,10 +64,12 @@ class LibraryBookCardHeader extends StatelessWidget {
                   fontSize: AppFontSize.tiny,
                 ),
               ),
-              <bool, Widget>{
-                true: LibraryBookFinishedDetails(book: book),
-                false: const SizedBox.shrink(),
-              }[book.isFinished]!,
+              ...<LibraryFinishedDetailsView, List<Widget>>{
+                LibraryFinishedDetailsView.hidden: const [],
+                LibraryFinishedDetailsView.visible: [
+                  LibraryBookFinishedDetails(book: book),
+                ],
+              }[cubit.finishedDetailsView(book)]!,
             ],
           ),
         ),

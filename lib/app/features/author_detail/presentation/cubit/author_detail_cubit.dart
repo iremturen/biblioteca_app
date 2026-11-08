@@ -1,7 +1,7 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common/constants/app_sizes.dart';
+import '../../../../../app/common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/models/author.dart';
@@ -94,7 +94,7 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
     _applyWorksResult(result, append: true);
   }
 
-  bool onScrollNotification(ScrollNotification notification) {
+  bool handleScrollNotification(ScrollNotification notification) {
     if (notification is ScrollUpdateNotification &&
         notification.metrics.axis == Axis.vertical &&
         notification.metrics.extentAfter <

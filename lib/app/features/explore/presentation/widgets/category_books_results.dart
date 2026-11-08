@@ -9,7 +9,6 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/widgets/status_message.dart';
 import '../../domain/models/explore_category.dart';
-import '../cubit/category_books_search_cubit.dart';
 import '../cubit/explore_cubit.dart';
 import 'category_books_grid.dart';
 import 'empty_category_search_results.dart';
@@ -26,15 +25,19 @@ class CategoryBooksResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CategoryBooksSearchCubit, String>(
-      builder: (context, query) => BlocBuilder<ExploreCubit, ExploreState>(
-        builder: (context, state) {
-          final cubit = context.read<ExploreCubit>();
-          final books = state.filteredCategoryBooks(query);
-          void loadMore() => cubit.loadNextCategoryBooks(category.subjectKeys);
+    return BlocBuilder<ExploreCubit, ExploreState>(
+      builder: (context, state) {
+        final cubit = context.read<ExploreCubit>();
+        final query = state.categorySearchQuery;
+        final books = cubit.filterCategoryBooks(query);
+        void loadMore() => context.read<ExploreCubit>().loadNextCategoryBooks(
+          category.subjectKeys,
+        );
 
-          return <ExploreCategoryResultsView, Widget>{
-            ExploreCategoryResultsView.loading: Center(
+        return IndexedStack(
+          index: cubit.categoryBooksViewIndex(books),
+          children: [
+            Center(
               child: CustomLoading(
                 model: CustomLoadingModel(
                   size: AppLoadingSize.large.value,
@@ -42,32 +45,27 @@ class CategoryBooksResults extends StatelessWidget {
                 ),
               ),
             ),
-            ExploreCategoryResultsView.noMatches: EmptyCategorySearchResults(
-              view: state.emptyCategorySearchView(query),
-              onLoadMore: loadMore,
-            ),
-            ExploreCategoryResultsView.grid: CategoryBooksGrid(
+            CategoryBooksGrid(
               books: books,
-              tailView: state.categoryTailView,
+              footerView: cubit.categoryFooterView,
               onLoadMore: loadMore,
-              onScroll: (notification) =>
-                  cubit.onCategoryScroll(notification, category.subjectKeys),
+              onScroll: cubit.onCategoryBooksScroll,
               onBookSelected: onBookSelected,
             ),
-            ExploreCategoryResultsView.empty: const StatusMessage(
-              message: AppStrings.exploreCategoryBooksEmpty,
+            EmptyCategorySearchResults(
+              view: cubit.emptyCategorySearchView,
+              onLoadMore: loadMore,
             ),
-            ExploreCategoryResultsView.failure: StatusMessage(
+            const StatusMessage(message: AppStrings.exploreCategoryBooksEmpty),
+            StatusMessage(
               message:
                   state.categoryBooksErrorMessage ??
                   AppStrings.exploreCategoryBooksFailed,
-              onRetry: () => context.read<ExploreCubit>().loadCategoryBooks(
-                category.subjectKeys,
-              ),
+              onRetry: () => cubit.loadCategoryBooks(category.subjectKeys),
             ),
-          }[state.categoryResultsView(query)]!;
-        },
-      ),
+          ],
+        );
+      },
     );
   }
 }

@@ -26,6 +26,18 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
+  Future<Result<List<LibraryBook>>> loadBooksForUsername(
+    String username,
+  ) async {
+    try {
+      final books = await _remote.loadBooksForUsername(username);
+      return Success(books.map((book) => book.toEntity()).toList());
+    } catch (error) {
+      return Error(_mapError(error));
+    }
+  }
+
+  @override
   Future<Result<LibraryBook>> saveBook(
     BookSummary book,
     LibraryShelfStatus shelf,

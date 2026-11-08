@@ -11,6 +11,9 @@ enum AuthStatus {
   signInFailure,
   signUpSuccess,
   signUpFailure,
+  signUpVerificationEmailFailure,
+  signOutSuccess,
+  signOutFailure,
   passwordResetSuccess,
   passwordResetFailure,
   verificationEmailSent,
@@ -31,4 +34,5 @@ abstract class AuthState with _$AuthState {
   }) = _AuthState;
 
   bool get isLoading => status == AuthStatus.loading;
+  bool get hasErrorMessage => errorMessage?.isNotEmpty == true;
 }

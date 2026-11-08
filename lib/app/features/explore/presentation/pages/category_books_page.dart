@@ -10,7 +10,7 @@ import '../../../../common/widgets/custom_scaffold.dart';
 import '../../../../common/widgets/custom_search_bar.dart';
 import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
-import '../cubit/category_books_search_cubit.dart';
+import '../cubit/explore_cubit.dart';
 import '../widgets/category_books_results.dart';
 
 class CategoryBooksPage extends StatelessWidget {
@@ -41,11 +41,19 @@ class CategoryBooksPage extends StatelessWidget {
                   AppSpacing.medium.value,
                   AppSpacing.small.value,
                 ),
-                child: CustomSearchBar(
-                  verticalPadding: AppSpacing.small.value,
-                  onChanged: context
-                      .read<CategoryBooksSearchCubit>()
-                      .onQueryChanged,
+                child: BlocBuilder<ExploreCubit, ExploreState>(
+                  builder: (context, state) {
+                    final cubit = context.read<ExploreCubit>();
+                    return CustomSearchBar(
+                      controller: cubit.searchController,
+                      focusNode: cubit.searchFocusNode,
+                      hasFocus: state.searchHasFocus,
+                      hasText: state.searchHasText,
+                      verticalPadding: AppSpacing.small.value,
+                      onChanged: cubit.onCategorySearchChanged,
+                      onClear: cubit.clearCategorySearch,
+                    );
+                  },
                 ),
               ),
               Expanded(

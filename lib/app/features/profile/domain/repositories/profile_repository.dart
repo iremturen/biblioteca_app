@@ -21,6 +21,7 @@ abstract class ProfileRepository {
     required String firstName,
     required String lastName,
     required String username,
+    String? bio,
   });
 
   Future<Result<UserProfile>> updatePhoto(Uint8List bytes);

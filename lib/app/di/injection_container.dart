@@ -21,7 +21,6 @@ import '../features/explore/domain/repositories/explore_repository.dart';
 import '../features/explore/presentation/cubit/explore_cubit.dart';
 import '../features/explore/data/datasources/open_library_rate_limit_interceptor.dart';
 import '../features/book_detail/data/datasources/book_detail_data_source.dart';
-import '../features/book_detail/data/datasources/local/book_detail_local_data_source.dart';
 import '../features/book_detail/data/datasources/remote/book_detail_remote_data_source.dart';
 import '../features/book_detail/data/repositories/book_detail_repository_impl.dart';
 import '../features/book_detail/domain/repositories/book_detail_repository.dart';
@@ -42,6 +41,8 @@ import '../features/review/data/repositories/review_repository_impl.dart';
 import '../features/review/domain/repositories/review_repository.dart';
 import '../features/review/presentation/cubit/review_cubit.dart';
 import '../features/main/presentation/cubit/main_navigation_cubit.dart';
+import '../features/home/presentation/cubit/community_cubit.dart';
+import '../features/review/domain/models/reader_profile_preview.dart';
 import '../features/profile/data/datasources/local/profile_local_data_source.dart';
 import '../features/profile/data/datasources/profile_data_source.dart';
 import '../features/profile/domain/repositories/profile_repository.dart';
@@ -106,8 +107,8 @@ Future<void> setupDependencies() async {
     ),
   );
   // Ekranlarda kullanılacak Cubit'leri kaydet.
-  getIt.registerFactory<ProfileCubit>(
-    () => ProfileCubit(
+  getIt.registerSingleton<ProfileCubit>(
+    ProfileCubit(
       getIt<ProfileRepository>(),
       getIt<ReadingGoalPreferencesService>(),
       userId: getIt<AuthRepository>().currentUser?.id,
@@ -123,7 +124,9 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<AuthCubit>(
     () => AuthCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
   );
-  getIt.registerFactory<MainNavigationCubit>(MainNavigationCubit.new);
+  getIt.registerFactory<MainNavigationCubit>(
+    () => MainNavigationCubit(getIt<LibraryCubit>()),
+  );
 
   // Explore için HTTP istemcisini ve veri katmanlarını kaydet.
   getIt.registerLazySingleton<Dio>(() {
@@ -166,20 +169,17 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<BookDetailRemoteDataSource>(
     () => BookDetailRemoteDataSource(getIt<Dio>()),
   );
-  getIt.registerLazySingleton<BookDetailLocalDataSource>(
-    () => BookDetailLocalDataSource(getIt<JsonCacheStore>()),
-  );
   getIt.registerLazySingleton<BookDetailDataSource>(
-    () => BookDetailDataSource(
-      getIt<BookDetailRemoteDataSource>(),
-      getIt<BookDetailLocalDataSource>(),
-    ),
+    () => BookDetailDataSource(getIt<BookDetailRemoteDataSource>()),
   );
   getIt.registerLazySingleton<BookDetailRepository>(
     () => BookDetailRepositoryImpl(getIt<BookDetailDataSource>()),
   );
   getIt.registerFactory<BookDetailCubit>(
-    () => BookDetailCubit(getIt<BookDetailRepository>()),
+    () => BookDetailCubit(
+      getIt<BookDetailRepository>(),
+      getIt<ReviewRepository>(),
+    ),
   );
 
   // Yazar detayı veri katmanlarını kaydet.
@@ -229,6 +229,13 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<ReviewRepository>(
     () => ReviewRepositoryImpl(getIt<ReviewRemoteDataSource>()),
+  );
+  getIt.registerFactoryParam<CommunityCubit, ReaderProfilePreview?, void>(
+    (profile, _) => CommunityCubit(
+      getIt<ReviewRepository>(),
+      getIt<LibraryRepository>(),
+      profile,
+    ),
   );
   getIt.registerFactory<ReviewCubit>(
     () => ReviewCubit(getIt<ReviewRepository>()),

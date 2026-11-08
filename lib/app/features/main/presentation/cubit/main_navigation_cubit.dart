@@ -1,25 +1,40 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../library/presentation/cubit/library_cubit.dart';
 
+enum MainTab { home, explore, library, reviews, profile }
+
 /// Ana gezinme ekranının işlemlerini ve state geçişlerini yönetir.
-class MainNavigationCubit extends Cubit<int> {
-  MainNavigationCubit() : super(0);
+class MainNavigationCubit extends Cubit<MainTab> {
+  MainNavigationCubit(this._libraryCubit) : super(MainTab.home);
 
-  void selectTab(int index, {required LibraryCubit libraryCubit}) {
-    if (index == state) return;
-    emit(index);
-    if (index == 2 || index == 3) _loadLibraryWhenNeeded(libraryCubit);
+  final LibraryCubit _libraryCubit;
+
+  int get currentIndex => MainTab.values.indexOf(state);
+
+  bool get requiresLibrary => switch (state) {
+    MainTab.home || MainTab.explore => false,
+    MainTab.library || MainTab.reviews || MainTab.profile => true,
+  };
+
+  void selectTab(int index) {
+    if (index < 0 || index >= MainTab.values.length) return;
+    final tab = MainTab.values[index];
+    if (tab == state) return;
+    emit(tab);
+    _loadLibraryForSelectedTab();
   }
 
-  void showReadingShelf(LibraryCubit libraryCubit) {
-    libraryCubit.selectFilter(LibraryFilter.reading);
-    selectTab(2, libraryCubit: libraryCubit);
+  void openReadingShelf() {
+    _libraryCubit.selectFilter(LibraryFilter.reading);
+    selectTab(MainTab.library.index);
   }
 
-  void _loadLibraryWhenNeeded(LibraryCubit cubit) {
-    if (cubit.state.status == LibraryLoadStatus.initial ||
-        cubit.state.status == LibraryLoadStatus.failure) {
-      cubit.load();
-    }
+  void _loadLibraryForSelectedTab() {
+    final status = _libraryCubit.state.status;
+    final shouldLoad =
+        status == LibraryLoadStatus.initial ||
+        status == LibraryLoadStatus.failure;
+    if (requiresLibrary && shouldLoad) _libraryCubit.load();
   }
 }
