@@ -20,15 +20,16 @@ class BookDetailLibraryButton extends StatelessWidget {
 
         return LiquidGlassMenu(
           menuWidth: AppSizes.bookDetailShelfMenuWidth,
-          menuChildren: [
-            for (final shelf in LibraryShelfStatus.values)
-              LiquidGlassMenuItem(
-                label: cubit.shelfLabel(shelf),
-                onPressed: state.isMutating
-                    ? null
-                    : () => cubit.saveBook(book, shelf),
-              ),
-          ],
+          menuChildren: LibraryShelfStatus.values
+              .map(
+                (shelf) => LiquidGlassMenuItem(
+                  label: cubit.shelfLabel(shelf),
+                  onPressed: state.isMutating
+                      ? null
+                      : () => cubit.saveBook(book, shelf),
+                ),
+              )
+              .toList(growable: false),
           triggerBuilder: (context, controller) => BookDetailLibraryButtonTrigger(
             controller: controller,
             isMutating: state.isMutating,

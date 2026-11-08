@@ -32,7 +32,13 @@ class LibraryBookProgressEditButton extends StatelessWidget {
         foregroundColor: AppColors.white,
         shape: const CircleBorder(),
       ),
-      icon: Icon(Icons.edit_outlined, size: AppLoadingSize.small.value),
+      icon: CustomIcon(
+        model: CustomIconModel(
+          icon: Icons.edit_outlined,
+          size: AppLoadingSize.small.value,
+          color: AppColors.white,
+        ),
+      ),
     );
   }
 

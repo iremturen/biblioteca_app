@@ -13,8 +13,11 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockOnboardingPreferencesService extends Mock implements OnboardingPreferencesService {}
-class MockReadingGoalPreferencesService extends Mock implements ReadingGoalPreferencesService {}
+class MockOnboardingPreferencesService extends Mock
+    implements OnboardingPreferencesService {}
+
+class MockReadingGoalPreferencesService extends Mock
+    implements ReadingGoalPreferencesService {}
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -78,7 +81,7 @@ void main() {
       verifyNever(() => onboardingPreferences.setOnboardingCompleted(any()));
       expect(cubit.state, isA<OnboardingRequired>());
       expect(cubit.state.annualReadingGoalInput, '0');
-      expect(cubit.state.hasValidAnnualGoalInput, isFalse);
+      expect(cubit.hasValidAnnualGoalInput, isFalse);
     },
   );
 
@@ -91,7 +94,9 @@ void main() {
     },
     verify: (cubit) {
       verify(() => readingGoalPreferences.setAnnualReadingGoal(12)).called(2);
-      verify(() => onboardingPreferences.setOnboardingCompleted(true)).called(1);
+      verify(
+        () => onboardingPreferences.setOnboardingCompleted(true),
+      ).called(1);
       expect(cubit.state, isA<OnboardingCompleted>());
       expect(cubit.state.annualReadingGoal, 12);
     },
@@ -140,8 +145,12 @@ void main() {
     },
     verify: (cubit) {
       verify(() => profileRepository.updateAnnualReadingGoal(12)).called(1);
-      verify(() => readingGoalPreferences.setReadingGoalForUser('user-1', 12)).called(1);
-      verify(() => onboardingPreferences.setOnboardingCompleted(true)).called(1);
+      verify(
+        () => readingGoalPreferences.setReadingGoalForUser('user-1', 12),
+      ).called(1);
+      verify(
+        () => onboardingPreferences.setOnboardingCompleted(true),
+      ).called(1);
       expect(cubit.state, isA<OnboardingCompleted>());
       expect(cubit.state.annualReadingGoal, 12);
     },
@@ -178,7 +187,9 @@ void main() {
     },
     verify: (cubit) {
       verifyNever(() => onboardingPreferences.setOnboardingCompleted(any()));
-      verifyNever(() => readingGoalPreferences.setReadingGoalForUser(any(), any()));
+      verifyNever(
+        () => readingGoalPreferences.setReadingGoalForUser(any(), any()),
+      );
       expect(cubit.state, isA<OnboardingError>());
     },
   );
@@ -186,7 +197,9 @@ void main() {
   blocTest<OnboardingCubit, OnboardingState>(
     'reports a preferences failure',
     setUp: () {
-      when(() => onboardingPreferences.onboardingCompleted).thenThrow(Exception('disk'));
+      when(
+        () => onboardingPreferences.onboardingCompleted,
+      ).thenThrow(Exception('disk'));
     },
     build: () => OnboardingCubit(onboardingPreferences, readingGoalPreferences),
     act: (cubit) => cubit.checkOnboardingStatus(),

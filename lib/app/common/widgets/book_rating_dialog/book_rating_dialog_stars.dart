@@ -33,8 +33,11 @@ class BookRatingDialogStars extends StatelessWidget {
       ),
       child: Row(
         children: [
-          for (var star = 1; star <= AppSizes.ratingStarCount; star++)
-            Expanded(
+          ...List<int>.generate(
+            AppSizes.ratingStarCount,
+            (index) => index + 1,
+          ).map(
+            (star) => Expanded(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: IconButton(
@@ -45,80 +48,25 @@ class BookRatingDialogStars extends StatelessWidget {
                     height: AppSizes.ratingStarSize,
                   ),
                   onPressed: () => onSelected(star),
-                  icon: Icon(
-                    star <= rating
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
-                    color: star <= rating
-                        ? AppColors.mustardGold
-                        : AppColors.warmGray,
-                    size: AppSizes.ratingStarSize,
+                  icon: CustomIcon(
+                    model: CustomIconModel(
+                      icon: star <= rating
+                          ? Icons.star_rounded
+                          : Icons.star_outline_rounded,
+                      color: star <= rating
+                          ? AppColors.mustardGold
+                          : AppColors.warmGray,
+                      size: AppSizes.ratingStarSize,
+                      padding: EdgeInsets.zero,
+                      tooltip: '$star',
+                    ),
                   ),
                 ),
               ),
             ),
-        ],
-      ),
-    ),
-  );
-}
-
-class BookRatingDialogPrompt extends StatelessWidget {
-  const BookRatingDialogPrompt({super.key, required this.rating});
-
-  final int rating;
-
-  @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: const Duration(
-      milliseconds: AppSizes.ratingAnimationMilliseconds,
-    ),
-    child: CustomText(
-      key: ValueKey(rating),
-      model: CustomTextModel(
-        text: <bool, String>{
-          true: AppStrings.libraryRatingPrompt,
-          false: AppStrings.ratingOutOfFiveSpaced.replaceAll(
-            '{rating}',
-            '$rating',
-          ),
-        }[rating == 0]!,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: rating == 0 ? AppColors.warmGray : AppColors.primary,
-          fontWeight: AppFontWeight.medium.value,
-        ),
-      ),
-    ),
-  );
-}
-
-class BookRatingDialogActions extends StatelessWidget {
-  const BookRatingDialogActions({
-    super.key,
-    required this.onCancel,
-    required this.onConfirm,
-  });
-
-  final VoidCallback onCancel;
-  final VoidCallback? onConfirm;
-
-  @override
-  Widget build(BuildContext context) => AppDialogActions(
-    cancelLabel: AppStrings.libraryProgressCancel,
-    confirmContent: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.small.value,
-        children: const [
-          CustomIcon(model: CustomIconModel(icon: Icons.check_rounded)),
-          CustomText(
-            model: CustomTextModel(text: AppStrings.libraryRatingSave),
           ),
         ],
       ),
     ),
-    onCancel: onCancel,
-    onConfirm: onConfirm,
   );
 }

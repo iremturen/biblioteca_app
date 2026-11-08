@@ -16,21 +16,12 @@ class CustomText extends StatelessWidget {
       height: model.height,
     );
 
-    if (model.spans != null) {
-      return Text.rich(
-        TextSpan(children: model.spans),
-        textAlign: model.textAlign,
-        maxLines: model.maxLines,
-        overflow: model.overflow,
-        style: style,
-      );
-    }
-
-    return Text(
-      model.text,
+    return Text.rich(
+      TextSpan(text: model.text, children: model.spans),
       textAlign: model.textAlign,
       maxLines: model.maxLines,
       overflow: model.overflow,
+      softWrap: model.softWrap,
       style: style,
     );
   }

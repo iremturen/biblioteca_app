@@ -11,6 +11,7 @@ class CustomTextModel {
   final TextAlign? textAlign;
   final int? maxLines;
   final TextOverflow? overflow;
+  final bool? softWrap;
   final double? height;
 
   const CustomTextModel({
@@ -23,6 +24,7 @@ class CustomTextModel {
     this.textAlign,
     this.maxLines,
     this.overflow,
+    this.softWrap,
     this.height,
   });
 }

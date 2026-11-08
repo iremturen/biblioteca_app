@@ -19,6 +19,7 @@ class CustomContainer extends StatelessWidget {
       clipBehavior: model.clipBehavior,
       color: model.decoration == null ? model.color : null,
       decoration: model.decoration,
+      foregroundDecoration: model.foregroundDecoration,
       child: model.child,
     );
   }

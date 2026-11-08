@@ -1,4 +1,4 @@
-import 'package:biblioteca/app/common/widgets/custom_chip.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,8 +15,10 @@ void main() {
           body: SizedBox(
             width: 320,
             child: CustomChip(
-              label:
-                  'Hogwarts School of Witchcraft and Wizardry (Imaginary organization)',
+              model: CustomChipModel(
+                label:
+                    'Hogwarts School of Witchcraft and Wizardry (Imaginary organization)',
+              ),
             ),
           ),
         ),
@@ -37,7 +39,7 @@ void main() {
         home: Scaffold(
           body: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: CustomChip(label: 'Finished'),
+            child: CustomChip(model: CustomChipModel(label: 'Finished')),
           ),
         ),
       ),

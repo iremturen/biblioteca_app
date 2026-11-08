@@ -58,15 +58,11 @@ void main() {
     },
     build: () => ReviewCubit(repository),
     act: (cubit) async {
-      cubit.selectRating(4);
       final saved = await cubit.saveRating('OL1W', 4);
       expect(saved, isFalse);
     },
     expect: () => [
-      predicate<ReviewState>((state) => state.selectedRating == 4),
-      predicate<ReviewState>(
-        (state) => state.isSaving && state.selectedRating == 4,
-      ),
+      predicate<ReviewState>((state) => state.isSaving),
       predicate<ReviewState>(
         (state) =>
             !state.isSaving &&

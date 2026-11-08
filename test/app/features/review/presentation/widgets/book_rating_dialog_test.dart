@@ -1,10 +1,9 @@
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/features/review/domain/models/book_review.dart';
 import 'package:biblioteca/app/features/review/domain/models/book_review_post.dart';
-import 'package:biblioteca/app/features/review/domain/models/book_review_post.dart';
 import 'package:biblioteca/app/features/review/domain/repositories/review_repository.dart';
 import 'package:biblioteca/app/features/review/presentation/cubit/review_cubit.dart';
-import 'package:biblioteca/app/features/review/presentation/review_presentation_imports.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import 'package:biblioteca/core/errors/result.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,6 +53,12 @@ class _Repository implements ReviewRepository {
   @override
   Future<Result<List<BookReviewPost>>> loadUserReviews(String username) async =>
       const Success(<BookReviewPost>[]);
+
+  @override
+  Future<Result<List<BookReviewPost>>> loadReviewFeedPage({
+    required int offset,
+    required int limit,
+  }) async => const Success(<BookReviewPost>[]);
 
   @override
   Stream<List<BookReviewPost>> watchReviewFeed() => const Stream.empty();

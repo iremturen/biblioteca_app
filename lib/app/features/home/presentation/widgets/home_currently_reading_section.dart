@@ -58,26 +58,29 @@ class HomeCurrentlyReadingSection extends StatelessWidget {
               message: AppStrings.libraryCurrentlyReadingEmpty,
               messageColor: AppColors.warmGray,
             ),
-            Column(
-              children: [
-                for (final book in readingBooks)
-                  LibraryBookCard(
-                    book: book,
-                    isBusy: state.isMutating,
-                    onBookSelected: () => context.openBookDetail(book.book),
-                    onShelfSelected: (shelf) =>
-                        cubit.updateShelf(book.book.workId, shelf),
-                    onProgressSelected: (pages) => cubit.updateProgress(
-                      book.book.workId,
-                      pages.$1,
-                      pages.$2,
-                    ),
-                    onRatingSelected: (_) {},
-                    onNoteSelected: (_) {},
-                    onRemove: () => cubit.removeBook(book.book.workId),
-                    showShelfActions: false,
+            ListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: readingBooks.length,
+              itemBuilder: (context, index) {
+                final book = readingBooks[index];
+                return LibraryBookCard(
+                  book: book,
+                  isBusy: state.isMutating,
+                  onBookSelected: () => context.openBookDetail(book.book),
+                  onShelfSelected: (shelf) =>
+                      cubit.updateShelf(book.book.workId, shelf),
+                  onProgressSelected: (pages) => cubit.updateProgress(
+                    book.book.workId,
+                    pages.$1,
+                    pages.$2,
                   ),
-              ],
+                  onRatingSelected: (_) {},
+                  onNoteSelected: (_) {},
+                  onRemove: () => cubit.removeBook(book.book.workId),
+                  showShelfActions: false,
+                );
+              },
             ),
           ],
         ),

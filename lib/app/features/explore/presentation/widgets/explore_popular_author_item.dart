@@ -6,7 +6,9 @@ import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_loading_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_icon_model.dart';
+import '../../../../../core/models/custom_container_model.dart';
 import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_container.dart';
 import '../../../../../core/widgets/custom_icon.dart';
 import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -38,24 +40,26 @@ class ExplorePopularAuthorItem extends StatelessWidget {
         child: Column(
           spacing: AppSpacing.small.value,
           children: [
-            Container(
-              width: AppSizes.explorePopularAuthorAvatarSize,
-              height: AppSizes.explorePopularAuthorAvatarSize,
-              foregroundDecoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.primary,
-                  width: AppBorderWidth.thick.value,
+            CustomContainer(
+              model: CustomContainerModel(
+                width: AppSizes.explorePopularAuthorAvatarSize,
+                height: AppSizes.explorePopularAuthorAvatarSize,
+                foregroundDecoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppColors.primary,
+                    width: AppBorderWidth.thick.value,
+                  ),
                 ),
-              ),
-              child: ClipOval(
-                child: CachedNetworkImage(
-                  imageUrl: photoUrl ?? '',
-                  width: AppSizes.explorePopularAuthorAvatarSize,
-                  height: AppSizes.explorePopularAuthorAvatarSize,
-                  fit: BoxFit.cover,
-                  placeholder: (_, _) => const _AuthorPlaceholder(),
-                  errorWidget: (_, _, _) => const _AuthorPlaceholder(),
+                child: ClipOval(
+                  child: CachedNetworkImage(
+                    imageUrl: photoUrl ?? '',
+                    width: AppSizes.explorePopularAuthorAvatarSize,
+                    height: AppSizes.explorePopularAuthorAvatarSize,
+                    fit: BoxFit.cover,
+                    placeholder: (_, _) => const _AuthorPlaceholder(),
+                    errorWidget: (_, _, _) => const _AuthorPlaceholder(),
+                  ),
                 ),
               ),
             ),

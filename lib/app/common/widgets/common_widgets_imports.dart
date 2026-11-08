@@ -1,4 +1,4 @@
-// Shared imports and parts for app/common/widgets.
+// Common widget library imports and parts.
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,6 +64,8 @@ part 'book_grid_card.dart';
 part 'book_list_card.dart';
 part 'book_note_dialog.dart';
 part 'book_rating_dialog/book_rating_dialog.dart';
+part 'book_rating_dialog/book_rating_dialog_actions.dart';
+part 'book_rating_dialog/book_rating_dialog_prompt.dart';
 part 'book_rating_dialog/book_rating_dialog_stars.dart';
 part 'book_review_card/book_review_card.dart';
 part 'book_review_card/book_review_card_book_info.dart';

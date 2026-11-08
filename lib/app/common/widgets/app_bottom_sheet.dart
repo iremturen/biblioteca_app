@@ -64,31 +64,32 @@ class AppBottomSheet extends StatelessWidget {
               Wrap(
                 spacing: AppSpacing.small.value,
                 runSpacing: AppSpacing.small.value,
-                children: [
-                  for (final item in items)
-                    <bool, Widget>{
-                      true: CustomChip(
-                        model: CustomChipModel(
-                          label: item.label,
-                          backgroundColor: color.withValues(alpha: opacity),
-                          textColor: color,
-                          borderColor: color,
-                          trailingIcon: item.trailingIcon,
-                          onTap: <bool, VoidCallback?>{
-                            true: null,
-                            false: () => _select(context, item),
-                          }[item.onSelected == null],
+                children: items
+                    .map(
+                      (item) => <bool, Widget>{
+                        true: CustomChip(
+                          model: CustomChipModel(
+                            label: item.label,
+                            backgroundColor: color.withValues(alpha: opacity),
+                            textColor: color,
+                            borderColor: color,
+                            trailingIcon: item.trailingIcon,
+                            onTap: <bool, VoidCallback?>{
+                              true: null,
+                              false: () => _select(context, item),
+                            }[item.onSelected == null],
+                          ),
                         ),
-                      ),
-                      false: CustomText(
-                        model: CustomTextModel(
-                          text: item.label,
-                          fontSize: AppFontSize.medium.value,
-                          color: item.textColor,
+                        false: CustomText(
+                          model: CustomTextModel(
+                            text: item.label,
+                            fontSize: AppFontSize.medium.value,
+                            color: item.textColor,
+                          ),
                         ),
-                      ),
-                    }[item.isChip]!,
-                ],
+                      }[item.isChip]!,
+                    )
+                    .toList(growable: false),
               ),
             ],
           ),

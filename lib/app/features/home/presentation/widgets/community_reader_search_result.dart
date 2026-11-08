@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/constants/app_font_size.dart';
+import '../../../../../core/models/custom_icon_model.dart';
+import '../../../../../core/models/custom_text_model.dart';
+import '../../../../../core/widgets/custom_icon.dart';
+import '../../../../../core/widgets/custom_text.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../review/domain/models/reader_profile_preview.dart';
 
@@ -29,12 +34,20 @@ class CommunityReaderSearchResult extends StatelessWidget {
         ),
         false: () => const CircleAvatar(
           backgroundColor: AppColors.softSage,
-          child: Icon(Icons.person),
+          child: CustomIcon(model: CustomIconModel(icon: Icons.person)),
         ),
       }[hasPhoto]!(),
-      title: Text(displayName),
-      subtitle: Text('@${reader.username}'),
-      trailing: const Icon(Icons.chevron_right),
+      title: CustomText(model: CustomTextModel(text: displayName)),
+      subtitle: CustomText(
+        model: CustomTextModel(
+          text: '@${reader.username}',
+          fontSize: AppFontSize.small.value,
+          color: AppColors.warmGray,
+        ),
+      ),
+      trailing: const CustomIcon(
+        model: CustomIconModel(icon: Icons.chevron_right),
+      ),
       onTap: onTap,
     );
   }

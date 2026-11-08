@@ -11,26 +11,27 @@ class HorizontalFilterChips<T> extends StatelessWidget {
     padding: model.scrollPadding,
     child: Row(
       spacing: AppSpacing.small.value,
-      children: [
-        for (final option in model.options)
-          CustomChip(
-            model: CustomChipModel(
-              label: model.labelBuilder(option),
-              fontSize: model.fontSize,
-              padding: model.chipPadding,
-              backgroundColor: option == model.selectedOption
-                  ? model.selectedBackgroundColor
-                  : model.unselectedBackgroundColor,
-              textColor: option == model.selectedOption
-                  ? model.selectedTextColor
-                  : model.unselectedTextColor,
-              borderColor: option == model.selectedOption
-                  ? model.selectedBorderColor
-                  : model.unselectedBorderColor,
-              onTap: () => model.onSelected(option),
+      children: model.options
+          .map(
+            (option) => CustomChip(
+              model: CustomChipModel(
+                label: model.labelBuilder(option),
+                fontSize: model.fontSize,
+                padding: model.chipPadding,
+                backgroundColor: option == model.selectedOption
+                    ? model.selectedBackgroundColor
+                    : model.unselectedBackgroundColor,
+                textColor: option == model.selectedOption
+                    ? model.selectedTextColor
+                    : model.unselectedTextColor,
+                borderColor: option == model.selectedOption
+                    ? model.selectedBorderColor
+                    : model.unselectedBorderColor,
+                onTap: () => model.onSelected(option),
+              ),
             ),
-          ),
-      ],
+          )
+          .toList(growable: false),
     ),
   );
 }

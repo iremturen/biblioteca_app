@@ -287,8 +287,8 @@ void main() {
     seed: () =>
         const LibraryState(status: LibraryLoadStatus.success, books: [reading]),
     act: (cubit) {
-      cubit.updateBookNote('OL1W', '  Great read  ');
-      cubit.updateBookNote('OL1W', '   ');
+      cubit.applySavedNote(saved: true, workId: 'OL1W', note: '  Great read  ');
+      cubit.applySavedNote(saved: true, workId: 'OL1W', note: '   ');
     },
     expect: () => [
       isA<LibraryState>().having(

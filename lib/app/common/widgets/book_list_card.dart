@@ -48,16 +48,23 @@ class BookListCard extends StatelessWidget {
                         fontWeight: AppFontWeight.bold.value,
                       ),
                     ),
-                    for (final detail in presentation.details)
-                      CustomText(
-                        model: CustomTextModel(
-                          text: detail.text,
-                          maxLines: detail.maxLines,
-                          overflow: TextOverflow.ellipsis,
-                          fontSize: detail.fontSize,
-                          color: AppColors.warmGray,
-                        ),
-                      ),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: presentation.details.length,
+                      itemBuilder: (context, index) {
+                        final detail = presentation.details[index];
+                        return CustomText(
+                          model: CustomTextModel(
+                            text: detail.text,
+                            maxLines: detail.maxLines,
+                            overflow: TextOverflow.ellipsis,
+                            fontSize: detail.fontSize,
+                            color: AppColors.warmGray,
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),

@@ -125,10 +125,14 @@ class CustomSearchBar extends StatelessWidget {
                         width: AppSpacing.large.value,
                         height: AppSpacing.large.value,
                       ),
-                      icon: Icon(
-                        CupertinoIcons.clear_circled_solid,
-                        color: AppColors.warmGray,
-                        size: AppSpacing.large.value,
+                      icon: CustomIcon(
+                        model: CustomIconModel(
+                          icon: CupertinoIcons.clear_circled_solid,
+                          color: AppColors.warmGray,
+                          size: AppSpacing.large.value,
+                          padding: EdgeInsets.zero,
+                          tooltip: AppStrings.exploreSearchClear,
+                        ),
                       ),
                     ),
                   ],

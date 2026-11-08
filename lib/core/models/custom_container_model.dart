@@ -9,6 +9,7 @@ class CustomContainerModel {
   final EdgeInsetsGeometry? margin;
   final Color? color;
   final BoxDecoration? decoration;
+  final Decoration? foregroundDecoration;
   final AlignmentGeometry? alignment;
   final BoxConstraints? constraints;
   final Clip clipBehavior;
@@ -21,6 +22,7 @@ class CustomContainerModel {
     this.margin,
     this.color,
     this.decoration,
+    this.foregroundDecoration,
     this.alignment,
     this.constraints,
     this.clipBehavior = Clip.none,

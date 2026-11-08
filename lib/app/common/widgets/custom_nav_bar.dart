@@ -15,21 +15,24 @@ class CustomBottomNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: LiquidGlassTabBar(
-        items: [
-          for (final item in model.items)
-            LiquidGlassTabBarItem(
-              icon: item.icon,
-              selectedIcon: item.activeIcon,
-              label: item.label,
-              labelBuilder: (context, label) => Text(
-                label.text ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                softWrap: false,
-                style: label.textStyle,
+        items: model.items
+            .map(
+              (item) => LiquidGlassTabBarItem(
+                icon: item.icon,
+                selectedIcon: item.activeIcon,
+                label: item.label,
+                labelBuilder: (context, label) => CustomText(
+                  model: CustomTextModel(
+                    text: label.text ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    softWrap: false,
+                    style: label.textStyle,
+                  ),
+                ),
               ),
-            ),
-        ],
+            )
+            .toList(growable: false),
         selectedIndex: model.currentIndex,
         onChanged: model.onTap,
         width: DeviceSize.bottomNavWidth(context),

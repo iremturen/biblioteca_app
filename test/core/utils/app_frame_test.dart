@@ -1,5 +1,4 @@
-import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import 'package:biblioteca/core/constants/device_size_constants.dart';
 import 'package:biblioteca/core/models/custom_app_bar_model.dart';
 import 'package:biblioteca/core/utils/app_frame.dart';
@@ -32,7 +31,11 @@ void main() {
         },
         home: const CustomScaffold(
           constrainBody: true,
-          appBar: CustomAppBar(model: CustomAppBarModel(title: 'Biblioteca')),
+          appBar: CustomAppBar(
+            model: CustomAppBarModel(
+              title: CustomAppBarTitle(text: 'Biblioteca'),
+            ),
+          ),
           body: SizedBox(key: Key('shelf'), width: double.infinity),
         ),
       ),

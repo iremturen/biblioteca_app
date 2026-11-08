@@ -14,7 +14,9 @@ class BookReviewCardHeader extends StatelessWidget {
         radius: AppFontSize.large.value,
         backgroundColor: AppColors.softSage,
         foregroundImage: data.avatarImage,
-        child: const Icon(Icons.person, color: AppColors.primary),
+        child: const CustomIcon(
+          model: CustomIconModel(icon: Icons.person, color: AppColors.primary),
+        ),
       ),
       Expanded(
         child: InkWell(

@@ -16,16 +16,11 @@ class CustomIcon extends StatelessWidget {
       color: model.color,
     );
 
-    if (model.onPressed == null) {
-      return Padding(padding: model.padding ?? EdgeInsets.zero, child: icon);
-    }
-
     return Padding(
       padding: model.padding ?? EdgeInsets.zero,
-      child: IconButton(
-        onPressed: model.onPressed,
-        tooltip: model.tooltip,
-        icon: icon,
+      child: Tooltip(
+        message: model.tooltip ?? '',
+        child: InkWell(onTap: model.onPressed, child: icon),
       ),
     );
   }

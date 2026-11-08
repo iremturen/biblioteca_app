@@ -3,9 +3,7 @@ import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/constants/app_loading_size.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/models/custom_button_model.dart';
-import 'package:biblioteca/core/models/custom_icon_model.dart';
 import 'package:biblioteca/core/models/custom_loading_model.dart';
-import 'package:biblioteca/core/widgets/custom_icon.dart';
 import 'package:biblioteca/core/widgets/custom_loading.dart';
 import 'package:flutter/material.dart';
 
@@ -46,13 +44,7 @@ class CustomButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: AppSpacing.small.value,
                 children: [
-                  if (model.icon != null)
-                    CustomIcon(
-                      model: CustomIconModel(
-                        icon: model.icon,
-                        size: model.iconSize,
-                      ),
-                    ),
+                  Icon(model.icon, size: model.iconSize),
                   Flexible(
                     child: Text(model.text, overflow: TextOverflow.ellipsis),
                   ),

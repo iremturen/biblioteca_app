@@ -37,14 +37,11 @@ class CustomTextButton extends StatelessWidget {
       ),
     );
 
-    if (model.icon != null) {
-      return TextButton.icon(
-        onPressed: model.onPressed,
-        style: style,
-        icon: Icon(model.icon),
-        label: label,
-      );
-    }
-    return TextButton(onPressed: model.onPressed, style: style, child: label);
+    return TextButton.icon(
+      onPressed: model.onPressed,
+      style: style,
+      icon: Icon(model.icon),
+      label: label,
+    );
   }
 }

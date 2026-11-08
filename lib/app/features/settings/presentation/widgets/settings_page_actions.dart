@@ -3,10 +3,9 @@ part of '../settings_presentation_imports.dart';
 abstract final class SettingsPageActions {
   static Future<void> editAnnualReadingGoal(BuildContext context) async {
     final cubit = context.read<ProfileCubit>();
+    final settingsCubit = context.read<SettingsCubit>();
     cubit.beginAnnualGoalEdit();
     final goal = await ReadingGoalDialog.show(context, cubit: cubit);
-    if (!context.mounted) return;
-    final settingsCubit = context.read<SettingsCubit>();
     final resultHandlers = <SettingsDialogResultView, Future<void> Function()>{
       SettingsDialogResultView.dismissed: () async {},
       SettingsDialogResultView.confirmed: () async {
@@ -46,7 +45,6 @@ abstract final class SettingsPageActions {
         ],
       ),
     );
-    if (!context.mounted) return;
     final resultHandlers = <SettingsDialogResultView, Future<void> Function()>{
       SettingsDialogResultView.dismissed: () async {},
       SettingsDialogResultView.confirmed: () =>
@@ -101,7 +99,6 @@ abstract final class SettingsPageActions {
           ],
         ),
       );
-      if (!context.mounted) return;
       final passwordResultHandlers =
           <SettingsDialogResultView, Future<void> Function()>{
             SettingsDialogResultView.dismissed: () async {},

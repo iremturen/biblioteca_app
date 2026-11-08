@@ -6,6 +6,8 @@ import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
+import '../../../core/models/custom_icon_model.dart';
+import '../../../core/widgets/custom_icon.dart';
 import '../../features/library/domain/models/library_book.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
@@ -32,12 +34,14 @@ class BookReviewCardData {
            : book.book.authorNames.join(', '),
        stars = List.generate(
          5,
-         (index) => Icon(
-           index < (book.rating ?? 0)
-               ? Icons.star_rounded
-               : Icons.star_outline_rounded,
-           size: AppFontSize.large.value,
-           color: AppColors.mustardGold,
+         (index) => CustomIcon(
+           model: CustomIconModel(
+             icon: index < (book.rating ?? 0)
+                 ? Icons.star_rounded
+                 : Icons.star_outline_rounded,
+             size: AppFontSize.large.value,
+             color: AppColors.mustardGold,
+           ),
          ),
        ),
        noteSection = _noteSection((book.note ?? '').trim(), density);

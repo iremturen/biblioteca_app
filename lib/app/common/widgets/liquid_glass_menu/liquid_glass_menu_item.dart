@@ -41,7 +41,9 @@ class LiquidGlassMenuItem extends StatelessWidget {
     child: Row(
       spacing: AppSpacing.small.value,
       children: [
-        if (icon != null) Icon(icon, size: AppFontSize.medium.value),
+        CustomIcon(
+          model: CustomIconModel(icon: icon, size: AppFontSize.medium.value),
+        ),
         Expanded(
           child: CustomText(
             model: CustomTextModel(

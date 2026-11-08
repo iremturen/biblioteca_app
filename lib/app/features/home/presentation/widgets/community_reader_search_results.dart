@@ -45,13 +45,14 @@ class CommunityReaderSearchResults extends StatelessWidget {
             ),
           ],
           CommunityReaderResultsView.list: [
-            for (final reader in readers)
-              CommunityReaderSearchResult(
+            ...readers.map(
+              (reader) => CommunityReaderSearchResult(
                 reader: reader,
                 displayName: cubit.readerDisplayName(reader),
                 hasPhoto: cubit.readerHasPhoto(reader),
                 onTap: () => onReaderSelected(reader),
               ),
+            ),
           ],
         }[cubit.readerSearchResultsView]!,
         SizedBox(height: AppSpacing.medium.value),

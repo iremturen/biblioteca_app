@@ -17,18 +17,18 @@ void main() {
     when(() => libraryCubit.load()).thenAnswer((_) async {});
   });
 
-  blocTest<MainNavigationCubit, int>(
+  blocTest<MainNavigationCubit, MainTab>(
     'keeps the current tab when it is selected again',
-    build: MainNavigationCubit.new,
-    act: (cubit) => cubit.selectTab(0, libraryCubit: libraryCubit),
-    expect: () => const <int>[],
+    build: () => MainNavigationCubit(libraryCubit),
+    act: (cubit) => cubit.selectTab(0),
+    expect: () => const <MainTab>[],
   );
 
-  blocTest<MainNavigationCubit, int>(
+  blocTest<MainNavigationCubit, MainTab>(
     'selects another tab',
-    build: MainNavigationCubit.new,
-    act: (cubit) => cubit.selectTab(2, libraryCubit: libraryCubit),
-    expect: () => const [2],
+    build: () => MainNavigationCubit(libraryCubit),
+    act: (cubit) => cubit.selectTab(2),
+    expect: () => const [MainTab.library],
     verify: (_) => verifyNever(() => libraryCubit.load()),
   );
 }

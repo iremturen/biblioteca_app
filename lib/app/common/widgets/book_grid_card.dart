@@ -63,8 +63,8 @@ class BookGridCard extends StatelessWidget {
                     fontWeight: AppFontWeight.bold.value,
                   ),
                 ),
-                for (final detail in presentation.details)
-                  CustomText(
+                ...presentation.details.map(
+                  (detail) => CustomText(
                     model: CustomTextModel(
                       text: detail.text,
                       fontSize: detail.fontSize,
@@ -73,6 +73,7 @@ class BookGridCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                ),
               ],
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:biblioteca/app/common/domain/models/book_summary.dart';
 import 'package:biblioteca/app/features/library/domain/models/library_book.dart';
 import 'package:biblioteca/app/features/library/presentation/cubit/library_state.dart';
+import 'package:biblioteca/app/features/library/presentation/cubit/library_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -39,19 +40,21 @@ void main() {
     expect(state.reviewBooks, [rated, noted]);
   });
 
-  test('reviewView is loading before any books arrive', () {
-    const state = LibraryState(status: LibraryLoadStatus.loading);
+  test('profile review view stays empty when no reviewed books exist', () {
+    const loading = LibraryState(status: LibraryLoadStatus.loading);
+    const failure = LibraryState(status: LibraryLoadStatus.failure);
 
-    expect(state.reviewView, ReviewListView.loading);
+    expect(
+      LibraryCubit.profileReviewsViewFor(loading),
+      ProfileReviewsView.empty,
+    );
+    expect(
+      LibraryCubit.profileReviewsViewFor(failure),
+      ProfileReviewsView.empty,
+    );
   });
 
-  test('reviewView is failure when loading fails without books', () {
-    const state = LibraryState(status: LibraryLoadStatus.failure);
-
-    expect(state.reviewView, ReviewListView.failure);
-  });
-
-  test('reviewView keeps showing reviews while loading or failing', () {
+  test('profile review view is reviews when rated or noted books exist', () {
     const loading = LibraryState(
       status: LibraryLoadStatus.loading,
       books: [rated],
@@ -61,17 +64,23 @@ void main() {
       books: [rated],
     );
 
-    expect(loading.reviewView, ReviewListView.content);
-    expect(failure.reviewView, ReviewListView.content);
+    expect(
+      LibraryCubit.profileReviewsViewFor(loading),
+      ProfileReviewsView.reviews,
+    );
+    expect(
+      LibraryCubit.profileReviewsViewFor(failure),
+      ProfileReviewsView.reviews,
+    );
   });
 
-  test('reviewView is empty when no book has a rating or note', () {
+  test('profile review view is empty when no book has a rating or note', () {
     const state = LibraryState(
       status: LibraryLoadStatus.success,
       books: [blankNote],
     );
 
-    expect(state.reviewView, ReviewListView.empty);
+    expect(LibraryCubit.profileReviewsViewFor(state), ProfileReviewsView.empty);
   });
 
   test('reviewView is content when reviewed books exist', () {
@@ -80,6 +89,9 @@ void main() {
       books: [rated],
     );
 
-    expect(state.reviewView, ReviewListView.content);
+    expect(
+      LibraryCubit.profileReviewsViewFor(state),
+      ProfileReviewsView.reviews,
+    );
   });
 }

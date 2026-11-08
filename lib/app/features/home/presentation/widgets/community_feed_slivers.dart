@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_loading_size.dart';
+import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../../core/models/custom_loading_model.dart';
+import '../../../../../core/widgets/custom_text_button.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_colors.dart';
@@ -106,9 +108,11 @@ class _CommunityFeedPaginationSliver extends StatelessWidget {
       ),
     ),
     CommunityLoadMoreView.retry: SliverToBoxAdapter(
-      child: TextButton(
-        onPressed: cubit.loadMore,
-        child: const Text(AppStrings.communityLoadFailed),
+      child: CustomTextButton(
+        model: CustomTextButtonModel(
+          text: AppStrings.communityLoadFailed,
+          onPressed: cubit.loadMore,
+        ),
       ),
     ),
   }[cubit.loadMoreView]!;

@@ -52,16 +52,24 @@ abstract final class ReviewPageActions {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text(AppStrings.profileDeleteReviewTitle),
-        content: const Text(AppStrings.profileDeleteReviewMessage),
+        title: const CustomText(
+          model: CustomTextModel(text: AppStrings.profileDeleteReviewTitle),
+        ),
+        content: const CustomText(
+          model: CustomTextModel(text: AppStrings.profileDeleteReviewMessage),
+        ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text(AppStrings.settingsCancel),
+          CustomTextButton(
+            model: CustomTextButtonModel(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              text: AppStrings.settingsCancel,
+            ),
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text(AppStrings.settingsDeleteAccountConfirm),
+          CustomTextButton(
+            model: CustomTextButtonModel(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              text: AppStrings.settingsDeleteAccountConfirm,
+            ),
           ),
         ],
       ),
@@ -76,8 +84,11 @@ abstract final class ReviewPageActions {
           libraryCubit.clearBookReview(book.book.workId),
       ReviewPageActionView.failed: () => messenger.showSnackBar(
         SnackBar(
-          content: Text(
-            reviewCubit.state.errorMessage ?? 'Could not delete review.',
+          content: CustomText(
+            model: CustomTextModel(
+              text:
+                  reviewCubit.state.errorMessage ?? 'Could not delete review.',
+            ),
           ),
         ),
       ),

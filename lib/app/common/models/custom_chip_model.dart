@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:biblioteca/core/models/custom_icon_model.dart';
+import 'package:biblioteca/core/widgets/custom_icon.dart';
 
 import '../../../core/constants/app_font_size.dart';
 import '../../../core/constants/app_font_weight.dart';
@@ -33,7 +35,13 @@ class CustomChipModel {
 
   List<Widget> get leadingItems => <bool, List<Widget>>{
     true: [
-      Icon(leadingIcon, size: AppFontSize.small.value, color: textColor),
+      CustomIcon(
+        model: CustomIconModel(
+          icon: leadingIcon,
+          size: AppFontSize.small.value,
+          color: textColor,
+        ),
+      ),
       SizedBox(width: AppSpacing.small.value),
     ],
     false: const [],
@@ -42,7 +50,13 @@ class CustomChipModel {
   List<Widget> get trailingItems => <bool, List<Widget>>{
     true: [
       SizedBox(width: AppSpacing.small.value),
-      Icon(trailingIcon, size: AppFontSize.small.value, color: textColor),
+      CustomIcon(
+        model: CustomIconModel(
+          icon: trailingIcon,
+          size: AppFontSize.small.value,
+          color: textColor,
+        ),
+      ),
     ],
     false: const [],
   }[trailingIcon != null]!;

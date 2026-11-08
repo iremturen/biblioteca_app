@@ -41,7 +41,9 @@ class ReviewBookActions extends StatelessWidget {
       triggerBuilder: (context, controller) => IconButton(
         tooltip: AppStrings.reviewEdit,
         onPressed: cubit.menuToggleAction(isBusy, controller),
-        icon: const Icon(CupertinoIcons.ellipsis_vertical),
+        icon: const CustomIcon(
+          model: CustomIconModel(icon: CupertinoIcons.ellipsis_vertical),
+        ),
         color: AppColors.charcoal,
         visualDensity: VisualDensity.compact,
       ),

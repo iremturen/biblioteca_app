@@ -41,18 +41,19 @@ class BookDetailAuthors extends StatelessWidget {
                     title: AppStrings.bookDetailAuthors,
                     color: AppColors.mustardGold,
                     opacity: AppOpacity.light.value,
-                    items: [
-                      for (final author in authors)
-                        AppBottomSheetItem(
-                          label: author.name,
-                          isChip: author.authorId.isNotEmpty,
-                          textColor: AppColors.warmGray,
-                          onSelected: cubit.authorSelectionAction(
-                            author,
-                            onAuthorSelected,
+                    items: authors
+                        .map(
+                          (author) => AppBottomSheetItem(
+                            label: author.name,
+                            isChip: author.authorId.isNotEmpty,
+                            textColor: AppColors.warmGray,
+                            onSelected: cubit.authorSelectionAction(
+                              author,
+                              onAuthorSelected,
+                            ),
                           ),
-                        ),
-                    ],
+                        )
+                        .toList(growable: false),
                   ),
                   color: AppColors.mustardGold,
                   padding: EdgeInsets.symmetric(

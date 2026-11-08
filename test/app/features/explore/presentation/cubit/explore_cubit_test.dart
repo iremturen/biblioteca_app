@@ -272,7 +272,7 @@ void main() {
     'waits until the query is long enough',
     build: () => ExploreCubit(repository),
     act: (cubit) => cubit.onSearchChanged('du'),
-    expect: () => [const ExploreState(searchQuery: 'du')],
+    expect: () => [const ExploreState(searchQuery: 'du', searchHasText: true)],
     verify: (_) {
       verifyNever(
         () => repository.searchBooks(
@@ -304,14 +304,17 @@ void main() {
     expect: () => [
       const ExploreState(
         searchQuery: 'dune',
+        searchHasText: true,
         searchStatus: ExploreSearchStatus.waiting,
       ),
       const ExploreState(
         searchQuery: 'dune',
+        searchHasText: true,
         searchStatus: ExploreSearchStatus.loading,
       ),
       const ExploreState(
         searchQuery: 'dune',
+        searchHasText: true,
         searchStatus: ExploreSearchStatus.success,
         searchBooks: [book],
         searchPage: ExploreSearchConfig.firstPage,
@@ -327,7 +330,10 @@ void main() {
       cubit.onSearchChanged('du');
       cubit.onSearchChanged('   ');
     },
-    expect: () => [const ExploreState(searchQuery: 'du'), const ExploreState()],
+    expect: () => [
+      const ExploreState(searchQuery: 'du', searchHasText: true),
+      const ExploreState(),
+    ],
   );
 
   blocTest<ExploreCubit, ExploreState>(
@@ -335,6 +341,7 @@ void main() {
     build: () => ExploreCubit(repository),
     seed: () => const ExploreState(
       searchQuery: 'dune',
+      searchHasText: true,
       searchStatus: ExploreSearchStatus.success,
       searchBooks: [book],
       searchPage: ExploreSearchConfig.firstPage,
@@ -352,6 +359,7 @@ void main() {
     expect: () => [
       const ExploreState(
         searchQuery: 'dune',
+        searchHasText: true,
         searchStatus: ExploreSearchStatus.success,
         searchBooks: [book],
         searchPage: ExploreSearchConfig.firstPage,
@@ -360,6 +368,7 @@ void main() {
       ),
       const ExploreState(
         searchQuery: 'dune',
+        searchHasText: true,
         searchStatus: ExploreSearchStatus.success,
         searchBooks: [book, other],
         searchPage: 2,

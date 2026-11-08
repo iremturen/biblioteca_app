@@ -43,10 +43,13 @@ class LibraryBookOptionsMenu extends StatelessWidget {
           false: controller.open,
         }[controller.isOpen]!,
       ),
-      icon: Icon(
-        CupertinoIcons.ellipsis_vertical,
-        color: AppColors.charcoal,
-        size: AppSpacing.large.value,
+      icon: CustomIcon(
+        model: CustomIconModel(
+          icon: CupertinoIcons.ellipsis_vertical,
+          color: AppColors.charcoal,
+          size: AppSpacing.large.value,
+          padding: EdgeInsets.zero,
+        ),
       ),
     ),
   );

@@ -14,20 +14,24 @@ class MoreBooksByAuthorButton extends StatelessWidget {
         spacing: AppSpacing.small.value,
         runSpacing: AppSpacing.tiny.value,
         children: [
-          for (final author in cubit.linkedAuthors.take(2))
-            CustomChip(
-              model: CustomChipModel(
-                label: '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
-                backgroundColor: AppColors.mustardGold.withValues(
-                  alpha: AppOpacity.light.value,
+          ...cubit.linkedAuthors
+              .take(2)
+              .map(
+                (author) => CustomChip(
+                  model: CustomChipModel(
+                    label:
+                        '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
+                    backgroundColor: AppColors.mustardGold.withValues(
+                      alpha: AppOpacity.light.value,
+                    ),
+                    textColor: AppColors.mustardGold,
+                    borderColor: AppColors.mustardGold,
+                    trailingIcon: Icons.arrow_forward_rounded,
+                    fontSize: AppFontSize.regular,
+                    onTap: () => onAuthorSelected(author),
+                  ),
                 ),
-                textColor: AppColors.mustardGold,
-                borderColor: AppColors.mustardGold,
-                trailingIcon: Icons.arrow_forward_rounded,
-                fontSize: AppFontSize.regular,
-                onTap: () => onAuthorSelected(author),
               ),
-            ),
           ...<bool, List<Widget>>{
             false: const [],
             true: [
@@ -40,15 +44,16 @@ class MoreBooksByAuthorButton extends StatelessWidget {
                     titleStyle: Theme.of(context).textTheme.titleLarge,
                     color: AppColors.mustardGold,
                     opacity: AppOpacity.light.value,
-                    items: [
-                      for (final author in cubit.linkedAuthors)
-                        AppBottomSheetItem(
-                          label:
-                              '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
-                          onSelected: () => onAuthorSelected(author),
-                          trailingIcon: Icons.arrow_forward_rounded,
-                        ),
-                    ],
+                    items: cubit.linkedAuthors
+                        .map(
+                          (author) => AppBottomSheetItem(
+                            label:
+                                '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
+                            onSelected: () => onAuthorSelected(author),
+                            trailingIcon: Icons.arrow_forward_rounded,
+                          ),
+                        )
+                        .toList(growable: false),
                   ),
                   color: AppColors.mustardGold,
                   padding: EdgeInsets.symmetric(

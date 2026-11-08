@@ -10,7 +10,9 @@ class ScrollToTopButton extends StatelessWidget {
     return LiquidGlassMenuSurface(
       child: IconButton(
         onPressed: onPressed,
-        icon: const Icon(CupertinoIcons.arrow_up),
+        icon: const CustomIcon(
+          model: CustomIconModel(icon: CupertinoIcons.arrow_up),
+        ),
         color: Theme.of(context).colorScheme.primary,
       ),
     );

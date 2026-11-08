@@ -42,7 +42,13 @@ class MainPage extends StatelessWidget {
               FloatingActionButtonLocation.centerDocked,
           body: IndexedStack(
             index: cubit.currentIndex,
-            children: [for (final tab in MainTab.values) pages[tab]!],
+            children: [
+              pages[MainTab.home]!,
+              pages[MainTab.explore]!,
+              pages[MainTab.library]!,
+              pages[MainTab.reviews]!,
+              pages[MainTab.profile]!,
+            ],
           ),
         );
       },

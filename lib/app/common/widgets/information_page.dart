@@ -57,8 +57,8 @@ class InformationPage extends StatelessWidget {
                     ),
                     false: const SizedBox.shrink(),
                   }[subtitle != null]!,
-                  for (final section in sections)
-                    Column(
+                  ...sections.map(
+                    (section) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: AppSpacing.small.value,
                       children: [
@@ -83,6 +83,7 @@ class InformationPage extends StatelessWidget {
                         ),
                       ],
                     ),
+                  ),
                 ],
               ),
             ),
