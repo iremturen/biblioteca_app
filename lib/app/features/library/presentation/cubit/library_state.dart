@@ -53,6 +53,8 @@ abstract class LibraryState with _$LibraryState {
     @Default([]) List<LibraryBook> books,
     @Default(LibraryFilter.all) LibraryFilter filter,
     @Default('') String searchQuery,
+    @Default(false) bool searchHasFocus,
+    @Default(false) bool searchHasText,
     @Default(false) bool isMutating,
     String? errorMessage,
     @Default('') String progressCurrentPageInput,

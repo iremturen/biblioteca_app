@@ -15,6 +15,8 @@ abstract class CommunityState with _$CommunityState {
     @Default(CommunityStatus.initial) CommunityStatus status,
     @Default([]) List<BookReviewPost> posts,
     @Default('') String query,
+    @Default(false) bool searchHasFocus,
+    @Default(false) bool searchHasText,
     String? errorMessage,
     @Default(CommunityReaderStatus.initial) CommunityReaderStatus readerStatus,
     @Default([]) List<LibraryBook> readerBooks,

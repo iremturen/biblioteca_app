@@ -1,21 +1,17 @@
 part of '../review_presentation_imports.dart';
 
-class ReviewPage extends StatefulWidget {
+class ReviewPage extends StatelessWidget {
   const ReviewPage({super.key});
-
-  @override
-  State<ReviewPage> createState() => _ReviewPageState();
-}
-
-class _ReviewPageState extends State<ReviewPage> {
-  String _query = '';
 
   @override
   Widget build(BuildContext context) => BlocBuilder<LibraryCubit, LibraryState>(
     builder: (context, libraryState) => BlocBuilder<ReviewCubit, ReviewState>(
       builder: (context, reviewState) {
         final cubit = context.read<ReviewCubit>();
-        final books = cubit.filterReviewBooks(libraryState.books, _query);
+        final books = cubit.filterReviewBooks(
+          libraryState.books,
+          reviewState.searchQuery,
+        );
         final errorMessage =
             reviewState.errorMessage ?? libraryState.errorMessage;
         final showError = cubit.showReviewError(errorMessage, books);
@@ -53,8 +49,13 @@ class _ReviewPageState extends State<ReviewPage> {
                         0,
                       ),
                       child: CustomSearchBar(
+                        controller: cubit.searchController,
+                        focusNode: cubit.searchFocusNode,
+                        hasFocus: reviewState.searchHasFocus,
+                        hasText: reviewState.searchHasText,
                         hintText: AppStrings.reviewSearchHint,
-                        onChanged: (value) => setState(() => _query = value),
+                        onChanged: cubit.updateSearchQuery,
+                        onClear: cubit.clearSearch,
                       ),
                     ),
                   ),
@@ -101,7 +102,9 @@ class _ReviewPageState extends State<ReviewPage> {
                     2: SliverFillRemaining(
                       hasScrollBody: false,
                       child: StatusMessage(
-                        message: cubit.reviewEmptyMessage(_query),
+                        message: cubit.reviewEmptyMessage(
+                          reviewState.searchQuery,
+                        ),
                         messageColor: AppColors.warmGray,
                       ),
                     ),

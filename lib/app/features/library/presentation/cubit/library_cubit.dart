@@ -30,13 +30,22 @@ class LibraryCubit extends Cubit<LibraryState> {
   LibraryCubit(this._repository, {Stream<String?>? userIds})
     : super(const LibraryState()) {
     _userIds = userIds?.listen(_onUserChanged);
+    searchFocusNode.addListener(_onSearchFocusChanged);
   }
 
   final LibraryRepository _repository;
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
   int _loadGeneration = 0;
   String? _activeUserId;
   var _hasUserEvent = false;
   StreamSubscription<String?>? _userIds;
+
+  void _onSearchFocusChanged() {
+    final hasFocus = searchFocusNode.hasFocus;
+    if (state.searchHasFocus == hasFocus) return;
+    emit(state.copyWith(searchHasFocus: hasFocus));
+  }
 
   LibraryBook? findBook(String workId) =>
       state.books.where((book) => book.book.workId == workId).firstOrNull;
@@ -275,6 +284,10 @@ class LibraryCubit extends Cubit<LibraryState> {
   @override
   Future<void> close() {
     _userIds?.cancel();
+    searchFocusNode
+      ..removeListener(_onSearchFocusChanged)
+      ..dispose();
+    searchController.dispose();
     return super.close();
   }
 
@@ -371,7 +384,12 @@ class LibraryCubit extends Cubit<LibraryState> {
   }
 
   void onSearchChanged(String query) {
-    emit(state.copyWith(searchQuery: query));
+    emit(state.copyWith(searchQuery: query, searchHasText: query.isNotEmpty));
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    onSearchChanged('');
   }
 
   Future<void> saveBook(BookSummary book, LibraryShelfStatus shelf) async {

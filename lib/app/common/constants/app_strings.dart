@@ -42,7 +42,8 @@ abstract final class AppStrings {
   static const libraryEditNote = 'Edit note';
   static const libraryNoteTitle = 'Personal note';
   static const libraryNoteHint = 'Write a note about this book';
-  static const libraryNotePrivacy = 'Only you can see this note.';
+  static const libraryNotePrivacy =
+      'Your note will be visible to other readers in the community.';
   static const libraryNoteSave = 'Save note';
   static const reviewTitle = 'Reviews & Notes';
   static const reviewSearchHint = 'Search books';
@@ -173,6 +174,7 @@ abstract final class AppStrings {
   static const settingsTitle = 'Settings';
   static const settingsHelpCenter = 'Help Center';
   static const settingsTerms = 'Terms of Use';
+  static const settingsPrivacyPolicy = 'Privacy Policy';
   static const settingsContact = 'Contact';
   static const settingsSignOut = 'Sign Out';
   static const settingsDeleteAccount = 'Delete Account';

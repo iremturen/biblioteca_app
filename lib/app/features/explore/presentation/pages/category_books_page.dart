@@ -41,11 +41,19 @@ class CategoryBooksPage extends StatelessWidget {
                   AppSpacing.medium.value,
                   AppSpacing.small.value,
                 ),
-                child: CustomSearchBar(
-                  verticalPadding: AppSpacing.small.value,
-                  onChanged: context
-                      .read<ExploreCubit>()
-                      .onCategorySearchChanged,
+                child: BlocBuilder<ExploreCubit, ExploreState>(
+                  builder: (context, state) {
+                    final cubit = context.read<ExploreCubit>();
+                    return CustomSearchBar(
+                      controller: cubit.searchController,
+                      focusNode: cubit.searchFocusNode,
+                      hasFocus: state.searchHasFocus,
+                      hasText: state.searchHasText,
+                      verticalPadding: AppSpacing.small.value,
+                      onChanged: cubit.onCategorySearchChanged,
+                      onClear: cubit.clearCategorySearch,
+                    );
+                  },
                 ),
               ),
               Expanded(

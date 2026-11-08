@@ -41,10 +41,17 @@ class LibraryOverviewSection extends StatelessWidget {
             vertical: AppSpacing.small.value,
           ),
         ),
-        CustomSearchBar(
-          hintText: AppStrings.librarySearchHint,
-          verticalPadding: AppSpacing.compact.value,
-          onChanged: onSearchChanged,
+        BlocBuilder<LibraryCubit, LibraryState>(
+          builder: (context, state) => CustomSearchBar(
+            controller: cubit.searchController,
+            focusNode: cubit.searchFocusNode,
+            hasFocus: state.searchHasFocus,
+            hasText: state.searchHasText,
+            hintText: AppStrings.librarySearchHint,
+            verticalPadding: AppSpacing.compact.value,
+            onChanged: onSearchChanged,
+            onClear: cubit.clearSearch,
+          ),
         ),
       ],
     );

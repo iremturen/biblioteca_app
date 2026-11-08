@@ -28,7 +28,9 @@ enum EmptyCategorySearchView { empty, loading, failure }
 
 /// Keşif ekranının işlemlerini ve state geçişlerini yönetir.
 class ExploreCubit extends Cubit<ExploreState> {
-  ExploreCubit(this._repository) : super(const ExploreState());
+  ExploreCubit(this._repository) : super(const ExploreState()) {
+    searchFocusNode.addListener(_onSearchFocusChanged);
+  }
 
   static const _preloadOrder = [
     TrendingPeriod.yearly,
@@ -38,6 +40,8 @@ class ExploreCubit extends Cubit<ExploreState> {
   ];
 
   final ExploreRepository _repository;
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
   final ScrollController searchResultsScrollController = ScrollController();
   final Map<TrendingPeriod, List<BookSummary>> _shelves = {};
   final Map<TrendingPeriod, Future<void>> _inFlight = {};
@@ -47,6 +51,22 @@ class ExploreCubit extends Cubit<ExploreState> {
   int _categoryBooksGeneration = ExploreSearchConfig.initialGeneration;
   bool _preloadStarted = false;
   List<String> _activeCategorySubjectKeys = const [];
+
+  void _onSearchFocusChanged() {
+    final hasFocus = searchFocusNode.hasFocus;
+    if (state.searchHasFocus == hasFocus) return;
+    emit(state.copyWith(searchHasFocus: hasFocus));
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    onSearchChanged('');
+  }
+
+  void clearCategorySearch() {
+    searchController.clear();
+    onCategorySearchChanged('');
+  }
 
   ExploreMainContentView get mainContentView => state.searchQuery.isNotEmpty
       ? ExploreMainContentView.search
@@ -122,7 +142,12 @@ class ExploreCubit extends Cubit<ExploreState> {
 
   void onCategorySearchChanged(String query) {
     final normalizedQuery = query.trim();
-    emit(state.copyWith(categorySearchQuery: normalizedQuery));
+    emit(
+      state.copyWith(
+        categorySearchQuery: normalizedQuery,
+        searchHasText: query.isNotEmpty,
+      ),
+    );
     _loadCategoryPagesUntilSearchMatch(normalizedQuery);
   }
 
@@ -296,7 +321,12 @@ class ExploreCubit extends Cubit<ExploreState> {
 
   void onSearchChanged(String rawQuery) {
     final query = rawQuery.trim();
-    if (query == state.searchQuery) return;
+    if (query == state.searchQuery) {
+      if (state.searchHasText != rawQuery.isNotEmpty) {
+        emit(state.copyWith(searchHasText: rawQuery.isNotEmpty));
+      }
+      return;
+    }
 
     _searchDebounce?.cancel();
     _searchGeneration++;
@@ -311,6 +341,7 @@ class ExploreCubit extends Cubit<ExploreState> {
       emit(
         state.copyWith(
           searchQuery: query,
+          searchHasText: rawQuery.isNotEmpty,
           searchStatus: ExploreSearchStatus.idle,
           searchBooks: const [],
           searchPage: ExploreSearchConfig.initialPage,
@@ -328,6 +359,7 @@ class ExploreCubit extends Cubit<ExploreState> {
     emit(
       state.copyWith(
         searchQuery: query,
+        searchHasText: rawQuery.isNotEmpty,
         searchStatus: ExploreSearchStatus.waiting,
         searchBooks: const [],
         searchPage: ExploreSearchConfig.initialPage,
@@ -555,6 +587,7 @@ class ExploreCubit extends Cubit<ExploreState> {
 
   ExploreState _clearedSearchState() => state.copyWith(
     searchQuery: '',
+    searchHasText: false,
     searchStatus: ExploreSearchStatus.idle,
     searchBooks: const [],
     searchPage: ExploreSearchConfig.initialPage,
@@ -570,6 +603,10 @@ class ExploreCubit extends Cubit<ExploreState> {
     _searchDebounce?.cancel();
     _repository.cancelSearch();
     searchResultsScrollController.dispose();
+    searchFocusNode
+      ..removeListener(_onSearchFocusChanged)
+      ..dispose();
+    searchController.dispose();
     return super.close();
   }
 }

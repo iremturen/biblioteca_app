@@ -119,112 +119,116 @@ class SettingsPage extends StatelessWidget {
           body: BlocBuilder<ProfileCubit, ProfileState>(
             builder: (context, profileState) {
               return SingleChildScrollView(
-                  padding: EdgeInsets.all(AppSpacing.medium.value),
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: SizedBox(
-                      width: DeviceSize.contentWidth(context),
-                      child: Column(
-                        spacing: AppSpacing.large.value,
-                        children: [
-                          CustomProfileCard(
-                            model: CustomProfileCardModel(
-                              items: [
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.pencil,
-                                  title: AppStrings.settingsEditProfile,
-                                  iconColor: AppColors.primary,
-                                  onTap: () =>
-                                      context.push(AppRoutes.editProfile),
-                                ),
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.book,
-                                  title: AppStrings
-                                      .profileAnnualReadingGoalValue
-                                      .replaceAll(
-                                        '{count}',
-                                        '${profileState.annualReadingGoal}',
-                                      ),
-                                  iconColor: AppColors.primary,
-                                  onTap: () =>
-                                      _editAnnualReadingGoal(context),
-                                ),
-                              ],
-                            ),
+                padding: EdgeInsets.all(AppSpacing.medium.value),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    width: DeviceSize.contentWidth(context),
+                    child: Column(
+                      spacing: AppSpacing.large.value,
+                      children: [
+                        CustomProfileCard(
+                          model: CustomProfileCardModel(
+                            items: [
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.pencil,
+                                title: AppStrings.settingsEditProfile,
+                                iconColor: AppColors.primary,
+                                onTap: () =>
+                                    context.push(AppRoutes.editProfile),
+                              ),
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.book,
+                                title: AppStrings.profileAnnualReadingGoalValue
+                                    .replaceAll(
+                                      '{count}',
+                                      '${profileState.annualReadingGoal}',
+                                    ),
+                                iconColor: AppColors.primary,
+                                onTap: () => _editAnnualReadingGoal(context),
+                              ),
+                            ],
                           ),
-                          CustomProfileCard(
-                            model: CustomProfileCardModel(
-                              items: [
+                        ),
+                        CustomProfileCard(
+                          model: CustomProfileCardModel(
+                            items: [
+                              CustomProfileCardItemModel(
+                                icon: profileState.emailVerified
+                                    ? CupertinoIcons.checkmark_seal
+                                    : CupertinoIcons.exclamationmark_circle,
+                                title: profileState.emailVerified
+                                    ? AppStrings.profileEmailVerified
+                                    : AppStrings.profileEmailNotVerified,
+                                iconColor: AppColors.mustardGold,
+                                showChevron: false,
+                              ),
+                              if (profileState.memberSince != null)
                                 CustomProfileCardItemModel(
-                                  icon: profileState.emailVerified
-                                      ? CupertinoIcons.checkmark_seal
-                                      : CupertinoIcons.exclamationmark_circle,
-                                  title: profileState.emailVerified
-                                      ? AppStrings.profileEmailVerified
-                                      : AppStrings.profileEmailNotVerified,
+                                  icon: CupertinoIcons.calendar,
+                                  title:
+                                      '${AppStrings.profileMemberSince}: ${formatDate(profileState.memberSince!)}',
                                   iconColor: AppColors.mustardGold,
                                   showChevron: false,
                                 ),
-                                if (profileState.memberSince != null)
-                                  CustomProfileCardItemModel(
-                                    icon: CupertinoIcons.calendar,
-                                    title:
-                                        '${AppStrings.profileMemberSince}: ${formatDate(profileState.memberSince!)}',
-                                    iconColor: AppColors.mustardGold,
-                                    showChevron: false,
-                                  ),
-                              ],
-                            ),
+                            ],
                           ),
-                          CustomProfileCard(
-                            model: CustomProfileCardModel(
-                              items: [
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.question_circle,
-                                  title: AppStrings.settingsHelpCenter,
-                                  onTap: () {},
-                                ),
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.doc_text,
-                                  title: AppStrings.settingsTerms,
-                                  onTap: () {},
-                                ),
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.mail,
-                                  title: AppStrings.settingsContact,
-                                  onTap: () {},
-                                ),
-                              ],
-                            ),
+                        ),
+                        CustomProfileCard(
+                          model: CustomProfileCardModel(
+                            items: [
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.question_circle,
+                                title: AppStrings.settingsHelpCenter,
+                                onTap: () {},
+                              ),
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.doc_text,
+                                title: AppStrings.settingsTerms,
+                                onTap: () => context.push(AppRoutes.termsOfUse),
+                              ),
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.lock_shield,
+                                title: AppStrings.settingsPrivacyPolicy,
+                                onTap: () =>
+                                    context.push(AppRoutes.privacyPolicy),
+                              ),
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.mail,
+                                title: AppStrings.settingsContact,
+                                onTap: () {},
+                              ),
+                            ],
                           ),
-                          CustomProfileCard(
-                            model: CustomProfileCardModel(
-                              items: [
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.square_arrow_right,
-                                  title: AppStrings.settingsSignOut,
-                                  iconColor: Theme.of(context).colorScheme.error,
-                                  showChevron: false,
-                                  onTap: () =>
-                                      context.read<SettingsCubit>().signOut(),
-                                ),
-                                CustomProfileCardItemModel(
-                                  icon: CupertinoIcons.trash,
-                                  title: AppStrings.settingsDeleteAccount,
-                                  iconColor: Theme.of(context).colorScheme.error,
-                                  showChevron: false,
-                                  onTap: () => _confirmDelete(context),
-                                ),
-                              ],
-                            ),
+                        ),
+                        CustomProfileCard(
+                          model: CustomProfileCardModel(
+                            items: [
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.square_arrow_right,
+                                title: AppStrings.settingsSignOut,
+                                iconColor: Theme.of(context).colorScheme.error,
+                                showChevron: false,
+                                onTap: () =>
+                                    context.read<SettingsCubit>().signOut(),
+                              ),
+                              CustomProfileCardItemModel(
+                                icon: CupertinoIcons.trash,
+                                title: AppStrings.settingsDeleteAccount,
+                                iconColor: Theme.of(context).colorScheme.error,
+                                showChevron: false,
+                                onTap: () => _confirmDelete(context),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

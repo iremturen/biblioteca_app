@@ -9,6 +9,9 @@ abstract class ReviewState with _$ReviewState {
     @Default(false) bool isSaving,
     @Default(0) int selectedRating,
     @Default('') String noteInput,
+    @Default('') String searchQuery,
+    @Default(false) bool searchHasFocus,
+    @Default(false) bool searchHasText,
     String? errorMessage,
   }) = _ReviewState;
 }

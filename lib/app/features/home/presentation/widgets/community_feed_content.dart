@@ -75,9 +75,19 @@ class _CommunitySearchBar extends StatelessWidget {
       AppSpacing.large.value,
       AppSpacing.small.value,
     ),
-    child: CustomSearchBar(
-      hintText: AppStrings.communitySearchUsers,
-      onChanged: onChanged,
+    child: BlocBuilder<CommunityCubit, CommunityState>(
+      builder: (context, state) {
+        final cubit = context.read<CommunityCubit>();
+        return CustomSearchBar(
+          controller: cubit.searchController,
+          focusNode: cubit.searchFocusNode,
+          hasFocus: state.searchHasFocus,
+          hasText: state.searchHasText,
+          hintText: AppStrings.communitySearchUsers,
+          onChanged: onChanged,
+          onClear: cubit.clearSearch,
+        );
+      },
     ),
   );
 }

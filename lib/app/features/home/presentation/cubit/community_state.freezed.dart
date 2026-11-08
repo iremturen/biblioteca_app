@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CommunityState {
 
- CommunityStatus get status; List<BookReviewPost> get posts; String get query; String? get errorMessage; CommunityReaderStatus get readerStatus; List<LibraryBook> get readerBooks; List<BookReviewPost> get readerReviews; String? get readerErrorMessage;
+ CommunityStatus get status; List<BookReviewPost> get posts; String get query; bool get searchHasFocus; bool get searchHasText; String? get errorMessage; CommunityReaderStatus get readerStatus; List<LibraryBook> get readerBooks; List<BookReviewPost> get readerReviews; String? get readerErrorMessage;
 /// Create a copy of CommunityState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $CommunityStateCopyWith<CommunityState> get copyWith => _$CommunityStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.posts, posts)&&(identical(other.query, query) || other.query == query)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.readerStatus, readerStatus) || other.readerStatus == readerStatus)&&const DeepCollectionEquality().equals(other.readerBooks, readerBooks)&&const DeepCollectionEquality().equals(other.readerReviews, readerReviews)&&(identical(other.readerErrorMessage, readerErrorMessage) || other.readerErrorMessage == readerErrorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.posts, posts)&&(identical(other.query, query) || other.query == query)&&(identical(other.searchHasFocus, searchHasFocus) || other.searchHasFocus == searchHasFocus)&&(identical(other.searchHasText, searchHasText) || other.searchHasText == searchHasText)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.readerStatus, readerStatus) || other.readerStatus == readerStatus)&&const DeepCollectionEquality().equals(other.readerBooks, readerBooks)&&const DeepCollectionEquality().equals(other.readerReviews, readerReviews)&&(identical(other.readerErrorMessage, readerErrorMessage) || other.readerErrorMessage == readerErrorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(posts),query,errorMessage,readerStatus,const DeepCollectionEquality().hash(readerBooks),const DeepCollectionEquality().hash(readerReviews),readerErrorMessage);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(posts),query,searchHasFocus,searchHasText,errorMessage,readerStatus,const DeepCollectionEquality().hash(readerBooks),const DeepCollectionEquality().hash(readerReviews),readerErrorMessage);
 
 @override
 String toString() {
-  return 'CommunityState(status: $status, posts: $posts, query: $query, errorMessage: $errorMessage, readerStatus: $readerStatus, readerBooks: $readerBooks, readerReviews: $readerReviews, readerErrorMessage: $readerErrorMessage)';
+  return 'CommunityState(status: $status, posts: $posts, query: $query, searchHasFocus: $searchHasFocus, searchHasText: $searchHasText, errorMessage: $errorMessage, readerStatus: $readerStatus, readerBooks: $readerBooks, readerReviews: $readerReviews, readerErrorMessage: $readerErrorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $CommunityStateCopyWith<$Res>  {
   factory $CommunityStateCopyWith(CommunityState value, $Res Function(CommunityState) _then) = _$CommunityStateCopyWithImpl;
 @useResult
 $Res call({
- CommunityStatus status, List<BookReviewPost> posts, String query, String? errorMessage, CommunityReaderStatus readerStatus, List<LibraryBook> readerBooks, List<BookReviewPost> readerReviews, String? readerErrorMessage
+ CommunityStatus status, List<BookReviewPost> posts, String query, bool searchHasFocus, bool searchHasText, String? errorMessage, CommunityReaderStatus readerStatus, List<LibraryBook> readerBooks, List<BookReviewPost> readerReviews, String? readerErrorMessage
 });
 
 
@@ -62,12 +62,14 @@ class _$CommunityStateCopyWithImpl<$Res>
 
 /// Create a copy of CommunityState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? posts = null,Object? query = null,Object? errorMessage = freezed,Object? readerStatus = null,Object? readerBooks = null,Object? readerReviews = null,Object? readerErrorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? posts = null,Object? query = null,Object? searchHasFocus = null,Object? searchHasText = null,Object? errorMessage = freezed,Object? readerStatus = null,Object? readerBooks = null,Object? readerReviews = null,Object? readerErrorMessage = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as CommunityStatus,posts: null == posts ? _self.posts : posts // ignore: cast_nullable_to_non_nullable
 as List<BookReviewPost>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String,searchHasFocus: null == searchHasFocus ? _self.searchHasFocus : searchHasFocus // ignore: cast_nullable_to_non_nullable
+as bool,searchHasText: null == searchHasText ? _self.searchHasText : searchHasText // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,readerStatus: null == readerStatus ? _self.readerStatus : readerStatus // ignore: cast_nullable_to_non_nullable
 as CommunityReaderStatus,readerBooks: null == readerBooks ? _self.readerBooks : readerBooks // ignore: cast_nullable_to_non_nullable
 as List<LibraryBook>,readerReviews: null == readerReviews ? _self.readerReviews : readerReviews // ignore: cast_nullable_to_non_nullable
@@ -157,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CommunityStatus status,  List<BookReviewPost> posts,  String query,  String? errorMessage,  CommunityReaderStatus readerStatus,  List<LibraryBook> readerBooks,  List<BookReviewPost> readerReviews,  String? readerErrorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CommunityStatus status,  List<BookReviewPost> posts,  String query,  bool searchHasFocus,  bool searchHasText,  String? errorMessage,  CommunityReaderStatus readerStatus,  List<LibraryBook> readerBooks,  List<BookReviewPost> readerReviews,  String? readerErrorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CommunityState() when $default != null:
-return $default(_that.status,_that.posts,_that.query,_that.errorMessage,_that.readerStatus,_that.readerBooks,_that.readerReviews,_that.readerErrorMessage);case _:
+return $default(_that.status,_that.posts,_that.query,_that.searchHasFocus,_that.searchHasText,_that.errorMessage,_that.readerStatus,_that.readerBooks,_that.readerReviews,_that.readerErrorMessage);case _:
   return orElse();
 
 }
@@ -178,10 +180,10 @@ return $default(_that.status,_that.posts,_that.query,_that.errorMessage,_that.re
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CommunityStatus status,  List<BookReviewPost> posts,  String query,  String? errorMessage,  CommunityReaderStatus readerStatus,  List<LibraryBook> readerBooks,  List<BookReviewPost> readerReviews,  String? readerErrorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CommunityStatus status,  List<BookReviewPost> posts,  String query,  bool searchHasFocus,  bool searchHasText,  String? errorMessage,  CommunityReaderStatus readerStatus,  List<LibraryBook> readerBooks,  List<BookReviewPost> readerReviews,  String? readerErrorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _CommunityState():
-return $default(_that.status,_that.posts,_that.query,_that.errorMessage,_that.readerStatus,_that.readerBooks,_that.readerReviews,_that.readerErrorMessage);case _:
+return $default(_that.status,_that.posts,_that.query,_that.searchHasFocus,_that.searchHasText,_that.errorMessage,_that.readerStatus,_that.readerBooks,_that.readerReviews,_that.readerErrorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +200,10 @@ return $default(_that.status,_that.posts,_that.query,_that.errorMessage,_that.re
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CommunityStatus status,  List<BookReviewPost> posts,  String query,  String? errorMessage,  CommunityReaderStatus readerStatus,  List<LibraryBook> readerBooks,  List<BookReviewPost> readerReviews,  String? readerErrorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CommunityStatus status,  List<BookReviewPost> posts,  String query,  bool searchHasFocus,  bool searchHasText,  String? errorMessage,  CommunityReaderStatus readerStatus,  List<LibraryBook> readerBooks,  List<BookReviewPost> readerReviews,  String? readerErrorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _CommunityState() when $default != null:
-return $default(_that.status,_that.posts,_that.query,_that.errorMessage,_that.readerStatus,_that.readerBooks,_that.readerReviews,_that.readerErrorMessage);case _:
+return $default(_that.status,_that.posts,_that.query,_that.searchHasFocus,_that.searchHasText,_that.errorMessage,_that.readerStatus,_that.readerBooks,_that.readerReviews,_that.readerErrorMessage);case _:
   return null;
 
 }
@@ -213,7 +215,7 @@ return $default(_that.status,_that.posts,_that.query,_that.errorMessage,_that.re
 
 
 class _CommunityState implements CommunityState {
-  const _CommunityState({this.status = CommunityStatus.initial, final  List<BookReviewPost> posts = const [], this.query = '', this.errorMessage, this.readerStatus = CommunityReaderStatus.initial, final  List<LibraryBook> readerBooks = const [], final  List<BookReviewPost> readerReviews = const [], this.readerErrorMessage}): _posts = posts,_readerBooks = readerBooks,_readerReviews = readerReviews;
+  const _CommunityState({this.status = CommunityStatus.initial, final  List<BookReviewPost> posts = const [], this.query = '', this.searchHasFocus = false, this.searchHasText = false, this.errorMessage, this.readerStatus = CommunityReaderStatus.initial, final  List<LibraryBook> readerBooks = const [], final  List<BookReviewPost> readerReviews = const [], this.readerErrorMessage}): _posts = posts,_readerBooks = readerBooks,_readerReviews = readerReviews;
   
 
 @override@JsonKey() final  CommunityStatus status;
@@ -225,6 +227,8 @@ class _CommunityState implements CommunityState {
 }
 
 @override@JsonKey() final  String query;
+@override@JsonKey() final  bool searchHasFocus;
+@override@JsonKey() final  bool searchHasText;
 @override final  String? errorMessage;
 @override@JsonKey() final  CommunityReaderStatus readerStatus;
  final  List<LibraryBook> _readerBooks;
@@ -253,16 +257,16 @@ _$CommunityStateCopyWith<_CommunityState> get copyWith => __$CommunityStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._posts, _posts)&&(identical(other.query, query) || other.query == query)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.readerStatus, readerStatus) || other.readerStatus == readerStatus)&&const DeepCollectionEquality().equals(other._readerBooks, _readerBooks)&&const DeepCollectionEquality().equals(other._readerReviews, _readerReviews)&&(identical(other.readerErrorMessage, readerErrorMessage) || other.readerErrorMessage == readerErrorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._posts, _posts)&&(identical(other.query, query) || other.query == query)&&(identical(other.searchHasFocus, searchHasFocus) || other.searchHasFocus == searchHasFocus)&&(identical(other.searchHasText, searchHasText) || other.searchHasText == searchHasText)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.readerStatus, readerStatus) || other.readerStatus == readerStatus)&&const DeepCollectionEquality().equals(other._readerBooks, _readerBooks)&&const DeepCollectionEquality().equals(other._readerReviews, _readerReviews)&&(identical(other.readerErrorMessage, readerErrorMessage) || other.readerErrorMessage == readerErrorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_posts),query,errorMessage,readerStatus,const DeepCollectionEquality().hash(_readerBooks),const DeepCollectionEquality().hash(_readerReviews),readerErrorMessage);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_posts),query,searchHasFocus,searchHasText,errorMessage,readerStatus,const DeepCollectionEquality().hash(_readerBooks),const DeepCollectionEquality().hash(_readerReviews),readerErrorMessage);
 
 @override
 String toString() {
-  return 'CommunityState(status: $status, posts: $posts, query: $query, errorMessage: $errorMessage, readerStatus: $readerStatus, readerBooks: $readerBooks, readerReviews: $readerReviews, readerErrorMessage: $readerErrorMessage)';
+  return 'CommunityState(status: $status, posts: $posts, query: $query, searchHasFocus: $searchHasFocus, searchHasText: $searchHasText, errorMessage: $errorMessage, readerStatus: $readerStatus, readerBooks: $readerBooks, readerReviews: $readerReviews, readerErrorMessage: $readerErrorMessage)';
 }
 
 
@@ -273,7 +277,7 @@ abstract mixin class _$CommunityStateCopyWith<$Res> implements $CommunityStateCo
   factory _$CommunityStateCopyWith(_CommunityState value, $Res Function(_CommunityState) _then) = __$CommunityStateCopyWithImpl;
 @override @useResult
 $Res call({
- CommunityStatus status, List<BookReviewPost> posts, String query, String? errorMessage, CommunityReaderStatus readerStatus, List<LibraryBook> readerBooks, List<BookReviewPost> readerReviews, String? readerErrorMessage
+ CommunityStatus status, List<BookReviewPost> posts, String query, bool searchHasFocus, bool searchHasText, String? errorMessage, CommunityReaderStatus readerStatus, List<LibraryBook> readerBooks, List<BookReviewPost> readerReviews, String? readerErrorMessage
 });
 
 
@@ -290,12 +294,14 @@ class __$CommunityStateCopyWithImpl<$Res>
 
 /// Create a copy of CommunityState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? posts = null,Object? query = null,Object? errorMessage = freezed,Object? readerStatus = null,Object? readerBooks = null,Object? readerReviews = null,Object? readerErrorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? posts = null,Object? query = null,Object? searchHasFocus = null,Object? searchHasText = null,Object? errorMessage = freezed,Object? readerStatus = null,Object? readerBooks = null,Object? readerReviews = null,Object? readerErrorMessage = freezed,}) {
   return _then(_CommunityState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as CommunityStatus,posts: null == posts ? _self._posts : posts // ignore: cast_nullable_to_non_nullable
 as List<BookReviewPost>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as String,searchHasFocus: null == searchHasFocus ? _self.searchHasFocus : searchHasFocus // ignore: cast_nullable_to_non_nullable
+as bool,searchHasText: null == searchHasText ? _self.searchHasText : searchHasText // ignore: cast_nullable_to_non_nullable
+as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,readerStatus: null == readerStatus ? _self.readerStatus : readerStatus // ignore: cast_nullable_to_non_nullable
 as CommunityReaderStatus,readerBooks: null == readerBooks ? _self._readerBooks : readerBooks // ignore: cast_nullable_to_non_nullable
 as List<LibraryBook>,readerReviews: null == readerReviews ? _self._readerReviews : readerReviews // ignore: cast_nullable_to_non_nullable

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
@@ -15,9 +16,36 @@ export 'review_state.dart';
 
 /// Kitap değerlendirme ekranının işlemlerini ve state geçişlerini yönetir.
 class ReviewCubit extends Cubit<ReviewState> {
-  ReviewCubit(this._repository) : super(const ReviewState());
+  ReviewCubit(this._repository) : super(const ReviewState()) {
+    searchFocusNode.addListener(_onSearchFocusChanged);
+  }
 
   final ReviewRepository _repository;
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
+
+  void _onSearchFocusChanged() {
+    final hasFocus = searchFocusNode.hasFocus;
+    if (state.searchHasFocus == hasFocus) return;
+    emit(state.copyWith(searchHasFocus: hasFocus));
+  }
+
+  void updateSearchQuery(String query) =>
+      emit(state.copyWith(searchQuery: query, searchHasText: query.isNotEmpty));
+
+  void clearSearch() {
+    searchController.clear();
+    updateSearchQuery('');
+  }
+
+  @override
+  Future<void> close() {
+    searchFocusNode
+      ..removeListener(_onSearchFocusChanged)
+      ..dispose();
+    searchController.dispose();
+    return super.close();
+  }
 
   List<LibraryBook> filterReviewBooks(List<LibraryBook> books, String query) {
     final normalizedQuery = query.trim().toLowerCase();

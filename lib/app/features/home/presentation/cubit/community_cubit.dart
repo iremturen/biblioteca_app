@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/errors/failure_message.dart';
@@ -26,11 +27,15 @@ enum CommunityLoadMoreView { hidden, loading, retry }
 
 class CommunityCubit extends Cubit<CommunityState> {
   CommunityCubit(this._repository, this._libraryRepository, [this.profile])
-    : super(const CommunityState());
+    : super(const CommunityState()) {
+    searchFocusNode.addListener(_onSearchFocusChanged);
+  }
 
   final ReviewRepository _repository;
   final LibraryRepository _libraryRepository;
   final ReaderProfilePreview? profile;
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
   int _generation = 0;
   int _readerGeneration = 0;
   int _homeFeedGeneration = 0;
@@ -38,6 +43,12 @@ class CommunityCubit extends Cubit<CommunityState> {
   int _feedOffset = 0;
   bool _hasMore = true;
   StreamSubscription<List<BookReviewPost>>? _homeFeedSubscription;
+
+  void _onSearchFocusChanged() {
+    final hasFocus = searchFocusNode.hasFocus;
+    if (state.searchHasFocus == hasFocus) return;
+    emit(state.copyWith(searchHasFocus: hasFocus));
+  }
 
   HomeSocialFeedView get homeSocialFeedView => switch (state.status) {
     CommunityStatus.initial ||
@@ -239,13 +250,20 @@ class CommunityCubit extends Cubit<CommunityState> {
     }
   }
 
-  void onSearchChanged(String query) => emit(state.copyWith(query: query));
+  void onSearchChanged(String query) =>
+      emit(state.copyWith(query: query, searchHasText: query.isNotEmpty));
+
+  void clearSearch() {
+    searchController.clear();
+    onSearchChanged('');
+  }
 
   Future<void> loadMore() async {
     if (state.status == CommunityStatus.loadingMore ||
         !_hasMore ||
-        state.status == CommunityStatus.loading)
+        state.status == CommunityStatus.loading) {
       return;
+    }
     final generation = _generation;
     emit(
       state.copyWith(status: CommunityStatus.loadingMore, errorMessage: null),
@@ -298,6 +316,10 @@ class CommunityCubit extends Cubit<CommunityState> {
   Future<void> close() async {
     _homeFeedGeneration++;
     await _homeFeedSubscription?.cancel();
+    searchFocusNode
+      ..removeListener(_onSearchFocusChanged)
+      ..dispose();
+    searchController.dispose();
     await super.close();
   }
 }

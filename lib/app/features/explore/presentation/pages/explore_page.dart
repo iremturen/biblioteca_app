@@ -52,9 +52,19 @@ class ExplorePage extends StatelessWidget {
               AppSpacing.large.value,
               AppSpacing.medium.value,
             ),
-            child: CustomSearchBar(
-              verticalPadding: AppSpacing.compact.value,
-              onChanged: context.read<ExploreCubit>().onSearchChanged,
+            child: BlocBuilder<ExploreCubit, ExploreState>(
+              builder: (context, state) {
+                final cubit = context.read<ExploreCubit>();
+                return CustomSearchBar(
+                  controller: cubit.searchController,
+                  focusNode: cubit.searchFocusNode,
+                  hasFocus: state.searchHasFocus,
+                  hasText: state.searchHasText,
+                  verticalPadding: AppSpacing.compact.value,
+                  onChanged: cubit.onSearchChanged,
+                  onClear: cubit.clearSearch,
+                );
+              },
             ),
           ),
           Expanded(
