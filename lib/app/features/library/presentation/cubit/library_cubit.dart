@@ -152,6 +152,9 @@ class LibraryCubit extends Cubit<LibraryState> {
 
   int ratingValue(LibraryBook book) => book.rating ?? 0;
 
+  VoidCallback? ratingDialogConfirmAction(int rating, VoidCallback action) =>
+      rating > 0 ? action : null;
+
   LibraryNoteActionView noteActionView(LibraryBook book) =>
       book.note?.trim().isNotEmpty == true
       ? LibraryNoteActionView.edit

@@ -48,7 +48,12 @@ class AuthorWorksContent {
             ),
             child: BookListCard(
               book: model.books[index],
-              fallbackAuthorName: model.authorName,
+              presentation: context
+                  .read<AuthorDetailCubit>()
+                  .bookListCardPresentation(
+                    model.books[index],
+                    fallbackAuthorName: model.authorName,
+                  ),
               onTap: () => onBookSelected(model.books[index]),
             ),
           ),

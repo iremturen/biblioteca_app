@@ -6,7 +6,9 @@ import '../../../core/constants/app_opacity.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/models/custom_container_model.dart';
 import '../../../core/models/custom_text_model.dart';
+import '../../../core/models/custom_icon_model.dart';
 import '../../../core/widgets/custom_container.dart';
+import '../../../core/widgets/custom_icon.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
@@ -16,18 +18,33 @@ import 'app_dialog_shell.dart';
 import 'custom_header.dart';
 
 class BookRatingDialog extends StatelessWidget {
-  const BookRatingDialog({super.key, required this.bookTitle, this.rating});
+  const BookRatingDialog({
+    super.key,
+    required this.bookTitle,
+    required this.confirmAction,
+    this.rating,
+  });
 
   final String bookTitle;
+  final VoidCallback? Function(int rating, VoidCallback action) confirmAction;
   final int? rating;
+
+  static VoidCallback? _alwaysConfirm(int rating, VoidCallback action) =>
+      action;
 
   static Future<int?> show(
     BuildContext context, {
     required String bookTitle,
+    VoidCallback? Function(int rating, VoidCallback action) confirmAction =
+        _alwaysConfirm,
     int? rating,
   }) => showDialog<int>(
     context: context,
-    builder: (_) => BookRatingDialog(bookTitle: bookTitle, rating: rating),
+    builder: (_) => BookRatingDialog(
+      bookTitle: bookTitle,
+      rating: rating,
+      confirmAction: confirmAction,
+    ),
   );
 
   @override
@@ -130,11 +147,26 @@ class BookRatingDialog extends StatelessWidget {
           SizedBox(height: AppSpacing.large.value),
           AppDialogActions(
             cancelLabel: AppStrings.libraryProgressCancel,
-            confirmLabel: AppStrings.libraryRatingSave,
-            confirmIcon: Icons.check_rounded,
-            confirmEnabled: selectedRating > 0,
+            confirmContent: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSpacing.small.value,
+                children: [
+                  const CustomIcon(
+                    model: CustomIconModel(icon: Icons.check_rounded),
+                  ),
+                  const CustomText(
+                    model: CustomTextModel(text: AppStrings.libraryRatingSave),
+                  ),
+                ],
+              ),
+            ),
             onCancel: () => Navigator.of(context).pop(),
-            onConfirm: () => Navigator.of(context).pop(selectedRating),
+            onConfirm: confirmAction(
+              selectedRating,
+              () => Navigator.of(context).pop(selectedRating),
+            ),
           ),
         ],
       ),

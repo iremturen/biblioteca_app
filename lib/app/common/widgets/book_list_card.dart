@@ -9,29 +9,25 @@ import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
-import '../constants/app_strings.dart';
 import '../domain/models/book_summary.dart';
+import '../models/book_card_presentation.dart';
 import 'book_cover.dart';
 
 /// Kitap özetini listede kapak, başlık ve yazarla gösterir.
 class BookListCard extends StatelessWidget {
   final BookSummary book;
+  final BookCardPresentation presentation;
   final VoidCallback onTap;
-  final String? fallbackAuthorName;
 
   const BookListCard({
     super.key,
     required this.book,
+    required this.presentation,
     required this.onTap,
-    this.fallbackAuthorName,
   });
 
   @override
   Widget build(BuildContext context) {
-    final authorName = book.authorNames.isNotEmpty
-        ? book.authorNames.join(', ')
-        : fallbackAuthorName ?? AppStrings.exploreUnknownAuthor;
-
     return Padding(
       padding: EdgeInsets.symmetric(vertical: AppSpacing.tiny.value),
       child: InkWell(
@@ -65,20 +61,13 @@ class BookListCard extends StatelessWidget {
                         fontWeight: AppFontWeight.bold.value,
                       ),
                     ),
-                    CustomText(
-                      model: CustomTextModel(
-                        text: authorName,
-                        maxLines: AppSizes.bookListAuthorMaxLines,
-                        overflow: TextOverflow.ellipsis,
-                        fontSize: AppFontSize.small.value,
-                        color: AppColors.warmGray,
-                      ),
-                    ),
-                    if (book.firstPublishYear != null)
+                    for (final detail in presentation.details)
                       CustomText(
                         model: CustomTextModel(
-                          text: '${book.firstPublishYear}',
-                          fontSize: AppFontSize.tiny.value,
+                          text: detail.text,
+                          maxLines: detail.maxLines,
+                          overflow: TextOverflow.ellipsis,
+                          fontSize: detail.fontSize,
                           color: AppColors.warmGray,
                         ),
                       ),

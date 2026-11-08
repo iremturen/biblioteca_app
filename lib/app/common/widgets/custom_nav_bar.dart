@@ -71,4 +71,4 @@ class CustomBottomNavBar extends StatelessWidget {
     );
   }
 }
-//safe area kullan 
+//notum:safe area kullan 

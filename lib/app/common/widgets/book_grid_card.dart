@@ -9,14 +9,15 @@ import '../../../core/models/custom_text_model.dart';
 import '../../../core/widgets/custom_text.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
-import '../constants/app_strings.dart';
 import '../domain/models/book_summary.dart';
+import '../models/book_card_presentation.dart';
 import 'book_cover.dart';
 
 class BookGridCard extends StatelessWidget {
   const BookGridCard({
     super.key,
     required this.book,
+    required this.presentation,
     required this.onTap,
     this.width,
     this.coverHeight,
@@ -24,9 +25,6 @@ class BookGridCard extends StatelessWidget {
     this.coverBorderRadius,
     this.cardBorderRadius,
     this.titleMaxLines = AppSizes.exploreBookTitleMaxLines,
-    this.authorMaxLines = 1,
-    this.firstAuthorOnly = false,
-    this.showPublishYear = false,
     this.showCoverLoadingIndicator = true,
     this.hasSurface = false,
     this.contentPadding = EdgeInsets.zero,
@@ -34,6 +32,7 @@ class BookGridCard extends StatelessWidget {
   });
 
   final BookSummary book;
+  final BookCardPresentation presentation;
   final VoidCallback onTap;
   final double? width;
   final double? coverHeight;
@@ -41,9 +40,6 @@ class BookGridCard extends StatelessWidget {
   final double? coverBorderRadius;
   final double? cardBorderRadius;
   final int titleMaxLines;
-  final int authorMaxLines;
-  final bool firstAuthorOnly;
-  final bool showPublishYear;
   final bool showCoverLoadingIndicator;
   final bool hasSurface;
   final EdgeInsetsGeometry contentPadding;
@@ -80,21 +76,14 @@ class BookGridCard extends StatelessWidget {
                     fontWeight: AppFontWeight.bold.value,
                   ),
                 ),
-                CustomText(
-                  model: CustomTextModel(
-                    text: _authorName,
-                    maxLines: authorMaxLines,
-                    overflow: TextOverflow.ellipsis,
-                    fontSize: AppFontSize.tiny.value,
-                    color: AppColors.warmGray,
-                  ),
-                ),
-                if (showPublishYear && book.firstPublishYear != null)
+                for (final detail in presentation.details)
                   CustomText(
                     model: CustomTextModel(
-                      text: '${book.firstPublishYear}',
-                      fontSize: AppFontSize.tiny.value,
+                      text: detail.text,
+                      fontSize: detail.fontSize,
                       color: AppColors.warmGray,
+                      maxLines: detail.maxLines,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
               ],
@@ -116,19 +105,15 @@ class BookGridCard extends StatelessWidget {
       showLoadingIndicator: showCoverLoadingIndicator,
       loadingSize: coverLoadingSize ?? AppLoadingSize.medium.value,
     );
-
-    if (coverHeight != null) return cover;
-    return Expanded(
-      child: AspectRatio(
-        aspectRatio:
-            coverAspectRatio ?? AppSizes.exploreCategoryBookCoverAspectRatio,
-        child: cover,
-      ),
-    );
-  }
-
-  String get _authorName {
-    if (book.authorNames.isEmpty) return AppStrings.exploreUnknownAuthor;
-    return firstAuthorOnly ? book.authorNames.first : book.authorNames.join(', ');
+    return coverHeight == null
+        ? Expanded(
+            child: AspectRatio(
+              aspectRatio:
+                  coverAspectRatio ??
+                  AppSizes.exploreCategoryBookCoverAspectRatio,
+              child: cover,
+            ),
+          )
+        : cover;
   }
 }

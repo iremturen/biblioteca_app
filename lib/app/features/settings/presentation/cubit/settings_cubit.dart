@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/models/app_snack_bar_notice.dart';
+import '../../../../common/constants/app_colors.dart';
 import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../domain/repositories/settings_repository.dart';
 import 'package:biblioteca/app/features/profile/presentation/cubit/profile_state.dart';
@@ -32,11 +34,23 @@ class SettingsCubit extends Cubit<SettingsState> implements AppSnackBarHost {
     AppSnackBarType type = AppSnackBarType.info,
   }) {
     _snackBarTimer?.cancel();
-    final notice = AppSnackBarNotice(message: message, type: type);
+    final (color, icon) = _snackBarAppearance(type);
+    final notice = AppSnackBarNotice(
+      message: message,
+      type: type,
+      color: color,
+      icon: icon,
+    );
     _currentSnackBar = notice;
     _snackBarController.add(notice);
     _snackBarTimer = Timer(const Duration(seconds: 2), dismissSnackBar);
   }
+
+  (Color, IconData) _snackBarAppearance(AppSnackBarType type) => switch (type) {
+    AppSnackBarType.info => (AppColors.charcoal, Icons.info_outline),
+    AppSnackBarType.success => (AppColors.primary, Icons.check_circle_outline),
+    AppSnackBarType.error => (AppColors.terracotta, Icons.error_outline),
+  };
 
   @override
   void dismissSnackBar() {

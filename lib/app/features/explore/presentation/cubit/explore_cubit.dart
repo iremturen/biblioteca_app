@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/constants/app_font_size.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
@@ -12,6 +13,7 @@ import '../../domain/constants/explore_search_config.dart';
 import '../../domain/models/book_search_page.dart';
 import '../../domain/models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
+import '../../../../common/models/book_card_presentation.dart';
 import '../../domain/repositories/explore_repository.dart';
 import '../constants/explore_layout_constants.dart';
 import 'explore_state.dart';
@@ -101,6 +103,55 @@ class ExploreCubit extends Cubit<ExploreState> {
       : availableWidth >= DeviceSizeConstants.tabletWidthBreakpoint
       ? ExploreLayoutConstants.tabletGridColumnCount
       : ExploreLayoutConstants.phoneGridColumnCount;
+
+  BookCardPresentation bookGridCardPresentation(
+    BookSummary book, {
+    bool firstAuthorOnly = false,
+    bool includeYear = false,
+  }) {
+    final authorNames = book.authorNames;
+    final author = authorNames.isEmpty
+        ? AppStrings.exploreUnknownAuthor
+        : firstAuthorOnly
+        ? authorNames.first
+        : authorNames.join(', ');
+    return BookCardPresentation(
+      details: [
+        BookCardDetail(
+          text: author,
+          fontSize: AppFontSize.tiny.value,
+          maxLines: 1,
+        ),
+        if (includeYear && book.firstPublishYear != null)
+          BookCardDetail(
+            text: '${book.firstPublishYear}',
+            fontSize: AppFontSize.tiny.value,
+            maxLines: 1,
+          ),
+      ],
+    );
+  }
+
+  BookCardPresentation bookListCardPresentation(BookSummary book) {
+    final author = book.authorNames.isEmpty
+        ? AppStrings.exploreUnknownAuthor
+        : book.authorNames.join(', ');
+    return BookCardPresentation(
+      details: [
+        BookCardDetail(
+          text: author,
+          fontSize: AppFontSize.small.value,
+          maxLines: AppSizes.bookListAuthorMaxLines,
+        ),
+        if (book.firstPublishYear case final year?)
+          BookCardDetail(
+            text: '$year',
+            fontSize: AppFontSize.tiny.value,
+            maxLines: 1,
+          ),
+      ],
+    );
+  }
 
   int categoryColumnCount({
     required double crossAxisExtent,

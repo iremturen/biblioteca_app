@@ -104,7 +104,9 @@ class BookNoteDialog extends StatelessWidget {
           SizedBox(height: AppSpacing.large.value),
           AppDialogActions(
             cancelLabel: AppStrings.libraryProgressCancel,
-            confirmLabel: AppStrings.libraryNoteSave,
+            confirmContent: const CustomText(
+              model: CustomTextModel(text: AppStrings.libraryNoteSave),
+            ),
             onCancel: () => Navigator.of(context).pop(),
             onConfirm: () => Navigator.of(context).pop(noteInput.trim()),
           ),

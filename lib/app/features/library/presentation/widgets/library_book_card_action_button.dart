@@ -60,6 +60,7 @@ class LibraryBookCardActionButton extends StatelessWidget {
     final cubit = context.read<LibraryCubit>();
     final rating = await BookRatingDialog.show(
       context,
+      confirmAction: cubit.ratingDialogConfirmAction,
       rating: book.rating,
       bookTitle: book.book.title,
     );

@@ -46,7 +46,9 @@ class LibraryBookDialog extends StatelessWidget {
           SizedBox(height: AppSpacing.large.value),
           AppDialogActions(
             cancelLabel: AppStrings.libraryProgressCancel,
-            confirmLabel: AppStrings.libraryProgressSave,
+            confirmContent: const CustomText(
+              model: CustomTextModel(text: AppStrings.libraryProgressSave),
+            ),
             onCancel: () => Navigator.of(context).pop(),
             onConfirm: () => _saveProgress(context, cubit),
           ),

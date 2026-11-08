@@ -55,13 +55,18 @@ class CategoryBooksGrid extends StatelessWidget {
                   ),
                   itemBuilder: (context, index) => BookGridCard(
                     book: books[index],
+                    presentation: context
+                        .read<ExploreCubit>()
+                        .bookGridCardPresentation(
+                          books[index],
+                          firstAuthorOnly: true,
+                        ),
                     onTap: () => onBookSelected(books[index]),
                     coverAspectRatio:
                         AppSizes.exploreCategoryBookCoverAspectRatio,
                     coverBorderRadius: AppBorderRadius.small.value,
                     cardBorderRadius: AppBorderRadius.medium.value,
                     titleMaxLines: AppSizes.exploreCategoryBookTitleMaxLines,
-                    firstAuthorOnly: true,
                     showCoverLoadingIndicator: false,
                     hasSurface: true,
                     contentPadding: EdgeInsets.all(AppSpacing.small.value),

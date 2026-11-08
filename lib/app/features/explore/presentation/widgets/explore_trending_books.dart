@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/widgets/book_grid_card.dart';
+import '../cubit/explore_cubit.dart';
 
 class ExploreTrendingBooks extends StatelessWidget {
   const ExploreTrendingBooks({
@@ -26,10 +28,13 @@ class ExploreTrendingBooks extends StatelessWidget {
         separatorBuilder: (_, _) => SizedBox(width: AppSpacing.medium.value),
         itemBuilder: (context, index) => BookGridCard(
           book: books[index],
+          presentation: context.read<ExploreCubit>().bookGridCardPresentation(
+            books[index],
+            includeYear: true,
+          ),
           onTap: () => onBookSelected(books[index]),
           width: AppSizes.exploreTrendingCardWidth,
           coverHeight: AppSizes.exploreTrendingCoverHeight,
-          showPublishYear: true,
         ),
       ),
     );

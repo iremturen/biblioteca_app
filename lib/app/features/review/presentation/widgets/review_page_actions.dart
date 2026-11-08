@@ -6,6 +6,7 @@ abstract final class ReviewPageActions {
     final libraryCubit = context.read<LibraryCubit>();
     final rating = await BookRatingDialog.show(
       context,
+      confirmAction: reviewCubit.ratingDialogConfirmAction,
       bookTitle: book.book.title,
       rating: book.rating,
     );

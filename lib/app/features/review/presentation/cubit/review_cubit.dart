@@ -84,6 +84,9 @@ class ReviewCubit extends Cubit<ReviewState> {
       ? ReviewBookRatingView.visible
       : ReviewBookRatingView.hidden;
 
+  VoidCallback? ratingDialogConfirmAction(int rating, VoidCallback action) =>
+      rating > 0 ? action : null;
+
   ReviewBookNoteView noteView(LibraryBook book) =>
       book.note?.trim().isNotEmpty == true
       ? ReviewBookNoteView.visible

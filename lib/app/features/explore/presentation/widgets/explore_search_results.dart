@@ -76,6 +76,7 @@ class ExploreSearchResults extends StatelessWidget {
                   final book = state.searchBooks[index];
                   return BookListCard(
                     book: book,
+                    presentation: cubit.bookListCardPresentation(book),
                     onTap: () => onBookSelected(book),
                   );
                 },

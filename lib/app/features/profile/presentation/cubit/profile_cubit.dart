@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../common/models/app_snack_bar_notice.dart';
+import '../../../../common/constants/app_colors.dart';
 import 'package:biblioteca/app/features/profile/domain/constants/reading_goal_constants.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import '../../../../../core/errors/failure.dart';
@@ -38,11 +39,23 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
     AppSnackBarType type = AppSnackBarType.info,
   }) {
     _snackBarTimer?.cancel();
-    final notice = AppSnackBarNotice(message: message, type: type);
+    final (color, icon) = _snackBarAppearance(type);
+    final notice = AppSnackBarNotice(
+      message: message,
+      type: type,
+      color: color,
+      icon: icon,
+    );
     _currentSnackBar = notice;
     _snackBarController.add(notice);
     _snackBarTimer = Timer(const Duration(seconds: 2), dismissSnackBar);
   }
+
+  (Color, IconData) _snackBarAppearance(AppSnackBarType type) => switch (type) {
+    AppSnackBarType.info => (AppColors.charcoal, Icons.info_outline),
+    AppSnackBarType.success => (AppColors.primary, Icons.check_circle_outline),
+    AppSnackBarType.error => (AppColors.terracotta, Icons.error_outline),
+  };
 
   @override
   void dismissSnackBar() {
@@ -83,6 +96,9 @@ class ProfileCubit extends Cubit<ProfileState> implements AppSnackBarHost {
         value >= ReadingGoalConstants.minimumAnnualBookGoal &&
         value <= ReadingGoalConstants.maximumAnnualBookGoal;
   }
+
+  VoidCallback? annualGoalConfirmAction(VoidCallback action) =>
+      isGoalInputValid ? action : null;
 
   bool get canDecreaseAnnualGoalDraft =>
       state.annualGoalDraft > ReadingGoalConstants.minimumAnnualBookGoal;

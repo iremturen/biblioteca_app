@@ -54,15 +54,6 @@ class _CenteredAppSnackBar extends StatelessWidget {
       final notice = snapshot.data;
       if (notice == null) return const SizedBox.shrink();
 
-      final (color, icon) = switch (notice.type) {
-        AppSnackBarType.info => (AppColors.charcoal, Icons.info_outline),
-        AppSnackBarType.success => (
-          AppColors.primary,
-          Icons.check_circle_outline,
-        ),
-        AppSnackBarType.error => (AppColors.terracotta, Icons.error_outline),
-      };
-
       return Positioned.fill(
         child: IgnorePointer(
           child: SafeArea(
@@ -85,7 +76,7 @@ class _CenteredAppSnackBar extends StatelessWidget {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 380),
                     child: Material(
-                      color: color,
+                      color: notice.color,
                       elevation: 8,
                       borderRadius: BorderRadius.circular(20),
                       child: Padding(
@@ -96,14 +87,14 @@ class _CenteredAppSnackBar extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(icon, color: AppColors.white),
+                            Icon(notice.icon, color: AppColors.white),
                             SizedBox(width: AppSpacing.medium.value),
                             Flexible(
                               child: Text(
                                 notice.message,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
-                                  color: AppColors.white,
+                                  color: Colors.white,
                                   fontSize: 14,
                                   height: 1.35,
                                 ),

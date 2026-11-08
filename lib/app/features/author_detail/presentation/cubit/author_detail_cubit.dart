@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../app/common/constants/app_sizes.dart';
+import '../../../../../core/constants/app_font_size.dart';
+import '../../../../common/constants/app_strings.dart';
+import '../../../../common/models/book_card_presentation.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../domain/models/author.dart';
@@ -29,6 +32,33 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
 
   void toggleBioExpanded() =>
       emit(state.copyWith(isBioExpanded: !state.isBioExpanded));
+
+  BookCardPresentation bookListCardPresentation(
+    BookSummary book, {
+    required String fallbackAuthorName,
+  }) {
+    final authorName = book.authorNames.isEmpty
+        ? fallbackAuthorName
+        : book.authorNames.join(', ');
+    final author = authorName.isEmpty
+        ? AppStrings.exploreUnknownAuthor
+        : authorName;
+    return BookCardPresentation(
+      details: [
+        BookCardDetail(
+          text: author,
+          fontSize: AppFontSize.small.value,
+          maxLines: AppSizes.bookListAuthorMaxLines,
+        ),
+        if (book.firstPublishYear case final year?)
+          BookCardDetail(
+            text: '$year',
+            fontSize: AppFontSize.tiny.value,
+            maxLines: 1,
+          ),
+      ],
+    );
+  }
 
   Future<void> load() async {
     final generation = ++_generation;
