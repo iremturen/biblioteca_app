@@ -14,9 +14,12 @@ class ProfilePage extends StatelessWidget {
         constrainBody: true,
         appBar: CustomAppBar(
           model: CustomAppBarModel(
-            title: AppStrings.profileTitle,
+            title: const CustomAppBarTitle(text: AppStrings.profileTitle),
+
             centerTitle: true,
-            showDivider: true,
+
+            bottom: const CustomAppBarDivider(),
+
             actions: [
               CustomIcon(
                 model: CustomIconModel(

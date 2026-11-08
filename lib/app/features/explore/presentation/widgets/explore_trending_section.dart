@@ -15,8 +15,7 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/widgets/horizontal_filter_chips.dart';
-import '../../../../common/widgets/status_message.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../domain/models/trending_period.dart';
 import '../cubit/explore_cubit.dart';
 import 'explore_trending_books.dart';
@@ -34,21 +33,23 @@ class ExploreTrendingSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HorizontalFilterChips<TrendingPeriod>(
-            options: TrendingPeriod.values,
-            selectedOption: state.trendingPeriod,
-            labelBuilder: cubit.trendingFilterLabel,
-            onSelected: cubit.selectTrendingPeriod,
-            selectedBackgroundColor: AppColors.primary,
-            unselectedBackgroundColor: AppColors.softSage,
-            selectedTextColor: AppColors.white,
-            unselectedTextColor: AppColors.primary,
-            fontSize: AppFontSize.medium,
-            chipPadding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.medium.value,
-              vertical: AppSpacing.small.value,
-            ),
-            scrollPadding: EdgeInsets.symmetric(
-              horizontal: AppSpacing.large.value,
+            model: HorizontalFilterChipsModel<TrendingPeriod>(
+              options: TrendingPeriod.values,
+              selectedOption: state.trendingPeriod,
+              labelBuilder: cubit.trendingFilterLabel,
+              onSelected: cubit.selectTrendingPeriod,
+              selectedBackgroundColor: AppColors.primary,
+              unselectedBackgroundColor: AppColors.softSage,
+              selectedTextColor: AppColors.white,
+              unselectedTextColor: AppColors.primary,
+              fontSize: AppFontSize.medium,
+              chipPadding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.medium.value,
+                vertical: AppSpacing.small.value,
+              ),
+              scrollPadding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.large.value,
+              ),
             ),
           ),
           Padding(

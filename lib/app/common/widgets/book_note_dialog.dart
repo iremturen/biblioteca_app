@@ -1,19 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_border_width.dart';
-import '../../../core/constants/app_font_weight.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_text_field_model.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../../../core/widgets/custom_text_field.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
-import '../constants/app_strings.dart';
-import 'app_dialog_actions.dart';
-import 'app_dialog_shell.dart';
-import 'custom_header.dart';
+part of 'common_widgets_imports.dart';
 
 class BookNoteDialog extends StatelessWidget {
   const BookNoteDialog({
@@ -45,17 +30,19 @@ class BookNoteDialog extends StatelessWidget {
       builder: (context, setState) => AppDialogShell(
         children: [
           CustomHeader(
-            title: AppStrings.libraryNoteTitle,
-            subtitle: bookTitle,
-            alignment: TextAlign.center,
-            titleFontSize: Theme.of(context).textTheme.bodyMedium?.fontSize,
-            titleFontWeight: AppFontWeight.medium.value,
-            titleColor: AppColors.warmGray,
-            subtitleFontSize: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.fontSize,
-            subtitleFontWeight: AppFontWeight.bold.value,
-            subtitleColor: AppColors.charcoal,
+            model: CustomHeaderModel(
+              title: AppStrings.libraryNoteTitle,
+              subtitle: bookTitle,
+              alignment: TextAlign.center,
+              titleFontSize: Theme.of(context).textTheme.bodyMedium?.fontSize,
+              titleFontWeight: AppFontWeight.medium.value,
+              titleColor: AppColors.warmGray,
+              subtitleFontSize: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.fontSize,
+              subtitleFontWeight: AppFontWeight.bold.value,
+              subtitleColor: AppColors.charcoal,
+            ),
           ),
           SizedBox(height: AppSpacing.large.value),
           CustomTextField(

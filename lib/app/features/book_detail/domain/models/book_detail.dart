@@ -1,5 +1,5 @@
 import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/domain/value_equality.dart';
+import '../../../../common/utils/value_equality.dart';
 
 /// Kitap detayı alanında kullanılan temel iş modelidir.
 class BookDetail {

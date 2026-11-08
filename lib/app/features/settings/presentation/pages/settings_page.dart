@@ -12,19 +12,18 @@ class SettingsPage extends StatelessWidget {
         listener: (_, _) => onSignedOut(),
         child: BlocListener<SettingsCubit, SettingsState>(
           listenWhen: (_, state) => state.isFailure,
-          listener: (context, state) => AppSnackBar.show(
-            context,
-            host: context.read<SettingsCubit>(),
-            message: state.errorMessage ?? '',
-            type: AppSnackBarType.error,
-          ),
+          listener: (context, state) =>
+              AppSnackBar.show(context, message: state.errorMessage ?? ''),
           child: CustomScaffold(
             appBar: const CustomAppBar(
               model: CustomAppBarModel(
-                title: AppStrings.settingsTitle,
+                title: CustomAppBarTitle(text: AppStrings.settingsTitle),
+
                 centerTitle: true,
-                showBackButton: true,
-                showDivider: true,
+
+                leading: CustomAppBarBackButton(),
+
+                bottom: CustomAppBarDivider(),
               ),
             ),
             body: BlocBuilder<ProfileCubit, ProfileState>(

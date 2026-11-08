@@ -56,12 +56,14 @@ class LibraryBookCardHeader extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: CustomChip(
-                  label: shelfLabel,
-                  backgroundColor: shelfColor.withValues(
-                    alpha: AppOpacity.subtle.value,
+                  model: CustomChipModel(
+                    label: shelfLabel,
+                    backgroundColor: shelfColor.withValues(
+                      alpha: AppOpacity.subtle.value,
+                    ),
+                    textColor: shelfColor,
+                    fontSize: AppFontSize.tiny,
                   ),
-                  textColor: shelfColor,
-                  fontSize: AppFontSize.tiny,
                 ),
               ),
               ...<LibraryFinishedDetailsView, List<Widget>>{

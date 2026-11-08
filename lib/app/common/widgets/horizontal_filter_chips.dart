@@ -1,63 +1,34 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_spacing.dart';
-import 'custom_chip.dart';
+part of 'common_widgets_imports.dart';
 
 class HorizontalFilterChips<T> extends StatelessWidget {
-  const HorizontalFilterChips({
-    super.key,
-    required this.options,
-    required this.selectedOption,
-    required this.labelBuilder,
-    required this.onSelected,
-    required this.selectedBackgroundColor,
-    required this.unselectedBackgroundColor,
-    required this.selectedTextColor,
-    required this.unselectedTextColor,
-    required this.fontSize,
-    required this.chipPadding,
-    this.selectedBorderColor,
-    this.unselectedBorderColor,
-    this.scrollPadding = EdgeInsets.zero,
-  });
+  const HorizontalFilterChips({super.key, required this.model});
 
-  final List<T> options;
-  final T selectedOption;
-  final String Function(T option) labelBuilder;
-  final ValueChanged<T> onSelected;
-  final Color selectedBackgroundColor;
-  final Color unselectedBackgroundColor;
-  final Color selectedTextColor;
-  final Color unselectedTextColor;
-  final Color? selectedBorderColor;
-  final Color? unselectedBorderColor;
-  final AppFontSize fontSize;
-  final EdgeInsetsGeometry chipPadding;
-  final EdgeInsetsGeometry scrollPadding;
+  final HorizontalFilterChipsModel<T> model;
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: scrollPadding,
+    padding: model.scrollPadding,
     child: Row(
       spacing: AppSpacing.small.value,
       children: [
-        for (final option in options)
+        for (final option in model.options)
           CustomChip(
-            label: labelBuilder(option),
-            fontSize: fontSize,
-            padding: chipPadding,
-            backgroundColor: option == selectedOption
-                ? selectedBackgroundColor
-                : unselectedBackgroundColor,
-            textColor: option == selectedOption
-                ? selectedTextColor
-                : unselectedTextColor,
-            borderColor: option == selectedOption
-                ? selectedBorderColor
-                : unselectedBorderColor,
-            onTap: () => onSelected(option),
+            model: CustomChipModel(
+              label: model.labelBuilder(option),
+              fontSize: model.fontSize,
+              padding: model.chipPadding,
+              backgroundColor: option == model.selectedOption
+                  ? model.selectedBackgroundColor
+                  : model.unselectedBackgroundColor,
+              textColor: option == model.selectedOption
+                  ? model.selectedTextColor
+                  : model.unselectedTextColor,
+              borderColor: option == model.selectedOption
+                  ? model.selectedBorderColor
+                  : model.unselectedBorderColor,
+              onTap: () => model.onSelected(option),
+            ),
           ),
       ],
     ),

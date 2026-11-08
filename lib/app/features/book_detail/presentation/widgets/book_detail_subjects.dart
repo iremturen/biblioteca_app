@@ -26,13 +26,15 @@ class BookDetailSubjects extends StatelessWidget {
           children: [
             ...cubit.visibleSubjects.map(
               (subject) => CustomChip(
-                label: subject,
-                backgroundColor: AppColors.terracotta.withValues(
-                  alpha: AppOpacity.subtle.value,
+                model: CustomChipModel(
+                  label: subject,
+                  backgroundColor: AppColors.terracotta.withValues(
+                    alpha: AppOpacity.subtle.value,
+                  ),
+                  textColor: AppColors.terracotta,
+                  borderColor: AppColors.terracotta,
+                  fontSize: AppFontSize.tiny,
                 ),
-                textColor: AppColors.terracotta,
-                borderColor: AppColors.terracotta,
-                fontSize: AppFontSize.tiny,
               ),
             ),
             ...<bool, List<Widget>>{

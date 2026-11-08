@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import '../../../../common/domain/value_equality.dart';
+import '../../../../common/utils/value_equality.dart';
 
 /// Profil alanında kullanılan temel iş modelidir.
 class UserProfile {

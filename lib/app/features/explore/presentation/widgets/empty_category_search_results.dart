@@ -5,7 +5,7 @@ import '../../../../../core/models/custom_loading_model.dart';
 import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/status_message.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../cubit/explore_cubit.dart';
 
 class EmptyCategorySearchResults extends StatelessWidget {

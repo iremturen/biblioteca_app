@@ -1,5 +1,4 @@
-import '../constants/terms_of_use_page_strings.dart';
-import 'legal_document_page.dart';
+part of '../auth_presentation_imports.dart';
 
 class TermsOfUsePage extends LegalDocumentPage {
   const TermsOfUsePage({super.key})

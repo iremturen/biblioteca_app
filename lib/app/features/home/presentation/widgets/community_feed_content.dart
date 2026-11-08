@@ -5,7 +5,7 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_search_bar.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../review/domain/models/reader_profile_preview.dart';
 import '../cubit/community_cubit.dart';
 import 'community_feed_slivers.dart';
@@ -79,13 +79,15 @@ class _CommunitySearchBar extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<CommunityCubit>();
         return CustomSearchBar(
-          controller: cubit.searchController,
-          focusNode: cubit.searchFocusNode,
-          hasFocus: state.searchHasFocus,
-          hasText: state.searchHasText,
-          hintText: AppStrings.communitySearchUsers,
-          onChanged: onChanged,
-          onClear: cubit.clearSearch,
+          model: CustomSearchBarModel(
+            controller: cubit.searchController,
+            focusNode: cubit.searchFocusNode,
+            hasFocus: state.searchHasFocus,
+            hasText: state.searchHasText,
+            hintText: AppStrings.communitySearchUsers,
+            onChanged: onChanged,
+            onClear: cubit.clearSearch,
+          ),
         );
       },
     ),

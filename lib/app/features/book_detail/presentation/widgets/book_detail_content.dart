@@ -66,6 +66,8 @@ class BookDetailContent extends StatelessWidget {
                       maxLines: AppSizes.expandableTextPreviewMaxLines,
                       expanded: state.isDescriptionExpanded,
                       onExpandedChanged: (_) => cubit.toggleDescription(),
+                      actionViewFor: (hasOverflow, _) =>
+                          cubit.descriptionActionView(hasOverflow),
                     ),
                   ),
                   const BookDetailSubjects(),

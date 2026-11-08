@@ -15,18 +15,13 @@ class ForgotPasswordPage extends StatelessWidget {
     return AuthStatusListener(
       onStatus: {
         AuthStatus.passwordResetSuccess: () {
-          AppSnackBar.show(
-            context,
-            host: context.read<AuthCubit>(),
-            message: AppStrings.resetLinkSent,
-            type: AppSnackBarType.success,
-          );
+          AppSnackBar.show(context, message: AppStrings.resetLinkSent);
           onResetLinkSent();
         },
       },
       child: CustomScaffold(
         appBar: const CustomAppBar(
-          model: CustomAppBarModel(showBackButton: true),
+          model: CustomAppBarModel(leading: CustomAppBarBackButton()),
         ),
         body: SafeArea(
           child: LayoutBuilder(
@@ -46,9 +41,11 @@ class ForgotPasswordPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const CustomHeader(
-                          title: AppStrings.forgotPasswordTitle,
-                          subtitle: AppStrings.forgotPasswordSubtitle,
-                          alignment: TextAlign.center,
+                          model: CustomHeaderModel(
+                            title: AppStrings.forgotPasswordTitle,
+                            subtitle: AppStrings.forgotPasswordSubtitle,
+                            alignment: TextAlign.center,
+                          ),
                         ),
                         const ForgotPasswordForm(),
                         AuthFooter(

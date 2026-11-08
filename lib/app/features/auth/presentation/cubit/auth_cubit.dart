@@ -1,11 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common/models/app_snack_bar_notice.dart';
-import '../../../../common/constants/app_colors.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
@@ -16,7 +11,7 @@ import 'auth_state.dart';
 export 'auth_state.dart';
 
 /// Giriş, kayıt, parola sıfırlama ve e-posta doğrulama işlemlerini yönetir.
-class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
+class AuthCubit extends Cubit<AuthState> {
   AuthCubit(this._authRepository, this._profileRepository)
     : super(const AuthState());
 
@@ -44,49 +39,6 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
       TextEditingController();
   final TextEditingController signUpConfirmPasswordController =
       TextEditingController();
-
-  final StreamController<AppSnackBarNotice?> _snackBarController =
-      StreamController<AppSnackBarNotice?>.broadcast();
-  Timer? _snackBarTimer;
-  AppSnackBarNotice? _currentSnackBar;
-
-  @override
-  Stream<AppSnackBarNotice?> get snackBarStream => _snackBarController.stream;
-
-  @override
-  AppSnackBarNotice? get currentSnackBar => _currentSnackBar;
-
-  @override
-  void showSnackBar(
-    String message, {
-    AppSnackBarType type = AppSnackBarType.info,
-  }) {
-    _snackBarTimer?.cancel();
-    final (color, icon) = _snackBarAppearance(type);
-    final notice = AppSnackBarNotice(
-      message: message,
-      type: type,
-      color: color,
-      icon: icon,
-    );
-    _currentSnackBar = notice;
-    _snackBarController.add(notice);
-    _snackBarTimer = Timer(const Duration(seconds: 2), dismissSnackBar);
-  }
-
-  (Color, IconData) _snackBarAppearance(AppSnackBarType type) => switch (type) {
-    AppSnackBarType.info => (AppColors.charcoal, Icons.info_outline),
-    AppSnackBarType.success => (AppColors.primary, Icons.check_circle_outline),
-    AppSnackBarType.error => (AppColors.terracotta, Icons.error_outline),
-  };
-
-  @override
-  void dismissSnackBar() {
-    _snackBarTimer?.cancel();
-    _snackBarTimer = null;
-    _currentSnackBar = null;
-    if (!_snackBarController.isClosed) _snackBarController.add(null);
-  }
 
   void togglePasswordVisibility() {
     emit(state.copyWith(passwordVisible: !state.passwordVisible));
@@ -286,7 +238,6 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
 
   @override
   Future<void> close() async {
-    dismissSnackBar();
     signInEmailController.dispose();
     signInPasswordController.dispose();
     forgotPasswordEmailController.dispose();
@@ -296,7 +247,6 @@ class AuthCubit extends Cubit<AuthState> implements AppSnackBarHost {
     signUpEmailController.dispose();
     signUpPasswordController.dispose();
     signUpConfirmPasswordController.dispose();
-    await _snackBarController.close();
     await super.close();
   }
 }

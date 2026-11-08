@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_font_weight.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_app_bar_model.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../constants/app_colors.dart';
-import '../widgets/custom_app_bar.dart';
-import '../widgets/custom_scaffold.dart';
+part of 'common_widgets_imports.dart';
 
 class InformationSection {
   const InformationSection({required this.heading, required this.body});
@@ -36,10 +26,13 @@ class InformationPage extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: CustomAppBar(
         model: CustomAppBarModel(
-          title: title,
+          title: CustomAppBarTitle(text: title),
+
           centerTitle: true,
-          showBackButton: true,
-          showDivider: true,
+
+          leading: const CustomAppBarBackButton(),
+
+          bottom: const CustomAppBarDivider(),
         ),
       ),
       body: SafeArea(

@@ -1,6 +1,4 @@
-import '../constants/contact_page_strings.dart';
-import '../constants/information_page_strings.dart';
-import 'information_page.dart';
+part of '../settings_presentation_imports.dart';
 
 class ContactPage extends InformationPage {
   const ContactPage({super.key})

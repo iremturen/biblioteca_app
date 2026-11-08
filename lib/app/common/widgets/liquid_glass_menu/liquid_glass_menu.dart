@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:liquid_glass_easy/liquid_glass_easy.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_font_weight.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
-import 'package:biblioteca/core/constants/app_border_width.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../common_widgets_imports.dart';
 
 typedef LiquidGlassMenuTriggerBuilder =
     Widget Function(BuildContext context, MenuController controller);
@@ -88,64 +76,5 @@ class LiquidGlassMenu extends StatelessWidget {
     ],
     builder: (context, controller, child) =>
         triggerBuilder(context, controller),
-  );
-}
-
-/// Cam menü içinde ikonlu veya metinli bir eylem satırı sunar.
-class LiquidGlassMenuItem extends StatelessWidget {
-  final String label;
-  final VoidCallback? onPressed;
-  final IconData? icon;
-  final Color color;
-
-  const LiquidGlassMenuItem({
-    super.key,
-    required this.label,
-    required this.onPressed,
-    this.icon,
-    this.color = AppColors.charcoal,
-  });
-
-  @override
-  Widget build(BuildContext context) => MenuItemButton(
-    onPressed: onPressed,
-    style: ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(
-        Size.fromHeight(AppSizes.menuItemHeight),
-      ),
-      padding: WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: AppSpacing.small.value),
-      ),
-      foregroundColor: WidgetStatePropertyAll(color),
-      textStyle: WidgetStatePropertyAll(
-        Theme.of(context).textTheme.bodyMedium?.copyWith(
-          fontSize: AppFontSize.regular.value,
-          fontWeight: AppFontWeight.medium.value,
-        ),
-      ),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppBorderRadius.medium.value),
-        ),
-      ),
-    ),
-    child: Row(
-      spacing: AppSpacing.small.value,
-      children: [
-        if (icon != null) Icon(icon, size: AppFontSize.medium.value),
-        Expanded(
-          child: CustomText(
-            model: CustomTextModel(
-              text: label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              color: color,
-              fontSize: AppFontSize.regular.value,
-              fontWeight: AppFontWeight.medium.value,
-            ),
-          ),
-        ),
-      ],
-    ),
   );
 }

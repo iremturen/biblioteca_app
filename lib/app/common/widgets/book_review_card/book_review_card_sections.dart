@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_font_weight.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../constants/app_colors.dart';
-import '../models/book_review_card_data.dart';
+part of '../common_widgets_imports.dart';
 
 class BookReviewCardHeader extends StatelessWidget {
   const BookReviewCardHeader({super.key, required this.data, this.onTap});

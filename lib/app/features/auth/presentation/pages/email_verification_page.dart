@@ -52,10 +52,12 @@ class EmailVerificationPage extends StatelessWidget {
                       ),
                     ),
                     CustomHeader(
-                      title: AppStrings.verifyEmailTitle,
-                      subtitle:
-                          '${AppStrings.verifyEmailInstructions}\n\n$email',
-                      alignment: TextAlign.center,
+                      model: CustomHeaderModel(
+                        title: AppStrings.verifyEmailTitle,
+                        subtitle:
+                            '${AppStrings.verifyEmailInstructions}\n\n$email',
+                        alignment: TextAlign.center,
+                      ),
                     ),
                     const EmailVerificationActions(),
                   ],

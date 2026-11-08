@@ -1,20 +1,4 @@
-import 'dart:typed_data';
-
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_opacity.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../features/library/domain/models/library_book.dart';
-import '../../features/review/domain/models/book_review_post.dart';
-import '../../features/review/domain/models/reader_profile_preview.dart';
-import '../constants/app_routes.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
-import '../models/book_review_card_data.dart';
-import 'book_review_card_book_info.dart';
-import 'book_review_card_sections.dart';
+part of '../common_widgets_imports.dart';
 
 class BookReviewCard extends StatelessWidget {
   const BookReviewCard({

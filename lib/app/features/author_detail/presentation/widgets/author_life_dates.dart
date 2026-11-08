@@ -13,11 +13,13 @@ class AuthorLifeDates extends StatelessWidget {
       children: labels
           .map(
             (label) => CustomChip(
-              label: label,
-              backgroundColor: AppColors.background,
-              textColor: AppColors.warmGray,
-              borderColor: AppColors.borderGray,
-              fontSize: AppFontSize.tiny,
+              model: CustomChipModel(
+                label: label,
+                backgroundColor: AppColors.background,
+                textColor: AppColors.warmGray,
+                borderColor: AppColors.borderGray,
+                fontSize: AppFontSize.tiny,
+              ),
             ),
           )
           .toList(),

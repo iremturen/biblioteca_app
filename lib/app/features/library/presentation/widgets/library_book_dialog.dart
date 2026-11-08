@@ -26,20 +26,22 @@ class LibraryBookDialog extends StatelessWidget {
       return AppDialogShell(
         children: [
           CustomHeader(
-            title: AppStrings.libraryProgressTitle,
-            subtitle: bookTitle,
-            alignment: TextAlign.center,
-            titleFontSize:
-                Theme.of(context).textTheme.bodyMedium?.fontSize ??
-                AppFontSize.medium.value,
-            titleFontWeight: AppFontWeight.medium.value,
-            titleColor: AppColors.warmGray,
-            subtitleFontSize:
-                Theme.of(context).textTheme.headlineSmall?.fontSize ??
-                AppFontSize.extraLarge.value,
-            subtitleFontWeight: AppFontWeight.bold.value,
-            subtitleColor: AppColors.charcoal,
-            spacing: AppSpacing.small.value,
+            model: CustomHeaderModel(
+              title: AppStrings.libraryProgressTitle,
+              subtitle: bookTitle,
+              alignment: TextAlign.center,
+              titleFontSize:
+                  Theme.of(context).textTheme.bodyMedium?.fontSize ??
+                  AppFontSize.medium.value,
+              titleFontWeight: AppFontWeight.medium.value,
+              titleColor: AppColors.warmGray,
+              subtitleFontSize:
+                  Theme.of(context).textTheme.headlineSmall?.fontSize ??
+                  AppFontSize.extraLarge.value,
+              subtitleFontWeight: AppFontWeight.bold.value,
+              subtitleColor: AppColors.charcoal,
+              spacing: AppSpacing.small.value,
+            ),
           ),
           SizedBox(height: AppSpacing.large.value),
           LibraryBookProgressDialogFields(state: state, cubit: cubit),

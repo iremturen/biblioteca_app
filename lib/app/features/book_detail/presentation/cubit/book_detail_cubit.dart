@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:biblioteca/app/common/models/expandable_text_action_view.dart';
 
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
@@ -26,6 +27,13 @@ class BookDetailCubit extends Cubit<BookDetailState> {
   final BookDetailReviewsMapper _reviewsMapper =
       const BookDetailReviewsMapper();
   _BookDetailReviewsRequest? _reviewsRequest;
+
+  ExpandableTextActionView descriptionActionView(bool hasOverflow) =>
+      switch ((hasOverflow, state.isDescriptionExpanded)) {
+        (false, _) => ExpandableTextActionView.hidden,
+        (true, false) => ExpandableTextActionView.expand,
+        (true, true) => ExpandableTextActionView.collapse,
+      };
 
   BookDetailCubit(this._repository, [this._reviewRepository])
     : super(const BookDetailState());

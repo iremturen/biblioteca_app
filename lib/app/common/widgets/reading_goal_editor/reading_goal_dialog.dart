@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../../features/profile/presentation/cubit/profile_cubit.dart';
-import '../constants/app_strings.dart';
-import 'app_dialog_actions.dart';
-import 'app_dialog_shell.dart';
-import 'custom_header.dart';
-import 'reading_goal_editor.dart';
+part of '../common_widgets_imports.dart';
 
 /// Okuma hedefi düzenleme akışını diyalog içinde gösterir.
 class ReadingGoalDialog extends StatelessWidget {
@@ -34,19 +23,21 @@ class ReadingGoalDialog extends StatelessWidget {
         return AppDialogShell(
           children: [
             const CustomHeader(
-              title: AppStrings.profileReadingGoalDialogTitle,
-              subtitle: AppStrings.onboardingReadingGoalDescription,
+              model: CustomHeaderModel(
+                title: AppStrings.profileReadingGoalDialogTitle,
+                subtitle: AppStrings.onboardingReadingGoalDescription,
+              ),
             ),
             SizedBox(height: AppSpacing.medium.value),
             ReadingGoalEditor(
               input: state.goalInput,
               inputRevision: state.goalInputRevision,
-              goal: state.annualGoalDraft,
               isValid: cubit.isGoalInputValid,
               canDecrease: cubit.canDecreaseAnnualGoalDraft,
               canIncrease: cubit.canIncreaseAnnualGoalDraft,
               onInputChanged: cubit.updateAnnualGoalInput,
-              onGoalSelected: cubit.selectAnnualGoalDraft,
+              onDecrease: cubit.decreaseAnnualGoalDraft,
+              onIncrease: cubit.increaseAnnualGoalDraft,
             ),
             SizedBox(height: AppSpacing.medium.value),
             AppDialogActions(

@@ -50,34 +50,37 @@ class OnboardingPage extends StatelessWidget {
                           ),
                         ),
                         CustomHeader(
-                          title:
-                              '${AppStrings.onboardingTitleBrand}${AppStrings.onboardingTitleSuffix}',
-                          titleSpans: [
-                            TextSpan(
-                              text: AppStrings.onboardingTitleBrand,
-                              style: TextStyle(
-                                fontStyle: FontStyle.italic,
-                                color: colorScheme.primary,
+                          model: CustomHeaderModel(
+                            title:
+                                '${AppStrings.onboardingTitleBrand}${AppStrings.onboardingTitleSuffix}',
+                            titleSpans: [
+                              TextSpan(
+                                text: AppStrings.onboardingTitleBrand,
+                                style: TextStyle(
+                                  fontStyle: FontStyle.italic,
+                                  color: colorScheme.primary,
+                                ),
                               ),
+                              const TextSpan(
+                                text: AppStrings.onboardingTitleSuffix,
+                              ),
+                            ],
+                            subtitle: AppStrings.onboardingSubtitle,
+                            alignment: TextAlign.center,
+                            titleFontSize: AppFontSize.extraLarge.value,
+                            titleFontWeight: AppFontWeight.bold.value,
+                            titleColor: colorScheme.onSurface,
+                            titleStyle: Theme.of(
+                              context,
+                            ).textTheme.headlineMedium,
+                            subtitleFontSize: AppFontSize.medium.value,
+                            subtitleHeight:
+                                AppSizes.onboardingSubtitleLineHeight,
+                            subtitleColor: colorScheme.onSurface.withValues(
+                              alpha: AppOpacity.muted.value,
                             ),
-                            const TextSpan(
-                              text: AppStrings.onboardingTitleSuffix,
-                            ),
-                          ],
-                          subtitle: AppStrings.onboardingSubtitle,
-                          alignment: TextAlign.center,
-                          titleFontSize: AppFontSize.extraLarge.value,
-                          titleFontWeight: AppFontWeight.bold.value,
-                          titleColor: colorScheme.onSurface,
-                          titleStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineMedium,
-                          subtitleFontSize: AppFontSize.medium.value,
-                          subtitleHeight: AppSizes.onboardingSubtitleLineHeight,
-                          subtitleColor: colorScheme.onSurface.withValues(
-                            alpha: AppOpacity.muted.value,
+                            spacing: AppSpacing.small.value,
                           ),
-                          spacing: AppSpacing.small.value,
                         ),
                         CustomButton(
                           model: CustomButtonModel(

@@ -32,24 +32,26 @@ class AnnualReadingGoalCard extends StatelessWidget {
           spacing: AppSpacing.medium.value,
           children: [
             CustomHeader(
-              title: AppStrings.homeReadingGoalLabel.replaceAll(
-                '{year}',
-                '$year',
+              model: CustomHeaderModel(
+                title: AppStrings.homeReadingGoalLabel.replaceAll(
+                  '{year}',
+                  '$year',
+                ),
+                subtitle: <AnnualReadingGoalHeadlineView, String>{
+                  AnnualReadingGoalHeadlineView.reached:
+                      AppStrings.homeReadingGoalReached,
+                  AnnualReadingGoalHeadlineView.inProgress:
+                      AppStrings.homeReadingGoalHeadline,
+                }[progressData.headlineView]!,
+                alignment: TextAlign.start,
+                titleFontSize: AppFontSize.medium.value,
+                subtitleFontSize: AppFontSize.large.value,
+                titleFontWeight: AppFontWeight.medium.value,
+                titleColor: AppColors.white.withValues(
+                  alpha: AppOpacity.strong.value,
+                ),
+                subtitleColor: AppColors.white,
               ),
-              subtitle: <AnnualReadingGoalHeadlineView, String>{
-                AnnualReadingGoalHeadlineView.reached:
-                    AppStrings.homeReadingGoalReached,
-                AnnualReadingGoalHeadlineView.inProgress:
-                    AppStrings.homeReadingGoalHeadline,
-              }[progressData.headlineView]!,
-              alignment: TextAlign.start,
-              titleFontSize: AppFontSize.medium.value,
-              subtitleFontSize: AppFontSize.large.value,
-              titleFontWeight: AppFontWeight.medium.value,
-              titleColor: AppColors.white.withValues(
-                alpha: AppOpacity.strong.value,
-              ),
-              subtitleColor: AppColors.white,
             ),
             AnnualReadingGoalProgress(progressData: progressData),
           ],

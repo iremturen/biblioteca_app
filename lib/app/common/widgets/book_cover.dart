@@ -1,14 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_loading_size.dart';
-import '../../../core/models/custom_container_model.dart';
-import '../../../core/models/custom_icon_model.dart';
-import '../../../core/models/custom_loading_model.dart';
-import '../../../core/widgets/custom_container.dart';
-import '../../../core/widgets/custom_icon.dart';
-import '../../../core/widgets/custom_loading.dart';
-import '../constants/app_colors.dart';
+part of 'common_widgets_imports.dart';
 
 /// Kitap kapağını placeholder ve dokunma desteğiyle gösterir.
 class BookCover extends StatelessWidget {
@@ -51,8 +41,16 @@ class BookCover extends StatelessWidget {
         : CachedNetworkImage(
             imageUrl: imageUrl!,
             fit: BoxFit.cover,
-            placeholder: (_, _) =>
-                showLoadingIndicator ? _loading() : _placeholder(theme),
+            placeholder: (_, _) => showLoadingIndicator
+                ? Center(
+                    child: CustomLoading(
+                      model: CustomLoadingModel(
+                        size: loadingSize ?? AppLoadingSize.small.value,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  )
+                : _placeholder(theme),
             errorWidget: (_, _, _) => _placeholder(theme),
           );
 
@@ -87,17 +85,6 @@ class BookCover extends StatelessWidget {
               color: iconColor ?? theme.colorScheme.onSurfaceVariant,
             ),
           ),
-        ),
-      ),
-    );
-  }
-//notum: bunun csutomı olması gerkti onu kullan
-  Widget _loading() {
-    return Center(
-      child: CustomLoading(
-        model: CustomLoadingModel(
-          size: loadingSize ?? AppLoadingSize.small.value,
-          color: AppColors.primary,
         ),
       ),
     );

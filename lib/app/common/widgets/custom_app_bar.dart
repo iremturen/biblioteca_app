@@ -1,72 +1,69 @@
-import 'package:biblioteca/app/common/constants/app_colors.dart';
-import 'package:biblioteca/core/constants/app_font_size.dart';
-import 'package:biblioteca/core/constants/app_font_weight.dart';
-import 'package:biblioteca/core/models/custom_app_bar_model.dart';
-import 'package:biblioteca/core/models/custom_icon_model.dart';
-import 'package:biblioteca/core/models/custom_text_model.dart';
-import 'package:biblioteca/core/widgets/custom_icon.dart';
-import 'package:biblioteca/core/widgets/custom_text.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:biblioteca/core/constants/app_border_width.dart';
+part of 'common_widgets_imports.dart';
 
-/// Uygulamada ortak başlık çubuğu görünümünü oluşturur.
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final CustomAppBarModel model;
+  const CustomAppBar({super.key, required this.model});
 
-  const CustomAppBar({super.key, this.model = const CustomAppBarModel()});
+  final CustomAppBarModel model;
 
   @override
   Size get preferredSize => Size.fromHeight(
-    kToolbarHeight + (model.showDivider ? AppBorderWidth.thin.value : 0),
+    kToolbarHeight + (model.bottom?.preferredSize.height ?? 0),
   );
 
   @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+  Widget build(BuildContext context) => AppBar(
+    backgroundColor: model.backgroundColor,
+    centerTitle: model.centerTitle,
+    automaticallyImplyLeading: false,
+    leading: model.leading,
+    title: model.title,
+    actions: model.actions,
+    bottom: model.bottom,
+  );
+}
 
-    Widget? leading = model.leading;
-    if (leading == null && model.showBackButton) {
-      leading = CustomIcon(
-        model: CustomIconModel(
-          icon: CupertinoIcons.chevron_back,
-          color: colorScheme.onSurface,
-          onPressed: model.onBack ?? () => Navigator.of(context).maybePop(),
-        ),
-      );
-    }
+class CustomAppBarTitle extends StatelessWidget {
+  const CustomAppBarTitle({super.key, required this.text});
 
-    final title =
-        model.titleWidget ??
-        (model.title == null
-            ? null
-            : CustomText(
-                model: CustomTextModel(
-                  text: model.title!,
-                  style: model.titleStyle,
-                  fontSize: model.titleFontSize ?? AppFontSize.large.value,
-                  fontWeight: AppFontWeight.bold.value,
-                  color: model.titleColor ?? colorScheme.onSurface,
-                ),
-              ));
+  final String text;
 
-    return AppBar(
-      backgroundColor: model.backgroundColor,
-      centerTitle: model.centerTitle,
-      automaticallyImplyLeading: false,
-      leading: leading,
-      title: title,
-      actions: model.actions,
-      bottom: model.showDivider
-          ? PreferredSize(
-              preferredSize: Size.fromHeight(AppBorderWidth.thin.value),
-              child: Divider(
-                height: AppBorderWidth.thin.value,
-                thickness: AppBorderWidth.thin.value,
-                color: AppColors.borderGray,
-              ),
-            )
-          : null,
-    );
-  }
+  @override
+  Widget build(BuildContext context) => CustomText(
+    model: CustomTextModel(
+      text: text,
+      fontSize: AppFontSize.large.value,
+      fontWeight: AppFontWeight.bold.value,
+      color: Theme.of(context).colorScheme.onSurface,
+    ),
+  );
+}
+
+class CustomAppBarBackButton extends StatelessWidget {
+  const CustomAppBarBackButton({super.key, this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => CustomIcon(
+    model: CustomIconModel(
+      icon: CupertinoIcons.chevron_back,
+      color: Theme.of(context).colorScheme.onSurface,
+      onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
+    ),
+  );
+}
+
+class CustomAppBarDivider extends StatelessWidget
+    implements PreferredSizeWidget {
+  const CustomAppBarDivider({super.key});
+
+  @override
+  Size get preferredSize => Size.fromHeight(AppBorderWidth.thin.value);
+
+  @override
+  Widget build(BuildContext context) => Divider(
+    height: AppBorderWidth.thin.value,
+    thickness: AppBorderWidth.thin.value,
+    color: AppColors.borderGray,
+  );
 }

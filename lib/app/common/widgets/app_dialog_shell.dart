@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_opacity.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_container_model.dart';
-import '../../../core/models/custom_icon_model.dart';
-import '../../../core/widgets/custom_container.dart';
-import '../../../core/widgets/custom_icon.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
-import '../constants/app_strings.dart';
+part of 'common_widgets_imports.dart';
 
 class AppDialogShell extends StatelessWidget {
   const AppDialogShell({

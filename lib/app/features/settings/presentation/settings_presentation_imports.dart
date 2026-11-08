@@ -1,10 +1,9 @@
 import 'package:biblioteca/app/common/constants/app_colors.dart';
+import 'package:biblioteca/app/features/settings/presentation/constants/contact_page_strings.dart';
+import 'package:biblioteca/app/features/settings/presentation/constants/help_center_page_strings.dart';
+import 'package:biblioteca/app/features/settings/presentation/constants/information_page_strings.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
-import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
-import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-import 'package:biblioteca/app/common/widgets/reading_goal_dialog.dart';
 import 'package:biblioteca/app/features/profile/presentation/profile_presentation_imports.dart';
 import 'package:biblioteca/app/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:biblioteca/core/constants/app_spacing.dart';
@@ -33,7 +32,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../common/constants/app_routes.dart';
 
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 part 'pages/settings_page.dart';
+part 'pages/help_center_page.dart';
+part 'pages/contact_page.dart';
 part 'widgets/settings_account_actions_section.dart';
 part 'widgets/settings_account_info_section.dart';
 part 'widgets/settings_action_card.dart';

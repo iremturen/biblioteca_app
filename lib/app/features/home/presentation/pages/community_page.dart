@@ -9,9 +9,7 @@ import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_routes.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_scaffold.dart';
-import '../../../../common/widgets/status_message.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../review/domain/models/reader_profile_preview.dart';
 import '../cubit/community_cubit.dart';
 import '../widgets/community_feed_content.dart';
@@ -24,10 +22,13 @@ class CommunityPage extends StatelessWidget {
     constrainBody: true,
     appBar: const CustomAppBar(
       model: CustomAppBarModel(
-        title: AppStrings.communityTitle,
+        title: CustomAppBarTitle(text: AppStrings.communityTitle),
+
         centerTitle: true,
-        showBackButton: true,
-        showDivider: true,
+
+        leading: CustomAppBarBackButton(),
+
+        bottom: CustomAppBarDivider(),
       ),
     ),
     body: SafeArea(

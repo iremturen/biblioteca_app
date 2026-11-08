@@ -6,12 +6,14 @@ class AuthorBioSection extends StatelessWidget {
     required this.bio,
     required this.isExpanded,
     required this.onExpandedChanged,
+    required this.actionViewFor,
     required this.lifeDateLabels,
   });
 
   final String bio;
   final bool isExpanded;
   final ValueChanged<bool> onExpandedChanged;
+  final ExpandableTextActionView Function(bool, bool) actionViewFor;
   final List<String> lifeDateLabels;
 
   @override
@@ -32,6 +34,7 @@ class AuthorBioSection extends StatelessWidget {
         maxLines: AppSizes.expandableTextPreviewMaxLines,
         expanded: isExpanded,
         onExpandedChanged: onExpandedChanged,
+        actionViewFor: actionViewFor,
       ),
     ],
   );

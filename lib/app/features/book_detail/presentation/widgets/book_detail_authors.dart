@@ -83,13 +83,15 @@ class BookDetailAuthors extends StatelessWidget {
         ),
       ),
       BookDetailAuthorLabelView.linked: () => CustomChip(
-        label: author.name,
-        backgroundColor: AppColors.mustardGold.withValues(
-          alpha: AppOpacity.light.value,
+        model: CustomChipModel(
+          label: author.name,
+          backgroundColor: AppColors.mustardGold.withValues(
+            alpha: AppOpacity.light.value,
+          ),
+          textColor: AppColors.mustardGold,
+          borderColor: AppColors.mustardGold,
+          onTap: () => onSelected(author),
         ),
-        textColor: AppColors.mustardGold,
-        borderColor: AppColors.mustardGold,
-        onTap: () => onSelected(author),
       ),
     };
     return labels[cubit.authorLabelView(author)]!();

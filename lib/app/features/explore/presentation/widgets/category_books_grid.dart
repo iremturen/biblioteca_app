@@ -11,7 +11,7 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/constants/app_strings.dart';
 import '../../../../common/domain/models/book_summary.dart';
-import '../../../../common/widgets/book_grid_card.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../../../core/widgets/custom_text_button.dart';
 import '../cubit/explore_cubit.dart';
 

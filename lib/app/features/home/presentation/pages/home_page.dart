@@ -14,8 +14,10 @@ class HomePage extends StatelessWidget {
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           backgroundColor: theme.colorScheme.primary,
+
           centerTitle: true,
-          titleWidget: CustomText(
+
+          title: CustomText(
             model: CustomTextModel(
               text: AppStrings.appTitle,
               fontSize: AppFontSize.extraLarge.value,

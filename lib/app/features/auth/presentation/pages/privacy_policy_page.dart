@@ -1,5 +1,4 @@
-import '../constants/privacy_policy_page_strings.dart';
-import 'legal_document_page.dart';
+part of '../auth_presentation_imports.dart';
 
 class PrivacyPolicyPage extends LegalDocumentPage {
   const PrivacyPolicyPage({super.key})

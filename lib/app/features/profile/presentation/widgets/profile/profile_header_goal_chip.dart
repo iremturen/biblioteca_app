@@ -26,15 +26,17 @@ class ProfileHeaderGoalChip extends StatelessWidget {
     }[view]!;
 
     return CustomChip(
-      label: label
-          .replaceAll('{finished}', '$finished')
-          .replaceAll('{goal}', '$goal')
-          .replaceAll('{year}', '$year'),
-      leadingIcon: icon,
-      fontSize: AppFontSize.regular,
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.compact.value,
-        vertical: AppSpacing.small.value,
+      model: CustomChipModel(
+        label: label
+            .replaceAll('{finished}', '$finished')
+            .replaceAll('{goal}', '$goal')
+            .replaceAll('{year}', '$year'),
+        leadingIcon: icon,
+        fontSize: AppFontSize.regular,
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.compact.value,
+          vertical: AppSpacing.small.value,
+        ),
       ),
     );
   }

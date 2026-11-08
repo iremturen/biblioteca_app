@@ -23,7 +23,7 @@ class SignInPage extends StatelessWidget {
       },
       child: CustomScaffold(
         appBar: const CustomAppBar(
-          model: CustomAppBarModel(showBackButton: true),
+          model: CustomAppBarModel(leading: CustomAppBarBackButton()),
         ),
         body: SafeArea(
           child: SignInForm(

@@ -3,16 +3,22 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../../../../core/errors/failure.dart';
 import '../../../../../core/errors/result.dart';
 import '../../../profile/domain/repositories/profile_repository.dart';
+import '../../../library/domain/repositories/library_repository.dart';
 import '../../domain/models/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_data_source.dart';
 
 /// Kimlik doğrulama verilerini data source katmanından alıp domain sonucuna dönüştürür.
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._dataSource, this._profiles);
+  AuthRepositoryImpl(
+    this._dataSource,
+    this._profiles, {
+    this.libraryRepository,
+  });
 
   final FirebaseAuthDataSource _dataSource;
   final ProfileRepository _profiles;
+  final LibraryRepository? libraryRepository;
 
   @override
   Future<Result<AuthUser>> signIn({
@@ -68,7 +74,10 @@ class AuthRepositoryImpl implements AuthRepository {
     return _guard(() async {
       final userId = _dataSource.currentUser?.uid;
       await _dataSource.signOut();
-      if (userId != null) await _profiles.clearCachedProfile(userId);
+      if (userId != null) {
+        await _profiles.clearCachedProfile(userId);
+        await libraryRepository?.clearCachedBooks(userId);
+      }
       return const Unit();
     });
   }

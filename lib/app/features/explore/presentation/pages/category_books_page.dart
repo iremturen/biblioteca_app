@@ -5,9 +5,7 @@ import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../../core/utils/device_size.dart';
 import '../../../../common/navigation/book_navigation.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_scaffold.dart';
-import '../../../../common/widgets/custom_search_bar.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../domain/models/explore_category.dart';
 import '../constants/explore_categories.dart';
 import '../cubit/explore_cubit.dart';
@@ -23,10 +21,13 @@ class CategoryBooksPage extends StatelessWidget {
     return CustomScaffold(
       appBar: CustomAppBar(
         model: CustomAppBarModel(
-          title: exploreCategoryTitle(category.id),
+          title: CustomAppBarTitle(text: exploreCategoryTitle(category.id)),
+
           centerTitle: true,
-          showBackButton: true,
-          showDivider: true,
+
+          leading: const CustomAppBarBackButton(),
+
+          bottom: const CustomAppBarDivider(),
         ),
       ),
       body: Center(
@@ -45,13 +46,15 @@ class CategoryBooksPage extends StatelessWidget {
                   builder: (context, state) {
                     final cubit = context.read<ExploreCubit>();
                     return CustomSearchBar(
-                      controller: cubit.searchController,
-                      focusNode: cubit.searchFocusNode,
-                      hasFocus: state.searchHasFocus,
-                      hasText: state.searchHasText,
-                      verticalPadding: AppSpacing.small.value,
-                      onChanged: cubit.onCategorySearchChanged,
-                      onClear: cubit.clearCategorySearch,
+                      model: CustomSearchBarModel(
+                        controller: cubit.searchController,
+                        focusNode: cubit.searchFocusNode,
+                        hasFocus: state.searchHasFocus,
+                        hasText: state.searchHasText,
+                        verticalPadding: AppSpacing.small.value,
+                        onChanged: cubit.onCategorySearchChanged,
+                        onClear: cubit.clearCategorySearch,
+                      ),
                     );
                   },
                 ),

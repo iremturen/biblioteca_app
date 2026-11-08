@@ -26,13 +26,13 @@ import '../features/book_detail/data/repositories/book_detail_repository_impl.da
 import '../features/book_detail/domain/repositories/book_detail_repository.dart';
 import '../features/book_detail/presentation/cubit/book_detail_cubit.dart';
 import '../features/author_detail/data/datasources/author_detail_data_source.dart';
-import '../features/author_detail/data/datasources/local/author_detail_local_data_source.dart';
 import '../features/author_detail/data/datasources/remote/author_detail_remote_data_source.dart';
 import '../features/author_detail/data/repositories/author_detail_repository_impl.dart';
 import '../features/author_detail/domain/models/author_reference.dart';
 import '../features/author_detail/domain/repositories/author_detail_repository.dart';
 import '../features/author_detail/presentation/cubit/author_detail_cubit.dart';
 import '../features/library/data/datasources/library_remote_data_source.dart';
+import '../features/library/data/datasources/local/library_local_data_source.dart';
 import '../features/library/data/repositories/library_repository_impl.dart';
 import '../features/library/domain/repositories/library_repository.dart';
 import '../features/library/presentation/cubit/library_cubit.dart';
@@ -69,6 +69,14 @@ Future<void> setupDependencies() async {
 
   await Hive.initFlutter();
   final apiCacheBox = await Hive.openBox<String>('api_cache');
+  final retiredAuthorCacheKeys = apiCacheBox.keys
+      .whereType<String>()
+      .where(
+        (key) =>
+            key.startsWith('author_detail_') || key.startsWith('author_works_'),
+      )
+      .toList();
+  await apiCacheBox.deleteAll(retiredAuthorCacheKeys);
 
   getIt.registerLazySingleton<JsonCacheStore>(
     () => JsonCacheStore(apiCacheBox),
@@ -81,6 +89,23 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   getIt.registerLazySingleton<FirebaseFirestore>(
     () => FirebaseFirestore.instance,
+  );
+
+  // Kullanıcının kitaplığı veri katmanlarını kaydet.
+  getIt.registerLazySingleton<LibraryRemoteDataSource>(
+    () => LibraryRemoteDataSource(
+      getIt<FirebaseAuth>(),
+      getIt<FirebaseFirestore>(),
+    ),
+  );
+  getIt.registerLazySingleton<LibraryLocalDataSource>(
+    () => LibraryLocalDataSource(getIt<JsonCacheStore>()),
+  );
+  getIt.registerLazySingleton<LibraryRepository>(
+    () => LibraryRepositoryImpl(
+      getIt<LibraryRemoteDataSource>(),
+      getIt<LibraryLocalDataSource>(),
+    ),
   );
 
   // Profil ve kimlik doğrulama katmanlarını birbirine bağla.
@@ -104,6 +129,7 @@ Future<void> setupDependencies() async {
     () => AuthRepositoryImpl(
       getIt<FirebaseAuthDataSource>(),
       getIt<ProfileRepository>(),
+      libraryRepository: getIt<LibraryRepository>(),
     ),
   );
   // Ekranlarda kullanılacak Cubit'leri kaydet.
@@ -186,14 +212,8 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<AuthorDetailRemoteDataSource>(
     () => AuthorDetailRemoteDataSource(getIt<Dio>()),
   );
-  getIt.registerLazySingleton<AuthorDetailLocalDataSource>(
-    () => AuthorDetailLocalDataSource(getIt<JsonCacheStore>()),
-  );
   getIt.registerLazySingleton<AuthorDetailDataSource>(
-    () => AuthorDetailDataSource(
-      getIt<AuthorDetailRemoteDataSource>(),
-      getIt<AuthorDetailLocalDataSource>(),
-    ),
+    () => AuthorDetailDataSource(getIt<AuthorDetailRemoteDataSource>()),
   );
   getIt.registerLazySingleton<AuthorDetailRepository>(
     () => AuthorDetailRepositoryImpl(getIt<AuthorDetailDataSource>()),
@@ -203,16 +223,6 @@ Future<void> setupDependencies() async {
         AuthorDetailCubit(getIt<AuthorDetailRepository>(), reference),
   );
 
-  // Kullanıcının kitaplığı veri katmanlarını kaydet.
-  getIt.registerLazySingleton<LibraryRemoteDataSource>(
-    () => LibraryRemoteDataSource(
-      getIt<FirebaseAuth>(),
-      getIt<FirebaseFirestore>(),
-    ),
-  );
-  getIt.registerLazySingleton<LibraryRepository>(
-    () => LibraryRepositoryImpl(getIt<LibraryRemoteDataSource>()),
-  );
   getIt.registerFactory<LibraryCubit>(
     () => LibraryCubit(
       getIt<LibraryRepository>(),
@@ -250,6 +260,7 @@ Future<void> setupDependencies() async {
       getIt<SettingsDataSource>(),
       getIt<ProfileRepository>(),
       getIt<ReadingGoalPreferencesService>(),
+      libraryRepository: getIt<LibraryRepository>(),
     ),
   );
   getIt.registerFactory<SettingsCubit>(

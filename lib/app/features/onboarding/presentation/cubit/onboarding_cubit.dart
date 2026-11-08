@@ -125,6 +125,12 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     }
   }
 
+  Future<void> decreaseAnnualReadingGoal() =>
+      chooseAnnualReadingGoal(state.annualReadingGoal - 1);
+
+  Future<void> increaseAnnualReadingGoal() =>
+      chooseAnnualReadingGoal(state.annualReadingGoal + 1);
+
   Future<void> updateAnnualReadingGoalInput(String input) async {
     final value = int.tryParse(input);
     final isValid =

@@ -1,13 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
-import 'liquid_glass_menu_surface.dart';
+part of 'common_widgets_imports.dart';
 
 class ScrollToTopButton extends StatelessWidget {
-  const ScrollToTopButton({
-    super.key,
-    required this.onPressed,
-  });
+  const ScrollToTopButton({super.key, required this.onPressed});
 
   final VoidCallback onPressed;
 

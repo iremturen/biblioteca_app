@@ -1,43 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:liquid_glass_easy/liquid_glass_easy.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_border_width.dart';
-import '../../../core/constants/app_font_family.dart';
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_icon_model.dart';
-import '../../../core/models/custom_text_field_model.dart';
-import '../../../core/widgets/custom_icon.dart';
-import '../../../core/widgets/custom_text_field.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
-import '../constants/app_strings.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of 'common_widgets_imports.dart';
 
 /// Arama alanının görünümünü oluşturur; sorgu ve controller feature Cubit'ine aittir.
 class CustomSearchBar extends StatelessWidget {
-  const CustomSearchBar({
-    super.key,
-    required this.controller,
-    required this.focusNode,
-    required this.hasFocus,
-    required this.hasText,
-    required this.onChanged,
-    required this.onClear,
-    this.hintText = AppStrings.exploreSearchHint,
-    this.verticalPadding,
-  });
+  const CustomSearchBar({super.key, required this.model});
 
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final bool hasFocus;
-  final bool hasText;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
-  final String hintText;
-  final double? verticalPadding;
+  final CustomSearchBarModel model;
 
   TextStyle _inputStyle(BuildContext context) => TextStyle(
     fontFamily: AppFontFamily.body,
@@ -60,12 +27,12 @@ class CustomSearchBar extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(
-          color: hasFocus ? AppColors.primary : AppColors.borderGray,
-          width: hasFocus
+          color: model.hasFocus ? AppColors.primary : AppColors.borderGray,
+          width: model.hasFocus
               ? AppBorderWidth.thick.value
               : AppBorderWidth.normal.value,
         ),
-        boxShadow: hasFocus
+        boxShadow: model.hasFocus
             ? [
                 BoxShadow(
                   color: AppColors.primary.withValues(
@@ -95,7 +62,7 @@ class CustomSearchBar extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.compact.value,
-              vertical: verticalPadding ?? AppSpacing.compact.value,
+              vertical: model.verticalPadding ?? AppSpacing.compact.value,
             ),
             child: Row(
               children: [
@@ -118,19 +85,20 @@ class CustomSearchBar extends StatelessWidget {
                       ),
                       child: CustomTextField(
                         model: CustomTextFieldModel(
-                          controller: controller,
-                          focusNode: focusNode,
+                          controller: model.controller,
+                          focusNode: model.focusNode,
                           keyboardType: TextInputType.text,
                           textInputAction: TextInputAction.search,
                           textAlignVertical: TextAlignVertical.center,
                           textStyle: inputStyle,
-                          onChanged: onChanged,
+                          onChanged: model.onChanged,
                           decoration: InputDecoration(
                             filled: true,
                             fillColor: AppColors.background,
                             isCollapsed: true,
                             isDense: true,
-                            hintText: hintText,
+                            hintText:
+                                model.hintText ?? AppStrings.exploreSearchHint,
                             hintStyle: inputStyle.copyWith(
                               color: AppColors.warmGray,
                             ),
@@ -149,7 +117,7 @@ class CustomSearchBar extends StatelessWidget {
                   true: [
                     SizedBox(width: AppSpacing.extraSmall.value),
                     IconButton(
-                      onPressed: onClear,
+                      onPressed: model.onClear,
                       tooltip: AppStrings.exploreSearchClear,
                       padding: EdgeInsets.zero,
                       visualDensity: VisualDensity.compact,
@@ -164,7 +132,7 @@ class CustomSearchBar extends StatelessWidget {
                       ),
                     ),
                   ],
-                }[hasText]!,
+                }[model.hasText]!,
               ],
             ),
           ),

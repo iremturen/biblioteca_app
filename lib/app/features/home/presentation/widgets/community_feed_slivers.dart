@@ -6,7 +6,7 @@ import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
-import '../../../../common/widgets/status_message.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../review/domain/models/reader_profile_preview.dart';
 import '../cubit/community_cubit.dart';
 import 'community_reader_search_results.dart';

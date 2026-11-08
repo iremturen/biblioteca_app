@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
-import '../../../../common/widgets/custom_nav_bar.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/home_presentation_imports.dart';
 import '../../../library/presentation/library_presentation_imports.dart';

@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_font_weight.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../models/app_bottom_sheet_item.dart';
-import 'custom_chip.dart';
+part of 'common_widgets_imports.dart';
 
 class AppBottomSheet extends StatelessWidget {
   const AppBottomSheet({
@@ -76,15 +68,17 @@ class AppBottomSheet extends StatelessWidget {
                   for (final item in items)
                     <bool, Widget>{
                       true: CustomChip(
-                        label: item.label,
-                        backgroundColor: color.withValues(alpha: opacity),
-                        textColor: color,
-                        borderColor: color,
-                        trailingIcon: item.trailingIcon,
-                        onTap: <bool, VoidCallback?>{
-                          true: null,
-                          false: () => _select(context, item),
-                        }[item.onSelected == null],
+                        model: CustomChipModel(
+                          label: item.label,
+                          backgroundColor: color.withValues(alpha: opacity),
+                          textColor: color,
+                          borderColor: color,
+                          trailingIcon: item.trailingIcon,
+                          onTap: <bool, VoidCallback?>{
+                            true: null,
+                            false: () => _select(context, item),
+                          }[item.onSelected == null],
+                        ),
                       ),
                       false: CustomText(
                         model: CustomTextModel(

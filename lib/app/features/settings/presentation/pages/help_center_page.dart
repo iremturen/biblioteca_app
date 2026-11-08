@@ -1,5 +1,4 @@
-import '../constants/help_center_page_strings.dart';
-import 'information_page.dart';
+part of '../settings_presentation_imports.dart';
 
 class HelpCenterPage extends InformationPage {
   const HelpCenterPage({super.key})

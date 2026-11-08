@@ -16,6 +16,8 @@ class LibraryRemoteDataSource {
   static const _requestTimeout = Duration(seconds: 12);
 
   final FirebaseAuth _auth;
+
+  String? get currentUserId => _auth.currentUser?.uid;
   final FirebaseFirestore _firestore;
 
   CollectionReference<Map<String, dynamic>> get _library {

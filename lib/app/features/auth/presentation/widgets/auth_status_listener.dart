@@ -18,12 +18,8 @@ class AuthStatusListener extends StatelessWidget {
         listenWhen: (previous, current) =>
             current.errorMessage != null &&
             previous.errorMessage != current.errorMessage,
-        listener: (context, state) => AppSnackBar.show(
-          context,
-          host: context.read<AuthCubit>(),
-          message: state.errorMessage!,
-          type: AppSnackBarType.error,
-        ),
+        listener: (context, state) =>
+            AppSnackBar.show(context, message: state.errorMessage!),
       ),
       BlocListener<AuthCubit, AuthState>(
         listenWhen: (previous, current) =>

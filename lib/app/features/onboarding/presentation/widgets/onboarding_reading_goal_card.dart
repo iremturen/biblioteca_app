@@ -5,22 +5,22 @@ class OnboardingReadingGoalCard extends StatelessWidget {
     super.key,
     required this.input,
     required this.inputRevision,
-    required this.goal,
     required this.isValid,
     required this.canDecrease,
     required this.canIncrease,
     required this.onInputChanged,
-    required this.onGoalSelected,
+    required this.onDecrease,
+    required this.onIncrease,
   });
 
   final String input;
   final int inputRevision;
-  final int goal;
   final bool isValid;
   final bool canDecrease;
   final bool canIncrease;
   final ValueChanged<String> onInputChanged;
-  final ValueChanged<int> onGoalSelected;
+  final VoidCallback onDecrease;
+  final VoidCallback onIncrease;
 
   @override
   Widget build(BuildContext context) => CustomContainer(
@@ -46,12 +46,12 @@ class OnboardingReadingGoalCard extends StatelessWidget {
       child: ReadingGoalEditor(
         input: input,
         inputRevision: inputRevision,
-        goal: goal,
         isValid: isValid,
         canDecrease: canDecrease,
         canIncrease: canIncrease,
         onInputChanged: onInputChanged,
-        onGoalSelected: onGoalSelected,
+        onDecrease: onDecrease,
+        onIncrease: onIncrease,
       ),
     ),
   );

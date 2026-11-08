@@ -18,7 +18,8 @@ class ReadingGoalSetupPage extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(
-              showBackButton: true,
+              leading: CustomAppBarBackButton(),
+
               backgroundColor: AppColors.background,
             ),
           ),
@@ -44,35 +45,39 @@ class ReadingGoalSetupPage extends StatelessWidget {
                       Align(
                         alignment: Alignment.center,
                         child: CustomChip(
-                          label: AppStrings.readingGoalStepLabel,
-                          backgroundColor: AppColors.softSage,
-                          textColor: AppColors.primary,
-                          fontSize: AppFontSize.small,
-                          fontWeight: AppFontWeight.bold,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.small.value,
-                            vertical: AppSpacing.tiny.value,
+                          model: CustomChipModel(
+                            label: AppStrings.readingGoalStepLabel,
+                            backgroundColor: AppColors.softSage,
+                            textColor: AppColors.primary,
+                            fontSize: AppFontSize.small,
+                            fontWeight: AppFontWeight.bold,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: AppSpacing.small.value,
+                              vertical: AppSpacing.tiny.value,
+                            ),
                           ),
                         ),
                       ),
                       CustomHeader(
-                        title: AppStrings.readingGoalWelcome,
-                        subtitle: AppStrings.onboardingReadingGoalDescription,
-                        alignment: TextAlign.center,
-                        titleFontSize: AppFontSize.extraLarge.value,
-                        titleFontWeight: AppFontWeight.bold.value,
-                        subtitleFontSize: AppFontSize.medium.value,
-                        spacing: AppSpacing.small.value,
+                        model: CustomHeaderModel(
+                          title: AppStrings.readingGoalWelcome,
+                          subtitle: AppStrings.onboardingReadingGoalDescription,
+                          alignment: TextAlign.center,
+                          titleFontSize: AppFontSize.extraLarge.value,
+                          titleFontWeight: AppFontWeight.bold.value,
+                          subtitleFontSize: AppFontSize.medium.value,
+                          spacing: AppSpacing.small.value,
+                        ),
                       ),
                       OnboardingReadingGoalCard(
                         input: state.annualReadingGoalInput,
                         inputRevision: state.annualGoalInputRevision,
-                        goal: state.annualReadingGoal,
                         isValid: cubit.hasValidAnnualGoalInput,
                         canDecrease: cubit.canDecreaseAnnualGoal,
                         canIncrease: cubit.canIncreaseAnnualGoal,
                         onInputChanged: cubit.updateAnnualReadingGoalInput,
-                        onGoalSelected: cubit.chooseAnnualReadingGoal,
+                        onDecrease: cubit.decreaseAnnualReadingGoal,
+                        onIncrease: cubit.increaseAnnualReadingGoal,
                       ),
                       ReadingGoalSetupFooter(
                         isLoading: cubit.isLoading,

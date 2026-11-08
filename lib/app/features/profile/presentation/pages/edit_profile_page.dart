@@ -23,10 +23,13 @@ class EditProfilePage extends StatelessWidget {
           constrainBody: true,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(
-              title: AppStrings.settingsEditProfile,
+              title: CustomAppBarTitle(text: AppStrings.settingsEditProfile),
+
               centerTitle: true,
-              showBackButton: true,
-              showDivider: true,
+
+              leading: CustomAppBarBackButton(),
+
+              bottom: CustomAppBarDivider(),
             ),
           ),
           body: BlocBuilder<ProfileCubit, ProfileState>(
@@ -43,17 +46,11 @@ class EditProfilePage extends StatelessWidget {
     final notice = cubit.editNoticeView(state);
     final actions = <ProfileEditNoticeView, VoidCallback>{
       ProfileEditNoticeView.hidden: () {},
-      ProfileEditNoticeView.success: () => AppSnackBar.show(
-        context,
-        host: cubit,
-        message: AppStrings.profileUpdated,
-        type: AppSnackBarType.success,
-      ),
+      ProfileEditNoticeView.success: () =>
+          AppSnackBar.show(context, message: AppStrings.profileUpdated),
       ProfileEditNoticeView.failure: () => AppSnackBar.show(
         context,
-        host: cubit,
         message: state.errorMessage ?? AppStrings.authErrorUnknown,
-        type: AppSnackBarType.error,
       ),
     };
     actions[notice]!();

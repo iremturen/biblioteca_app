@@ -1,12 +1,10 @@
 import 'package:biblioteca/app/common/constants/app_assets.dart';
+import 'package:biblioteca/app/features/auth/presentation/constants/privacy_policy_page_strings.dart';
+import 'package:biblioteca/app/features/auth/presentation/constants/terms_of_use_page_strings.dart';
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_routes.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
-import 'package:biblioteca/app/common/widgets/app_snack_bar.dart';
-import 'package:biblioteca/app/common/widgets/custom_app_bar.dart';
-import 'package:biblioteca/app/common/widgets/custom_header.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
 import 'package:biblioteca/app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
@@ -33,12 +31,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 export 'cubit/auth_cubit.dart';
 
 part 'pages/email_verification_page.dart';
 part 'pages/forgot_password_page.dart';
 part 'pages/sign_in_page.dart';
 part 'pages/sign_up_page.dart';
+part 'pages/terms_of_use_page.dart';
+part 'pages/privacy_policy_page.dart';
 part 'pages/welcome_page.dart';
 part 'widgets/auth_footer.dart';
 part 'widgets/auth_password_field.dart';

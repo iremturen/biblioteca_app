@@ -19,9 +19,11 @@ class ReviewPage extends StatelessWidget {
           backgroundColor: AppColors.background,
           appBar: const CustomAppBar(
             model: CustomAppBarModel(
-              title: AppStrings.reviewTitle,
+              title: CustomAppBarTitle(text: AppStrings.reviewTitle),
+
               centerTitle: true,
-              showDivider: true,
+
+              bottom: CustomAppBarDivider(),
             ),
           ),
           body: ReviewPageBody(

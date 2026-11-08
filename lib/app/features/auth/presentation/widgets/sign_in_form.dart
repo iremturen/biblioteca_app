@@ -43,9 +43,11 @@ class SignInForm extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const CustomHeader(
-                      title: AppStrings.signInTitle,
-                      subtitle: AppStrings.signInSubtitle,
-                      alignment: TextAlign.center,
+                      model: CustomHeaderModel(
+                        title: AppStrings.signInTitle,
+                        subtitle: AppStrings.signInSubtitle,
+                        alignment: TextAlign.center,
+                      ),
                     ),
                     SignInFields(
                       emailController: cubit.signInEmailController,

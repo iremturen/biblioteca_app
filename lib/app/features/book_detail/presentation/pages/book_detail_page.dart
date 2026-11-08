@@ -10,7 +10,10 @@ class BookDetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScaffold(
       appBar: const CustomAppBar(
-        model: CustomAppBarModel(showBackButton: true, showDivider: true),
+        model: CustomAppBarModel(
+          leading: CustomAppBarBackButton(),
+          bottom: CustomAppBarDivider(),
+        ),
       ),
       body: Align(
         alignment: Alignment.topCenter,

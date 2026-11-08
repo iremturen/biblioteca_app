@@ -1,7 +1,4 @@
-
-import 'information_page.dart';
-
-export 'information_page.dart' show InformationSection;
+part of 'common_widgets_imports.dart';
 
 typedef LegalDocumentSection = InformationSection;
 

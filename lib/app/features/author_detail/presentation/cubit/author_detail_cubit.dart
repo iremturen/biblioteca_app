@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:biblioteca/app/common/models/expandable_text_action_view.dart';
 
 import '../../../../../app/common/constants/app_sizes.dart';
 import '../../../../../core/constants/app_font_size.dart';
@@ -32,6 +33,13 @@ class AuthorDetailCubit extends Cubit<AuthorDetailState> {
 
   void toggleBioExpanded() =>
       emit(state.copyWith(isBioExpanded: !state.isBioExpanded));
+
+  ExpandableTextActionView bioActionView(bool hasOverflow, bool expanded) =>
+      switch ((hasOverflow, expanded)) {
+        (false, _) => ExpandableTextActionView.hidden,
+        (true, false) => ExpandableTextActionView.expand,
+        (true, true) => ExpandableTextActionView.collapse,
+      };
 
   BookCardPresentation bookListCardPresentation(
     BookSummary book, {

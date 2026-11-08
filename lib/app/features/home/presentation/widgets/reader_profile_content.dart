@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
 import '../../../../common/constants/app_colors.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_scaffold.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../profile/presentation/profile_presentation_imports.dart';
 import '../cubit/community_cubit.dart';
 import 'reader_profile_header.dart';
@@ -20,7 +19,10 @@ class ReaderProfileContent extends StatelessWidget {
     child: CustomScaffold(
       constrainBody: true,
       appBar: const CustomAppBar(
-        model: CustomAppBarModel(showBackButton: true, showDivider: true),
+        model: CustomAppBarModel(
+          leading: CustomAppBarBackButton(),
+          bottom: CustomAppBarDivider(),
+        ),
       ),
       body: NestedScrollView(
         headerSliverBuilder: (context, _) => [

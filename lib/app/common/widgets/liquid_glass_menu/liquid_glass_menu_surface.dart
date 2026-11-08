@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:liquid_glass_easy/liquid_glass_easy.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_sizes.dart';
-import 'package:biblioteca/core/constants/app_border_width.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../common_widgets_imports.dart';
 
 /// İçeriğin arkasında cam efektli yüzey oluşturur.
 class LiquidGlassMenuSurface extends StatelessWidget {
@@ -26,9 +18,7 @@ class LiquidGlassMenuSurface extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(
-              alpha: AppOpacity.light.value,
-            ),
+            color: AppColors.black.withValues(alpha: AppOpacity.light.value),
             blurRadius: AppSpacing.medium.value,
             offset: Offset(0, AppSpacing.small.value),
           ),

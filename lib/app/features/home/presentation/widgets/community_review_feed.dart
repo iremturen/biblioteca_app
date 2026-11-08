@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/widgets/book_review_card.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../../../library/domain/models/library_book.dart';
 import '../../../review/domain/models/book_review_post.dart';
 

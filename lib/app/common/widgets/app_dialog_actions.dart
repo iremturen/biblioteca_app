@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_loading_size.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../constants/app_colors.dart';
+part of 'common_widgets_imports.dart';
 
 class AppDialogActions extends StatelessWidget {
   const AppDialogActions({

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:biblioteca/app/common/widgets/custom_scaffold.dart';
-
 import '../../../../../core/constants/app_font_size.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../../core/models/custom_app_bar_model.dart';
@@ -11,8 +9,7 @@ import '../../../../common/constants/app_strings.dart';
 import '../../../../common/navigation/author_navigation.dart';
 import '../../../../common/navigation/book_navigation.dart';
 import '../../../../common/navigation/explore_navigation.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_search_bar.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import '../cubit/explore_cubit.dart';
 import '../widgets/explore_discovery_content.dart';
 import '../widgets/explore_search_results.dart';
@@ -29,8 +26,10 @@ class ExplorePage extends StatelessWidget {
       appBar: CustomAppBar(
         model: CustomAppBarModel(
           backgroundColor: theme.colorScheme.primary,
+
           centerTitle: true,
-          titleWidget: CustomText(
+
+          title: CustomText(
             model: CustomTextModel(
               text: AppStrings.appTitle,
               fontSize: AppFontSize.extraLarge.value,
@@ -56,13 +55,15 @@ class ExplorePage extends StatelessWidget {
               builder: (context, state) {
                 final cubit = context.read<ExploreCubit>();
                 return CustomSearchBar(
-                  controller: cubit.searchController,
-                  focusNode: cubit.searchFocusNode,
-                  hasFocus: state.searchHasFocus,
-                  hasText: state.searchHasText,
-                  verticalPadding: AppSpacing.compact.value,
-                  onChanged: cubit.onSearchChanged,
-                  onClear: cubit.clearSearch,
+                  model: CustomSearchBarModel(
+                    controller: cubit.searchController,
+                    focusNode: cubit.searchFocusNode,
+                    hasFocus: state.searchHasFocus,
+                    hasText: state.searchHasText,
+                    verticalPadding: AppSpacing.compact.value,
+                    onChanged: cubit.onSearchChanged,
+                    onClear: cubit.clearSearch,
+                  ),
                 );
               },
             ),

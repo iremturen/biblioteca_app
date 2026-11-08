@@ -4,6 +4,8 @@ import '../models/library_book.dart';
 
 /// Kitaplık verilerine erişim işlemlerinin sözleşmesini tanımlar.
 abstract class LibraryRepository {
+  Future<void> clearCachedBooks(String userId);
+
   Future<Result<List<LibraryBook>>> loadBooks();
 
   Future<Result<List<LibraryBook>>> loadBooksForUsername(String username);

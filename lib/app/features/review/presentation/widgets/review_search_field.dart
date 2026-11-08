@@ -14,13 +14,15 @@ class ReviewSearchField extends StatelessWidget {
       0,
     ),
     child: CustomSearchBar(
-      controller: cubit.searchController,
-      focusNode: cubit.searchFocusNode,
-      hasFocus: cubit.state.searchHasFocus,
-      hasText: cubit.state.searchHasText,
-      hintText: AppStrings.reviewSearchHint,
-      onChanged: cubit.updateSearchQuery,
-      onClear: cubit.clearSearch,
+      model: CustomSearchBarModel(
+        controller: cubit.searchController,
+        focusNode: cubit.searchFocusNode,
+        hasFocus: cubit.state.searchHasFocus,
+        hasText: cubit.state.searchHasText,
+        hintText: AppStrings.reviewSearchHint,
+        onChanged: cubit.updateSearchQuery,
+        onClear: cubit.clearSearch,
+      ),
     ),
   );
 }

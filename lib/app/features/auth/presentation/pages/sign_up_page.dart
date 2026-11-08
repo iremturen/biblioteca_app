@@ -24,7 +24,7 @@ class SignUpPage extends StatelessWidget {
       },
       child: CustomScaffold(
         appBar: const CustomAppBar(
-          model: CustomAppBarModel(showBackButton: true),
+          model: CustomAppBarModel(leading: CustomAppBarBackButton()),
         ),
         body: SafeArea(
           child: Column(
@@ -37,9 +37,11 @@ class SignUpPage extends StatelessWidget {
                   0,
                 ),
                 child: const CustomHeader(
-                  title: AppStrings.signUpTitle,
-                  subtitle: AppStrings.signUpSubtitle,
-                  alignment: TextAlign.center,
+                  model: CustomHeaderModel(
+                    title: AppStrings.signUpTitle,
+                    subtitle: AppStrings.signUpSubtitle,
+                    alignment: TextAlign.center,
+                  ),
                 ),
               ),
               Expanded(child: SignUpForm(onSignIn: onSignIn)),

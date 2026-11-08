@@ -1,16 +1,4 @@
-import 'package:flutter/cupertino.dart';
-
-import '../../../core/constants/app_border_radius.dart';
-import '../../../core/constants/app_font_size.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/models/custom_container_model.dart';
-import '../../../core/models/custom_icon_model.dart';
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_container.dart';
-import '../../../core/widgets/custom_icon.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_strings.dart';
+part of 'common_widgets_imports.dart';
 
 /// Okuma hedefini artırıp azaltmak için kullanılan seçim kontrolüdür.
 class AnnualReadingGoalPicker extends StatelessWidget {

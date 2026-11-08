@@ -28,9 +28,11 @@ class LibraryPage extends StatelessWidget {
                 backgroundColor: AppColors.background,
                 appBar: const CustomAppBar(
                   model: CustomAppBarModel(
-                    title: AppStrings.libraryTitle,
+                    title: CustomAppBarTitle(text: AppStrings.libraryTitle),
+
                     centerTitle: true,
-                    showDivider: true,
+
+                    bottom: CustomAppBarDivider(),
                   ),
                 ),
                 body: LibraryPageBody(

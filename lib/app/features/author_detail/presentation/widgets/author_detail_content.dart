@@ -32,6 +32,7 @@ class AuthorDetailContent extends StatelessWidget {
                 state: state,
                 onRetry: cubit.retryAuthor,
                 onBioExpanded: cubit.toggleBioExpanded,
+                bioActionView: cubit.bioActionView,
               ),
             ),
           ),

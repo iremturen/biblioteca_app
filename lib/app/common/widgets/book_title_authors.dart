@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/models/custom_text_model.dart';
-import '../../../core/widgets/custom_text.dart';
-import '../constants/app_strings.dart';
-import '../domain/models/book_summary.dart';
+part of 'common_widgets_imports.dart';
 
 /// Displays a book title and its author names with shared overflow behavior.
 class BookTitleAuthors extends StatelessWidget {

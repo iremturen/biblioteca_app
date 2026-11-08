@@ -64,11 +64,13 @@ class BookDetailHeader extends StatelessWidget {
                     <bool, Widget Function()>{
                       false: () => const SizedBox.shrink(),
                       true: () => CustomChip(
-                        label:
-                            '${AppStrings.bookDetailPublished} · $firstPublishDate',
-                        backgroundColor: AppColors.softSage,
-                        textColor: AppColors.primary,
-                        borderColor: AppColors.primary,
+                        model: CustomChipModel(
+                          label:
+                              '${AppStrings.bookDetailPublished} · $firstPublishDate',
+                          backgroundColor: AppColors.softSage,
+                          textColor: AppColors.primary,
+                          borderColor: AppColors.primary,
+                        ),
                       ),
                     }[cubit.hasFirstPublishDate]!(),
                   ],

@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_spacing.dart';
-import '../../features/library/domain/models/library_book.dart';
-import '../../features/review/domain/models/book_review_post.dart';
-import 'book_review_card.dart';
+part of '../common_widgets_imports.dart';
 
 class BookReviewPostList extends StatelessWidget {
   const BookReviewPostList({super.key, required this.posts});

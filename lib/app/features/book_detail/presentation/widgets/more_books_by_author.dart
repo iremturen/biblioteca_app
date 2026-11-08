@@ -16,15 +16,17 @@ class MoreBooksByAuthorButton extends StatelessWidget {
         children: [
           for (final author in cubit.linkedAuthors.take(2))
             CustomChip(
-              label: '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
-              backgroundColor: AppColors.mustardGold.withValues(
-                alpha: AppOpacity.light.value,
+              model: CustomChipModel(
+                label: '${AppStrings.bookDetailMoreByAuthor} ${author.name}',
+                backgroundColor: AppColors.mustardGold.withValues(
+                  alpha: AppOpacity.light.value,
+                ),
+                textColor: AppColors.mustardGold,
+                borderColor: AppColors.mustardGold,
+                trailingIcon: Icons.arrow_forward_rounded,
+                fontSize: AppFontSize.regular,
+                onTap: () => onAuthorSelected(author),
               ),
-              textColor: AppColors.mustardGold,
-              borderColor: AppColors.mustardGold,
-              trailingIcon: Icons.arrow_forward_rounded,
-              fontSize: AppFontSize.regular,
-              onTap: () => onAuthorSelected(author),
             ),
           ...<bool, List<Widget>>{
             false: const [],

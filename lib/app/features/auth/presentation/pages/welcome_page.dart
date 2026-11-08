@@ -48,9 +48,11 @@ class WelcomePage extends StatelessWidget {
                           children: [
                             WelcomeIllustration(height: illustrationHeight),
                             const CustomHeader(
-                              title: AppStrings.welcomeHeadline,
-                              subtitle: AppStrings.welcomeSubtitle,
-                              alignment: TextAlign.center,
+                              model: CustomHeaderModel(
+                                title: AppStrings.welcomeHeadline,
+                                subtitle: AppStrings.welcomeSubtitle,
+                                alignment: TextAlign.center,
+                              ),
                             ),
                             WelcomeActions(
                               onSignUp: onSignUp,

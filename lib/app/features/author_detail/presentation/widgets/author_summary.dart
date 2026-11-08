@@ -4,12 +4,14 @@ class AuthorSummary extends StatelessWidget {
   final AuthorDetailState state;
   final VoidCallback onRetry;
   final VoidCallback onBioExpanded;
+  final ExpandableTextActionView Function(bool, bool) bioActionView;
 
   const AuthorSummary({
     super.key,
     required this.state,
     required this.onRetry,
     required this.onBioExpanded,
+    required this.bioActionView,
   });
 
   @override
@@ -35,6 +37,7 @@ class AuthorSummary extends StatelessWidget {
             bio: state.biography,
             isExpanded: state.isBioExpanded,
             onExpandedChanged: (_) => onBioExpanded(),
+            actionViewFor: bioActionView,
             lifeDateLabels: state.lifeDateLabels,
           ),
         }[state.summaryView]!,
