@@ -13,14 +13,10 @@ class LibraryBookDialog extends StatelessWidget {
   }) async {
     final cubit = context.read<LibraryCubit>();
     cubit.beginProgressEdit(currentPage: currentPage, totalPages: totalPages);
-    try {
-      return await showDialog<(int, int)>(
-        context: context,
-        builder: (_) => LibraryBookDialog._(bookTitle: bookTitle),
-      );
-    } finally {
-      cubit.clearDialogInputs();
-    }
+    return showDialog<(int, int)>(
+      context: context,
+      builder: (_) => LibraryBookDialog._(bookTitle: bookTitle),
+    ).whenComplete(cubit.clearDialogInputs);
   }
 
   @override
@@ -61,6 +57,9 @@ class LibraryBookDialog extends StatelessWidget {
 
   void _saveProgress(BuildContext context, LibraryCubit cubit) {
     final pages = cubit.validateProgressInput();
-    if (pages != null) Navigator.of(context).pop(pages);
+    cubit.dispatchDialogResult(
+      pages,
+      (value) => Navigator.of(context).pop(value),
+    );
   }
 }

@@ -21,18 +21,35 @@ class LibraryBookCardActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LibraryCubit>();
+    final actions = cubit.actionsForShelf(book.shelf);
     return Row(
       spacing: AppSpacing.tiny.value,
       children: [
-        for (final action in cubit.actionsForShelf(book.shelf))
-          LibraryBookCardActionButton(
-            action: action,
-            book: book,
-            isBusy: isBusy,
-            onRatingSelected: onRatingSelected,
-            onNoteSelected: onNoteSelected,
-            onShelfSelected: onShelfSelected,
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SizedBox(
+              height: AppSizes.libraryActionButtonHeight,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: actions.length,
+                itemBuilder: (context, index) => LibraryBookCardActionButton(
+                  action: actions[index],
+                  book: book,
+                  isBusy: isBusy,
+                  width:
+                      (constraints.maxWidth -
+                          AppSpacing.tiny.value * (actions.length - 1)) /
+                      actions.length,
+                  onRatingSelected: onRatingSelected,
+                  onNoteSelected: onNoteSelected,
+                  onShelfSelected: onShelfSelected,
+                ),
+                separatorBuilder: (context, index) =>
+                    SizedBox(width: AppSpacing.tiny.value),
+              ),
+            ),
           ),
+        ),
         LibraryBookOptionsMenu(
           isBusy: isBusy,
           onShelfSelected: onShelfSelected,

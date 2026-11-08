@@ -1,18 +1,29 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../../../../../core/errors/failure_message.dart';
 import '../../../../../core/errors/result.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
+import '../../../../common/utils/format_date.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../domain/models/library_book.dart';
 import '../../domain/repositories/library_repository.dart';
 import 'library_state.dart';
 
 export 'library_state.dart';
+
+class LibraryBookActionPresentation {
+  const LibraryBookActionPresentation({
+    required this.label,
+    required this.icon,
+  });
+
+  final String label;
+  final IconData icon;
+}
 
 /// Kitaplık ekranının işlemlerini ve state geçişlerini yönetir.
 class LibraryCubit extends Cubit<LibraryState> {
@@ -46,24 +57,33 @@ class LibraryCubit extends Cubit<LibraryState> {
       ? AppStrings.exploreUnknownAuthor
       : book.book.authorNames.join(', ');
 
-  List<LibraryBookCardSection> bookCardSections(
-    LibraryBook book, {
-    required bool showShelfActions,
-  }) => [
-    if (book.shelf == LibraryShelfStatus.reading)
-      LibraryBookCardSection.progress,
-    if (showShelfActions) LibraryBookCardSection.actions,
-  ];
+  LibraryBookCardSectionView progressSectionView(LibraryBook book) =>
+      book.shelf == LibraryShelfStatus.reading
+      ? LibraryBookCardSectionView.visible
+      : LibraryBookCardSectionView.hidden;
+
+  LibraryBookCardSectionView shelfActionsView(bool showActions) => showActions
+      ? LibraryBookCardSectionView.visible
+      : LibraryBookCardSectionView.hidden;
 
   LibraryFinishedDetailsView finishedDetailsView(LibraryBook book) =>
       book.shelf == LibraryShelfStatus.finished
       ? LibraryFinishedDetailsView.visible
       : LibraryFinishedDetailsView.hidden;
 
-  List<LibraryFinishedDetailItem> finishedDetailItems(LibraryBook book) => [
-    if (book.finishedAt != null) LibraryFinishedDetailItem.finishedDate,
-    if (book.rating != null) LibraryFinishedDetailItem.rating,
-  ];
+  LibraryBookFinishedDetailsContentView finishedDetailsContentView(
+    LibraryBook book,
+  ) => switch ((book.finishedAt != null, book.rating != null)) {
+    (false, false) => LibraryBookFinishedDetailsContentView.empty,
+    (true, false) => LibraryBookFinishedDetailsContentView.date,
+    (false, true) => LibraryBookFinishedDetailsContentView.rating,
+    (true, true) => LibraryBookFinishedDetailsContentView.dateAndRating,
+  };
+
+  String finishedDateLabel(LibraryBook book) =>
+      book.finishedAt == null ? '' : formatDate(book.finishedAt!);
+
+  int ratingValue(LibraryBook book) => book.rating ?? 0;
 
   LibraryNoteActionView noteActionView(LibraryBook book) =>
       book.note?.trim().isNotEmpty == true
@@ -87,6 +107,35 @@ class LibraryCubit extends Cubit<LibraryState> {
       ? LibraryActionEnabledView.disabled
       : LibraryActionEnabledView.enabled;
 
+  LibraryDialogResultView dialogResultView(Object? result) => result == null
+      ? LibraryDialogResultView.cancelled
+      : LibraryDialogResultView.selected;
+
+  void dispatchDialogResult<T>(T? result, ValueChanged<T> onSelected) =>
+      <LibraryDialogResultView, VoidCallback>{
+        LibraryDialogResultView.cancelled: () {},
+        LibraryDialogResultView.selected: () => onSelected(result as T),
+      }[dialogResultView(result)]!();
+
+  Future<void> dispatchAsyncDialogResult<T>(
+    T? result,
+    Future<void> Function(T) onSelected,
+  ) async {
+    final handlers = <LibraryDialogResultView, Future<void> Function()>{
+      LibraryDialogResultView.cancelled: () async {},
+      LibraryDialogResultView.selected: () async => onSelected(result as T),
+    };
+    await handlers[dialogResultView(result)]!();
+  }
+
+  String get pageLoadErrorMessage =>
+      state.errorMessage ?? AppStrings.libraryLoadFailed;
+
+  String get progressInputErrorMessage => state.progressInputError ?? '';
+
+  String pageIndicatorErrorMessage(String? reviewError) =>
+      reviewError ?? state.errorMessage ?? '';
+
   String filterLabel(LibraryFilter filter) => {
     LibraryFilter.all: AppStrings.libraryFilterAll,
     LibraryFilter.wantToRead: AppStrings.libraryFilterWantToRead,
@@ -105,6 +154,34 @@ class LibraryCubit extends Cubit<LibraryState> {
       LibraryBookAction.note,
     ],
   }[shelf]!;
+
+  LibraryBookActionPresentation actionPresentation(
+    LibraryBook book,
+    LibraryBookAction action,
+  ) => {
+    LibraryBookAction.startReading: const LibraryBookActionPresentation(
+      label: AppStrings.libraryStartReading,
+      icon: CupertinoIcons.book,
+    ),
+    LibraryBookAction.finish: const LibraryBookActionPresentation(
+      label: AppStrings.libraryFinishBook,
+      icon: CupertinoIcons.checkmark_seal,
+    ),
+    LibraryBookAction.rate: const LibraryBookActionPresentation(
+      label: AppStrings.libraryRateBook,
+      icon: CupertinoIcons.star,
+    ),
+    LibraryBookAction.note: LibraryBookActionPresentation(
+      label: <LibraryNoteActionView, String>{
+        LibraryNoteActionView.add: AppStrings.libraryAddNote,
+        LibraryNoteActionView.edit: AppStrings.libraryEditNote,
+      }[noteActionView(book)]!,
+      icon: <LibraryNoteActionView, IconData>{
+        LibraryNoteActionView.add: CupertinoIcons.doc_text,
+        LibraryNoteActionView.edit: CupertinoIcons.pencil,
+      }[noteActionView(book)]!,
+    ),
+  }[action]!;
 
   CurrentlyReadingView get currentlyReadingView {
     if (state.currentlyReadingBooks.isNotEmpty) {
@@ -155,6 +232,29 @@ class LibraryCubit extends Cubit<LibraryState> {
     if (state.status == LibraryLoadStatus.failure && state.books.isNotEmpty)
       LibraryPageIndicator.retry,
   ];
+
+  LibraryPageIndicatorsView pageIndicatorsView({
+    required bool isReviewSaving,
+    required String? reviewError,
+  }) =>
+      pageIndicators(
+        isReviewSaving: isReviewSaving,
+        reviewError: reviewError,
+      ).isEmpty
+      ? LibraryPageIndicatorsView.hidden
+      : LibraryPageIndicatorsView.visible;
+
+  LibraryPageIndicatorView pageIndicatorView(
+    LibraryPageIndicator indicator, {
+    required bool isReviewSaving,
+    required String? reviewError,
+  }) =>
+      pageIndicators(
+        isReviewSaving: isReviewSaving,
+        reviewError: reviewError,
+      ).contains(indicator)
+      ? LibraryPageIndicatorView.visible
+      : LibraryPageIndicatorView.hidden;
 
   void _onUserChanged(String? userId) {
     if (_hasUserEvent && userId == _activeUserId) return;
@@ -427,6 +527,14 @@ class LibraryCubit extends Cubit<LibraryState> {
     );
   }
 
+  void applySavedRating({
+    required bool saved,
+    required String workId,
+    required int rating,
+  }) {
+    if (saved && !isClosed) updateBookRating(workId, rating);
+  }
+
   void updateBookNote(String workId, String? note) {
     emit(
       state.copyWith(
@@ -439,6 +547,16 @@ class LibraryCubit extends Cubit<LibraryState> {
         ],
       ),
     );
+  }
+
+  void applySavedNote({
+    required bool saved,
+    required String workId,
+    required String note,
+  }) {
+    if (!saved || isClosed) return;
+    final normalizedNote = note.trim();
+    updateBookNote(workId, normalizedNote.isEmpty ? null : normalizedNote);
   }
 
   void clearBookReview(String workId) {

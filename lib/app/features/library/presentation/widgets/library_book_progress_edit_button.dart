@@ -37,14 +37,15 @@ class LibraryBookProgressEditButton extends StatelessWidget {
   }
 
   Future<void> _editProgress(BuildContext context) async {
+    final cubit = context.read<LibraryCubit>();
     final pages = await LibraryBookDialog.showProgress(
       context,
       currentPage: book.effectiveCurrentPage,
       totalPages: book.totalPages,
       bookTitle: book.book.title,
     );
-    if (pages == null) return;
-
-    await onProgressSelected(pages);
+    await cubit.dispatchAsyncDialogResult(pages, (value) async {
+      await onProgressSelected(value);
+    });
   }
 }

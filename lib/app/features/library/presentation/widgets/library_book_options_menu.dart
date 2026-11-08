@@ -20,11 +20,9 @@ class LibraryBookOptionsMenu extends StatelessWidget {
     alignment: AlignmentDirectional.bottomEnd,
     alignmentOffset: const Offset(-_menuWidth, 0),
     menuChildren: [
-      for (final shelf in LibraryShelfStatus.values)
-        LiquidGlassMenuItem(
-          label: context.read<LibraryCubit>().shelfLabel(shelf),
-          onPressed: _enabledAction(context, () => onShelfSelected(shelf)),
-        ),
+      _shelfMenuItem(context, LibraryShelfStatus.wantToRead),
+      _shelfMenuItem(context, LibraryShelfStatus.reading),
+      _shelfMenuItem(context, LibraryShelfStatus.finished),
       Divider(height: AppSpacing.small.value, color: AppColors.borderGray),
       LiquidGlassMenuItem(
         label: AppStrings.libraryRemoveBook,
@@ -58,4 +56,10 @@ class LibraryBookOptionsMenu extends StatelessWidget {
         LibraryActionEnabledView.enabled: action,
         LibraryActionEnabledView.disabled: null,
       }[context.read<LibraryCubit>().actionEnabledView(isBusy)];
+
+  Widget _shelfMenuItem(BuildContext context, LibraryShelfStatus shelf) =>
+      LiquidGlassMenuItem(
+        label: context.read<LibraryCubit>().shelfLabel(shelf),
+        onPressed: _enabledAction(context, () => onShelfSelected(shelf)),
+      );
 }

@@ -19,7 +19,9 @@ class LibraryPageOverviewSliver extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LibraryCubit>();
-    final errorMessage = reviewStatus.errorMessage ?? state.errorMessage;
+    final errorMessage = cubit.pageIndicatorErrorMessage(
+      reviewStatus.errorMessage,
+    );
     return SliverPadding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.medium.value,
@@ -29,7 +31,6 @@ class LibraryPageOverviewSliver extends StatelessWidget {
       ),
       sliver: SliverToBoxAdapter(
         child: Column(
-          spacing: AppSpacing.large.value,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             LibraryOverviewSection(
@@ -37,33 +38,63 @@ class LibraryPageOverviewSliver extends StatelessWidget {
               onFilterSelected: onFilterSelected,
               onSearchChanged: onSearchChanged,
             ),
-            for (final indicator in cubit.pageIndicators(
+            <LibraryPageIndicatorsView, Widget>{
+              LibraryPageIndicatorsView.hidden: const SizedBox.shrink(),
+              LibraryPageIndicatorsView.visible: Padding(
+                padding: EdgeInsets.only(top: AppSpacing.large.value),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    <LibraryPageIndicatorView, Widget>{
+                      LibraryPageIndicatorView.hidden: const SizedBox.shrink(),
+                      LibraryPageIndicatorView.visible:
+                          const LinearProgressIndicator(
+                            color: AppColors.primary,
+                            backgroundColor: AppColors.softSage,
+                          ),
+                    }[cubit.pageIndicatorView(
+                      LibraryPageIndicator.progress,
+                      isReviewSaving: reviewStatus.isSaving,
+                      reviewError: reviewStatus.errorMessage,
+                    )]!,
+                    <LibraryPageIndicatorView, Widget>{
+                      LibraryPageIndicatorView.hidden: const SizedBox.shrink(),
+                      LibraryPageIndicatorView.visible: CustomText(
+                        model: CustomTextModel(
+                          text: errorMessage,
+                          fontSize: AppFontSize.small.value,
+                          color: AppColors.terracotta,
+                        ),
+                      ),
+                    }[cubit.pageIndicatorView(
+                      LibraryPageIndicator.error,
+                      isReviewSaving: reviewStatus.isSaving,
+                      reviewError: reviewStatus.errorMessage,
+                    )]!,
+                    <LibraryPageIndicatorView, Widget>{
+                      LibraryPageIndicatorView.hidden: const SizedBox.shrink(),
+                      LibraryPageIndicatorView.visible: Align(
+                        alignment: Alignment.centerLeft,
+                        child: CustomTextButton(
+                          model: CustomTextButtonModel(
+                            text: AppStrings.profileRetry,
+                            onPressed: onRetry,
+                            icon: Icons.refresh_rounded,
+                          ),
+                        ),
+                      ),
+                    }[cubit.pageIndicatorView(
+                      LibraryPageIndicator.retry,
+                      isReviewSaving: reviewStatus.isSaving,
+                      reviewError: reviewStatus.errorMessage,
+                    )]!,
+                  ],
+                ),
+              ),
+            }[cubit.pageIndicatorsView(
               isReviewSaving: reviewStatus.isSaving,
               reviewError: reviewStatus.errorMessage,
-            ))
-              <LibraryPageIndicator, Widget>{
-                LibraryPageIndicator.progress: const LinearProgressIndicator(
-                  color: AppColors.primary,
-                  backgroundColor: AppColors.softSage,
-                ),
-                LibraryPageIndicator.error: CustomText(
-                  model: CustomTextModel(
-                    text: errorMessage ?? '',
-                    fontSize: AppFontSize.small.value,
-                    color: AppColors.terracotta,
-                  ),
-                ),
-                LibraryPageIndicator.retry: Align(
-                  alignment: Alignment.centerLeft,
-                  child: CustomTextButton(
-                    model: CustomTextButtonModel(
-                      text: AppStrings.profileRetry,
-                      onPressed: onRetry,
-                      icon: Icons.refresh_rounded,
-                    ),
-                  ),
-                ),
-              }[indicator]!,
+            )]!,
           ],
         ),
       ),

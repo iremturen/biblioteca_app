@@ -8,48 +8,50 @@ class LibraryBookFinishedDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LibraryCubit>();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.tiny.value,
-      children: [
-        for (final item in cubit.finishedDetailItems(book))
-          <LibraryFinishedDetailItem, Widget>{
-            LibraryFinishedDetailItem.finishedDate: CustomText(
-              model: CustomTextModel(
-                text:
-                    '${AppStrings.libraryFinishedOn} ${formatDate(book.finishedAt!)}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                fontSize: AppFontSize.tiny.value,
-                color: AppColors.terracotta,
-              ),
-            ),
-            LibraryFinishedDetailItem.rating: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: AppSpacing.tiny.value,
-              children: [
-                CustomText(
-                  model: CustomTextModel(
-                    text: AppStrings.ratingStar * book.rating!,
-                    color: AppColors.mustardGold,
-                  ),
-                ),
-                CustomText(
-                  model: CustomTextModel(
-                    text: AppStrings.ratingOutOfFive.replaceAll(
-                      '{rating}',
-                      '${book.rating}',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.warmGray,
-                      fontWeight: AppFontWeight.medium.value,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          }[item]!,
-      ],
-    );
+    return <LibraryBookFinishedDetailsContentView, Widget>{
+      LibraryBookFinishedDetailsContentView.empty: const SizedBox.shrink(),
+      LibraryBookFinishedDetailsContentView.date: _finishedDate(cubit),
+      LibraryBookFinishedDetailsContentView.rating: _rating(context, cubit),
+      LibraryBookFinishedDetailsContentView.dateAndRating: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.tiny.value,
+        children: [_finishedDate(cubit), _rating(context, cubit)],
+      ),
+    }[cubit.finishedDetailsContentView(book)]!;
   }
+
+  Widget _finishedDate(LibraryCubit cubit) => CustomText(
+    model: CustomTextModel(
+      text: '${AppStrings.libraryFinishedOn} ${cubit.finishedDateLabel(book)}',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      fontSize: AppFontSize.tiny.value,
+      color: AppColors.terracotta,
+    ),
+  );
+
+  Widget _rating(BuildContext context, LibraryCubit cubit) => Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: AppSpacing.tiny.value,
+    children: [
+      CustomText(
+        model: CustomTextModel(
+          text: AppStrings.ratingStar * cubit.ratingValue(book),
+          color: AppColors.mustardGold,
+        ),
+      ),
+      CustomText(
+        model: CustomTextModel(
+          text: AppStrings.ratingOutOfFive.replaceAll(
+            '{rating}',
+            '${cubit.ratingValue(book)}',
+          ),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: AppColors.warmGray,
+            fontWeight: AppFontWeight.medium.value,
+          ),
+        ),
+      ),
+    ],
+  );
 }

@@ -11,19 +11,11 @@ class LibraryReviewActions {
 
   Future<void> saveRating(String workId, int rating) async {
     final saved = await reviewCubit.saveRating(workId, rating);
-    if (saved && !libraryCubit.isClosed) {
-      libraryCubit.updateBookRating(workId, rating);
-    }
+    libraryCubit.applySavedRating(saved: saved, workId: workId, rating: rating);
   }
 
   Future<void> saveNote(String workId, String note) async {
     final saved = await reviewCubit.saveNote(workId, note);
-    if (saved && !libraryCubit.isClosed) {
-      final normalizedNote = note.trim();
-      libraryCubit.updateBookNote(
-        workId,
-        normalizedNote.isEmpty ? null : normalizedNote,
-      );
-    }
+    libraryCubit.applySavedNote(saved: saved, workId: workId, note: note);
   }
 }

@@ -18,11 +18,20 @@ enum LibraryPageBodyView { failure, content }
 
 enum LibraryBooksSliverView { loading, empty, noResults, books }
 
-enum LibraryBookCardSection { progress, actions }
-
 enum LibraryFinishedDetailsView { hidden, visible }
 
-enum LibraryFinishedDetailItem { finishedDate, rating }
+enum LibraryBookCardSectionView { hidden, visible }
+
+enum LibraryBookFinishedDetailsContentView {
+  empty,
+  date,
+  rating,
+  dateAndRating,
+}
+
+enum LibraryPageIndicatorsView { hidden, visible }
+
+enum LibraryPageIndicatorView { hidden, visible }
 
 enum LibraryNoteActionView { add, edit }
 
@@ -31,6 +40,8 @@ enum LibraryPageCountView { configured, missing }
 enum LibraryProgressErrorView { hidden, visible }
 
 enum LibraryActionEnabledView { enabled, disabled }
+
+enum LibraryDialogResultView { cancelled, selected }
 
 /// Kitaplık ekranında gösterilecek verileri ve durumları taşır.
 @freezed

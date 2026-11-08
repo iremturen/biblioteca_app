@@ -26,7 +26,7 @@ class LibraryPageBody extends StatelessWidget {
     return <LibraryPageBodyView, Widget>{
       LibraryPageBodyView.failure: SafeArea(
         child: StatusMessage(
-          message: state.errorMessage ?? AppStrings.libraryLoadFailed,
+          message: cubit.pageLoadErrorMessage,
           onRetry: onRetry,
         ),
       ),

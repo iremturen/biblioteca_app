@@ -3,7 +3,6 @@ import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/common/navigation/book_navigation.dart';
-import 'package:biblioteca/app/common/utils/format_date.dart';
 import 'package:biblioteca/app/common/widgets/app_dialog_actions.dart';
 import 'package:biblioteca/app/common/widgets/app_dialog_shell.dart';
 import 'package:biblioteca/app/common/widgets/book_cover.dart';

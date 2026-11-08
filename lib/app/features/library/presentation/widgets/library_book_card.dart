@@ -27,10 +27,6 @@ class LibraryBookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LibraryCubit>();
-    final sections = cubit.bookCardSections(
-      book,
-      showShelfActions: showShelfActions,
-    );
     return Material(
       color: AppColors.white,
       elevation: AppSizes.libraryCardElevation,
@@ -48,7 +44,6 @@ class LibraryBookCard extends StatelessWidget {
         padding: EdgeInsets.all(AppSpacing.small.value),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.small.value,
           children: [
             LibraryBookCardHeader(
               book: book,
@@ -56,14 +51,22 @@ class LibraryBookCard extends StatelessWidget {
               shelfColor: cubit.shelfColor(book.shelf),
               onBookSelected: onBookSelected,
             ),
-            for (final section in sections)
-              <LibraryBookCardSection, Widget>{
-                LibraryBookCardSection.progress: LibraryBookProgressSection(
+            <LibraryBookCardSectionView, Widget>{
+              LibraryBookCardSectionView.hidden: const SizedBox.shrink(),
+              LibraryBookCardSectionView.visible: Padding(
+                padding: EdgeInsets.only(top: AppSpacing.small.value),
+                child: LibraryBookProgressSection(
                   book: book,
                   isBusy: isBusy,
                   onProgressSelected: onProgressSelected,
                 ),
-                LibraryBookCardSection.actions: LibraryBookCardActions(
+              ),
+            }[cubit.progressSectionView(book)]!,
+            <LibraryBookCardSectionView, Widget>{
+              LibraryBookCardSectionView.hidden: const SizedBox.shrink(),
+              LibraryBookCardSectionView.visible: Padding(
+                padding: EdgeInsets.only(top: AppSpacing.small.value),
+                child: LibraryBookCardActions(
                   book: book,
                   isBusy: isBusy,
                   onShelfSelected: onShelfSelected,
@@ -71,7 +74,8 @@ class LibraryBookCard extends StatelessWidget {
                   onNoteSelected: onNoteSelected,
                   onRemove: onRemove,
                 ),
-              }[section]!,
+              ),
+            }[cubit.shelfActionsView(showShelfActions)]!,
           ],
         ),
       ),
