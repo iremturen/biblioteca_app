@@ -9,9 +9,13 @@ class HomeSocialFeedContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final posts = cubit.homeSocialFeedPosts;
     final views = <HomeSocialFeedView, Widget>{
-      HomeSocialFeedView.loading: const LinearProgressIndicator(
-        color: AppColors.primary,
-        backgroundColor: AppColors.softSage,
+      HomeSocialFeedView.loading: Center(
+        child: CustomLoading(
+          model: CustomLoadingModel(
+            size: AppLoadingSize.small.value,
+            color: AppColors.primary,
+          ),
+        ),
       ),
       HomeSocialFeedView.failure: StatusMessage(
         message: cubit.homeSocialFeedErrorMessage,

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/constants/app_loading_size.dart';
+import '../../../../../core/models/custom_loading_model.dart';
+import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/constants/app_spacing.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_strings.dart';
@@ -89,8 +92,18 @@ class _CommunityFeedPaginationSliver extends StatelessWidget {
     CommunityLoadMoreView.hidden: const SliverToBoxAdapter(
       child: SizedBox.shrink(),
     ),
-    CommunityLoadMoreView.loading: const SliverToBoxAdapter(
-      child: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+    CommunityLoadMoreView.loading: SliverToBoxAdapter(
+      child: Padding(
+        padding: EdgeInsets.all(AppSpacing.medium.value),
+        child: Center(
+          child: CustomLoading(
+            model: CustomLoadingModel(
+              size: AppLoadingSize.small.value,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+      ),
     ),
     CommunityLoadMoreView.retry: SliverToBoxAdapter(
       child: TextButton(

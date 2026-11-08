@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/models/custom_app_bar_model.dart';
+import '../../../../../core/constants/app_loading_size.dart';
+import '../../../../../core/models/custom_loading_model.dart';
+import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_scaffold.dart';
@@ -18,14 +21,24 @@ class ReaderProfilePage extends StatelessWidget {
         builder: (context, state) {
           final cubit = context.read<CommunityCubit>();
           final views = <CommunityReaderStatus, Widget>{
-            CommunityReaderStatus.initial: const CustomScaffold(
+            CommunityReaderStatus.initial: CustomScaffold(
               body: Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.large.value,
+                    color: AppColors.primary,
+                  ),
+                ),
               ),
             ),
-            CommunityReaderStatus.loading: const CustomScaffold(
+            CommunityReaderStatus.loading: CustomScaffold(
               body: Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
+                child: CustomLoading(
+                  model: CustomLoadingModel(
+                    size: AppLoadingSize.large.value,
+                    color: AppColors.primary,
+                  ),
+                ),
               ),
             ),
             CommunityReaderStatus.failure: CustomScaffold(

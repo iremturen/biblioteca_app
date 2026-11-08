@@ -47,11 +47,15 @@ class LibraryPageOverviewSliver extends StatelessWidget {
                   children: [
                     <LibraryPageIndicatorView, Widget>{
                       LibraryPageIndicatorView.hidden: const SizedBox.shrink(),
-                      LibraryPageIndicatorView.visible:
-                          const LinearProgressIndicator(
+                      LibraryPageIndicatorView.visible: Align(
+                        alignment: Alignment.centerLeft,
+                        child: CustomLoading(
+                          model: CustomLoadingModel(
+                            size: AppLoadingSize.small.value,
                             color: AppColors.primary,
-                            backgroundColor: AppColors.softSage,
                           ),
+                        ),
+                      ),
                     }[cubit.pageIndicatorView(
                       LibraryPageIndicator.progress,
                       isReviewSaving: reviewStatus.isSaving,

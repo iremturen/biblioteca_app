@@ -42,9 +42,13 @@ class HomeCurrentlyReadingSection extends StatelessWidget {
         IndexedStack(
           index: cubit.currentlyReadingView.index,
           children: [
-            const LinearProgressIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.softSage,
+            Center(
+              child: CustomLoading(
+                model: CustomLoadingModel(
+                  size: AppLoadingSize.small.value,
+                  color: AppColors.primary,
+                ),
+              ),
             ),
             StatusMessage(
               message: state.errorMessage ?? AppStrings.libraryLoadFailed,

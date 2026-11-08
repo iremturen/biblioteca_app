@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_border_radius.dart';
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../../core/constants/app_loading_size.dart';
+import '../../../../../core/models/custom_loading_model.dart';
+import '../../../../../core/widgets/custom_loading.dart';
 import '../../../../../core/models/custom_text_button_model.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
@@ -70,9 +73,16 @@ class CategoryBooksGrid extends StatelessWidget {
         ),
         <ExploreCategoryFooterView, Widget>{
           ExploreCategoryFooterView.none: const SizedBox.shrink(),
-          ExploreCategoryFooterView.loading: const LinearProgressIndicator(
-            color: AppColors.primary,
-            backgroundColor: AppColors.softSage,
+          ExploreCategoryFooterView.loading: Padding(
+            padding: EdgeInsets.all(AppSpacing.small.value),
+            child: Center(
+              child: CustomLoading(
+                model: CustomLoadingModel(
+                  size: AppLoadingSize.small.value,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
           ),
           ExploreCategoryFooterView.retry: CustomTextButton(
             model: CustomTextButtonModel(
