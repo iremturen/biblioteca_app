@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/utils/device_size.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../domain/models/explore_category.dart';
-import '../constants/explore_categories.dart';
-import '../cubit/explore_cubit.dart';
-import '../widgets/category_books_results.dart';
+part of '../explore_presentation_imports.dart';
 
 class CategoryBooksPage extends StatelessWidget {
   const CategoryBooksPage({super.key, required this.category});

@@ -2,6 +2,7 @@ import 'package:biblioteca/app/common/constants/app_assets.dart';
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import 'package:biblioteca/app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:biblioteca/app/features/onboarding/presentation/cubit/onboarding_state.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
@@ -21,7 +22,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 part 'pages/onboarding_page.dart';
 part 'pages/reading_goal_setup_page.dart';
 part 'widgets/onboarding_reading_goal_card.dart';

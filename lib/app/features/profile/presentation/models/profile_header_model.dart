@@ -1,4 +1,4 @@
-import '../cubit/profile_state.dart';
+part of '../profile_presentation_imports.dart';
 
 class ProfileHeaderModel {
   const ProfileHeaderModel({

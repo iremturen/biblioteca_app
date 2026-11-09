@@ -1,7 +1,4 @@
-import 'package:flutter/cupertino.dart';
-
-import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
-import '../../../../common/constants/app_strings.dart';
+part of '../main_presentation_imports.dart';
 
 abstract final class MainNavItems {
   static const items = [

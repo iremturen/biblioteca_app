@@ -11,7 +11,7 @@ import '../../../author_detail/domain/models/author_reference.dart';
 import '../../../library/domain/models/library_book.dart';
 import '../../../review/domain/repositories/review_repository.dart';
 import '../../domain/repositories/book_detail_repository.dart';
-import '../mappers/book_detail_reviews_mapper.dart';
+import 'package:biblioteca/app/features/book_detail/presentation/book_detail_presentation_imports.dart';
 import 'book_detail_state.dart';
 
 enum BookDetailAuthorsView { unknown, list }

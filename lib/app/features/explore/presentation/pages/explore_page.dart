@@ -1,18 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/navigation/author_navigation.dart';
-import '../../../../common/navigation/book_navigation.dart';
-import '../../../../common/navigation/explore_navigation.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../cubit/explore_cubit.dart';
-import '../widgets/explore_discovery_content.dart';
-import '../widgets/explore_search_results.dart';
+part of '../explore_presentation_imports.dart';
 
 class ExplorePage extends StatelessWidget {
   const ExplorePage({super.key});

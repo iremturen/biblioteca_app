@@ -1,3 +1,5 @@
+part of '../profile_presentation_imports.dart';
+
 abstract final class ProfileLibraryLayoutConstants {
   static const double minTileWidth = 96.0;
   static const double maxTileWidth = 140.0;

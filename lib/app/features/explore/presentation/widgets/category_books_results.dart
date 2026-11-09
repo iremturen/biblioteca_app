@@ -1,17 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../domain/models/explore_category.dart';
-import '../cubit/explore_cubit.dart';
-import 'category_books_grid.dart';
-import 'empty_category_search_results.dart';
+part of '../explore_presentation_imports.dart';
 
 class CategoryBooksResults extends StatelessWidget {
   const CategoryBooksResults({

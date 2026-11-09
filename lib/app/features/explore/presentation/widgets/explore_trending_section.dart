@@ -1,24 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/errors/failure.dart';
-import '../../../../../core/errors/failure_message.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../domain/models/trending_period.dart';
-import '../cubit/explore_cubit.dart';
-import 'explore_trending_books.dart';
+part of '../explore_presentation_imports.dart';
 
 class ExploreTrendingSection extends StatelessWidget {
   const ExploreTrendingSection({super.key, required this.onBookSelected});

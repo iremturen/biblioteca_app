@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../../library/domain/models/library_book.dart';
-import '../../../review/domain/models/book_review_post.dart';
+part of '../home_presentation_imports.dart';
 
 class CommunityReviewFeed extends StatelessWidget {
   const CommunityReviewFeed({super.key, required this.posts});

@@ -1,18 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/models/custom_text_button_model.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/widgets/custom_text_button.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_strings.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../../review/domain/models/reader_profile_preview.dart';
-import '../cubit/community_cubit.dart';
-import 'community_reader_search_results.dart';
-import 'community_review_feed.dart';
+part of '../home_presentation_imports.dart';
 
 class CommunityFeedSlivers extends StatelessWidget {
   const CommunityFeedSlivers({

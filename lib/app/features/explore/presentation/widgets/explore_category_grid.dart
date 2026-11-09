@@ -1,18 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../../domain/models/explore_category.dart';
-import '../constants/explore_categories.dart';
-import '../cubit/explore_cubit.dart';
-import 'custom_category_card.dart';
+part of '../explore_presentation_imports.dart';
 
 class ExploreCategoryGrid extends StatelessWidget {
   const ExploreCategoryGrid({super.key, required this.onCategorySelected});

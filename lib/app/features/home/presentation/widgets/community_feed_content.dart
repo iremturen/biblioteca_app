@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../../review/domain/models/reader_profile_preview.dart';
-import '../cubit/community_cubit.dart';
-import 'community_feed_slivers.dart';
+part of '../home_presentation_imports.dart';
 
 class CommunityFeedContent extends StatelessWidget {
   const CommunityFeedContent({

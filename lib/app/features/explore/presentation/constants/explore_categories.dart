@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../common/constants/app_strings.dart';
-import '../../domain/models/explore_category.dart';
+part of '../explore_presentation_imports.dart';
 
 const exploreCategories = <ExploreCategory>[
   ExploreCategory(id: 'fiction', subjectKeys: ['fiction']),

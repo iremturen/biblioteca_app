@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/models/custom_bottom_nav_bar_model.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../../explore/presentation/pages/explore_page.dart';
-import '../../../home/presentation/home_presentation_imports.dart';
-import '../../../library/presentation/library_presentation_imports.dart';
-import '../../../profile/presentation/profile_presentation_imports.dart';
-import '../../../review/presentation/review_presentation_imports.dart';
-import '../const/main_nav_items.dart';
-import '../cubit/main_navigation_cubit.dart';
+part of '../main_presentation_imports.dart';
 
 class MainPage extends StatelessWidget {
   final VoidCallback onSettings;

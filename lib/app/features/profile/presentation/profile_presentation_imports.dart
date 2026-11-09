@@ -1,16 +1,13 @@
 import 'dart:typed_data';
-
 import 'package:biblioteca/app/common/constants/app_colors.dart';
 import 'package:biblioteca/app/common/constants/app_sizes.dart';
 import 'package:biblioteca/app/common/constants/app_strings.dart';
 import 'package:biblioteca/app/common/navigation/book_navigation.dart';
+import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 import 'package:biblioteca/app/features/library/domain/models/library_book.dart';
 import 'package:biblioteca/app/features/library/presentation/cubit/library_cubit.dart';
 import 'package:biblioteca/app/features/profile/data/datasources/profile_data_source.dart';
 import 'package:biblioteca/app/features/profile/presentation/cubit/profile_cubit.dart';
-import 'package:biblioteca/app/features/profile/presentation/constants/profile_library_layout_constants.dart';
-import 'package:biblioteca/app/features/profile/presentation/models/profile_form_model.dart';
-import 'package:biblioteca/app/features/profile/presentation/models/profile_header_model.dart';
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/constants/app_font_size.dart';
@@ -37,20 +34,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
 export 'cubit/profile_cubit.dart';
-export 'models/profile_form_model.dart';
-export 'models/profile_header_model.dart';
 
+part 'constants/profile_library_layout_constants.dart';
+part 'models/profile_form_model.dart';
+part 'models/profile_header_model.dart';
 part 'pages/edit_profile_page.dart';
 part 'pages/profile_page.dart';
-part 'widgets/profile/profile_avatar.dart';
-part 'widgets/profile/profile_avatar_decorations.dart';
-part 'widgets/profile/profile_avatar_photo_picker.dart';
 part 'widgets/edit_profile/profile_edit_content.dart';
 part 'widgets/edit_profile/profile_form.dart';
 part 'widgets/edit_profile/profile_form_details_fields.dart';
 part 'widgets/edit_profile/profile_form_identity_fields.dart';
+part 'widgets/profile/profile_avatar.dart';
+part 'widgets/profile/profile_avatar_decorations.dart';
+part 'widgets/profile/profile_avatar_photo_picker.dart';
 part 'widgets/profile/profile_header.dart';
 part 'widgets/profile/profile_header_bio.dart';
 part 'widgets/profile/profile_header_goal_chip.dart';

@@ -1,5 +1,5 @@
 import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import 'package:biblioteca/app/features/main/presentation/const/main_nav_items.dart';
+import 'package:biblioteca/app/features/main/presentation/main_presentation_imports.dart';
 import 'package:biblioteca/core/models/custom_bottom_nav_bar_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

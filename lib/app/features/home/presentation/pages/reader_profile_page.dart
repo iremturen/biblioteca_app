@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../../core/constants/app_loading_size.dart';
-import '../../../../../core/models/custom_loading_model.dart';
-import '../../../../../core/widgets/custom_loading.dart';
-import '../../../../common/constants/app_colors.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../cubit/community_cubit.dart';
-import '../widgets/reader_profile_content.dart';
+part of '../home_presentation_imports.dart';
 
 class ReaderProfilePage extends StatelessWidget {
   const ReaderProfilePage({super.key});

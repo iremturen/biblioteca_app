@@ -1,11 +1,4 @@
-import 'dart:math' as math;
-
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../review/domain/models/book_review_post.dart';
+part of '../home_presentation_imports.dart';
 
 abstract final class HomeSocialFeedLayout {
   HomeSocialFeedLayout._();

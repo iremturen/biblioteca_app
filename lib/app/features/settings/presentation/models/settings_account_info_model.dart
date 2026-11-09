@@ -1,4 +1,4 @@
-import '../cubit/settings_state.dart';
+part of '../settings_presentation_imports.dart';
 
 class SettingsAccountInfoModel {
   const SettingsAccountInfoModel({

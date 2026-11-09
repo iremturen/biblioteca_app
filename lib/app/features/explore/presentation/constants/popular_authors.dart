@@ -1,3 +1,5 @@
+part of '../explore_presentation_imports.dart';
+
 class PopularAuthor {
   const PopularAuthor({required this.id, required this.name});
 

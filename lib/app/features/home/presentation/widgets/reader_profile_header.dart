@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../profile/presentation/profile_presentation_imports.dart';
-import '../cubit/community_cubit.dart';
+part of '../home_presentation_imports.dart';
 
 class ReaderProfileHeader extends StatelessWidget {
   const ReaderProfileHeader({super.key, required this.cubit});

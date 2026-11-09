@@ -1,3 +1,5 @@
+part of '../explore_presentation_imports.dart';
+
 abstract final class ExploreLayoutConstants {
   ExploreLayoutConstants._();
 

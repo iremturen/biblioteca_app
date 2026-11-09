@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_app_bar_model.dart';
-import '../../../../common/constants/app_colors.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../../../profile/presentation/profile_presentation_imports.dart';
-import '../cubit/community_cubit.dart';
-import 'reader_profile_header.dart';
+part of '../home_presentation_imports.dart';
 
 class ReaderProfileContent extends StatelessWidget {
   const ReaderProfileContent({super.key, required this.cubit});

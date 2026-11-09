@@ -1,8 +1,4 @@
-import 'dart:typed_data';
-
-import '../../../../common/domain/models/book_summary.dart';
-import '../../../library/domain/models/library_book.dart';
-import '../../../review/domain/models/book_review_post.dart';
+part of '../book_detail_presentation_imports.dart';
 
 class BookDetailReviewsMapper {
   const BookDetailReviewsMapper();

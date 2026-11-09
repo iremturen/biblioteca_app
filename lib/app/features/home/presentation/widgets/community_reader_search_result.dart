@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/models/custom_icon_model.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_icon.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../../common/constants/app_colors.dart';
-import '../../../review/domain/models/reader_profile_preview.dart';
+part of '../home_presentation_imports.dart';
 
 class CommunityReaderSearchResult extends StatelessWidget {
   const CommunityReaderSearchResult({

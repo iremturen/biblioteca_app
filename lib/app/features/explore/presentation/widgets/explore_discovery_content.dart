@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../author_detail/domain/models/author_reference.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import '../../domain/models/explore_category.dart';
-import 'explore_category_grid.dart';
-import 'explore_popular_authors.dart';
-import 'explore_trending_section.dart';
+part of '../explore_presentation_imports.dart';
 
 class ExploreDiscoveryContent extends StatelessWidget {
   const ExploreDiscoveryContent({
@@ -39,5 +31,4 @@ class ExploreDiscoveryContent extends StatelessWidget {
       ],
     );
   }
-
 }

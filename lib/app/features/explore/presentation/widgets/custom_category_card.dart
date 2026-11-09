@@ -1,17 +1,4 @@
-import 'package:biblioteca/app/common/constants/app_sizes.dart';
-import 'package:biblioteca/core/constants/app_border_radius.dart';
-import 'package:biblioteca/core/constants/app_font_family.dart';
-import 'package:biblioteca/core/constants/app_font_size.dart';
-import 'package:biblioteca/core/constants/app_font_weight.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
-import 'package:biblioteca/core/models/custom_container_model.dart';
-import 'package:biblioteca/core/models/custom_icon_model.dart';
-import 'package:biblioteca/core/models/custom_text_model.dart';
-import 'package:biblioteca/core/widgets/custom_container.dart';
-import 'package:biblioteca/core/widgets/custom_icon.dart';
-import 'package:biblioteca/core/widgets/custom_text.dart';
-import 'package:flutter/material.dart';
-import 'package:biblioteca/core/constants/app_opacity.dart';
+part of '../explore_presentation_imports.dart';
 
 class CustomCategoryCard extends StatelessWidget {
   const CustomCategoryCard({

@@ -15,7 +15,7 @@ import '../../domain/models/trending_period.dart';
 import '../../../../common/domain/models/book_summary.dart';
 import '../../../../common/models/book_card_presentation.dart';
 import '../../domain/repositories/explore_repository.dart';
-import '../constants/explore_layout_constants.dart';
+import 'package:biblioteca/app/features/explore/presentation/explore_presentation_imports.dart';
 import 'explore_state.dart';
 
 export 'explore_state.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+part of '../settings_presentation_imports.dart';
 
 /// Ayarlar kartındaki tek bir eylem satırının verisini taşır.
 class SettingsActionItemModel {

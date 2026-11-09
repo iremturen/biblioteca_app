@@ -1,3 +1,5 @@
+part of '../auth_presentation_imports.dart';
+
 abstract final class TermsOfUsePageStrings {
   TermsOfUsePageStrings._();
 

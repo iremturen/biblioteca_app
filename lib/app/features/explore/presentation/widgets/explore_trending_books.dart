@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/domain/models/book_summary.dart';
-import 'package:biblioteca/app/common/widgets/common_widgets_imports.dart';
-import '../cubit/explore_cubit.dart';
+part of '../explore_presentation_imports.dart';
 
 class ExploreTrendingBooks extends StatelessWidget {
   const ExploreTrendingBooks({

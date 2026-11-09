@@ -1,3 +1,5 @@
+part of '../settings_presentation_imports.dart';
+
 abstract final class ContactPageStrings {
   ContactPageStrings._();
 

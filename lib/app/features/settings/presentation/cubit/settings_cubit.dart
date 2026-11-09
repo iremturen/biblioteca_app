@@ -5,7 +5,7 @@ import '../../../../../core/errors/auth_error_mapper.dart';
 import '../../domain/repositories/settings_repository.dart';
 import 'package:biblioteca/app/features/profile/presentation/cubit/profile_state.dart';
 import 'package:biblioteca/app/common/utils/format_date.dart';
-import '../models/settings_account_info_model.dart';
+import 'package:biblioteca/app/features/settings/presentation/settings_presentation_imports.dart';
 import 'settings_state.dart';
 
 export 'settings_state.dart';

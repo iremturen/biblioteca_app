@@ -1,7 +1,4 @@
-import 'package:flutter/widgets.dart';
-
-import 'package:biblioteca/app/features/profile/presentation/cubit/profile_state.dart';
-import 'settings_account_info_model.dart';
+part of '../settings_presentation_imports.dart';
 
 class SettingsPageModel {
   const SettingsPageModel({

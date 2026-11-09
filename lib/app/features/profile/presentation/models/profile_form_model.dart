@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+part of '../profile_presentation_imports.dart';
 
 class ProfileFormModel {
   const ProfileFormModel({

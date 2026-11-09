@@ -1,15 +1,4 @@
-import 'package:flutter/material.dart';
-
-import '../../../../../core/constants/app_font_size.dart';
-import '../../../../../core/constants/app_font_weight.dart';
-import '../../../../../core/constants/app_spacing.dart';
-import '../../../../../core/models/custom_text_model.dart';
-import '../../../../../core/widgets/custom_text.dart';
-import '../../../author_detail/domain/models/author_reference.dart';
-import '../../../../common/constants/app_sizes.dart';
-import '../../../../common/constants/app_strings.dart';
-import '../constants/popular_authors.dart';
-import 'explore_popular_author_item.dart';
+part of '../explore_presentation_imports.dart';
 
 class ExplorePopularAuthors extends StatelessWidget {
   const ExplorePopularAuthors({super.key, required this.onAuthorSelected});
