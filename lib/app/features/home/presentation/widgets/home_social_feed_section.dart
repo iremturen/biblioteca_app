@@ -10,7 +10,12 @@ class HomeSocialFeedSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.small.value,
           children: [
-            const HomeSocialFeedHeader(),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.large.value,
+              ),
+              child: const HomeSocialFeedHeader(),
+            ),
             HomeSocialFeedContent(cubit: context.read<CommunityCubit>()),
           ],
         ),

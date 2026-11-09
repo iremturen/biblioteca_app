@@ -64,9 +64,13 @@ class HomePage extends StatelessWidget {
                         state: libraryState,
                         onSeeAll: onSeeAllReading,
                       ),
-                      SizedBox(height: AppSpacing.large.value),
-                      const HomeSocialFeedSection(),
                     ]),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.only(top: AppSpacing.large.value),
+                    child: const HomeSocialFeedSection(),
                   ),
                 ),
                 SliverToBoxAdapter(

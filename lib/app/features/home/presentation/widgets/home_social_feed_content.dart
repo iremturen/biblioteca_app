@@ -29,8 +29,17 @@ class HomeSocialFeedContent extends StatelessWidget {
       ),
       HomeSocialFeedView.posts: LayoutBuilder(
         builder: (context, constraints) {
-          final horizontalInset = AppSpacing.small.value;
-          final cardWidth = (constraints.maxWidth - horizontalInset * 2)
+          // Keep the carousel's edge inset consistent with Explore's
+          // horizontal book list.
+          final horizontalInset = AppSpacing.large.value;
+          // Leave a visible slice of the next card so the row reads as a
+          // horizontal carousel on phone sized screens.
+          final nextCardPeek = AppSpacing.extraLarge.value;
+          final cardWidth =
+              (constraints.maxWidth -
+                      horizontalInset * 2 -
+                      AppSpacing.medium.value -
+                      nextCardPeek)
               .clamp(0.0, AppSizes.homeSocialFeedCardWidth)
               .toDouble();
           return SizedBox(
