@@ -58,45 +58,71 @@ abstract final class SettingsPageActions {
     SettingsCubit cubit,
   ) async {
     final passwordController = TextEditingController();
+    String? passwordError;
     try {
       final password = await showCupertinoDialog<String>(
         context: context,
-        builder: (dialogContext) => CupertinoAlertDialog(
-          title: const CustomText(
-            model: CustomTextModel(
-              text: AppStrings.settingsDeletePasswordTitle,
-            ),
-          ),
-          content: Padding(
-            padding: EdgeInsets.only(top: AppSpacing.small.value),
-            child: CustomTextField(
-              model: CustomTextFieldModel(
-                controller: passwordController,
-                obscureText: true,
-                hint: AppStrings.settingsDeletePasswordHint,
-                textInputAction: TextInputAction.done,
-                fillColor: AppColors.white,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (context, setDialogState) => CupertinoAlertDialog(
+            title: const CustomText(
+              model: CustomTextModel(
+                text: AppStrings.settingsDeletePasswordTitle,
               ),
             ),
-          ),
-          actions: [
-            CupertinoDialogAction(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const CustomText(
-                model: CustomTextModel(text: AppStrings.settingsCancel),
+            content: Padding(
+              padding: EdgeInsets.only(top: AppSpacing.small.value),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Material(
+                    color: Colors.transparent,
+                    child: CustomTextField(
+                      model: CustomTextFieldModel(
+                        controller: passwordController,
+                        obscureText: true,
+                        hint: AppStrings.settingsDeletePasswordHint,
+                        textInputAction: TextInputAction.done,
+                        fillColor: AppColors.white,
+                        errorText: passwordError,
+                        onChanged: (_) {
+                          if (passwordError != null) {
+                            setDialogState(() => passwordError = null);
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            CupertinoDialogAction(
-              isDestructiveAction: true,
-              onPressed: () =>
-                  Navigator.of(dialogContext).pop(passwordController.text),
-              child: const CustomText(
-                model: CustomTextModel(
-                  text: AppStrings.settingsDeleteAccountConfirm,
+            actions: [
+              CupertinoDialogAction(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const CustomText(
+                  model: CustomTextModel(text: AppStrings.settingsCancel),
                 ),
               ),
-            ),
-          ],
+              CupertinoDialogAction(
+                isDestructiveAction: true,
+                onPressed: () {
+                  if (passwordController.text.trim().isEmpty) {
+                    setDialogState(
+                      () => passwordError =
+                          AppStrings.settingsDeletePasswordRequired,
+                    );
+                    return;
+                  }
+                  Navigator.of(dialogContext).pop(passwordController.text);
+                },
+                child: const CustomText(
+                  model: CustomTextModel(
+                    text: AppStrings.settingsDeleteAccountConfirm,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       );
       final passwordResultHandlers =

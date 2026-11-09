@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -190,19 +191,72 @@ class ReviewRemoteDataSource {
     ];
   }
 
-  Stream<List<BookReviewPost>> watchReviewFeed() => _firestore
-      .collectionGroup('reviews')
-      .orderBy('updatedAt', descending: true)
-      .limit(40)
-      .snapshots()
-      .map(
-        (snapshot) => [
-          for (final document in snapshot.docs)
-            if (document.reference.parent.parent?.parent.id ==
-                _publicReviewsCollection)
-              ?_toPost(document.data()),
-        ],
-      );
+  Stream<List<BookReviewPost>> watchReviewFeed() {
+    late final StreamController<List<BookReviewPost>> controller;
+    StreamSubscription<User?>? authSubscription;
+    StreamSubscription<QuerySnapshot<Map<String, dynamic>>>?
+    reviewSubscription;
+    var generation = 0;
+    var wasAuthenticated = false;
+
+    controller = StreamController<List<BookReviewPost>>(
+      onListen: () {
+        // The app creates its root CommunityCubit before login finishes.
+        // Wait for Firebase Auth's initial state before opening a query that
+        // Firestore rules only allow for signed-in users.
+        authSubscription = _auth.authStateChanges().listen(
+          (user) {
+            final currentGeneration = ++generation;
+            unawaited(reviewSubscription?.cancel());
+            reviewSubscription = null;
+            if (user == null) {
+              if (wasAuthenticated && !controller.isClosed) {
+                controller.add(const []);
+              }
+              wasAuthenticated = false;
+              return;
+            }
+
+            wasAuthenticated = true;
+            reviewSubscription = _firestore
+                .collectionGroup('reviews')
+                .orderBy('updatedAt', descending: true)
+                .limit(40)
+                .snapshots()
+                .listen(
+                  (snapshot) {
+                    if (currentGeneration != generation ||
+                        controller.isClosed) {
+                      return;
+                    }
+                    controller.add([
+                      for (final document in snapshot.docs)
+                        if (document.reference.parent.parent?.parent.id ==
+                            _publicReviewsCollection)
+                          ?_toPost(document.data()),
+                    ]);
+                  },
+                  onError: (Object error, StackTrace stackTrace) {
+                    if (currentGeneration == generation &&
+                        !controller.isClosed) {
+                      controller.addError(error, stackTrace);
+                    }
+                  },
+                );
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            if (!controller.isClosed) controller.addError(error, stackTrace);
+          },
+        );
+      },
+      onCancel: () async {
+        generation++;
+        await authSubscription?.cancel();
+        await reviewSubscription?.cancel();
+      },
+    );
+    return controller.stream;
+  }
 
   BookReviewPost? _toPost(Map<String, dynamic> data) {
     final rawBook = data['book'];
