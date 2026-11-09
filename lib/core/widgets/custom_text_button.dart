@@ -24,6 +24,7 @@ class CustomTextButton extends StatelessWidget {
     );
     final label = CustomText(
       model: CustomTextModel(
+        textAlign: TextAlign.center,
         text: model.text,
         color: color,
         fontSize: model.fontSize,

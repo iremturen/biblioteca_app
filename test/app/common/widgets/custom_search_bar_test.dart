@@ -10,33 +10,30 @@ void main() {
   ) async {
     final controller = TextEditingController();
     final focusNode = FocusNode();
-    var hasText = false;
-    late StateSetter updateSearchModel;
+    final hasText = ValueNotifier(false);
     addTearDown(controller.dispose);
     addTearDown(focusNode.dispose);
+    addTearDown(hasText.dispose);
 
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData(visualDensity: VisualDensity.compact),
         home: Scaffold(
-          body: StatefulBuilder(
-            builder: (context, setState) {
-              updateSearchModel = setState;
-              return CustomSearchBar(
-                model: CustomSearchBarModel(
-                  controller: controller,
-                  focusNode: focusNode,
-                  hasFocus: false,
-                  hasText: hasText,
-                  onChanged: (value) =>
-                      setState(() => hasText = value.isNotEmpty),
-                  onClear: () => setState(() {
-                    controller.clear();
-                    hasText = false;
-                  }),
-                ),
-              );
-            },
+          body: ValueListenableBuilder<bool>(
+            valueListenable: hasText,
+            builder: (context, hasTextValue, _) => CustomSearchBar(
+              model: CustomSearchBarModel(
+                controller: controller,
+                focusNode: focusNode,
+                hasFocus: false,
+                hasText: hasTextValue,
+                onChanged: (value) => hasText.value = value.isNotEmpty,
+                onClear: () {
+                  controller.clear();
+                  hasText.value = false;
+                },
+              ),
+            ),
           ),
         ),
       ),
@@ -49,7 +46,6 @@ void main() {
     expect((icon.center.dy - bar.center.dy).abs(), lessThan(1));
 
     await tester.enterText(find.byType(TextField), 'Dune');
-    updateSearchModel(() => hasText = true);
     await tester.pump();
 
     final typed = tester.getRect(find.text('Dune'));
