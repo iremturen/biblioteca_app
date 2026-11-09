@@ -1,7 +1,6 @@
 import 'package:biblioteca/core/constants/app_border_radius.dart';
 import 'package:biblioteca/core/constants/app_border_width.dart';
 import 'package:biblioteca/core/constants/app_loading_size.dart';
-import 'package:biblioteca/core/constants/app_spacing.dart';
 import 'package:biblioteca/core/models/custom_button_model.dart';
 import 'package:biblioteca/core/models/custom_loading_model.dart';
 import 'package:biblioteca/core/widgets/custom_loading.dart';
@@ -42,7 +41,7 @@ class CustomButton extends StatelessWidget {
             : Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: AppSpacing.small.value,
+                spacing: model.contentSpacing,
                 children: [
                   Icon(model.icon, size: model.iconSize),
                   Flexible(

@@ -17,7 +17,10 @@ class ProfileDataSource {
   static const _usersCollection = 'users';
   static const _usernamesCollection = 'usernames';
   static const _libraryCollection = 'library';
+  static const _publicReviewsCollection = 'book_reviews';
+  static const _reviewSubcollection = 'reviews';
   static const _accountDeletionBatchSize = 400;
+  static const _reviewSyncBatchSize = 450;
   static const _accountDeletionTimeout = Duration(seconds: 15);
   static const _minUsernameLength = 3;
   static const _maxUsernameLength = 30;
@@ -101,9 +104,13 @@ class ProfileDataSource {
     final userRef = _users.doc(user.uid);
     final usernameKey = trimmedUsername.toLowerCase();
     final nextUsernameRef = _usernameRef(usernameKey);
+    String? oldUsername;
     await _firestore.runTransaction((transaction) async {
       final profileSnapshot = await transaction.get(userRef);
       final currentData = profileSnapshot.data() ?? const <String, dynamic>{};
+      oldUsername =
+          (currentData['usernameDisplay'] as String?) ??
+          (currentData['username'] as String?);
       final currentUsername =
           (currentData['usernameLower'] as String?) ??
           (currentData['username'] as String? ?? '').toLowerCase();
@@ -140,7 +147,13 @@ class ProfileDataSource {
       }
     });
     final updated = await userRef.get();
-    return _toProfile(user, updated.data() ?? const {});
+    final data = updated.data() ?? const <String, dynamic>{};
+    await _syncPublicReviewProfiles(
+      user.uid,
+      oldUsername: oldUsername,
+      profileData: data,
+    );
+    return _toProfile(user, data);
   }
 
   Future<UserProfile> updatePhoto(Uint8List bytes) async {
@@ -154,8 +167,74 @@ class ProfileDataSource {
     }, SetOptions(merge: true));
 
     final snapshot = await userRef.get();
-    return _toProfile(user, snapshot.data() ?? const {});
+    final data = snapshot.data() ?? const <String, dynamic>{};
+    await _syncPublicReviewProfiles(user.uid, profileData: data);
+    return _toProfile(user, data);
   }
+
+  Future<void> _syncPublicReviewProfiles(
+    String userId, {
+    String? oldUsername,
+    required Map<String, dynamic> profileData,
+  }) async {
+    final reviews = _firestore.collectionGroup(_reviewSubcollection);
+    final references = <String, DocumentReference<Map<String, dynamic>>>{};
+    final authoredReviews = await reviews
+        .where('authorId', isEqualTo: userId)
+        .get();
+    for (final review in authoredReviews.docs) {
+      if (_isPublicReviewByUser(review, userId)) {
+        references[review.reference.path] = review.reference;
+      }
+    }
+
+    final username = oldUsername?.trim();
+    if (username != null && username.isNotEmpty) {
+      final legacyReviews = await reviews
+          .where('username', isEqualTo: username)
+          .get();
+      for (final review in legacyReviews.docs) {
+        if (_isPublicReviewByUser(review, userId)) {
+          references[review.reference.path] = review.reference;
+        }
+      }
+    }
+
+    if (references.isEmpty) return;
+    final displayName =
+        '${profileData['firstName'] ?? ''} ${profileData['lastName'] ?? ''}'
+            .trim();
+    final reviewProfile = <String, Object?>{
+      'authorId': userId,
+      'username':
+          profileData['usernameDisplay'] ?? profileData['username'] ?? '',
+      'displayName': displayName,
+      'photoBase64': profileData['photoBase64'],
+    };
+    final reviewReferences = references.values.toList(growable: false);
+    for (
+      var start = 0;
+      start < reviewReferences.length;
+      start += _reviewSyncBatchSize
+    ) {
+      final batch = _firestore.batch();
+      final batchEnd = start + _reviewSyncBatchSize;
+      final end = batchEnd < reviewReferences.length
+          ? batchEnd
+          : reviewReferences.length;
+      for (final reference in reviewReferences.sublist(start, end)) {
+        batch.set(reference, reviewProfile, SetOptions(merge: true));
+      }
+      await batch.commit();
+    }
+  }
+
+  bool _isPublicReviewByUser(
+    QueryDocumentSnapshot<Map<String, dynamic>> review,
+    String userId,
+  ) =>
+      review.id == userId &&
+      review.reference.parent.parent?.parent.id == _publicReviewsCollection;
 
   Future<UserProfile> updateAnnualReadingGoal(int goal) async {
     final user = _requireUser();

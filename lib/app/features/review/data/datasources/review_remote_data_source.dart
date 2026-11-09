@@ -69,6 +69,7 @@ class ReviewRemoteDataSource {
       return;
     }
     final reviewData = {
+      'authorId': user.uid,
       'workId': review.workId,
       // Library documents store book metadata as top-level fields, not in a
       // nested `book` map. Public review documents use the nested shape.

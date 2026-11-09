@@ -74,7 +74,11 @@ abstract final class AppRouter {
           profileCubit.reloadForUser(getIt<AuthRepository>().currentUser?.id);
           return MultiBlocProvider(
             providers: [
-              BlocProvider(create: (_) => getIt<MainNavigationCubit>()),
+              BlocProvider(
+                create: (_) => getIt<MainNavigationCubit>(
+                  param1: context.read<LibraryCubit>(),
+                ),
+              ),
               BlocProvider(create: (_) => getIt<ExploreCubit>()..load()),
               BlocProvider<ProfileCubit>.value(value: profileCubit),
             ],

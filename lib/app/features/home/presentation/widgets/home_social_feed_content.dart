@@ -29,7 +29,8 @@ class HomeSocialFeedContent extends StatelessWidget {
       ),
       HomeSocialFeedView.posts: LayoutBuilder(
         builder: (context, constraints) {
-          final cardWidth = constraints.maxWidth
+          final horizontalInset = AppSpacing.small.value;
+          final cardWidth = (constraints.maxWidth - horizontalInset * 2)
               .clamp(0.0, AppSizes.homeSocialFeedCardWidth)
               .toDouble();
           return SizedBox(
@@ -39,6 +40,7 @@ class HomeSocialFeedContent extends StatelessWidget {
               cardWidth: cardWidth,
             ),
             child: ListView.separated(
+              padding: EdgeInsets.symmetric(horizontal: horizontalInset),
               scrollDirection: Axis.horizontal,
               itemCount: posts.length,
               separatorBuilder: (context, index) =>

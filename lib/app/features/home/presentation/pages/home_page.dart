@@ -32,6 +32,7 @@ class HomePage extends StatelessWidget {
       ),
       body: SafeArea(
         top: false,
+        bottom: false,
         child: BlocBuilder<LibraryCubit, LibraryState>(
           builder: (context, libraryState) {
             final currentYear = DateTime.now().year;
@@ -39,32 +40,43 @@ class HomePage extends StatelessWidget {
               currentYear,
             );
 
-            return SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.large.value,
-                AppSpacing.large.value,
-                AppSpacing.large.value,
-                AppSizes.navBarContentClearance +
-                    MediaQuery.viewPaddingOf(context).bottom,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.large.value,
-                children: [
-                  BlocBuilder<ProfileCubit, ProfileState>(
-                    builder: (context, profileState) => AnnualReadingGoalCard(
-                      goal: profileState.annualReadingGoal,
-                      booksCompleted: booksCompleted,
-                      year: currentYear,
-                    ),
+            return CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.large.value,
+                    AppSpacing.large.value,
+                    AppSpacing.large.value,
+                    0,
                   ),
-                  HomeCurrentlyReadingSection(
-                    state: libraryState,
-                    onSeeAll: onSeeAllReading,
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      BlocBuilder<ProfileCubit, ProfileState>(
+                        builder: (context, profileState) =>
+                            AnnualReadingGoalCard(
+                              goal: profileState.annualReadingGoal,
+                              booksCompleted: booksCompleted,
+                              year: currentYear,
+                            ),
+                      ),
+                      SizedBox(height: AppSpacing.large.value),
+                      HomeCurrentlyReadingSection(
+                        state: libraryState,
+                        onSeeAll: onSeeAllReading,
+                      ),
+                      SizedBox(height: AppSpacing.large.value),
+                      const HomeSocialFeedSection(),
+                    ]),
                   ),
-                  const HomeSocialFeedSection(),
-                ],
-              ),
+                ),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height:
+                        AppSizes.navBarContentClearance +
+                        MediaQuery.viewPaddingOf(context).bottom,
+                  ),
+                ),
+              ],
             );
           },
         ),

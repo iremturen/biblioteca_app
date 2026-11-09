@@ -8,10 +8,9 @@ class SettingsPageContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     padding: EdgeInsets.all(AppSpacing.medium.value),
-    child: Align(
-      alignment: Alignment.topCenter,
-      child: SizedBox(
-        width: DeviceSize.contentWidth(context),
+    child: Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: DeviceSize.contentWidth(context)),
         child: Column(
           spacing: AppSpacing.large.value,
           children: [

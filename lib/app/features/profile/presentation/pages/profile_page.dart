@@ -21,13 +21,16 @@ class ProfilePage extends StatelessWidget {
             bottom: const CustomAppBarDivider(),
 
             actions: [
-              CustomIcon(
-                model: CustomIconModel(
-                  icon: CupertinoIcons.settings,
-                  size: AppFontSize.extraLarge.value,
-                  color: colorScheme.onSurface,
-                  tooltip: AppStrings.settingsTitle,
-                  onPressed: onSettings,
+              Padding(
+                padding: EdgeInsets.only(right: AppSpacing.medium.value),
+                child: CustomIcon(
+                  model: CustomIconModel(
+                    icon: CupertinoIcons.settings,
+                    size: AppFontSize.extraLarge.value,
+                    color: colorScheme.onSurface,
+                    tooltip: AppStrings.settingsTitle,
+                    onPressed: onSettings,
+                  ),
                 ),
               ),
             ],

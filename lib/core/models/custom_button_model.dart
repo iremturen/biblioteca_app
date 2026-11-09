@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../constants/app_spacing.dart';
 
 /// CustomButton görünüm ve davranış ayarlarını taşır.
 class CustomButtonModel {
@@ -16,6 +17,8 @@ class CustomButtonModel {
   final double? iconSize;
   final bool isLoading;
   final bool isExpanded;
+
+  double get contentSpacing => icon == null ? 0 : AppSpacing.small.value;
 
   const CustomButtonModel({
     this.text = '',

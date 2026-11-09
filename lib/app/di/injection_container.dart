@@ -96,8 +96,8 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<AuthCubit>(
     () => AuthCubit(getIt<AuthRepository>(), getIt<ProfileRepository>()),
   );
-  getIt.registerFactory<MainNavigationCubit>(
-    () => MainNavigationCubit(getIt<LibraryCubit>()),
+  getIt.registerFactoryParam<MainNavigationCubit, LibraryCubit, void>(
+    (libraryCubit, _) => MainNavigationCubit(libraryCubit),
   );
 
   // Explore için HTTP istemcisini ve veri katmanlarını kaydet.

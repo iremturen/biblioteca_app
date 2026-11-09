@@ -55,8 +55,8 @@ class ProfileAvatar extends StatelessWidget {
   }
 
   Widget _avatarImage(ColorScheme colorScheme) {
-    return <ProfileAvatarImageView, Widget>{
-      ProfileAvatarImageView.photo: ClipOval(
+    return <ProfileAvatarImageView, Widget Function()>{
+      ProfileAvatarImageView.photo: () => ClipOval(
         child: Image.memory(
           photoBytes!,
           width: AppSizes.profileAvatarSize,
@@ -64,7 +64,7 @@ class ProfileAvatar extends StatelessWidget {
           fit: BoxFit.cover,
         ),
       ),
-      ProfileAvatarImageView.placeholder: CustomContainer(
+      ProfileAvatarImageView.placeholder: () => CustomContainer(
         model: CustomContainerModel(
           width: AppSizes.profileAvatarSize,
           height: AppSizes.profileAvatarSize,
@@ -82,6 +82,6 @@ class ProfileAvatar extends StatelessWidget {
           ),
         ),
       ),
-    }[imageView]!;
+    }[imageView]!();
   }
 }

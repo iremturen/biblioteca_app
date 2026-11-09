@@ -15,6 +15,7 @@ class SettingsPage extends StatelessWidget {
           listener: (context, state) =>
               AppSnackBar.show(context, message: state.errorMessage ?? ''),
           child: CustomScaffold(
+            constrainBody: true,
             appBar: const CustomAppBar(
               model: CustomAppBarModel(
                 title: CustomAppBarTitle(text: AppStrings.settingsTitle),

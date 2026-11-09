@@ -61,6 +61,9 @@ class HomeCurrentlyReadingSection extends StatelessWidget {
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.small.value,
+              ),
               itemCount: readingBooks.length,
               itemBuilder: (context, index) {
                 final book = readingBooks[index];
