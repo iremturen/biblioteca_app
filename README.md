@@ -1,56 +1,62 @@
-# Biblioteca
+# 📚 Biblioteca Mobile App
 
-Biblioteca, kitap keşfetme ve kişisel okuma takibini tek bir Flutter uygulamasında birleştiren bir Goodreads yeniden tasarım case çalışmasıdır. Amaç, keşif, kitap bilgisi ve kişisel raf akışlarını sade bir arayüzde sunmaktır. Kitap kataloğu Open Library'den; kullanıcı hesabı ve kişisel raf verileri Firebase'den gelir. Goodreads adı, logosu ve görselleri kullanılmaz.
+<p align="center">
+  <strong>Discover books. Build your library. Track your reading journey.</strong>
+  <br />
+  Kitap keşfetme ve kişisel okuma takibini tek bir deneyimde buluşturan Flutter uygulaması.
+</p>
 
-## Proje gereksinimleri
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-Framework-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
+  <img src="https://img.shields.io/badge/Dart-Language-0175C2?style=for-the-badge&logo=dart&logoColor=white" />
+  <img src="https://img.shields.io/badge/Firebase-Backend-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
+  <img src="https://img.shields.io/badge/Architecture-Clean%20Architecture-8A2BE2?style=for-the-badge" />
+</p>
 
-| # | Özellik | Gereksinim |
-| --- | --- | --- |
-| 1 | Kayıt ve giriş | E-posta/şifre ile kayıt ve giriş, şifre sıfırlama; uygulama yeniden açılınca oturum korunmalı. |
-| 2 | Keşfet | Trend kitaplar ve en az üç konu bazlı kitap rafı gösterilmeli. |
-| 3 | Arama | Başlık ve yazar araması; yazarken debounce ve sonuçlarda sayfalama olmalı. |
-| 4 | Kitap detayı | Kapak, yazar, açıklama, konu etiketleri ve ilk yayın yılı gösterilmeli; yazara dokununca yazar sayfası açılmalı. |
-| 5 | Yazar detayı | Fotoğraf, biyografi ve yazarın eserleri gösterilmeli. |
-| 6 | Okuma rafları | “Okumak istiyorum”, “Okuyorum” ve “Okudum” rafları olmalı; kitap rafı değiştirilebilmeli. |
-| 7 | Okuma ilerlemesi | Sayfa veya yüzde ilerlemesi güncellenmeli; bitiş tarihi otomatik kaydedilmeli. |
-| 8 | Puan ve not | 1–5 yıldız ve kişisel not kaydedilmeli; not yalnızca kullanıcıya görünmeli. |
-| 9 | Yıllık hedef | Hedef belirlenmeli ve tamamlanan kitap sayısına göre ilerleme gösterilmeli. |
-| 10 | Profil ve hesap | Kullanıcı adı, avatar ve temel istatistikler; çıkış ve hesap silme olmalı. |
+---
 
+## ✨ About Biblioteca
 
-## Mimari
+**Biblioteca** is a Flutter-based book discovery and personal reading tracker, developed as a Goodreads-inspired redesign case study.
 
-Proje **feature-first** ve **Clean Architecture** yaklaşımıyla düzenlenmiştir. Her özellik kendi `presentation`, `domain` ve `data` katmanlarına ayrılır.
+The application brings together book discovery, detailed book and author information, personalized reading shelves, and reading progress tracking in a clean and intuitive experience.
+
+Book catalog data is provided by **Open Library**, while user authentication and personal library data are managed through **Firebase**.
+
+The main goal is to create a practical reading companion where users can discover new books, organize their reading lists, and keep track of their reading habits.
+
+## 🎯 Key Features
+
+| Feature | Description |
+| --- | --- |
+| 🔐 Authentication | Email/password registration, login, and password reset |
+| 🔎 Book Discovery | Explore trending books and topic-based collections |
+| 📖 Book Search | Search books by title and author with debouncing and pagination |
+| ✍️ Author Details | Explore author biographies, photos, and published works |
+| 📚 Personal Library | Organize books into customizable reading shelves |
+| 📊 Reading Progress | Track reading progress by page or percentage |
+| ⭐ Ratings & Notes | Rate books and save private personal notes |
+| 🎯 Annual Reading Goal | Set yearly reading targets and monitor progress |
+| 👤 User Profile | Manage profile information, avatar, and reading statistics |
+
+## 🏛️ Architecture
+
+Biblioteca follows a combination of **Feature-First organization** and **Clean Architecture** principles.
+
+Each feature is separated into three main layers to keep responsibilities clear, improve maintainability, and support independent development.
 
 ```text
 lib/
 ├── main.dart
-├── firebase_options.dart
 ├── app/
 │   ├── app.dart
-│   ├── di/                         # GetIt kayıtları
-│   ├── router/                     # GoRouter yapılandırması
-│   ├── theme/                      # Uygulama teması
-│   ├── common/                     # Feature'lar arası ortak Biblioteca kodu
-│   │   ├── constants/
-│   │   ├── cubit/
-│   │   ├── domain/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   └── widgets/
+│   ├── di/
+│   ├── router/
+│   ├── theme/
+│   ├── common/
 │   └── features/
 │       ├── auth/
-│       │   ├── data/
-│       │   │   ├── datasources/
-│       │   │   └── repositories/
-│       │   ├── domain/
-│       │   │   ├── models/
-│       │   │   └── repositories/
-│       │   └── presentation/
-│       │       ├── cubit/
-│       │       ├── pages/
-│       │       └── widgets/
-│       ├── author_detail/          # Aynı katmanlı feature yapısı
+│       ├── author_detail/
 │       ├── book_detail/
 │       ├── explore/
 │       ├── home/
@@ -60,7 +66,7 @@ lib/
 │       ├── profile/
 │       ├── review/
 │       └── settings/
-└── core/                           # Uygulama genelinde teknik ortaklar
+└── core/
     ├── constants/
     ├── errors/
     ├── models/
@@ -69,100 +75,162 @@ lib/
     └── widgets/
 ```
 
-Katmanlar arası istek akışı:
+### Layer Responsibilities
+
+- **Presentation:** Pages, reusable widgets, Cubits, and UI states.
+- **Domain:** Business models and repository contracts, independent of external services.
+- **Data:** Data sources, DTOs, serialization, and repository implementations.
+
+### Application Flow
 
 ```text
-Presentation -> Domain repository interface <- Data repository implementation
-                                                  -> Data source -> API / Firebase / local cache
+Presentation
+     |
+     v
+Domain Repository Interface
+     ^
+     |
+Data Repository Implementation
+     |
+     v
+Data Source
+     |
+     v
+Open Library / Firebase / Local Cache
 ```
 
-- `presentation`: Sayfalar, widget'lar ve Cubit/state ile arayüz davranışı.
-- `domain`: İş modelleri ve repository sözleşmeleri. Dış servis ve Flutter ayrıntılarından bağımsız tutulur.
-- `data`: API/Firebase/yerel depolama erişimi, DTO'lar, dönüştürme ve repository uygulamaları.
-- `app/di/injection_container.dart`: GetIt kayıtları ve bağımlılık bağlantıları.
-- `app/router`: GoRouter rotaları, sayfa oluşturma ve oturum/onboarding yönlendirmeleri.
+UI components do not communicate directly with Dio or Firestore. Data access is handled through repositories and data sources.
 
-UI doğrudan Dio veya Firestore çağırmaz. Open Library'nin endpoint'e özel JSON biçimleri DTO'larda okunup domain modellerine dönüştürülür. Repository'ler hataları `Failure` türlerine, sonuçları `Result` yapısına çevirir.
+## ⚙️ Technologies
 
-Arama 400 ms debounce ile çalışır; 3 karakterden kısa sorgularda istek gönderilmez. Yeni sorguda önceki Dio isteği iptal edilir. Taze önbellek varsa ağ isteği yapılmaz; ağ hatasında mevcut bayat kayıt gösterilebilir. Open Library için API anahtarı gerekmez.
+### Core Technologies
 
-## Kullanılan teknolojiler
-
-### Uygulama çalışma zamanı
-
-| Teknoloji | Projede kullanıldığı yer |
+| Technology | Purpose |
 | --- | --- |
-| Flutter / Dart | Uygulamanın Android ve iOS arayüzü ve iş kodu. |
-| `flutter_bloc` | Sayfa ve widget durumlarını Cubit/State ile yönetir. |
-| `get_it` | Servis, repository ve Cubit bağımlılıklarını kaydeder ve sağlar. |
-| `go_router` | Sayfa rotaları, yönlendirme ve route parametrelerini yönetir. |
-| `dio` | Open Library HTTP istekleri; timeout, iptal ve istek hızı kontrolü. |
-| `firebase_core` | Firebase’i uygulama açılışında başlatır. |
-| `firebase_auth` | E-posta/şifre ile kayıt, giriş, doğrulama ve oturum işlemleri. |
-| `cloud_firestore` | Profil ve kullanıcıya özel kitaplık, puan ve not verileri. |
-| `hive_ce`, `hive_ce_flutter` | Open Library JSON cevaplarını cihazda önbelleğe alır ve Hive’ı Flutter’da başlatır. |
-| `shared_preferences` | Onboarding durumu ve okuma hedefi tercihlerini yerelde saklar. |
-| `cached_network_image` | Kitap kapakları ve yazar fotoğraflarını yükler ve önbelleğe alır. |
-| `freezed_annotation` | Cubit state ve DTO tanımlarındaki Freezed anotasyonları. |
-| `lottie` | Onboarding animasyonunu gösterir. |
-| `image_picker` | Profil fotoğrafı seçer. |
-| `liquid_glass_easy` | Alt gezinme çubuğu ve menülerin cam efektini sağlar. |
-| `cupertino_icons` | Arayüzde kullanılan Cupertino ikonlarını sağlar. |
+| Flutter & Dart | Cross-platform application development |
+| flutter_bloc | State management with Cubit |
+| GetIt | Dependency injection |
+| GoRouter | Navigation and routing |
+| Dio | HTTP requests and API communication |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | User profiles and personal library data |
+| Hive CE | Local API response caching |
+| SharedPreferences | Local user preferences |
+| Cached Network Image | Image loading and caching |
+| Freezed | Immutable models and state generation |
+| JSON Serializable | JSON serialization |
+| Lottie | Onboarding animations |
 
-### Kod üretimi ve test araçları
+### Development & Testing Tools
 
-| Araç | Kullanım |
+- `build_runner`
+- `freezed`
+- `json_serializable`
+- `flutter_lints`
+- `flutter_test`
+- `bloc_test`
+- `mocktail`
+
+## 🔄 Data Management & Optimization
+
+Biblioteca includes several mechanisms to improve data handling and application responsiveness:
+
+- **Search Debouncing:** Search requests are triggered after a 400 ms delay.
+- **Request Cancellation:** Previous Dio requests are cancelled when a new search query is submitted.
+- **Local Caching:** Open Library responses are cached locally using Hive CE.
+- **Offline Fallback:** Cached data can be displayed when network requests fail.
+- **Repository Pattern:** Data sources and business logic are separated through repository contracts.
+- **Error Handling:** Errors are mapped into Failure types and returned through a Result structure.
+
+## 🌐 API & Backend Services
+
+| Service | Usage |
 | --- | --- |
-| `freezed`, `json_serializable`, `json_annotation` | State/DTO ve JSON serileştirme kodunu üretmek için. |
-| `build_runner` | Freezed ve JSON kod üreticilerini çalıştırmak için. |
-| `flutter_launcher_icons` | `pubspec.yaml` yapılandırmasından Android/iOS uygulama ikonlarını üretmek için. |
-| `flutter_lints` | `analysis_options.yaml` içindeki Dart lint kuralları. |
-| `flutter_test` | Widget ve birim testlerini çalıştırmak için. |
-| `bloc_test` | Cubit state geçişlerini test etmek için. |
-| `mocktail` | Repository ve servis bağımlılıklarını testlerde taklit etmek için. |
+| [Open Library](https://openlibrary.org/) | Book catalog, search results, and author information |
+| [Firebase Authentication](https://firebase.google.com/products/auth) | User registration, login, and session management |
+| [Cloud Firestore](https://firebase.google.com/products/firestore) | User-specific reading shelves, ratings, and notes |
 
-Arama için ayrı Bloc event'leri yerine Cubit kullanılır; debounce ve Dio `CancelToken` ile yeni sorguda önceki istek iptal edilir.
+## 🚀 Getting Started
 
-## Rakip uygulamalar ve konumlandırma
+### Prerequisites
 
-| Uygulama | Öne çıkan yönü | Biblioteca'nın case içindeki odağı |
-| --- | --- | --- |
-| [Goodreads](https://www.goodreads.com/about/us) | Kitap rafları, öneriler, puanlar ve okur topluluğu. | Markasını veya görsellerini kullanmadan keşif ve kişisel rafların temel akışını yeniden tasarlamak. |
-| [The StoryGraph](https://app.thestorygraph.com/stats) | Okuma istatistikleri; ruh hali ve okuma temposu gibi kitap nitelikleri. | Bu MVP'de istatistik derinliği yerine katalog keşfi, kitap/yazar detayları ve okuma takibi. |
-| [Hardcover](https://hardcover.app/) | Okuma takibi ve kitap keşfine odaklı alternatif. | Open Library kataloğu ve Firebase altyapısıyla temel okuma takibi sunmak. |
+- Flutter SDK
+- Dart SDK
+- Android Studio or Xcode
+- A configured Firebase project
 
-## Çalıştırma
+### Installation
 
-Flutter SDK kurulu ve proje için Firebase yapılandırması hazır olmalıdır. Bağımlılıkları yükleyip Android cihaz veya emülatörde çalıştırın:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/iremturen/biblioteca_app.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd biblioteca_app
+```
+
+3. Install dependencies:
 
 ```bash
 flutter pub get
+```
+
+4. Configure Firebase for your platform using FlutterFire CLI.
+
+5. Run the application:
+
+```bash
 flutter run
 ```
 
-Android release APK üretmek için:
+### Build APK
 
 ```bash
 flutter build apk --release
 ```
 
-Firebase platform ayarları `lib/firebase_options.dart` içindedir. Başka bir Firebase projesi kullanıyorsanız FlutterFire CLI ile yapılandırmayı yenileyin. Open Library anahtarı gerekmez.
+## 🧪 Testing & Code Quality
 
-## Geliştirme akışı
-
-Değişiklikler için ayrı bir Git branch'i açılır. İş tamamlandığında inceleme ve birleştirme için pull request (PR) oluşturulur.
-
-## Test ve statik analiz
-
-Tüm testleri çalıştırmak ve statik analiz yapmak için:
+Run the test suite:
 
 ```bash
 flutter test
+```
+
+Run static analysis:
+
+```bash
 flutter analyze
 ```
 
-Tek bir test dosyasını çalıştırmak için:
+Run a specific test:
 
 ```bash
 flutter test test/app/features/auth/presentation/cubit/sign_in_cubit_test.dart
 ```
+
+## 💡 Project Goals
+
+Biblioteca was developed to explore how a real-world Flutter application can combine modern UI development, structured architecture, external APIs, cloud services, and local persistence.
+
+The project focuses on:
+
+- Writing maintainable and scalable Flutter code.
+- Applying Clean Architecture and feature-first organization.
+- Managing application state with Cubit.
+- Implementing dependency injection.
+- Integrating REST APIs and Firebase services.
+- Improving data handling through caching and request optimization.
+- Building a consistent and user-friendly interface.
+
+---
+
+<p align="center">
+  <strong>📖 Every book has a story. Every reader has a journey.</strong>
+  <br />
+  <sub>Built with Flutter & 💜</sub>
+</p>
